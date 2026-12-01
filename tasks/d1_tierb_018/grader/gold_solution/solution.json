@@ -1,55 +1,56 @@
 {
   "task_id": "d1_tierb_018",
   "metrics": {
-    "gmean_cmax_ng_ml": 1046.3456,
-    "gmean_auclast_hr_ng_ml": 13369.4748
+    "gmean_cmax_ng_ml": 987.682558,
+    "gmean_auclast_h_ng_ml": 11513.487979,
+    "gmean_auc_window_h_ng_ml": 9614.661479,
+    "n_reliable_aucinf": 18
   },
-  "data_exclusion_log": [
-    {
-      "usubjid": "PMX-D1-TIERB-018-0009",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D1-TIERB-018-0011",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D1-TIERB-018-0034",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D1-TIERB-018-0007",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D1-TIERB-018-0012",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D1-TIERB-018-0021",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    }
-  ],
+  "operations_review": {
+    "n_assigned_subjects": 36,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 2,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 33,
+    "n_primary_evaluable_first_period_cmax": 36
+  },
+  "data_exclusion_log": [],
   "assumptions_and_deviations": [
-    "Incomplete protocol metadata encountered; applied FDA/EMA standard linear-up/log-down NCA on actual elapsed TIME.",
-    "Pre-first-quantifiable BLQ treated as 0 and terminal BLQ treated as missing for NCA."
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
   ],
-  "regulatory_conclusion": "Completed reproducible D1 Tier B clinical pharmacology analysis on d1_tierb_018 (6 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 202907,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
+  },
+  "pk_tail_review": {
+    "findings": [
+      {
+        "usubjid": "PMX-D1-TIERB-018-0019",
+        "period": 1,
+        "earlier_nominal_h": 12.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERB-018-0020",
+        "period": 1,
+        "earlier_nominal_h": 8.0,
+        "later_nominal_h": 12.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      }
+    ],
+    "sensitivity": {
+      "n_profiles": 2,
+      "observed_tail_auc_gmean_h_ng_ml": 16687.0319,
+      "capped_tail_auc_gmean_h_ng_ml": 14329.6776
+    }
   }
 }

@@ -1,48 +1,32 @@
 {
   "task_id": "d2_tiera_041",
-  "domain": "D2",
   "tier": "A",
+  "domain": "D2",
   "split": "dev",
   "seed": 203298,
-  "clinical_design": {
-    "archetype": "pivotal_ph3_oncology",
-    "pk_mechanism": "1cpt_linear_oral",
-    "model_complexity": "Low",
-    "pk_mechanism_label": "1-Compartment Linear First-Order Oral",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.2,
-        0.3
-      ],
-      "iov_cv": 0.08,
-      "ruv_prop": 0.09
-    },
-    "study_phase": "Pooled Phase 1b-3 Pivotal Oncology BLA/NDA Dataset",
-    "specialty_id": "S03",
-    "specialty_name": "Hematologic Malignancies",
-    "indication": "Acute Myeloid Leukemia (AML)",
-    "therapeutic_area": "Hematologic Malignancies",
-    "pk_sampling_design": "Longitudinal Multi-Cycle Oncology (12 cycles, >75k-115k rows)",
-    "n_subjects": 750,
-    "n_cycles_or_periods": 12,
-    "n_rows": 72240,
-    "n_cols": 26
-  },
   "expected_metrics": {
-    "tv_cl_l_hr": 6.0313,
-    "tv_v_l": 50.242,
-    "beta_crcl_on_cl": 0.7734,
-    "significant_covariates_on_cl": [
-      "WT",
-      "CRCL"
-    ]
+    "n_evaluable_window_auc": 750,
+    "gmean_auc_window_per_mg": 142.375213,
+    "log_crcl_exposure_association_adjusted_for_log_wt": -0.447593,
+    "model_scope": "DESCRIPTIVE_POPULATION_EXPOSURE_SCREEN"
   },
   "tolerances_rpe": {
-    "tv_cl_l_hr": 0.05,
-    "tv_v_l": 0.05,
-    "beta_crcl_on_cl": 0.15
+    "n_evaluable_window_auc": 0,
+    "gmean_auc_window_per_mg": 0.01,
+    "log_crcl_exposure_association_adjusted_for_log_wt": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 750,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 750,
+    "n_primary_evaluable_first_period_cmax": 750
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

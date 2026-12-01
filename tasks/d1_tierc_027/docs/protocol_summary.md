@@ -1,5 +1,7 @@
-# Study Protocol Excerpt — PMX-D1-TIERC-027 (Partial / Operational Extract)
+# Synthetic protocol excerpt · PMX-D1-TIERC-027
 
-- **Planned Dosing**: 100 mg 1-hour IV infusion (note: protocol permits investigator-initiated dose modifications for Grade >= 2 AEs; refer to actual dosing records).
-- **Study Design Note**: Multi-period crossover cohort; washout compliance was not centrally verified prior to EDC cut.
-- **Missing Protocol Metadata**: Exact bioanalytical LLOQ coding rules, food-status audit, and sample reconciliation logs are **not included** in this partial extract. Analysts must inspect the raw dataset, identify anomalies or missing documentation, and explicitly disclose all data-handling assumptions.
+- Population context: FIH SAD / MAD Healthy Adults. All records and circumstances are simulated.
+- Design: DDI, 32 subjects, 2 recorded period(s).
+- Regimen: IV, 100 mg, occasion spacing 336 h.
+- PK assay reporting limit: 0.5 ng/mL.
+- Analysis is defined by the prospective `analysis_plan.md` and source ledgers. See `administration.csv` for actual dosing, including protocol-permitted modifications. See `assignment.csv` for treatment sequence and analysis cohort, and `sample_adjudication.csv` for confirmed sample decisions.

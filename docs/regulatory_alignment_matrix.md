@@ -1,5 +1,7 @@
 # Regulatory Alignment Matrix (FDA / EMA / ICH M15)
 
+> Historical v2.0 design. See [calibration and applicability](calibration/README.md) and each study analysis plan for the current release.
+
 Every task in `pmx-ai-eval` is anchored to established regulatory guidance and clinical pharmacology reviewer common practice. Each task bundle contains an independent `grader/regulatory_review_note.md` documenting its Context of Use (COU), Model Risk tier, quantitative pass/fail tolerance margins, and independent reviewer verification points.
 
 ## Sub-Domain Standards & Tolerance Margins (Target 200 Projects)

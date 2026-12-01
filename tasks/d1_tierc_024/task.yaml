@@ -1,38 +1,28 @@
 task_id: d1_tierc_024
-title: "Data Assembly, QC & NCA \u2014 Phase 1 2x2 Crossover BA/BE or DDI (Tier C)"
+title: Data assembly and noncompartmental exposure
 domain: D1
-domain_name: Data Assembly, QC & NCA
+domain_name: Data assembly and noncompartmental exposure
 tier: C
 split: heldout_rolling
 seed: 203009
+data_file: data/raw_edc_extract.csv
 clinical_design:
   archetype: ph1_babe_ddi
-  pk_mechanism: flip_flop_sr
-  model_complexity: Medium
-  pk_mechanism_label: Flip-Flop Kinetics (Sustained-Release / Depot, ka < ke)
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.28
-    - 0.42
-    iov_cv: 0.12
-    ruv_prop: 0.1
-  study_phase: Phase 1 2x2 Crossover BA/BE or DDI
   specialty_id: S12
-  specialty_name: Healthy Volunteers & Clinical Pharmacology
   indication: BA/BE, Food Effect & Clinical DDI
-  therapeutic_area: Healthy Volunteers & Clinical Pharmacology
-  pk_sampling_design: 2-Period Crossover Intensive (14 pts/period)
+  pk_mechanism: flip_flop_sr
   n_subjects: 32
   n_cycles_or_periods: 2
   n_rows: 896
-  n_cols: 44
+  n_cols: 48
+  route: ORAL
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: Primary Phase 1 SAD/MAD/BE PK dataset assembly, defensive QC, and
-    Cycle 1 NCA exposure summary.
-  model_risk: High
-  guidance_anchors:
-  - FDA/EMA Bioequivalence NCA Conventions
-  - CDISC ADPC/ADPP Standards
-data_file: data/raw_edc_extract.csv
+  context_of_use: Compute period-1 Cmax and AUClast, a common-window AUC, and the
+    count with a reliable terminal extrapolation.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/protocol_summary.md
+- docs/retained_pk_review.md

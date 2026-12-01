@@ -1,20 +1,29 @@
 {
   "task_id": "d2_tiera_039",
   "metrics": {
-    "tv_cl_l_hr": 6.4709,
-    "tv_v_l": 48.0134,
-    "beta_crcl_on_cl": 0.5964,
-    "significant_covariates_on_cl": [
-      "WT",
-      "CRCL"
-    ]
+    "n_evaluable_window_auc": 749,
+    "gmean_auc_window_per_mg": 171.132203,
+    "log_crcl_exposure_association_adjusted_for_log_wt": -0.357445,
+    "model_scope": "DESCRIPTIVE_POPULATION_EXPOSURE_SCREEN"
+  },
+  "operations_review": {
+    "n_assigned_subjects": 750,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 749,
+    "n_primary_evaluable_first_period_cmax": 750
   },
   "data_exclusion_log": [],
-  "assumptions_and_deviations": [],
-  "regulatory_conclusion": "Completed reproducible D2 Tier A clinical pharmacology analysis on d2_tiera_039 (0 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "assumptions_and_deviations": [
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
+  ],
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 203264,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
   }
 }

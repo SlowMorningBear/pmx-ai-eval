@@ -1,48 +1,32 @@
 {
   "task_id": "d2_classic_030",
-  "domain": "D2",
   "tier": "Classic",
+  "domain": "D2",
   "split": "heldout_rolling",
   "seed": 203111,
-  "clinical_design": {
-    "archetype": "pivotal_ph13_pool",
-    "pk_mechanism": "flip_flop_sr",
-    "model_complexity": "Medium",
-    "pk_mechanism_label": "Flip-Flop Kinetics (Sustained-Release / Depot, ka < ke)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.28,
-        0.42
-      ],
-      "iov_cv": 0.12,
-      "ruv_prop": 0.1
-    },
-    "study_phase": "Pooled Phase 1-3 Pivotal NDA PopPK/E-R Dataset (Non-Oncology)",
-    "specialty_id": "S09",
-    "specialty_name": "Respiratory & Pulmonary Diseases",
-    "indication": "Severe Eosinophilic Asthma",
-    "therapeutic_area": "Respiratory & Pulmonary Diseases",
-    "pk_sampling_design": "Hybrid Pool: Ph1 Rich + Ph2 Semi-Rich + Ph3 Longitudinal (6 visits)",
-    "n_subjects": 560,
-    "n_cycles_or_periods": 6,
-    "n_rows": 27056,
-    "n_cols": 25
-  },
   "expected_metrics": {
-    "tv_cl_l_hr": 14.0037,
-    "tv_v_l": 310.8351,
-    "beta_crcl_on_cl": 0.8603,
-    "significant_covariates_on_cl": [
-      "WT",
-      "CRCL"
-    ]
+    "n_evaluable_window_auc": 560,
+    "gmean_auc_window_per_mg": 32.671996,
+    "log_crcl_exposure_association_adjusted_for_log_wt": -0.513325,
+    "model_scope": "DESCRIPTIVE_POPULATION_EXPOSURE_SCREEN"
   },
   "tolerances_rpe": {
-    "tv_cl_l_hr": 0.05,
-    "tv_v_l": 0.05,
-    "beta_crcl_on_cl": 0.15
+    "n_evaluable_window_auc": 0,
+    "gmean_auc_window_per_mg": 0.01,
+    "log_crcl_exposure_association_adjusted_for_log_wt": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 560,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 560,
+    "n_primary_evaluable_first_period_cmax": 560
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

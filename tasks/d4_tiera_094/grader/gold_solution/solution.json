@@ -1,16 +1,29 @@
 {
   "task_id": "d4_tiera_094",
   "metrics": {
-    "gmr_moderate_vs_normal_auc": 1.6597,
-    "gmr_severe_vs_normal_auc": 2.6972,
-    "recommended_severe_dose_mg": 50.0
+    "n_adult_evaluable": 16,
+    "n_pediatric_evaluable": 32,
+    "pediatric_to_adult_auc_window_per_mg_ratio": 2.05805,
+    "dose_decision": "NO_CLINICAL_TARGET_PRESPECIFIED"
+  },
+  "operations_review": {
+    "n_assigned_subjects": 48,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 48,
+    "n_primary_evaluable_first_period_cmax": 48
   },
   "data_exclusion_log": [],
-  "assumptions_and_deviations": [],
-  "regulatory_conclusion": "Completed reproducible D4 Tier A clinical pharmacology analysis on d4_tiera_094 (0 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "assumptions_and_deviations": [
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
+  ],
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 204199,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
   }
 }

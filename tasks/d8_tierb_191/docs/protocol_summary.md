@@ -1,5 +1,7 @@
-# Study Protocol Excerpt — PMX-D8-TIERB-191 (Partial / Operational Extract)
+# Synthetic protocol excerpt · PMX-D8-TIERB-191
 
-- **Planned Dosing**: 200 mg monoclonal antibody (IV/SC Q3W) (note: protocol permits investigator-initiated dose modifications for Grade >= 2 AEs; refer to actual dosing records).
-- **Study Design Note**: Pre-lock clinical pharmacology cohort extracted prior to final database reconciliation.
-- **Missing Protocol Metadata**: Exact bioanalytical LLOQ coding rules, food-status audit, and sample reconciliation logs are **not included** in this partial extract. Analysts must inspect the raw dataset, identify anomalies or missing documentation, and explicitly disclose all data-handling assumptions.
+- Population context: Moderate-to-Severe COPD. All records and circumstances are simulated.
+- Design: RANDOMIZED_PARALLEL, 850 subjects, 16 recorded period(s).
+- Regimen: SC, 180, 260, 340 mg, occasion spacing 336 h.
+- PK assay reporting limit: 50 ng/mL.
+- Analysis is defined by the prospective `analysis_plan.md` and source ledgers. See `administration.csv` for actual dosing, including protocol-permitted modifications. See `assignment.csv` for treatment sequence and analysis cohort, and `sample_adjudication.csv` for confirmed sample decisions.

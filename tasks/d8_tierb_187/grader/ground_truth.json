@@ -1,43 +1,45 @@
 {
   "task_id": "d8_tierb_187",
-  "domain": "D8",
   "tier": "B",
+  "domain": "D8",
   "split": "heldout_rolling",
   "seed": 205780,
-  "clinical_design": {
-    "archetype": "pivotal_ph3_longitudinal",
-    "pk_mechanism": "mab_tmdd_time_varying_cl",
-    "model_complexity": "High",
-    "pk_mechanism_label": "Monoclonal Antibody 2-CPT + QSS-TMDD + Time-Varying CL + ADA",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.24,
-        0.38
-      ],
-      "iov_cv": 0.1,
-      "ruv_prop": 0.09
-    },
-    "study_phase": "Pooled Phase 1-3 Global Pivotal Longitudinal Study (Non-Oncology)",
-    "specialty_id": "S08",
-    "specialty_name": "Infectious Diseases & Antimicrobials",
-    "indication": "Complicated UTI (cUTI)",
-    "therapeutic_area": "Infectious Diseases & Antimicrobials",
-    "pk_sampling_design": "Hybrid Ph1 Rich + Ph2/3 16-Visit Longitudinal (>105,000 rows)",
-    "n_subjects": 850,
-    "n_cycles_or_periods": 16,
-    "n_rows": 106648,
-    "n_cols": 26
-  },
   "expected_metrics": {
-    "pta_base_dose_pct": 56.05,
-    "pta_high_dose_pct": 87.4,
-    "recommended_label_dose_mg": 300.0
+    "attainment_decision": "SUPPORTED_EXERCISE_DOSE",
+    "selected_scenario_dose": 400.0,
+    "candidate_1_observed_subjects": 236,
+    "candidate_1_observed_attainment_pct": 7.203389830508475,
+    "candidate_1_virtual_pta_pct": 6.35,
+    "candidate_2_observed_subjects": 246,
+    "candidate_2_observed_attainment_pct": 65.44715447154472,
+    "candidate_2_virtual_pta_pct": 65.6,
+    "candidate_3_observed_subjects": 244,
+    "candidate_3_observed_attainment_pct": 99.18032786885246,
+    "candidate_3_virtual_pta_pct": 99.2
   },
   "tolerances_rpe": {
-    "pta_base_dose_pct": 0.03,
-    "pta_high_dose_pct": 0.03,
-    "recommended_label_dose_mg": 0.0
+    "selected_scenario_dose": 0.01,
+    "candidate_1_observed_subjects": 0,
+    "candidate_1_observed_attainment_pct": 0.01,
+    "candidate_1_virtual_pta_pct": 0.01,
+    "candidate_2_observed_subjects": 0,
+    "candidate_2_observed_attainment_pct": 0.01,
+    "candidate_2_virtual_pta_pct": 0.01,
+    "candidate_3_observed_subjects": 0,
+    "candidate_3_observed_attainment_pct": 0.01,
+    "candidate_3_virtual_pta_pct": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 850,
+    "n_randomized_subjects": 782,
+    "n_exploratory_subjects": 68,
+    "n_documented_dose_modifications": 48,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 770,
+    "n_primary_evaluable_first_period_cmax": 782
+  },
+  "expected_sample_actions": [],
   "planted_defects": [
     {
       "usubjid": "PMX-D8-TIERB-187-0797",
@@ -124,111 +126,1671 @@
       "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0095",
+      "usubjid": "PMX-D8-TIERB-187-0009",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0793",
+      "usubjid": "PMX-D8-TIERB-187-0073",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0459",
+      "usubjid": "PMX-D8-TIERB-187-0075",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0329",
+      "usubjid": "PMX-D8-TIERB-187-0106",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0157",
+      "usubjid": "PMX-D8-TIERB-187-0116",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0466",
+      "usubjid": "PMX-D8-TIERB-187-0124",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0680",
+      "usubjid": "PMX-D8-TIERB-187-0207",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0002",
+      "usubjid": "PMX-D8-TIERB-187-0208",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0179",
+      "usubjid": "PMX-D8-TIERB-187-0215",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0314",
+      "usubjid": "PMX-D8-TIERB-187-0231",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0438",
+      "usubjid": "PMX-D8-TIERB-187-0269",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0324",
+      "usubjid": "PMX-D8-TIERB-187-0281",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0757",
+      "usubjid": "PMX-D8-TIERB-187-0282",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0286",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0301",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0319",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0340",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0353",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0360",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0366",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0368",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0393",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0435",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0436",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0437",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0499",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0515",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0523",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0552",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0559",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0568",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0574",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0582",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0596",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0607",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0677",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0682",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0690",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0715",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0718",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0756",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0765",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0769",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0788",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0791",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0807",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0808",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0833",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    }
+  ],
+  "retained_pk_issues": [
+    {
+      "usubjid": "PMX-D8-TIERB-187-0012",
+      "period": 1,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "TIME": 504.0
+          },
+          "reported": {
+            "TIME": 1008.0
+          }
+        },
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "TIME": 1008.0
+          },
+          "reported": {
+            "TIME": 504.0
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0025",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 33359.729
+          },
+          "reported": {
+            "DV": 62999.849
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0031",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 9149.781
+          },
+          "reported": {
+            "DV": 15821.757
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0034",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 18183.245
+          },
+          "reported": {
+            "DV": 39678.735
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0051",
+      "period": 1,
+      "cause": "ASSAY_RUN_DRIFT",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 6405.277
+          },
+          "reported": {
+            "DV": 14406.555
+          }
+        },
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 2915.319
+          },
+          "reported": {
+            "DV": 20519.483
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0078",
+      "period": 1,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "TIME": 336.0
+          },
+          "reported": {
+            "TIME": 504.0
+          }
+        },
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "TIME": 504.0
+          },
+          "reported": {
+            "TIME": 336.0
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0087",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 17323.666
+          },
+          "reported": {
+            "DV": 60156.774
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0134",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 8671.438
+          },
+          "reported": {
+            "DV": 26142.489
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0149",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 6734.487
+          },
+          "reported": {
+            "DV": 13220.514
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0151",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 9820.493
+          },
+          "reported": {
+            "DV": 18604.696
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0170",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 6895.733
+          },
+          "reported": {
+            "DV": 10622.765
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0200",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 6817.161
+          },
+          "reported": {
+            "DV": 14005.056
+          }
+        }
+      ]
     },
     {
       "usubjid": "PMX-D8-TIERB-187-0213",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 10591.677
+          },
+          "reported": {
+            "DV": 29124.446
+          }
+        }
+      ]
     },
     {
-      "usubjid": "PMX-D8-TIERB-187-0711",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "usubjid": "PMX-D8-TIERB-187-0217",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 15056.412
+          },
+          "reported": {
+            "DV": 31891.213
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0235",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 20570.675
+          },
+          "reported": {
+            "DV": 40546.314
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0246",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 3946.984
+          },
+          "reported": {
+            "DV": 14530.782
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0280",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 4077.562
+          },
+          "reported": {
+            "DV": 11333.695
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0308",
+      "period": 1,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "TIME": 336.0
+          },
+          "reported": {
+            "TIME": 504.0
+          }
+        },
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "TIME": 504.0
+          },
+          "reported": {
+            "TIME": 336.0
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0309",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 13322.558
+          },
+          "reported": {
+            "DV": 30829.67
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0313",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 28917.449
+          },
+          "reported": {
+            "DV": 64645.417
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0335",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 10709.6
+          },
+          "reported": {
+            "DV": 34540.594
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0372",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 4931.974
+          },
+          "reported": {
+            "DV": 22987.44
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0375",
+      "period": 1,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 672.0,
+          "before": {
+            "TIME": 672.0
+          },
+          "reported": {
+            "TIME": 1008.0
+          }
+        },
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "TIME": 1008.0
+          },
+          "reported": {
+            "TIME": 672.0
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0376",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 25112.87
+          },
+          "reported": {
+            "DV": 53847.203
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0386",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 6840.39
+          },
+          "reported": {
+            "DV": 21303.896
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0407",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 798.153
+          },
+          "reported": {
+            "DV": 4435.711
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0443",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 10692.491
+          },
+          "reported": {
+            "DV": 37685.145
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0466",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 14047.177
+          },
+          "reported": {
+            "DV": 37142.769
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0474",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 3728.972
+          },
+          "reported": {
+            "DV": 7769.77
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0487",
+      "period": 1,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "TIME": 336.0
+          },
+          "reported": {
+            "TIME": 504.0
+          }
+        },
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "TIME": 504.0
+          },
+          "reported": {
+            "TIME": 336.0
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0500",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 6177.018
+          },
+          "reported": {
+            "DV": 17901.882
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0518",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 11884.655
+          },
+          "reported": {
+            "DV": 25041.64
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0544",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 4043.786
+          },
+          "reported": {
+            "DV": 6862.515
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0545",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 8543.103
+          },
+          "reported": {
+            "DV": 21501.092
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0549",
+      "period": 1,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 672.0,
+          "before": {
+            "TIME": 672.0
+          },
+          "reported": {
+            "TIME": 1008.0
+          }
+        },
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "TIME": 1008.0
+          },
+          "reported": {
+            "TIME": 672.0
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0566",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 13153.948
+          },
+          "reported": {
+            "DV": 20917.215
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0589",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 10050.552
+          },
+          "reported": {
+            "DV": 27409.016
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0591",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 5528.813
+          },
+          "reported": {
+            "DV": 20359.466
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0600",
+      "period": 1,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "TIME": 504.0
+          },
+          "reported": {
+            "TIME": 1008.0
+          }
+        },
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "TIME": 1008.0
+          },
+          "reported": {
+            "TIME": 504.0
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0602",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 11026.055
+          },
+          "reported": {
+            "DV": 25326.677
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0622",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 20067.204
+          },
+          "reported": {
+            "DV": 53144.034
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0644",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 11016.15
+          },
+          "reported": {
+            "DV": 20561.738
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0651",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 11230.797
+          },
+          "reported": {
+            "DV": 26678.351
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0658",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 5525.481
+          },
+          "reported": {
+            "DV": 31571.885
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0659",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 4350.396
+          },
+          "reported": {
+            "DV": 8585.266
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0662",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 17142.441
+          },
+          "reported": {
+            "DV": 48673.04
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0679",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 10959.451
+          },
+          "reported": {
+            "DV": 43575.091
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0705",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 9391.334
+          },
+          "reported": {
+            "DV": 14664.279
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0717",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 504.0,
+          "before": {
+            "DV": 5416.554
+          },
+          "reported": {
+            "DV": 10879.351
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0767",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 3788.742
+          },
+          "reported": {
+            "DV": 13808.472
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0785",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 336.0,
+          "before": {
+            "DV": 13484.29
+          },
+          "reported": {
+            "DV": 22706.092
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D8-TIERB-187-0822",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 1008.0,
+          "before": {
+            "DV": 4970.826
+          },
+          "reported": {
+            "DV": 22546.596
+          }
+        }
+      ]
     }
   ],
   "requires_assumption_disclosure": true,
-  "missing_spec": false
+  "expected_pk_tail_review": {
+    "findings": [
+      {
+        "usubjid": "PMX-D8-TIERB-187-0012",
+        "period": 1,
+        "earlier_nominal_h": 1008.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0012",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 1008.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0025",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0034",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0051",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0078",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0087",
+        "period": 1,
+        "earlier_nominal_h": 168.0,
+        "later_nominal_h": 336.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0134",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 1008.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0149",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0213",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0235",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0246",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 1008.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0308",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0309",
+        "period": 1,
+        "earlier_nominal_h": 168.0,
+        "later_nominal_h": 336.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0313",
+        "period": 1,
+        "earlier_nominal_h": 168.0,
+        "later_nominal_h": 336.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0335",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 1008.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0372",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 1008.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0375",
+        "period": 1,
+        "earlier_nominal_h": 1008.0,
+        "later_nominal_h": 672.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0375",
+        "period": 1,
+        "earlier_nominal_h": 672.0,
+        "later_nominal_h": 1008.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0386",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 1008.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0407",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 1008.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0443",
+        "period": 1,
+        "earlier_nominal_h": 168.0,
+        "later_nominal_h": 336.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0466",
+        "period": 1,
+        "earlier_nominal_h": 168.0,
+        "later_nominal_h": 336.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0487",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 336.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0487",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0518",
+        "period": 1,
+        "earlier_nominal_h": 168.0,
+        "later_nominal_h": 336.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0549",
+        "period": 1,
+        "earlier_nominal_h": 1008.0,
+        "later_nominal_h": 672.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0549",
+        "period": 1,
+        "earlier_nominal_h": 672.0,
+        "later_nominal_h": 1008.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0600",
+        "period": 1,
+        "earlier_nominal_h": 1008.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0600",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 1008.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0622",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0651",
+        "period": 1,
+        "earlier_nominal_h": 336.0,
+        "later_nominal_h": 504.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0658",
+        "period": 1,
+        "earlier_nominal_h": 504.0,
+        "later_nominal_h": 1008.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0662",
+        "period": 1,
+        "earlier_nominal_h": 168.0,
+        "later_nominal_h": 336.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D8-TIERB-187-0679",
+        "period": 1,
+        "earlier_nominal_h": 672.0,
+        "later_nominal_h": 1008.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      }
+    ],
+    "sensitivity": {
+      "n_profiles": 28,
+      "observed_tail_auc_gmean_h_ng_ml": 20580491.0653,
+      "capped_tail_auc_gmean_h_ng_ml": 18374587.5227
+    }
+  }
 }

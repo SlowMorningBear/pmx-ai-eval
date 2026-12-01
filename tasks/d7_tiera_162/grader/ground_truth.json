@@ -1,46 +1,36 @@
 {
   "task_id": "d7_tiera_162",
-  "domain": "D7",
   "tier": "A",
+  "domain": "D7",
   "split": "dev",
   "seed": 205355,
-  "clinical_design": {
-    "archetype": "ph1b2a_oncology",
-    "pk_mechanism": "flip_flop_sr",
-    "model_complexity": "Medium",
-    "pk_mechanism_label": "Flip-Flop Kinetics (Sustained-Release / Depot, ka < ke)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.28,
-        0.42
-      ],
-      "iov_cv": 0.12,
-      "ruv_prop": 0.1
-    },
-    "study_phase": "Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)",
-    "specialty_id": "S01",
-    "specialty_name": "Solid Tumor Oncology (Thoracic & GI)",
-    "indication": "Extensive-Stage SCLC",
-    "therapeutic_area": "Solid Tumor Oncology (Thoracic & GI)",
-    "pk_sampling_design": "Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)",
-    "n_subjects": 120,
-    "n_cycles_or_periods": 5,
-    "n_rows": 5016,
-    "n_cols": 26
-  },
   "expected_metrics": {
-    "tv_cl_repaired_l_hr": 14.6642,
-    "tv_v_repaired_l": 369.7704,
-    "bloq_percentage": 1.4493,
-    "requires_m3_method": 0
+    "period1_postdose_blq_pct": 1.9230769230769231,
+    "training_subject_count": 54,
+    "holdout_subject_count": 17,
+    "fit_status": "AGGREGATE_FIT_COMPLETE",
+    "heldout_starter_log_rmse": 2.3443270686856144,
+    "heldout_candidate_log_rmse": 0.1115788631047437
   },
   "tolerances_rpe": {
-    "tv_cl_repaired_l_hr": 0.08,
-    "tv_v_repaired_l": 0.08,
-    "bloq_percentage": 0.05,
-    "requires_m3_method": 0.0
+    "period1_postdose_blq_pct": 0.01,
+    "training_subject_count": 0,
+    "holdout_subject_count": 0,
+    "heldout_starter_log_rmse": 0.01,
+    "heldout_candidate_log_rmse": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 120,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 120,
+    "n_primary_evaluable_first_period_cmax": 120
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

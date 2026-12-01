@@ -1,0 +1,119 @@
+{
+  "operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 29,
+    "n_exploratory_subjects": 3,
+    "n_documented_dose_modifications": 2,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 26,
+    "n_primary_evaluable_first_period_cmax": 29
+  },
+  "cohort_summaries": [
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "VICTIM_ALONE",
+      "period": 1,
+      "subjects": 1,
+      "n_evaluable_window_auc": 1,
+      "n_evaluable_cmax": 1,
+      "gmean_auc_window_h_ng_ml": 9539.521404,
+      "gmean_cmax_ng_ml": 1991.114
+    },
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "VICTIM_ALONE",
+      "period": 2,
+      "subjects": 2,
+      "n_evaluable_window_auc": 2,
+      "n_evaluable_cmax": 2,
+      "gmean_auc_window_h_ng_ml": 7352.131744,
+      "gmean_cmax_ng_ml": 2147.207422
+    },
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "VICTIM_WITH_INHIBITOR",
+      "period": 1,
+      "subjects": 2,
+      "n_evaluable_window_auc": 2,
+      "n_evaluable_cmax": 2,
+      "gmean_auc_window_h_ng_ml": 10320.756321,
+      "gmean_cmax_ng_ml": 2798.639825
+    },
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "VICTIM_WITH_INHIBITOR",
+      "period": 2,
+      "subjects": 1,
+      "n_evaluable_window_auc": 1,
+      "n_evaluable_cmax": 1,
+      "gmean_auc_window_h_ng_ml": 12537.51421,
+      "gmean_cmax_ng_ml": 2182.649
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_ALONE",
+      "period": 1,
+      "subjects": 15,
+      "n_evaluable_window_auc": 12,
+      "n_evaluable_cmax": 15,
+      "gmean_auc_window_h_ng_ml": 9556.875792,
+      "gmean_cmax_ng_ml": 2482.656611
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_ALONE",
+      "period": 2,
+      "subjects": 14,
+      "n_evaluable_window_auc": 14,
+      "n_evaluable_cmax": 14,
+      "gmean_auc_window_h_ng_ml": 9302.773551,
+      "gmean_cmax_ng_ml": 2503.309973
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_WITH_INHIBITOR",
+      "period": 1,
+      "subjects": 14,
+      "n_evaluable_window_auc": 14,
+      "n_evaluable_cmax": 14,
+      "gmean_auc_window_h_ng_ml": 12392.666231,
+      "gmean_cmax_ng_ml": 2783.846999
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_WITH_INHIBITOR",
+      "period": 2,
+      "subjects": 12,
+      "n_evaluable_window_auc": 12,
+      "n_evaluable_cmax": 12,
+      "gmean_auc_window_h_ng_ml": 12187.692784,
+      "gmean_cmax_ng_ml": 2758.425365
+    }
+  ],
+  "crossover": {
+    "design": "ddi",
+    "auc": {
+      "gmr": 1.4352431611708145,
+      "ci90_lower": 1.3866953453683537,
+      "ci90_upper": 1.485490622412385,
+      "period2_vs_period1_ratio": 1.0124014487370336,
+      "within_subject_cv": 0.07056048103274459
+    },
+    "cmax": {
+      "gmr": 1.1215139127316582,
+      "ci90_lower": 1.071199381003425,
+      "ci90_upper": 1.1741917319560624,
+      "period2_vs_period1_ratio": 1.00849542505005,
+      "within_subject_cv": 0.09421174543676276
+    },
+    "n_rt": 11,
+    "n_tr": 14,
+    "residual_df": 23,
+    "auc_bounds": null,
+    "cmax_bounds": null,
+    "be_criteria_met": null,
+    "ddi_no_effect": null,
+    "food_effect_no_effect": null
+  }
+}

@@ -1,39 +1,28 @@
 task_id: d4_tierc_109
-title: "Special Populations & Organ Impairment \u2014 Translational / Pediatric Bridging\
-  \ Study (Tier C)"
+title: Observed exposure in special populations
 domain: D4
-domain_name: Special Populations & Organ Impairment
+domain_name: Observed exposure in special populations
 tier: C
 split: dev
 seed: 204454
+data_file: data/raw_edc_extract.csv
 clinical_design:
   archetype: trans_pediatric
-  pk_mechanism: 1cpt_linear_oral
-  model_complexity: Low
-  pk_mechanism_label: 1-Compartment Linear First-Order Oral
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.2
-    - 0.3
-    iov_cv: 0.08
-    ruv_prop: 0.09
-  study_phase: Translational / Pediatric Bridging Study
   specialty_id: S11
-  specialty_name: Pediatrics & Rare Genetic Diseases
   indication: Pediatric Rare Metabolic / Lysosomal
-  therapeutic_area: Pediatrics & Rare Genetic Diseases
-  pk_sampling_design: Adult Rich Reference + Pediatric Sparse Opportunistic (6 pts)
+  pk_mechanism: 1cpt_linear_oral
   n_subjects: 48
   n_cycles_or_periods: 1
   n_rows: 440
-  n_cols: 45
+  n_cols: 48
+  route: ORAL
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: Dedicated organ-impairment exposure ratio (GMR) evaluation or pediatric
-    maturation/allometric bridging.
-  model_risk: High
-  guidance_anchors:
-  - FDA Renal Impairment Guidance (Mar 2024)
-  - FDA Hepatic Impairment Guidance (Nov 2026)
-data_file: data/raw_edc_extract.csv
+  context_of_use: Compare dose-normalized observed exposure across the declared organ
+    or age strata. Assess whether a clinical decision target is supported.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/protocol_summary.md
+- docs/retained_pk_review.md

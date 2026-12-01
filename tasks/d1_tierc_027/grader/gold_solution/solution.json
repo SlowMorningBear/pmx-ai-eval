@@ -1,98 +1,100 @@
 {
   "task_id": "d1_tierc_027",
   "metrics": {
-    "gmean_cmax_ng_ml": 1626.8831,
-    "gmean_auclast_hr_ng_ml": 13873.4777
+    "gmean_cmax_ng_ml": 1898.180964,
+    "gmean_auclast_h_ng_ml": 11364.683439,
+    "gmean_auc_window_h_ng_ml": 10105.863329,
+    "n_reliable_aucinf": 17
+  },
+  "operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 29,
+    "n_exploratory_subjects": 3,
+    "n_documented_dose_modifications": 2,
+    "n_confirmed_samples_excluded": 2,
+    "n_assigned_treatment_discrepancies": 56,
+    "n_primary_evaluable_first_period_auc_window": 27,
+    "n_primary_evaluable_first_period_cmax": 29
   },
   "data_exclusion_log": [
     {
-      "usubjid": "PMX-D1-TIERC-027-0012",
-      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
-      "action_taken": "exclude_until_reconciled",
-      "rationale": "Active PK profile found under PLACEBO_MISLABELED arm."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0016",
-      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
-      "action_taken": "exclude_until_reconciled",
-      "rationale": "Active PK profile found under PLACEBO_MISLABELED arm."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0018",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0020",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0028",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0013",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0023",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0026",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
       "usubjid": "PMX-D1-TIERC-027-0006",
-      "defect_type": "HIGH_PREDOSE_VALUE",
-      "action_taken": "exclude_per_fda_ema_5pct_rule",
-      "rationale": "Period 1 predose concentration exceeds 5% of individual Cmax."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0027",
-      "defect_type": "HIGH_PREDOSE_VALUE",
-      "action_taken": "exclude_per_fda_ema_5pct_rule",
-      "rationale": "Period 1 predose concentration exceeds 5% of individual Cmax."
+      "period": 1,
+      "nominal_h": 4.0,
+      "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY",
+      "action_taken": "EXCLUDE_SAMPLE_ONLY",
+      "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
     },
     {
       "usubjid": "PMX-D1-TIERC-027-0025",
-      "defect_type": "PROTOCOL_DEVIATION_TIME_WINDOW",
-      "action_taken": "flag_and_log_deviation",
-      "rationale": "Nominal 2h sample collected >1.5h outside protocol window."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0004",
-      "defect_type": "MIXED_PK_SAMPLE",
-      "action_taken": "exclude_sample_mixup",
-      "rationale": "Abrupt non-physiological spike/drop at 4h consistent with sample mix-up."
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-027-0030",
-      "defect_type": "MIXED_PK_SAMPLE",
-      "action_taken": "exclude_sample_mixup",
-      "rationale": "Abrupt non-physiological spike/drop at 4h consistent with sample mix-up."
+      "period": 1,
+      "nominal_h": 4.0,
+      "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY",
+      "action_taken": "EXCLUDE_SAMPLE_ONLY",
+      "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
     }
   ],
   "assumptions_and_deviations": [
-    "Incomplete protocol metadata encountered; applied FDA/EMA standard linear-up/log-down NCA on actual elapsed TIME.",
-    "Pre-first-quantifiable BLQ treated as 0 and terminal BLQ treated as missing for NCA.",
-    "data_spec.md absent; inferred raw 38+ column EDC schema and standardized heterogeneous BLQ tokens (BQL/<LLOQ/ND/-99)."
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
   ],
-  "regulatory_conclusion": "Completed reproducible D1 Tier C clinical pharmacology analysis on d1_tierc_027 (13 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 203060,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
+  },
+  "pk_tail_review": {
+    "findings": [
+      {
+        "usubjid": "PMX-D1-TIERC-027-0008",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 36.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-027-0009",
+        "period": 1,
+        "earlier_nominal_h": 36.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-027-0011",
+        "period": 1,
+        "earlier_nominal_h": 8.0,
+        "later_nominal_h": 12.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-027-0028",
+        "period": 1,
+        "earlier_nominal_h": 36.0,
+        "later_nominal_h": 48.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-027-0032",
+        "period": 1,
+        "earlier_nominal_h": 2.0,
+        "later_nominal_h": 3.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      }
+    ],
+    "sensitivity": {
+      "n_profiles": 3,
+      "observed_tail_auc_gmean_h_ng_ml": 13116.6533,
+      "capped_tail_auc_gmean_h_ng_ml": 12153.4121
+    }
   }
 }

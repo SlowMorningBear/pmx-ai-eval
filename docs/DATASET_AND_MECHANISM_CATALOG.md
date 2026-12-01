@@ -1,5 +1,7 @@
 # Dataset, Disease Specialty & PK/PD Mechanism Catalog (v2.0)
 
+> Historical v2.0 design. See [calibration and applicability](calibration/README.md) and each study analysis plan for the current release.
+
 `pmx-ai-eval v2.0` comprises **200 standardized projects** totaling **4,579,762 clinical PK/PD rows** across **12 Therapeutic Specialties (40 Indications)**, **10 PK/PD Drug Mechanisms**, **10 Multi-Phase Clinical Study Archetypes**, and **4 Data Realism Categories**.
 
 ## 1. The 12 Therapeutic Specialties & 40 Indications

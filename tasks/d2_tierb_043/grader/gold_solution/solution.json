@@ -1,186 +1,380 @@
 {
   "task_id": "d2_tierb_043",
   "metrics": {
-    "tv_cl_l_hr": 4.4812,
-    "tv_v_l": 35.1235,
-    "beta_crcl_on_cl": 0.6702,
-    "significant_covariates_on_cl": [
-      "WT",
-      "CRCL"
-    ]
+    "n_evaluable_window_auc": 734,
+    "gmean_auc_window_per_mg": 200.410753,
+    "log_crcl_exposure_association_adjusted_for_log_wt": -0.392698,
+    "model_scope": "DESCRIPTIVE_POPULATION_EXPOSURE_SCREEN"
   },
-  "data_exclusion_log": [
-    {
-      "usubjid": "PMX-D2-TIERB-043-0006",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0067",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0160",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0171",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0210",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0241",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0263",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0273",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0429",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0485",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0492",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0553",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0592",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0649",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0749",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0004",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0012",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0253",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0324",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0386",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0394",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0439",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0535",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0546",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0599",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0632",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D2-TIERB-043-0693",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    }
-  ],
+  "operations_review": {
+    "n_assigned_subjects": 750,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 53,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 734,
+    "n_primary_evaluable_first_period_cmax": 750
+  },
+  "data_exclusion_log": [],
   "assumptions_and_deviations": [
-    "Incomplete protocol metadata encountered; applied FDA/EMA standard linear-up/log-down NCA on actual elapsed TIME.",
-    "Pre-first-quantifiable BLQ treated as 0 and terminal BLQ treated as missing for NCA."
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
   ],
-  "regulatory_conclusion": "Completed reproducible D2 Tier B clinical pharmacology analysis on d2_tierb_043 (27 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 203332,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
+  },
+  "pk_tail_review": {
+    "findings": [
+      {
+        "usubjid": "PMX-D2-TIERB-043-0011",
+        "period": 1,
+        "earlier_nominal_h": 12.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0025",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 12.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0025",
+        "period": 1,
+        "earlier_nominal_h": 12.0,
+        "later_nominal_h": 24.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0054",
+        "period": 3,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0069",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0082",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0105",
+        "period": 4,
+        "earlier_nominal_h": 6.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0115",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0154",
+        "period": 1,
+        "earlier_nominal_h": 48.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0154",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0174",
+        "period": 9,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0219",
+        "period": 11,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0252",
+        "period": 12,
+        "earlier_nominal_h": 6.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0262",
+        "period": 9,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0266",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0278",
+        "period": 12,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0317",
+        "period": 8,
+        "earlier_nominal_h": 48.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0317",
+        "period": 8,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0357",
+        "period": 4,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0371",
+        "period": 1,
+        "earlier_nominal_h": 6.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0376",
+        "period": 1,
+        "earlier_nominal_h": 48.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0376",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0447",
+        "period": 1,
+        "earlier_nominal_h": 48.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0447",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0472",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0491",
+        "period": 4,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0508",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0521",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0528",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0548",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0554",
+        "period": 3,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0566",
+        "period": 6,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0635",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0639",
+        "period": 1,
+        "earlier_nominal_h": 48.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0639",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0646",
+        "period": 2,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0664",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D2-TIERB-043-0719",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      }
+    ],
+    "sensitivity": {
+      "n_profiles": 32,
+      "observed_tail_auc_gmean_h_ng_ml": 22634.5923,
+      "capped_tail_auc_gmean_h_ng_ml": 19604.8858
+    }
   }
 }

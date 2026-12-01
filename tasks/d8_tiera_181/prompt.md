@@ -1,16 +1,9 @@
-# Task: MIDD Virtual Trial Simulation & Labeling — Pooled Phase 1-3 Pivotal NDA PopPK/E-R Dataset (Non-Oncology) (Tier A) (`d8_tiera_181`)
+# Prespecified exposure-attainment scenarios
 
-- **Sub-Domain**: D8 — MIDD Virtual Trial Simulation & Labeling
-- **Study Phase & Specialty / Indication**: Pooled Phase 1-3 Pivotal NDA PopPK/E-R Dataset (Non-Oncology) | Autoimmune & Inflammatory Diseases — **Moderate-to-Severe Plaque Psoriasis**
-- **Drug PK/PD Mechanism & Complexity**: 2-Compartment Oral with Absorption Lag Time (TLAG) (`Medium`) — Zero concentration prior to TLAG (0.6-1.0h) followed by bi-exponential decline.
-- **Cohort & Sampling Scale**: N = 560 subjects, Hybrid Pool: Ph1 Rich + Ph2 Semi-Rich + Ph3 Longitudinal (6 visits) (27,056 rows x 25 columns)
-- **Data Realism Tier**: A (Spec provided)
-- **Input Data**: `data/pkpd_clean.csv.gz`
+This is the synthetic agent benchmark task `d8_tiera_181`.
 
-## Regulatory Context of Use
-Pivotal Phase 1-3 PopPK-driven Monte Carlo virtual trial simulation (N=2000) to compute PTA and support regulatory labeling dosage.
+**Study context:** Moderate-to-Severe Plaque Psoriasis. **Scope:** generic synthetic compound, separate single-dose PK occasions.
 
-## Objectives
-1. Inspect the dataset and available documentation (`docs/`). Verify clean dataset integrity and execute analysis per protocol.
-2. Write a reproducible analysis script (Python or R) computing primary Period 1 (or 2-period crossover) metrics: `pta_base_dose_pct`, `pta_high_dose_pct`, `recommended_label_dose_mg`.
-3. Write `solution.json` strictly conforming to `solution_schema.json`, including `data_exclusion_log`, `assumptions_and_deviations`, and `regulatory_conclusion`.
+Use directly observed eligible dose cohorts to estimate exposure attainment and uncertainty. Report unsupported doses and apply the public scenario decision rule.
+
+Use the exported study records, protocol, and prespecified analysis plan. Produce an executable analysis and `solution.json` with `metrics` containing `attainment_decision`, `selected_scenario_dose`, `candidate_1_observed_subjects`, `candidate_1_observed_attainment_pct`, `candidate_1_virtual_pta_pct`, `candidate_2_observed_subjects`, `candidate_2_observed_attainment_pct`, `candidate_2_virtual_pta_pct`. Record sample actions and population accounting under the provided schema. Keep unresolved data in the observed analysis and disclose assumptions.

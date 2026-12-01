@@ -1,0 +1,213 @@
+"""Deterministic D7 structural check on held-out concentration-time summaries.
+
+The challenge measures a mechanism-constrained candidate against the supplied
+starter's initial prediction. It operates on subject-split median profiles
+and provides no population random-effects or predictive-distribution inference.
+"""
+
+from hashlib import sha256
+
+import numpy as np
+import pandas as pd
+from scipy.integrate import solve_ivp
+from scipy.optimize import least_squares
+
+
+_D7_MODEL_ASSUMPTIONS = {
+    "auto_induction_td_cl": {"model": "Oral one compartment in Period 1; induction has no between-period role in this exercise"},
+    "2cpt_oral_tlag": {"model": "Oral two compartment with fixed lag", "lag_h": .8, "q_over_cl": 1.5, "vp_over_vc": 1.8},
+    "ehc_double_peak": {"model": "Two compartments with a phenomenological second gut input; no biliary mass balance is asserted", "secondary_input_h": 5., "secondary_input_fraction": .38, "q_over_cl": .6, "vp_over_vc": 1.2},
+    "flip_flop_sr": {"model": "Oral one compartment with the absorption rate constrained below elimination", "ka_range_h_inv": [.025, .070], "ke_minus_ka_range_h_inv": [.005, 3.0]},
+    "mm_nonlinear_saturation": {"model": "Oral one compartment with Michaelis–Menten elimination", "km_mg_l": 1.2},
+}
+_D7_STARTER = (120., 800., .05)
+_D7_STARTS = ((5.5, 50., 1.1), (7., 65., .6), (5., 39., 2.5))
+_D7_FLIP_FLOP_STARTS = ((.20, 48., .040), (.12, 60., .050), (.35, 32., .065))
+_D7_BOUNDS = ((.2, 2., .2), (50., 300., 7.))
+_D7_FLIP_FLOP_BOUNDS = ((.005, 15., .025), (3., 250., .070))
+
+
+def diagnostic_challenge_plan(mechanism: str) -> dict:
+    """Supply the public design, assumptions, and decision metrics."""
+    if mechanism not in _D7_MODEL_ASSUMPTIONS:
+        raise ValueError(f"No D7 diagnostic challenge for mechanism {mechanism!r}")
+    candidate = _D7_MODEL_ASSUMPTIONS[mechanism]
+    is_flip_flop = mechanism == "flip_flop_sr"
+    return {
+        "period": 1,
+        "dose_mg": 100.0,
+        "lloq_ng_ml": 25.0,
+        "fit_weight_range_kg": [60., 80.],
+        "holdout_rule": "Sort subjects by SHA256 of UTF-8 USUBJID with USUBJID tie break, reserve first floor(n/4) for holdout",
+        "minimum_subjects": 16,
+        "starter": {"clearance_l_h": _D7_STARTER[0], "central_volume_l": _D7_STARTER[1], "ka_h_inv": _D7_STARTER[2]},
+        "candidate": {**candidate,
+                      "parameter_order": ["ke_minus_ka_h_inv" if is_flip_flop else "clearance_l_h", "central_volume_l", "ka_h_inv"],
+                      "initial_parameters": list(_D7_FLIP_FLOP_STARTS if is_flip_flop else _D7_STARTS),
+                      "bounds": list(_D7_FLIP_FLOP_BOUNDS if is_flip_flop else _D7_BOUNDS)},
+        "postdose_blq_estimand": "Period 1 EVID=0, positive recorded and nominal time, after upstream QC and before dose and body-weight restriction",
+        "median_rule": "Group by scheduled time and evaluate the model at each group's median recorded time. A group median is censored if at least half its records are BLQ. Otherwise calculate the median after ranking BLQ observations below quantifiable observations.",
+        "model_fit": "Minimize equally weighted nominal-bin log residuals in training medians using bounded log-parameter least squares with soft-L1 loss, scale 0.2; select the least training loss of the three published starts",
+        "holdout_score": "RMSE of log predicted/observed medians over holdout bins, using only excess log predicted/LLOQ for censored medians",
+        "scope": "Descriptive structural challenge and BLQ screening. Estimates refer to an aggregate dose and weight restricted median and do not measure population variability, convergence reliability, assay model parameters, or clinical transportability.",
+    }
+
+
+def _d7_exp_diff(first, second, time):
+    if abs(first - second) < 1e-8 * max(first, second):
+        return time * np.exp(-first * time)
+    return (np.exp(-first * time) - np.exp(-second * time)) / (second - first)
+
+
+def _d7_one_compartment(time, dose, clearance, volume, ka):
+    return dose * 1000 * ka / volume * _d7_exp_diff(clearance / volume, ka, time)
+
+
+def _d7_two_compartment(time, dose, clearance, volume, ka, q_ratio, vp_ratio, lag):
+    elapsed = np.maximum(time - lag, 0)
+    k10 = clearance / volume
+    k12 = clearance * q_ratio / volume
+    k21 = k12 / vp_ratio
+    trace = k10 + k12 + k21
+    separation = np.sqrt(trace**2 - 4 * k10 * k21)
+    alpha, beta = (trace + separation) / 2, (trace - separation) / 2
+    distribution = (alpha - k21) / separation
+    return dose * 1000 * ka / volume * (
+        distribution * _d7_exp_diff(alpha, ka, elapsed)
+        + (1 - distribution) * _d7_exp_diff(beta, ka, elapsed)
+    )
+
+
+def _d7_prediction(time, dose, parameters, mechanism):
+    clearance, volume, ka = parameters
+    if mechanism == "flip_flop_sr":
+        clearance = (clearance + ka) * volume
+    if mechanism == "2cpt_oral_tlag":
+        return _d7_two_compartment(time, dose, clearance, volume, ka, 1.5, 1.8, .8)
+    if mechanism == "ehc_double_peak":
+        return (
+            _d7_two_compartment(time, dose, clearance, volume, ka, .6, 1.2, 0.)
+            + _d7_two_compartment(time, .38 * dose, clearance, volume, ka, .6, 1.2, 5.)
+        )
+    if mechanism == "mm_nonlinear_saturation":
+        km = 1.2
+
+        def derivative(elapsed, amount):
+            concentration = max(amount[0], 0.) / volume
+            absorption = ka * dose * np.exp(-ka * elapsed)
+            elimination = clearance * km * concentration / (km + concentration)
+            return [absorption - elimination]
+
+        solution = solve_ivp(derivative, (0., float(time.max())), [0.], dense_output=True, rtol=1e-6, atol=1e-9)
+        if not solution.success:
+            raise RuntimeError("D7 candidate ODE integration failed")
+        return np.maximum(solution.sol(time)[0], 0.) * 1000 / volume
+    return _d7_one_compartment(time, dose, clearance, volume, ka)
+
+
+def _d7_median_profile(observations):
+    # Ordering censored observations below measured values retains the correct
+    # median rank when fewer than half of the records are censored.
+    profile = observations.assign(_ORDERED_DV=observations["DV"].where(observations["BLOQ"].eq(0), 0.))
+    return profile.groupby("NOMTIME").agg(
+        time=("TIME", "median"), concentration=("_ORDERED_DV", "median"),
+        blq_fraction=("BLOQ", "mean"), n=("BLOQ", "size"),
+    ).reset_index(names="nominal_time_h")
+
+
+def _d7_log_residuals(log_parameters, trajectory, dose, lloq, mechanism):
+    prediction = _d7_prediction(trajectory["time"].to_numpy(), dose, np.exp(log_parameters), mechanism)
+    predicted_log = np.log(np.maximum(prediction, lloq * .01))
+    censored = trajectory["blq_fraction"].ge(.5).to_numpy()
+    observed = trajectory["concentration"].to_numpy()
+    result = np.empty(len(trajectory))
+    result[~censored] = predicted_log[~censored] - np.log(observed[~censored])
+    result[censored] = np.maximum(0., predicted_log[censored] - np.log(lloq))
+    return result
+
+
+def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
+    """Fit and assess the public D7 median-profile challenge.
+
+    Input must be normalized and contain ``USUBJID``, ``PERIOD``, ``TIME``,
+    ``NOMTIME``, ``EVID``, ``DV``, ``BLOQ``, ``WT``, and ``AMT``. The caller
+    retains unresolved suspect observations and documents independently
+    substantiated corrections or exclusions before calling this function.
+    """
+    plan = diagnostic_challenge_plan(mechanism)
+    columns = {"USUBJID", "PERIOD", "TIME", "NOMTIME", "EVID", "DV", "BLOQ", "WT", "AMT"}
+    if missing := sorted(columns - set(data.columns)):
+        raise ValueError(f"Missing normalized diagnostic inputs {missing}")
+    period = data.loc[data["PERIOD"].eq(plan["period"])].copy()
+    period["USUBJID"] = period["USUBJID"].astype(str)
+    period["DV"] = pd.to_numeric(period["DV"], errors="coerce").astype(float)
+    obs = period.loc[period["EVID"].eq(0) & period["TIME"].gt(0) & period["NOMTIME"].gt(0)]
+    dose_records = period.loc[period["EVID"].eq(1)]
+    unique_dose = dose_records.loc[~dose_records["USUBJID"].duplicated(keep=False)]
+    dose = plan["dose_mg"]
+    lloq = plan["lloq_ng_ml"]
+    selected = obs.loc[
+        obs["USUBJID"].isin(unique_dose.loc[unique_dose["AMT"].eq(dose), "USUBJID"])
+        & obs["WT"].between(*plan["fit_weight_range_kg"])
+        & (obs["BLOQ"].eq(1) | (obs["BLOQ"].eq(0) & np.isfinite(obs["DV"]) & obs["DV"].gt(0.)))
+    ]
+    subjects = sorted(selected["USUBJID"].unique(), key=lambda value: (sha256(value.encode("utf-8")).digest(), value))
+    holdout_members = set(subjects[:len(subjects) // 4])
+    training = _d7_median_profile(selected.loc[~selected["USUBJID"].isin(holdout_members)])
+    holdout = _d7_median_profile(selected.loc[selected["USUBJID"].isin(holdout_members)])
+    result = {
+        "mechanism": mechanism,
+        "period1_postdose_observations": len(obs),
+        "period1_postdose_blq_observations": int(obs["BLOQ"].eq(1).sum()),
+        "period1_postdose_blq_pct": float(100 * obs["BLOQ"].eq(1).mean()) if len(obs) else None,
+        "training_subject_count": len(subjects) - len(holdout_members),
+        "holdout_subject_count": len(holdout_members),
+        "training_bin_count": len(training),
+        "holdout_bin_count": len(holdout),
+        "fit_status": "INSUFFICIENT_DATA",
+        "heldout_starter_log_rmse": None,
+        "heldout_candidate_log_rmse": None,
+        "heldout_candidate_improves": None,
+        "candidate_parameters": None,
+        "flip_flop_equivalence": None,
+    }
+    if len(subjects) < plan["minimum_subjects"] or training["blq_fraction"].lt(.5).sum() < 3 or holdout.empty:
+        return result
+
+    optimization = [
+        least_squares(
+            _d7_log_residuals, np.log(initial), bounds=np.log(plan["candidate"]["bounds"]),
+            args=(training, dose, lloq, mechanism), max_nfev=100, loss="soft_l1", f_scale=.2,
+        )
+        for initial in plan["candidate"]["initial_parameters"]
+    ]
+    completed = [fit for fit in optimization if fit.success]
+    if not completed:
+        result["fit_status"] = "OPTIMIZER_DID_NOT_COMPLETE"
+        return result
+    fit = min(completed, key=lambda model: model.cost)
+    clearance, volume, ka = np.exp(fit.x)
+    candidate_error = _d7_log_residuals(fit.x, holdout, dose, lloq, mechanism)
+    starter_error = _d7_log_residuals(np.log(_D7_STARTER), holdout, dose, lloq, "starter")
+    candidate_rmse = float(np.sqrt(np.mean(candidate_error**2)))
+    starter_rmse = float(np.sqrt(np.mean(starter_error**2)))
+    if mechanism == "flip_flop_sr":
+        ke = clearance + ka
+        clearance = ke * volume
+        alternative_vol = clearance / ka
+        time = holdout["time"].to_numpy()
+        current_prediction = _d7_one_compartment(time, dose, clearance, volume, ka)
+        alternate_prediction = _d7_one_compartment(time, dose, clearance, alternative_vol, ke)
+        result["flip_flop_equivalence"] = {
+            "alternate_volume_l": float(alternative_vol),
+            "max_heldout_concentration_delta_ng_ml": float(np.max(np.abs(current_prediction - alternate_prediction))),
+        }
+    result.update(
+        fit_status="AGGREGATE_FIT_COMPLETE", heldout_starter_log_rmse=starter_rmse,
+        heldout_candidate_log_rmse=candidate_rmse, heldout_candidate_improves=candidate_rmse < starter_rmse,
+        candidate_parameters={
+            "clearance_l_h": float(clearance), "central_volume_l": float(volume), "ka_h_inv": float(ka),
+            "clearance_interpretation": "Low-concentration Vmax/Km" if mechanism == "mm_nonlinear_saturation" else "Apparent structural clearance of the aggregate",
+        },
+    )
+    return result

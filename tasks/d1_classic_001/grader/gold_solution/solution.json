@@ -1,15 +1,29 @@
 {
   "task_id": "d1_classic_001",
   "metrics": {
-    "gmean_cmax_ng_ml": 1641.2297,
-    "gmean_auclast_hr_ng_ml": 18609.9435
+    "gmean_cmax_ng_ml": 1614.072434,
+    "gmean_auclast_h_ng_ml": 17280.381699,
+    "gmean_auc_window_h_ng_ml": 15868.216282,
+    "n_reliable_aucinf": 24
+  },
+  "operations_review": {
+    "n_assigned_subjects": 24,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 24,
+    "n_primary_evaluable_first_period_cmax": 24
   },
   "data_exclusion_log": [],
-  "assumptions_and_deviations": [],
-  "regulatory_conclusion": "Completed reproducible D1 Tier Classic clinical pharmacology analysis on d1_classic_001 (0 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "assumptions_and_deviations": [
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
+  ],
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 202618,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
   }
 }

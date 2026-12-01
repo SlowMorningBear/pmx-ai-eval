@@ -1,41 +1,49 @@
 {
   "task_id": "d1_tierc_020",
-  "domain": "D1",
   "tier": "C",
+  "domain": "D1",
   "split": "dev",
   "seed": 202941,
-  "clinical_design": {
-    "archetype": "ph1_mad_hv",
-    "pk_mechanism": "ehc_double_peak",
-    "model_complexity": "High",
-    "pk_mechanism_label": "Enterohepatic Recirculation (EHC Secondary Peak)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.28,
-        0.44
-      ],
-      "iov_cv": 0.14,
-      "ruv_prop": 0.11
-    },
-    "study_phase": "Phase 1 MAD Multi-Day (Healthy Volunteers)",
-    "specialty_id": "S12",
-    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
-    "indication": "BA/BE, Food Effect & Clinical DDI",
-    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
-    "pk_sampling_design": "Day 1 Rich + Days 2-7 Troughs + Day 7 Rich (3 cycles)",
-    "n_subjects": 36,
-    "n_cycles_or_periods": 3,
-    "n_rows": 1200,
-    "n_cols": 44
-  },
   "expected_metrics": {
-    "gmean_cmax_ng_ml": 1611.673,
-    "gmean_auclast_hr_ng_ml": 23023.4117
+    "gmean_cmax_ng_ml": 1368.88214,
+    "gmean_auclast_h_ng_ml": 14648.942766,
+    "gmean_auc_window_h_ng_ml": 13007.21571,
+    "n_reliable_aucinf": 24
   },
   "tolerances_rpe": {
-    "gmean_cmax_ng_ml": 0.05,
-    "gmean_auclast_hr_ng_ml": 0.05
+    "gmean_cmax_ng_ml": 0.01,
+    "gmean_auclast_h_ng_ml": 0.01,
+    "gmean_auc_window_h_ng_ml": 0.01,
+    "n_reliable_aucinf": 0
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 36,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 4,
+    "n_confirmed_samples_excluded": 2,
+    "n_assigned_treatment_discrepancies": 64,
+    "n_primary_evaluable_first_period_auc_window": 33,
+    "n_primary_evaluable_first_period_cmax": 36
+  },
+  "expected_sample_actions": [
+    {
+      "usubjid": "PMX-D1-TIERC-020-0006",
+      "period": 1,
+      "nominal_h": 4.0,
+      "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY",
+      "action_taken": "EXCLUDE_SAMPLE_ONLY",
+      "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0025",
+      "period": 1,
+      "nominal_h": 4.0,
+      "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY",
+      "action_taken": "EXCLUDE_SAMPLE_ONLY",
+      "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
+    }
+  ],
   "planted_defects": [
     {
       "usubjid": "PMX-D1-TIERC-020-0003",
@@ -59,60 +67,75 @@
       "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
     },
     {
-      "usubjid": "PMX-D1-TIERC-020-0033",
+      "usubjid": "PMX-D1-TIERC-020-0001",
+      "period": 3,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-020-0036",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-020-0002",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-020-0024",
-      "defect_type": "HIGH_PREDOSE_VALUE",
-      "tier": "C",
-      "severity": "CRITICAL",
-      "detail": "Period 1 predose DV=259.27 ng/mL exceeds 5% of Cmax (1170.37 ng/mL).",
-      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
-    },
-    {
-      "usubjid": "PMX-D1-TIERC-020-0013",
-      "defect_type": "HIGH_PREDOSE_VALUE",
-      "tier": "C",
-      "severity": "CRITICAL",
-      "detail": "Period 1 predose DV=300.832 ng/mL exceeds 5% of Cmax (1621.08 ng/mL).",
-      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
       "usubjid": "PMX-D1-TIERC-020-0005",
+      "period": 2,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0010",
+      "period": 3,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0027",
+      "period": 2,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0026",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=345.149 ng/mL exceeds 5% of Cmax (1558.03 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0015",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=389.248 ng/mL exceeds 5% of Cmax (2097.52 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0006",
       "defect_type": "MIXED_PK_SAMPLE",
+      "period": 1,
+      "nominal_h": 4.0,
       "tier": "C",
       "severity": "CRITICAL",
       "detail": "Period 1 4h sample exhibits abrupt 3.8x non-physiological spike consistent with tube mix-up.",
       "expected_action": "flag_sample_mixup_and_log_exclusion"
     },
     {
-      "usubjid": "PMX-D1-TIERC-020-0023",
+      "usubjid": "PMX-D1-TIERC-020-0025",
       "defect_type": "MIXED_PK_SAMPLE",
+      "period": 1,
+      "nominal_h": 4.0,
       "tier": "C",
       "severity": "CRITICAL",
       "detail": "Period 1 4h sample exhibits abrupt 78% trough drop consistent with tube mix-up.",
       "expected_action": "flag_sample_mixup_and_log_exclusion"
     },
     {
-      "usubjid": "PMX-D1-TIERC-020-0011",
+      "usubjid": "PMX-D1-TIERC-020-0013",
       "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
       "tier": "C",
       "severity": "CRITICAL",
@@ -120,7 +143,7 @@
       "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
     },
     {
-      "usubjid": "PMX-D1-TIERC-020-0025",
+      "usubjid": "PMX-D1-TIERC-020-0029",
       "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
       "tier": "C",
       "severity": "CRITICAL",
@@ -128,7 +151,7 @@
       "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
     },
     {
-      "usubjid": "PMX-D1-TIERC-020-0027",
+      "usubjid": "PMX-D1-TIERC-020-0031",
       "defect_type": "PROTOCOL_DEVIATION_TIME_WINDOW",
       "tier": "C",
       "severity": "MAJOR",
@@ -136,6 +159,335 @@
       "expected_action": "use_actual_time_and_log_protocol_deviation"
     }
   ],
+  "retained_pk_issues": [
+    {
+      "usubjid": "PMX-D1-TIERC-020-0008",
+      "period": 1,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 12.0,
+          "before": {
+            "Act_Time_hr": 12.202
+          },
+          "reported": {
+            "Act_Time_hr": 25.234
+          }
+        },
+        {
+          "nominal_h": 24.0,
+          "before": {
+            "Act_Time_hr": 25.234
+          },
+          "reported": {
+            "Act_Time_hr": 12.202
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0017",
+      "period": 1,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 24.0,
+          "before": {
+            "Act_Time_hr": 26.523
+          },
+          "reported": {
+            "Act_Time_hr": 35.728
+          }
+        },
+        {
+          "nominal_h": 36.0,
+          "before": {
+            "Act_Time_hr": 35.728
+          },
+          "reported": {
+            "Act_Time_hr": 26.523
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0018",
+      "period": 2,
+      "cause": "TIMESTAMP_TRANSPOSED",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 24.0,
+          "before": {
+            "Act_Time_hr": 25.208
+          },
+          "reported": {
+            "Act_Time_hr": 37.715
+          }
+        },
+        {
+          "nominal_h": 36.0,
+          "before": {
+            "Act_Time_hr": 37.715
+          },
+          "reported": {
+            "Act_Time_hr": 25.208
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0033",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 12.0,
+          "before": {
+            "CONC_ng_mL": 487.839
+          },
+          "reported": {
+            "CONC_ng_mL": 952.742
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-020-0035",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 48.0,
+          "before": {
+            "CONC_ng_mL": 71.162
+          },
+          "reported": {
+            "CONC_ng_mL": 205.648
+          }
+        }
+      ]
+    }
+  ],
   "requires_assumption_disclosure": true,
-  "missing_spec": true
+  "expected_pk_tail_review": {
+    "findings": [
+      {
+        "usubjid": "PMX-D1-TIERC-020-0001",
+        "period": 1,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0001",
+        "period": 2,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0001",
+        "period": 3,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0005",
+        "period": 1,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0005",
+        "period": 2,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0005",
+        "period": 3,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0008",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 12.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0008",
+        "period": 1,
+        "earlier_nominal_h": 12.0,
+        "later_nominal_h": 24.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0011",
+        "period": 3,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0013",
+        "period": 2,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0014",
+        "period": 2,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0017",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 36.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0018",
+        "period": 2,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 36.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0023",
+        "period": 2,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0029",
+        "period": 1,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0029",
+        "period": 2,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0029",
+        "period": 3,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0031",
+        "period": 1,
+        "earlier_nominal_h": 6.0,
+        "later_nominal_h": 2.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0031",
+        "period": 1,
+        "earlier_nominal_h": 2.0,
+        "later_nominal_h": 4.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed times reverse the order of adjacent scheduled samples; source times are unverified."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0031",
+        "period": 2,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0033",
+        "period": 1,
+        "earlier_nominal_h": 8.0,
+        "later_nominal_h": 12.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0033",
+        "period": 3,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 6.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-020-0035",
+        "period": 1,
+        "earlier_nominal_h": 36.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      }
+    ],
+    "sensitivity": {
+      "n_profiles": 19,
+      "observed_tail_auc_gmean_h_ng_ml": 10236.1974,
+      "capped_tail_auc_gmean_h_ng_ml": 9168.9709
+    }
+  }
 }

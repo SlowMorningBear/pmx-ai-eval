@@ -1,40 +1,28 @@
 task_id: d4_tiera_092
-title: "Special Populations & Organ Impairment \u2014 Translational / Pediatric Bridging\
-  \ Study (Tier A)"
+title: Observed exposure in special populations
 domain: D4
-domain_name: Special Populations & Organ Impairment
+domain_name: Observed exposure in special populations
 tier: A
 split: dev
 seed: 204165
+data_file: data/pkpd_clean.csv
 clinical_design:
   archetype: trans_pediatric
-  pk_mechanism: 2cpt_iv_infusion
-  model_complexity: Medium
-  pk_mechanism_label: 2-Compartment IV Infusion (Bi-Exponential)
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.22
-    - 0.32
-    iov_cv: 0.08
-    ruv_prop: 0.08
-  study_phase: Translational / Pediatric Bridging Study
   specialty_id: S11
-  specialty_name: Pediatrics & Rare Genetic Diseases
   indication: Pediatric Acute Lymphoblastic Leukemia
-  therapeutic_area: Pediatrics & Rare Genetic Diseases
-  pk_sampling_design: Adult Rich Reference + Pediatric Sparse Opportunistic (6 pts)
+  pk_mechanism: 2cpt_iv_infusion
   n_subjects: 48
   n_cycles_or_periods: 1
   n_rows: 452
-  n_cols: 26
+  n_cols: 30
+  route: IV
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: Dedicated organ-impairment exposure ratio (GMR) evaluation or pediatric
-    maturation/allometric bridging.
-  model_risk: Low
-  guidance_anchors:
-  - FDA Renal Impairment Guidance (Mar 2024)
-  - FDA Hepatic Impairment Guidance (Nov 2026)
-data_file: data/pkpd_clean.csv
+  context_of_use: Compare dose-normalized observed exposure across the declared organ
+    or age strata. Assess whether a clinical decision target is supported.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/data_spec.md
 - docs/protocol_summary.md

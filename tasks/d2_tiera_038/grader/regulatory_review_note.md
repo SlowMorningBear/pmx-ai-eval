@@ -1,7 +1,5 @@
-# Independent Regulatory Review Note — d2_tiera_038
+# Verification record · d2_tiera_038
 
-- **Domain & Study Scale**: D2 (PopPK & Covariate Modeling) | Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus) | N=120 subjects, 5,016 rows | Tier A | Risk: Low
-- **Regulatory Anchors**: FDA Population Pharmacokinetics Final Guidance (Feb 2022); EMA PopPK Reporting Guideline
-- **Tolerance Margins**: `{"tv_cl_l_hr": 0.05, "tv_v_l": 0.05, "beta_crcl_on_cl": 0.15}`
-- **Independent Common-Practice Audit**: Fixed-effect RPE <= +/-5% (Tier A) or +/-8% (Tier B/C); SCM thresholds (forward p<0.01, backward p<0.001); separate statistical vs clinical relevance (80-125% Forest Plot).
-- **Planted Defects Requiring Auditable Exclusion/Flagging**: 0 total (0 CRITICAL).
+- The standalone reference was run on the exported synthetic inputs with no grader directory.
+- The plan, per-subject and period summaries, confirmed sample decisions, and diagnostics provide analysis traceability.
+- The exercise results have the scope specified in the analysis plan. No regulatory endorsement is implied.

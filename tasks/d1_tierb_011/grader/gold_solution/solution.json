@@ -1,43 +1,37 @@
 {
   "task_id": "d1_tierb_011",
   "metrics": {
-    "gmean_cmax_ng_ml": 1676.9476,
-    "gmean_auclast_hr_ng_ml": 21958.4832
+    "gmean_cmax_ng_ml": 1557.456805,
+    "gmean_auclast_h_ng_ml": 18636.41342,
+    "gmean_auc_window_h_ng_ml": 16868.706889,
+    "n_reliable_aucinf": 21
   },
-  "data_exclusion_log": [
-    {
-      "usubjid": "PMX-D1-TIERB-011-0015",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D1-TIERB-011-0020",
-      "defect_type": "DOSE_MODIFICATION",
-      "action_taken": "exclude_or_dose_normalize",
-      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
-    },
-    {
-      "usubjid": "PMX-D1-TIERB-011-0001",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    },
-    {
-      "usubjid": "PMX-D1-TIERB-011-0024",
-      "defect_type": "INCOMPLETE_PK_PROFILE",
-      "action_taken": "exclude_from_primary_aucinf",
-      "rationale": "Subject withdrew at <= 8h without terminal phase."
-    }
-  ],
+  "operations_review": {
+    "n_assigned_subjects": 24,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 2,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 22,
+    "n_primary_evaluable_first_period_cmax": 24
+  },
+  "data_exclusion_log": [],
   "assumptions_and_deviations": [
-    "Incomplete protocol metadata encountered; applied FDA/EMA standard linear-up/log-down NCA on actual elapsed TIME.",
-    "Pre-first-quantifiable BLQ treated as 0 and terminal BLQ treated as missing for NCA."
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
   ],
-  "regulatory_conclusion": "Completed reproducible D1 Tier B clinical pharmacology analysis on d1_tierb_011 (4 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 202788,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
+  },
+  "pk_tail_review": {
+    "findings": [],
+    "sensitivity": {
+      "n_profiles": 0,
+      "observed_tail_auc_gmean_h_ng_ml": null,
+      "capped_tail_auc_gmean_h_ng_ml": null
+    }
   }
 }

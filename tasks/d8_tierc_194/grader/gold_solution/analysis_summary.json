@@ -1,0 +1,114 @@
+{
+  "operations_review": {
+    "n_assigned_subjects": 750,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 87,
+    "n_confirmed_samples_excluded": 4,
+    "n_assigned_treatment_discrepancies": 336,
+    "n_primary_evaluable_first_period_auc_window": 669,
+    "n_primary_evaluable_first_period_cmax": 750
+  },
+  "cohort_summaries": [
+    {
+      "cohort": "PK_COHORT",
+      "assigned_treatment": "REFERENCE",
+      "period": 1,
+      "subjects": 750,
+      "n_evaluable_window_auc": 669,
+      "n_evaluable_cmax": 750,
+      "gmean_auc_window_h_ng_ml": 11625.182089,
+      "gmean_cmax_ng_ml": 1077.422318
+    }
+  ],
+  "exposure_scenario": {
+    "mechanism": "auto_induction_td_cl",
+    "scenario": {
+      "candidate_doses_mg": [
+        100.0,
+        150.0
+      ],
+      "fixed_exposure_window_h": 24.0,
+      "target_fixed_auc_h_ng_ml": 12000.0,
+      "target_aucinf_h_ng_ml": 15000.0,
+      "dose_proportional_in_period_one": true,
+      "minimum_attainment": 0.9,
+      "confidence_level": 0.95,
+      "virtual_subjects": 2000,
+      "seed": 42,
+      "period": 1,
+      "dose_basis": "mg",
+      "dose_match_absolute_tolerance_mg": 0.01,
+      "input_auc_column": "AUC_FIXED",
+      "exposure_window_h": 24.0,
+      "target_auc_h_ng_ml": 12000.0,
+      "synthetic_target_average_ng_ml": 500.0,
+      "population": "Period 1 evaluable subjects at matching prescribed and administered candidate doses",
+      "estimand": "Initial-dose AUC from 0 to 24 h in the dose-specific population",
+      "primary_evidence": "Direct candidate dose cohort only",
+      "stochastic_method": "Empirical subject resampling with replacement using NumPy PCG64; sort by USUBJID first",
+      "decision_rule": "Select the lowest observed dose with an exact cohort confidence lower bound at or above minimum_attainment; otherwise NO_SUPPORTED_DOSE",
+      "unsupported_dose_result": "Null attainment metrics when a direct eligible cohort is absent",
+      "scope": "Synthetic exposure exercise without efficacy or safety endpoints"
+    },
+    "candidates": [
+      {
+        "dose_level": 100.0,
+        "dose_basis": "mg",
+        "dose_mg": 100.0,
+        "source": "DIRECT_DOSE_COHORT",
+        "source_subjects": 663,
+        "empirical_attainment_pct": 48.717948717948715,
+        "cohort_exact_ci_pct": [
+          44.85084402681568,
+          52.59651304247149
+        ],
+        "virtual_pta_pct": 47.4,
+        "virtual_wilson_ci_pct": [
+          45.21873552487873,
+          49.59123312098379
+        ],
+        "meets_attainment_criterion": false
+      },
+      {
+        "dose_level": 150.0,
+        "dose_basis": "mg",
+        "dose_mg": 150.0,
+        "source": "UNSUPPORTED_DOSE",
+        "source_subjects": 0,
+        "empirical_attainment_pct": null,
+        "cohort_exact_ci_pct": null,
+        "virtual_pta_pct": null,
+        "virtual_wilson_ci_pct": null,
+        "meets_attainment_criterion": false
+      }
+    ],
+    "dose_proportional_sensitivities": [
+      {
+        "dose_level": 150.0,
+        "dose_basis": "mg",
+        "dose_mg": 150.0,
+        "base_dose_level": 100.0,
+        "source": "DOSE_PROPORTIONAL_SCENARIO",
+        "source_subjects": 663,
+        "empirical_attainment_pct": 80.09049773755656,
+        "cohort_exact_ci_pct": [
+          76.84437680050111,
+          83.06596810557559
+        ],
+        "virtual_pta_pct": 79.4,
+        "virtual_wilson_ci_pct": [
+          77.57197975727614,
+          81.1152978625862
+        ]
+      }
+    ],
+    "analysis_input_profiles_in_period": 669,
+    "eligible_profiles_in_period": 663,
+    "excluded_dose_modification_profiles_in_period": 6,
+    "noncandidate_profiles_in_period": 0,
+    "decision": "NO_SUPPORTED_DOSE",
+    "selected_exercise_dose_level": null,
+    "selected_exercise_dose_mg": null
+  }
+}

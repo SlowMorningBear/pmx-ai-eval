@@ -1,44 +1,34 @@
 {
   "task_id": "d6_classic_134",
-  "domain": "D6",
   "tier": "Classic",
+  "domain": "D6",
   "split": "heldout_rolling",
   "seed": 204879,
-  "clinical_design": {
-    "archetype": "pivotal_ph3_oncology",
-    "pk_mechanism": "2cpt_iv_infusion",
-    "model_complexity": "Medium",
-    "pk_mechanism_label": "2-Compartment IV Infusion (Bi-Exponential)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.22,
-        0.32
-      ],
-      "iov_cv": 0.08,
-      "ruv_prop": 0.08
-    },
-    "study_phase": "Pooled Phase 1b-3 Pivotal Oncology BLA/NDA Dataset",
-    "specialty_id": "S01",
-    "specialty_name": "Solid Tumor Oncology (Thoracic & GI)",
-    "indication": "Extensive-Stage SCLC",
-    "therapeutic_area": "Solid Tumor Oncology (Thoracic & GI)",
-    "pk_sampling_design": "Longitudinal Multi-Cycle Oncology (12 cycles, >75k-115k rows)",
-    "n_subjects": 750,
-    "n_cycles_or_periods": 12,
-    "n_rows": 72120,
-    "n_cols": 27
-  },
   "expected_metrics": {
-    "linear_cl_l_hr": 0.01668,
-    "ada_cl_increase_ratio": 1.5185,
-    "recommended_rp2d_mg": 200.0
+    "gmean_cmax_ng_ml": 65319.777214,
+    "gmean_auc_window_h_ng_ml": 9396307.100435,
+    "gmean_cycle2_predose_ng_ml": 12094.49022,
+    "n_observed_postbaseline_ada_subjects": 70,
+    "rp2d_status": "NO_COMPARATIVE_BENEFIT_RISK_ENDPOINTS"
   },
   "tolerances_rpe": {
-    "linear_cl_l_hr": 0.08,
-    "ada_cl_increase_ratio": 0.1,
-    "recommended_rp2d_mg": 0.0
+    "gmean_cmax_ng_ml": 0.01,
+    "gmean_auc_window_h_ng_ml": 0.01,
+    "gmean_cycle2_predose_ng_ml": 0.01,
+    "n_observed_postbaseline_ada_subjects": 0
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 750,
+    "n_randomized_subjects": 750,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 750,
+    "n_primary_evaluable_first_period_cmax": 750
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

@@ -1,0 +1,29 @@
+{
+  "dose_basis": "mg",
+  "dose_levels": [
+    5.0,
+    15.0,
+    50.0,
+    150.0,
+    400.0
+  ],
+  "route": "ORAL",
+  "infusion_duration_h": 0.0,
+  "occasion_spacing_h": 336.0,
+  "regimen": "isolated_dose",
+  "exposure_window_h": 24.0,
+  "lloq_ng_ml": 0.5,
+  "dose_comparison": "PK_OCCASION",
+  "population": "general",
+  "reference_treatment": "REFERENCE",
+  "test_treatment": "TEST",
+  "mechanism_scope": "generic synthetic compound, separate single-dose PK occasions",
+  "task_id": "d3_tiera_070",
+  "domain": "D3",
+  "mechanism": "pkpd_idr_hysteresis",
+  "tier": "A",
+  "seed": 203791,
+  "provenance": "synthetic",
+  "split": "heldout_rolling",
+  "primary_data": "data/pkpd_clean.csv"
+}

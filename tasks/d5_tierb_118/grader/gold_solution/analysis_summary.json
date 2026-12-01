@@ -1,0 +1,99 @@
+{
+  "operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 29,
+    "n_exploratory_subjects": 3,
+    "n_documented_dose_modifications": 2,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 26,
+    "n_primary_evaluable_first_period_cmax": 29
+  },
+  "cohort_summaries": [
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "VICTIM_ALONE",
+      "period": 2,
+      "subjects": 3,
+      "n_evaluable_window_auc": 3,
+      "n_evaluable_cmax": 3,
+      "gmean_auc_window_h_ng_ml": 12461.955827,
+      "gmean_cmax_ng_ml": 1061.223001
+    },
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "VICTIM_WITH_INHIBITOR",
+      "period": 1,
+      "subjects": 3,
+      "n_evaluable_window_auc": 3,
+      "n_evaluable_cmax": 3,
+      "gmean_auc_window_h_ng_ml": 15829.013441,
+      "gmean_cmax_ng_ml": 1145.17201
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_ALONE",
+      "period": 1,
+      "subjects": 16,
+      "n_evaluable_window_auc": 14,
+      "n_evaluable_cmax": 16,
+      "gmean_auc_window_h_ng_ml": 11753.681676,
+      "gmean_cmax_ng_ml": 1190.119961
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_ALONE",
+      "period": 2,
+      "subjects": 12,
+      "n_evaluable_window_auc": 12,
+      "n_evaluable_cmax": 12,
+      "gmean_auc_window_h_ng_ml": 12257.697125,
+      "gmean_cmax_ng_ml": 1280.033675
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_WITH_INHIBITOR",
+      "period": 1,
+      "subjects": 13,
+      "n_evaluable_window_auc": 12,
+      "n_evaluable_cmax": 13,
+      "gmean_auc_window_h_ng_ml": 15905.682531,
+      "gmean_cmax_ng_ml": 1341.138639
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_WITH_INHIBITOR",
+      "period": 2,
+      "subjects": 14,
+      "n_evaluable_window_auc": 14,
+      "n_evaluable_cmax": 14,
+      "gmean_auc_window_h_ng_ml": 14726.860538,
+      "gmean_cmax_ng_ml": 1273.205248
+    }
+  ],
+  "crossover": {
+    "design": "ddi",
+    "auc": {
+      "gmr": 1.3226569455733053,
+      "ci90_lower": 1.263640205058615,
+      "ci90_upper": 1.3844299893830596,
+      "period2_vs_period1_ratio": 0.9754918821363221,
+      "within_subject_cv": 0.090983883409538
+    },
+    "cmax": {
+      "gmr": 1.0823026844011803,
+      "ci90_lower": 1.0388000974254121,
+      "ci90_upper": 1.1276270608418077,
+      "period2_vs_period1_ratio": 1.017134175502571,
+      "within_subject_cv": 0.0817399312451536
+    },
+    "n_rt": 14,
+    "n_tr": 10,
+    "residual_df": 22,
+    "auc_bounds": null,
+    "cmax_bounds": null,
+    "be_criteria_met": null,
+    "ddi_no_effect": null,
+    "food_effect_no_effect": null
+  }
+}

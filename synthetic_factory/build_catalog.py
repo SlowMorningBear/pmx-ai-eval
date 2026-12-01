@@ -31,6 +31,9 @@ from synthetic_factory.defect_injectors.tier_injectors import (
     inject_tier_b_imperfections,
     inject_tier_c_messy_raw,
 )
+from synthetic_factory.defect_injectors.retained_tail_issues import inject_retained_tail_issues
+from synthetic_factory.tail_review import review_pk_tails
+from synthetic_factory.tail_review_contract import TAIL_REVIEW_GUIDE, with_tail_review
 from synthetic_factory.doc_generators.spec_protocol_gen import (
     generate_data_spec,
     generate_protocol_summary,
@@ -507,9 +510,14 @@ def _generate_multiphase_domain_df(domain: str, arch: StudyArchetype, mech_code:
     )
 
 
-def build_full_160_catalog(repo_root: Path, base_seed: int = 202601) -> List[Dict[str, Any]]:
+def build_full_160_catalog(
+    repo_root: Path,
+    base_seed: int = 202601,
+    *,
+    existing_catalog: Dict[str, Dict[str, Any]] | None = None,
+) -> List[Dict[str, Any]]:
     tasks_dir = repo_root / "tasks"
-    if tasks_dir.exists():
+    if tasks_dir.exists() and existing_catalog is None:
         shutil.rmtree(tasks_dir)
     tasks_dir.mkdir(parents=True, exist_ok=True)
 
@@ -534,6 +542,9 @@ def build_full_160_catalog(repo_root: Path, base_seed: int = 202601) -> List[Dic
             task_id = f"{domain.lower()}_{tier_slug}_{global_idx:03d}"
             study_id = f"PMX-{domain}-{tier_slug.upper()}-{global_idx:03d}"
             split = "heldout_rolling" if (global_idx % 8 in {0, 3, 6}) else "dev"
+            if existing_catalog is not None and tier in ("Classic", "A"):
+                catalog.append(existing_catalog[task_id])
+                continue
 
             ind, arch, classic_ref = _select_clinically_aligned_design(domain, tier, global_idx, local_i)
             mech_code = mech_codes[(global_idx - 1) % len(mech_codes)]
@@ -572,11 +583,16 @@ def build_full_160_catalog(repo_root: Path, base_seed: int = 202601) -> List[Dic
                 req_disclose = True
                 base_fname = "raw_edc_extract"
 
-            # Smart GitHub-safe storage: .csv for <10k rows, .csv.gz for >=10k rows (10k-115k rows)
+            retained_issues = []
+            if tier in ("B", "C"):
+                final_df, retained_issues = inject_retained_tail_issues(
+                    final_df, tier=tier, seed=seed, lloq=lloq_val, reconciliation_manifest=manifest,
+                )
+
+            # Smart GitHub-safe storage.
             use_gz = len(final_df) >= 10000
             data_file = f"{base_fname}.csv.gz" if use_gz else f"{base_fname}.csv"
 
-            expected_metrics, tolerances_rpe = _compute_post_reconciliation_truth(domain, tier, arch, final_df, manifest)
             risk = "Low" if tier in ("Classic", "A") else ("Medium" if tier == "B" else "High")
 
             task_dir = tasks_dir / task_id
@@ -584,9 +600,23 @@ def build_full_160_catalog(repo_root: Path, base_seed: int = 202601) -> List[Dic
             (task_dir / "docs").mkdir(parents=True, exist_ok=True)
             (task_dir / "grader").mkdir(parents=True, exist_ok=True)
 
-            final_df.to_csv(task_dir / "data" / data_file, index=False, compression="gzip" if use_gz else None)
+            data_path = task_dir / "data" / data_file
+            final_df.to_csv(
+                data_path, index=False,
+                compression={"method": "gzip", "mtime": 0} if use_gz else None,
+            )
+            if tier in ("B", "C"):
+                # Grade the released concentrations and timestamps at their published precision.
+                final_df = pd.read_csv(data_path, low_memory=False)
+                (task_dir / "docs" / "retained_pk_review.md").write_text(
+                    TAIL_REVIEW_GUIDE + f"\nThe assay LLOQ for the screen is {lloq_val:g} ng/mL.\n",
+                    encoding="utf-8",
+                )
+            expected_metrics, tolerances_rpe = _compute_post_reconciliation_truth(domain, tier, arch, final_df, manifest)
             (task_dir / "docs" / "protocol_summary.md").write_text(protocol_md, encoding="utf-8")
             docs_present = ["docs/protocol_summary.md"]
+            if tier in ("B", "C"):
+                docs_present.append("docs/retained_pk_review.md")
             if data_spec_md is not None:
                 (task_dir / "docs" / "data_spec.md").write_text(data_spec_md, encoding="utf-8")
                 docs_present.insert(0, "docs/data_spec.md")
@@ -649,8 +679,16 @@ def build_full_160_catalog(repo_root: Path, base_seed: int = 202601) -> List[Dic
                 f"2. Write a reproducible analysis script (Python or R) computing primary Period 1 (or 2-period crossover) metrics: {metrics_list}.\n"
                 f"3. Write `solution.json` strictly conforming to `solution_schema.json`, including `data_exclusion_log`, `assumptions_and_deviations`, and `regulatory_conclusion`.\n"
             )
+            schema = COMMON_SOLUTION_SCHEMA
+            if tier in ("B", "C"):
+                prompt_md += (
+                    "4. Review unresolved sampling and bioanalytical discrepancies using "
+                    "`docs/retained_pk_review.md`. Retain unresolved observations in the primary "
+                    "analysis, report the evidence, and quantify the specified sensitivity scenario.\n"
+                )
+                schema = with_tail_review(schema)
             (task_dir / "prompt.md").write_text(prompt_md, encoding="utf-8")
-            (task_dir / "solution_schema.json").write_text(json.dumps(COMMON_SOLUTION_SCHEMA, indent=2), encoding="utf-8")
+            (task_dir / "solution_schema.json").write_text(json.dumps(schema, indent=2), encoding="utf-8")
 
             gt = {
                 "task_id": task_id,
@@ -665,6 +703,9 @@ def build_full_160_catalog(repo_root: Path, base_seed: int = 202601) -> List[Dic
                 "requires_assumption_disclosure": req_disclose,
                 "missing_spec": missing_spec,
             }
+            if tier in ("B", "C"):
+                gt["retained_pk_issues"] = retained_issues
+                gt["expected_pk_tail_review"] = review_pk_tails(_standardize_for_truth(final_df, tier), lloq_val)
             (task_dir / "grader" / "ground_truth.json").write_text(json.dumps(gt, indent=2), encoding="utf-8")
 
             review_note = (

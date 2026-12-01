@@ -1,38 +1,29 @@
 task_id: d3_tierc_083
-title: "Mechanistic PK/PD & Exposure-Response \u2014 Phase 1b/2a Oncology Dose Escalation\
-  \ & Expansion (Project Optimus) (Tier C)"
+title: Longitudinal PK/PD and exposure response
 domain: D3
-domain_name: Mechanistic PK/PD & Exposure-Response
+domain_name: Longitudinal PK/PD and exposure response
 tier: C
 split: heldout_rolling
 seed: 204012
+data_file: data/raw_edc_extract.csv
 clinical_design:
   archetype: ph1b2a_oncology
-  pk_mechanism: dose_dependent_f_saturation
-  model_complexity: High
-  pk_mechanism_label: Dose-Dependent Saturable Oral Bioavailability
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.25
-    - 0.38
-    iov_cv: 0.1
-    ruv_prop: 0.1
-  study_phase: Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)
   specialty_id: S01
-  specialty_name: Solid Tumor Oncology (Thoracic & GI)
   indication: Extensive-Stage SCLC
-  therapeutic_area: Solid Tumor Oncology (Thoracic & GI)
-  pk_sampling_design: 'Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)'
+  pk_mechanism: dose_dependent_f_saturation
   n_subjects: 120
   n_cycles_or_periods: 5
   n_rows: 4664
-  n_cols: 47
+  n_cols: 50
+  route: ORAL
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: Multi-dose Phase 2b / Oncology Phase 1b-2a exposure-response characterization
-    (E0, Emax, EC50) and response probability.
-  model_risk: High
-  guidance_anchors:
-  - FDA Exposure-Response Relationships Guidance
-data_file: data/raw_edc_extract.csv
+  context_of_use: Analyze the randomized dose cohorts. Compare within-subject biomarker
+    changes and the time of the PD extremum against PK Tmax. Report dose-normalized
+    exposure.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/protocol_summary.md
+- docs/retained_pk_review.md

@@ -42,7 +42,7 @@ MECHANISMS: Dict[str, MechanismSpec] = {
     ),
     "2cpt_oral_tlag": MechanismSpec(
         "2cpt_oral_tlag", "2-Compartment Oral with Absorption Lag Time (TLAG)", "Medium",
-        (0.24, 0.35), 0.10, 0.10, "Zero concentration prior to TLAG (0.6-1.0h) followed by bi-exponential decline.",
+        (0.24, 0.35), 0.10, 0.10, "Zero concentration before a subject-specific absorption lag followed by bi-exponential decline.",
     ),
     "flip_flop_sr": MechanismSpec(
         "flip_flop_sr", "Flip-Flop Kinetics (Sustained-Release / Depot, ka < ke)", "Medium",
@@ -62,7 +62,7 @@ MECHANISMS: Dict[str, MechanismSpec] = {
     ),
     "ehc_double_peak": MechanismSpec(
         "ehc_double_peak", "Enterohepatic Recirculation (EHC Secondary Peak)", "High",
-        (0.28, 0.44), 0.14, 0.11, "Gallbladder emptying pulse at 5-7h post-dose producing physiological secondary concentration peak.",
+        (0.28, 0.44), 0.14, 0.11, "Meal-triggered release of previously cleared biliary mass at 5 h; a secondary shoulder may be observed.",
     ),
     "mab_tmdd_time_varying_cl": MechanismSpec(
         "mab_tmdd_time_varying_cl", "Monoclonal Antibody 2-CPT + QSS-TMDD + Time-Varying CL + ADA", "High",
@@ -212,6 +212,7 @@ def _solve_mm_nonlinear_rk4(
     ka: np.ndarray,
     cl_lin: np.ndarray | None = None,
     dt: float = 0.1,
+    interpolate: bool = False,
 ) -> np.ndarray:
     """Vectorized RK4 ODE solver for Michaelis-Menten saturable elimination (+ optional linear CL for TMDD)."""
     n = len(dose_mg)
@@ -242,6 +243,8 @@ def _solve_mm_nonlinear_rk4(
         ag = np.maximum(ag + (dt / 6.0) * (k1g + 2 * k2g + 2 * k3g + k4g), 0.0)
         ac = np.maximum(ac + (dt / 6.0) * (k1c + 2 * k2c + 2 * k3c + k4c), 0.0)
 
+    if interpolate:
+        return np.array([np.interp(t_eval, grid, values) for values in out_grid])
     res = np.zeros((n, len(t_eval)), dtype=float)
     for j, tj in enumerate(t_eval):
         if tj <= 0.0:
@@ -249,6 +252,60 @@ def _solve_mm_nonlinear_rk4(
         else:
             res[:, j] = out_grid[:, min(int(round(tj / dt)), len(grid) - 1)]
     return res
+
+
+def _oral_impulse(rate, absorption, elapsed):
+    """Depot-to-central convolution with a continuous equal-rate limit."""
+    delta = absorption - rate
+    close = np.abs(delta) < 1e-8
+    # The direct exponential difference is stable for large time or rate gaps.
+    base = np.exp(-rate * elapsed)
+    kernel = (base - np.exp(-absorption * elapsed)) / np.where(close, 1.0, delta)
+    return absorption * np.where(close, elapsed * base, kernel)
+
+
+def _two_compartment_rates(cl, v, q, v2):
+    a = (cl + q) / v
+    b = q / v2
+    total = a + b
+    fast = (total + np.sqrt(np.maximum(total ** 2 - 4 * (cl / v) * b, 0.0))) / 2
+    slow = (cl / v) * b / fast
+    weight_fast = (a - slow) / (fast - slow)
+    return fast[:, None], slow[:, None], weight_fast[:, None]
+
+
+def _linear_two_compartment(times, dose, cl, v, q, v2, ka=None, lag=0.0):
+    fast, slow, w = _two_compartment_rates(cl, v, q, v2)
+    elapsed = np.maximum(times - lag, 0.0)
+    if ka is None:
+        duration = 1.0
+        delivered = np.minimum(elapsed, duration)
+        since_end = np.maximum(elapsed - duration, 0.0)
+        def infusion_kernel(rate):
+            return -np.expm1(-rate * delivered) * np.exp(-rate * since_end) / (rate * duration)
+        central = w * infusion_kernel(fast) + (1 - w) * infusion_kernel(slow)
+    else:
+        absorption = ka[:, None]
+        central = w * _oral_impulse(fast, absorption, elapsed) + (
+            1 - w
+        ) * _oral_impulse(slow, absorption, elapsed)
+    return 1000.0 * dose[:, None] / v[:, None] * central
+
+
+def _recycling_after_meal(times, dose, cl, v, q, v2, ka):
+    """Single release from a fraction of drug previously cleared into bile."""
+    pulse_h = 5.0
+    # Gauss-Legendre quadrature integrates the closed-form central solution up
+    # to the meal. Only removed systemic mass can be reintroduced at the pulse.
+    nodes, weights = np.polynomial.legendre.leggauss(24)
+    premeal = (nodes + 1) * pulse_h * 0.5
+    volume_auc = _linear_two_compartment(premeal, dose, cl, v, q, v2, ka) @ (
+        weights * pulse_h / 2000
+    )
+    removed_mg = np.clip(cl * volume_auc, 0, dose)
+    recycled_mg = .65 * removed_mg
+    original = _linear_two_compartment(times, dose, cl, v, q, v2, ka)
+    return original + _linear_two_compartment(times, recycled_mg, cl, v, q, v2, ka, lag=pulse_h)
 
 
 def simulate_mechanism_ipred(
@@ -259,9 +316,13 @@ def simulate_mechanism_ipred(
     v: np.ndarray,
     ka: np.ndarray,
     period: int = 1,
+    *,
+    oral_fraction: np.ndarray | None = None,
 ) -> np.ndarray:
     """Dispatch to the requested mechanistic PK model and return IPRED matrix (n_subj, len(t_eval)) in ng/mL."""
     n = len(dose_mg)
+    if oral_fraction is not None and mech_code not in {"2cpt_iv_infusion", "dose_dependent_f_saturation"}:
+        dose_mg = dose_mg * oral_fraction
 
     if mech_code == "1cpt_linear_oral":
         ke = cl / v
@@ -275,13 +336,13 @@ def simulate_mechanism_ipred(
     if mech_code == "2cpt_iv_infusion":
         q = cl * 1.8
         v2 = v * 2.2
-        return _solve_2cpt_iv_infusion_rk4(t_eval, dose_mg, cl, v, q, v2, dur_h=1.0, dt=0.1)
+        return _linear_two_compartment(t_eval, dose_mg, cl, v, q, v2)
 
     if mech_code == "2cpt_oral_tlag":
         q = cl * 1.5
         v2 = v * 1.8
-        tlag = np.full(n, 0.75, dtype=float)
-        return _solve_2cpt_oral_rk4(t_eval, dose_mg, cl, v, q, v2, ka, tlag, ehc_frac=None, dt=0.1)
+        lag = np.clip(.75 * (1.2 / ka) ** .3, .4, 1.3)[:, None]
+        return _linear_two_compartment(t_eval, dose_mg, cl, v, q, v2, ka, lag=lag)
 
     if mech_code == "flip_flop_sr":
         # True flip-flop: ka (0.045/h, t1/2_abs ~ 15.4h) << ke (0.24/h, t1/2_el ~ 2.9h)
@@ -299,6 +360,8 @@ def simulate_mechanism_ipred(
         # Solubility-limited saturable oral bioavailability: F(D) = 1 / (1 + (D / 150)^0.85)
         f_sat = 1.0 / (1.0 + (dose_mg / 150.0) ** 0.85)
         eff_dose = dose_mg * f_sat
+        if oral_fraction is not None:
+            eff_dose *= oral_fraction
         ke = cl / v
         ke = np.where(np.abs(ka - ke) < 1e-5, ke * 0.999, ke)
         t_mat = t_eval[None, :]
@@ -311,7 +374,8 @@ def simulate_mechanism_ipred(
         # Michaelis-Menten saturable elimination: Km = 1.2 mg/L (1200 ng/mL), Vmax = cl * Km * 1.4
         km = np.full(n, 1.2, dtype=float)
         vmax = cl * km * 1.35
-        return _solve_mm_nonlinear_rk4(t_eval, dose_mg, vmax, km, v, ka, cl_lin=None, dt=0.1)
+        return _solve_mm_nonlinear_rk4(t_eval, dose_mg, vmax, km, v, ka, cl_lin=None,
+                                       dt=0.1, interpolate=oral_fraction is not None)
 
     if mech_code == "auto_induction_td_cl":
         # Time-dependent auto-induction: CL increases +65% from Cycle 1 to steady-state cycles
@@ -327,12 +391,9 @@ def simulate_mechanism_ipred(
         return np.where(t_mat <= 0.0, 0.0, np.maximum(ipred, 0.0))
 
     if mech_code == "ehc_double_peak":
-        # Enterohepatic recirculation: 38% gallbladder re-entry pulse at t=5.0h -> distinct secondary peak at 6-8h
         q = cl * 0.6
         v2 = v * 1.2
-        tlag = np.zeros(n, dtype=float)
-        ehc_frac = np.full(n, 0.38, dtype=float)
-        return _solve_2cpt_oral_rk4(t_eval, dose_mg, cl, v, q, v2, ka * 1.6, tlag, ehc_frac=ehc_frac, dt=0.1)
+        return _recycling_after_meal(t_eval, dose_mg, cl, v, q, v2, ka * 1.6)
 
     if mech_code == "mab_tmdd_time_varying_cl":
         # mAb QSS-TMDD (linear CL + nonlinear target-mediated Vmax/Km) + time-varying oncology CL decrease over cycles
@@ -347,4 +408,4 @@ def simulate_mechanism_ipred(
     # pkpd_idr_hysteresis uses 2-CPT oral PK backbone for PD IDR coupling
     q = cl * 1.2
     v2 = v * 1.5
-    return _solve_2cpt_oral_rk4(t_eval, dose_mg, cl, v, q, v2, ka, np.zeros(n), ehc_frac=None, dt=0.1)
+    return _linear_two_compartment(t_eval, dose_mg, cl, v, q, v2, ka)

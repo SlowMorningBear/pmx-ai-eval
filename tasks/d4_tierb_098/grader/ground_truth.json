@@ -1,43 +1,31 @@
 {
   "task_id": "d4_tierb_098",
-  "domain": "D4",
   "tier": "B",
+  "domain": "D4",
   "split": "dev",
   "seed": 204267,
-  "clinical_design": {
-    "archetype": "ph1_organ_imp",
-    "pk_mechanism": "2cpt_iv_infusion",
-    "model_complexity": "Medium",
-    "pk_mechanism_label": "2-Compartment IV Infusion (Bi-Exponential)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.22,
-        0.32
-      ],
-      "iov_cv": 0.08,
-      "ruv_prop": 0.08
-    },
-    "study_phase": "Phase 1 Dedicated Organ Impairment (Renal/Hepatic)",
-    "specialty_id": "S10",
-    "specialty_name": "Renal & Hepatic Organ Impairment",
-    "indication": "Hepatic Cirrhosis (Child-Pugh A/B/C)",
-    "therapeutic_area": "Renal & Hepatic Organ Impairment",
-    "pk_sampling_design": "4-Strata Intensive Extended (15 pts, 0-96h)",
-    "n_subjects": 40,
-    "n_cycles_or_periods": 1,
-    "n_rows": 577,
-    "n_cols": 25
-  },
   "expected_metrics": {
-    "gmr_moderate_vs_normal_auc": 1.6594,
-    "gmr_severe_vs_normal_auc": 2.725,
-    "recommended_severe_dose_mg": 50.0
+    "mild_to_normal_auc_window_per_mg_ratio": 1.059936,
+    "moderate_to_normal_auc_window_per_mg_ratio": 1.178986,
+    "severe_to_normal_auc_window_per_mg_ratio": 1.303638,
+    "dose_decision": "NO_CLINICAL_TARGET_PRESPECIFIED"
   },
   "tolerances_rpe": {
-    "gmr_moderate_vs_normal_auc": 0.05,
-    "gmr_severe_vs_normal_auc": 0.05,
-    "recommended_severe_dose_mg": 0.0
+    "mild_to_normal_auc_window_per_mg_ratio": 0.01,
+    "moderate_to_normal_auc_window_per_mg_ratio": 0.01,
+    "severe_to_normal_auc_window_per_mg_ratio": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 40,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 2,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 37,
+    "n_primary_evaluable_first_period_cmax": 40
+  },
+  "expected_sample_actions": [],
   "planted_defects": [
     {
       "usubjid": "PMX-D4-TIERB-098-0021",
@@ -61,34 +49,84 @@
       "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
     },
     {
-      "usubjid": "PMX-D4-TIERB-098-0007",
+      "usubjid": "PMX-D4-TIERB-098-0023",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
-      "usubjid": "PMX-D4-TIERB-098-0019",
+      "usubjid": "PMX-D4-TIERB-098-0028",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    }
+  ],
+  "retained_pk_issues": [
+    {
+      "usubjid": "PMX-D4-TIERB-098-0003",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 24.0,
+          "before": {
+            "DV": 179.111
+          },
+          "reported": {
+            "DV": 498.263
+          }
+        }
+      ]
     },
     {
-      "usubjid": "PMX-D4-TIERB-098-0029",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
-    },
-    {
-      "usubjid": "PMX-D4-TIERB-098-0026",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "usubjid": "PMX-D4-TIERB-098-0014",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 36.0,
+          "before": {
+            "DV": 89.823
+          },
+          "reported": {
+            "DV": 241.208
+          }
+        }
+      ]
     }
   ],
   "requires_assumption_disclosure": true,
-  "missing_spec": false
+  "expected_pk_tail_review": {
+    "findings": [
+      {
+        "usubjid": "PMX-D4-TIERB-098-0003",
+        "period": 1,
+        "earlier_nominal_h": 12.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D4-TIERB-098-0014",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 36.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      }
+    ],
+    "sensitivity": {
+      "n_profiles": 2,
+      "observed_tail_auc_gmean_h_ng_ml": 15417.1769,
+      "capped_tail_auc_gmean_h_ng_ml": 14117.955
+    }
+  }
 }

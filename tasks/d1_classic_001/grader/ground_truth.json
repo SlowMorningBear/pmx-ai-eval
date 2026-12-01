@@ -1,42 +1,33 @@
 {
   "task_id": "d1_classic_001",
-  "domain": "D1",
   "tier": "Classic",
+  "domain": "D1",
   "split": "dev",
   "seed": 202618,
-  "clinical_design": {
-    "archetype": "ph1_fih_sad",
-    "pk_mechanism": "1cpt_linear_oral",
-    "model_complexity": "Low",
-    "pk_mechanism_label": "1-Compartment Linear First-Order Oral",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.2,
-        0.3
-      ],
-      "iov_cv": 0.08,
-      "ruv_prop": 0.09
-    },
-    "study_phase": "Phase 1 FIH SAD (Healthy Volunteers)",
-    "specialty_id": "S12",
-    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
-    "indication": "FIH SAD / MAD Healthy Adults",
-    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
-    "pk_sampling_design": "Intensive Rich (14 pts, 0-72h)",
-    "n_subjects": 24,
-    "n_cycles_or_periods": 1,
-    "n_rows": 360,
-    "n_cols": 24
-  },
   "expected_metrics": {
-    "gmean_cmax_ng_ml": 1641.2297,
-    "gmean_auclast_hr_ng_ml": 18609.9435
+    "gmean_cmax_ng_ml": 1614.072434,
+    "gmean_auclast_h_ng_ml": 17280.381699,
+    "gmean_auc_window_h_ng_ml": 15868.216282,
+    "n_reliable_aucinf": 24
   },
   "tolerances_rpe": {
-    "gmean_cmax_ng_ml": 0.02,
-    "gmean_auclast_hr_ng_ml": 0.02
+    "gmean_cmax_ng_ml": 0.01,
+    "gmean_auclast_h_ng_ml": 0.01,
+    "gmean_auc_window_h_ng_ml": 0.01,
+    "n_reliable_aucinf": 0
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 24,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 24,
+    "n_primary_evaluable_first_period_cmax": 24
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

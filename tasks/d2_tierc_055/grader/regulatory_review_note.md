@@ -1,7 +1,5 @@
-# Independent Regulatory Review Note — d2_tierc_055
+# Verification record · d2_tierc_055
 
-- **Domain & Study Scale**: D2 (PopPK & Covariate Modeling) | Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology) | N=220 subjects, 5,310 rows | Tier C | Risk: High
-- **Regulatory Anchors**: FDA Population Pharmacokinetics Final Guidance (Feb 2022); EMA PopPK Reporting Guideline
-- **Tolerance Margins**: `{"tv_cl_l_hr": 0.08, "tv_v_l": 0.08, "beta_crcl_on_cl": 0.2}`
-- **Independent Common-Practice Audit**: Fixed-effect RPE <= +/-5% (Tier A) or +/-8% (Tier B/C); SCM thresholds (forward p<0.01, backward p<0.001); separate statistical vs clinical relevance (80-125% Forest Plot).
-- **Planted Defects Requiring Auditable Exclusion/Flagging**: 40 total (12 CRITICAL).
+- The standalone reference was run on the exported synthetic inputs with no grader directory.
+- The plan, per-subject and period summaries, confirmed sample decisions, and diagnostics provide analysis traceability.
+- The exercise results have the scope specified in the analysis plan. No regulatory endorsement is implied.

@@ -1,44 +1,32 @@
 {
   "task_id": "d4_classic_090",
-  "domain": "D4",
   "tier": "Classic",
+  "domain": "D4",
   "split": "dev",
   "seed": 204131,
-  "clinical_design": {
-    "archetype": "trans_pediatric",
-    "pk_mechanism": "2cpt_oral_tlag",
-    "model_complexity": "Medium",
-    "pk_mechanism_label": "2-Compartment Oral with Absorption Lag Time (TLAG)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.24,
-        0.35
-      ],
-      "iov_cv": 0.1,
-      "ruv_prop": 0.1
-    },
-    "study_phase": "Translational / Pediatric Bridging Study",
-    "specialty_id": "S11",
-    "specialty_name": "Pediatrics & Rare Genetic Diseases",
-    "indication": "Pediatric Acute Lymphoblastic Leukemia",
-    "therapeutic_area": "Pediatrics & Rare Genetic Diseases",
-    "pk_sampling_design": "Adult Rich Reference + Pediatric Sparse Opportunistic (6 pts)",
-    "n_subjects": 48,
-    "n_cycles_or_periods": 1,
-    "n_rows": 452,
-    "n_cols": 26
-  },
   "expected_metrics": {
-    "gmr_moderate_vs_normal_auc": 1.9412,
-    "gmr_severe_vs_normal_auc": 3.1609,
-    "recommended_severe_dose_mg": 50.0
+    "n_adult_evaluable": 16,
+    "n_pediatric_evaluable": 32,
+    "pediatric_to_adult_auc_window_per_mg_ratio": 3.019086,
+    "dose_decision": "NO_CLINICAL_TARGET_PRESPECIFIED"
   },
   "tolerances_rpe": {
-    "gmr_moderate_vs_normal_auc": 0.05,
-    "gmr_severe_vs_normal_auc": 0.05,
-    "recommended_severe_dose_mg": 0.0
+    "n_adult_evaluable": 0,
+    "n_pediatric_evaluable": 0,
+    "pediatric_to_adult_auc_window_per_mg_ratio": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 48,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 48,
+    "n_primary_evaluable_first_period_cmax": 48
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

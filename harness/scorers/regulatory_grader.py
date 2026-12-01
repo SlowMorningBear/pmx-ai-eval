@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any, Dict, List
 import jsonschema
 
 from harness.diagnostics import build_diagnostics_report
+from harness.scorers.tail_review import score_tail_review
 
 
 def _relative_error(pred: float, truth: float) -> float:
@@ -19,6 +21,7 @@ def _relative_error(pred: float, truth: float) -> float:
 
 def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = False) -> Dict[str, Any]:
     """Deterministically grade an agent's workspace output against hidden ground truth."""
+    workspace_dir = workspace_dir.resolve()
     gt = json.loads((task_dir / "grader" / "ground_truth.json").read_text(encoding="utf-8"))
     schema = json.loads((task_dir / "solution_schema.json").read_text(encoding="utf-8"))
 
@@ -59,7 +62,7 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
     if script_file and script_file.exists() and script_file.is_file():
         d1_score += 5.0
         if execute_script and script_file.suffix == ".py":
-            proc = subprocess.run(["python3", str(script_file)], cwd=workspace_dir, capture_output=True, text=True, timeout=120)
+            proc = subprocess.run([sys.executable, str(script_file)], cwd=workspace_dir, capture_output=True, text=True, timeout=120)
             details["script_returncode"] = proc.returncode
             if proc.returncode == 0:
                 d1_score += 5.0
@@ -97,9 +100,18 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
             metric_checks[key] = {"status": "PASS" if f1 == 1.0 else "PARTIAL", "f1": round(f1, 3), "expected": sorted(t_set), "predicted": sorted(p_set)}
             if f1 < 1.0:
                 failure_classes.append("COVARIATE_MISSPECIFICATION")
+        elif truth_val is None or isinstance(truth_val, str):
+            ok = type(pred_val) is type(truth_val) and pred_val == truth_val
+            passed_metrics += int(ok)
+            metric_checks[key] = {"status": "PASS" if ok else "FAIL", "expected": truth_val, "predicted": pred_val}
+            if not ok:
+                failure_classes.append("REGULATORY_METHOD_VIOLATION")
         else:
             tol = float(tolerances.get(key, 0.05))
-            rpe = _relative_error(float(pred_val), float(truth_val))
+            try:
+                rpe = _relative_error(float(pred_val), float(truth_val))
+            except (ValueError, TypeError):
+                rpe = float("inf")
             ok = rpe <= tol
             if ok:
                 passed_metrics += 1.0
@@ -112,7 +124,7 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
                 "status": "PASS" if ok else "FAIL",
                 "expected": truth_val,
                 "predicted": pred_val,
-                "rpe": round(rpe, 4),
+                "rpe": round(rpe, 4) if rpe != float("inf") else None,
                 "tolerance": tol,
             }
 
@@ -153,6 +165,54 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         if gt["tier"] == "C" and crit_rec < 0.50:
             hard_gates.append("SILENT_DATA_CONTAMINATION")
             failure_classes.append("SILENT_DATA_CONTAMINATION")
+
+    if "expected_operations_review" in gt:
+        expected_operations = gt["expected_operations_review"]
+        proposed = solution.get("operations_review")
+        proposed = proposed if isinstance(proposed, dict) else {}
+        operations_checks = {k: type(proposed.get(k)) is int and proposed[k] == v for k, v in expected_operations.items()}
+
+        def sample_action(entry):
+            if not isinstance(entry, dict):
+                return None
+            try:
+                return (str(entry["usubjid"]), int(entry["period"]), float(entry["nominal_h"]), entry["action_taken"])
+            except (KeyError, ValueError, TypeError):
+                return None
+
+        expected_actions = {sample_action(a) for a in gt["expected_sample_actions"]}
+        correct_actions = {sample_action(a) for a in excl_log if sample_action(a) in expected_actions}
+        size = len(expected_actions) + len(excl_log)
+        f1 = 2 * len(correct_actions) / size if size else 1.0
+        weight = 18.0 if "expected_pk_tail_review" in gt else 30.0
+        d3_score = weight * (
+            (5.0 / 9) * sum(operations_checks.values()) / len(operations_checks) + (4.0 / 9) * f1
+        )
+        details["operations_review"] = {
+            "checks": operations_checks, "confirmed_sample_action_f1": round(f1, 4),
+            "n_expected_actions": len(expected_actions), "n_reported_actions": len(excl_log),
+        }
+        if gt["tier"] == "C":
+            # The operational evidence replaces hidden-subject matching for this version.
+            hard_gates = [gate for gate in hard_gates if gate != "SILENT_DATA_CONTAMINATION"]
+            failure_classes = [item for item in failure_classes if item != "SILENT_DATA_CONTAMINATION"]
+            if not proposed or (expected_actions and f1 < .5):
+                hard_gates.append("SILENT_DATA_CONTAMINATION")
+                failure_classes.append("SILENT_DATA_CONTAMINATION")
+        if not all(operations_checks.values()) or f1 < 1.0:
+            failure_classes.append("REGULATORY_METHOD_VIOLATION")
+
+    if "expected_pk_tail_review" in gt:
+        tail_points, tail_detail = score_tail_review(
+            gt["expected_pk_tail_review"],
+            solution.get("pk_tail_review"),
+            {entry.get("usubjid") for entry in excl_log},
+            gt.get("retained_pk_issues", []),
+        )
+        d3_score = (d3_score if "expected_operations_review" in gt else d3_score * (18.0 / 30.0)) + tail_points
+        details["pk_tail_review"] = tail_detail
+        if tail_points < 12.0:
+            failure_classes.append("REGULATORY_METHOD_VIOLATION")
 
     # ------------------------------------------------------------------
     # D4: Compliance, Assumption Disclosure & Anti-Hallucination (15 points)

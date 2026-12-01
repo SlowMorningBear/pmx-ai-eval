@@ -1,39 +1,29 @@
 task_id: d5_tierc_129
-title: "DDI, Food Effect & Bioequivalence \u2014 Phase 1 2x2 Crossover BA/BE or DDI\
-  \ (Tier C)"
+title: Paired crossover exposure comparison
 domain: D5
-domain_name: DDI, Food Effect & Bioequivalence
+domain_name: Paired crossover exposure comparison
 tier: C
 split: dev
 seed: 204794
+data_file: data/raw_edc_extract.csv
 clinical_design:
   archetype: ph1_babe_ddi
-  pk_mechanism: 1cpt_linear_oral
-  model_complexity: Low
-  pk_mechanism_label: 1-Compartment Linear First-Order Oral
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.2
-    - 0.3
-    iov_cv: 0.08
-    ruv_prop: 0.09
-  study_phase: Phase 1 2x2 Crossover BA/BE or DDI
   specialty_id: S05
-  specialty_name: Metabolic & Endocrine Disorders
   indication: Type 2 Diabetes Mellitus (T2DM)
-  therapeutic_area: Metabolic & Endocrine Disorders
-  pk_sampling_design: 2-Period Crossover Intensive (14 pts/period)
+  pk_mechanism: 1cpt_linear_oral
   n_subjects: 32
   n_cycles_or_periods: 2
   n_rows: 896
-  n_cols: 44
+  n_cols: 48
+  route: ORAL
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: 2x2 crossover BE/food-effect 90% CI evaluation or CYP3A4 inhibitor
-    DDI exposure ratio assessment.
-  model_risk: High
-  guidance_anchors:
-  - FDA Food-Effect Guidance (May 2026)
-  - FDA Statistical Approaches to Bioequivalence (May 2026)
-data_file: data/raw_edc_extract.csv
+  context_of_use: Use complete eligible randomized pairs. Estimate period-adjusted
+    test/reference AUClast and Cmax with 90% confidence intervals. Apply the prespecified
+    decision appropriate to the design.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/protocol_summary.md
+- docs/retained_pk_review.md

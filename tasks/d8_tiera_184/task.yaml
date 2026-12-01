@@ -1,41 +1,29 @@
 task_id: d8_tiera_184
-title: "MIDD Virtual Trial Simulation & Labeling \u2014 Pooled Phase 1-3 Global Pivotal\
-  \ Longitudinal Study (Non-Oncology) (Tier A)"
+title: Prespecified exposure-attainment scenarios
 domain: D8
-domain_name: MIDD Virtual Trial Simulation & Labeling
+domain_name: Prespecified exposure-attainment scenarios
 tier: A
 split: heldout_rolling
 seed: 205729
+data_file: data/pkpd_clean.csv.gz
 clinical_design:
   archetype: pivotal_ph3_longitudinal
-  pk_mechanism: mm_nonlinear_saturation
-  model_complexity: High
-  pk_mechanism_label: Michaelis-Menten Saturable Elimination (Nonlinear PK)
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.25
-    - 0.38
-    iov_cv: 0.1
-    ruv_prop: 0.09
-  study_phase: Pooled Phase 1-3 Global Pivotal Longitudinal Study (Non-Oncology)
   specialty_id: S07
-  specialty_name: Neurology & CNS Disorders
   indication: Relapsing Multiple Sclerosis (RMS)
-  therapeutic_area: Neurology & CNS Disorders
-  pk_sampling_design: Hybrid Ph1 Rich + Ph2/3 16-Visit Longitudinal (>105,000 rows)
+  pk_mechanism: mm_nonlinear_saturation
   n_subjects: 850
   n_cycles_or_periods: 16
   n_rows: 109072
-  n_cols: 25
+  n_cols: 29
+  route: ORAL
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: Pivotal Phase 1-3 PopPK-driven Monte Carlo virtual trial simulation
-    (N=2000) to compute PTA and support regulatory labeling dosage.
-  model_risk: Low
-  guidance_anchors:
-  - ICH M15 MIDD Final Guideline (2026)
-  - FDA Draft AI Guidance (2025)
-  - EMA AI Reflection Paper (2024)
-data_file: data/pkpd_clean.csv.gz
+  context_of_use: Use directly observed eligible dose cohorts to estimate exposure
+    attainment and uncertainty. Report unsupported doses and apply the public scenario
+    decision rule.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/data_spec.md
 - docs/protocol_summary.md

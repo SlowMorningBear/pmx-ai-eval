@@ -8,14 +8,52 @@
     "data_exclusion_log",
     "assumptions_and_deviations",
     "regulatory_conclusion",
-    "execution_metadata"
+    "execution_metadata",
+    "operations_review"
   ],
   "properties": {
     "task_id": {
       "type": "string"
     },
     "metrics": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "n_paired_baseline_and_postdose",
+        "median_change_from_pd_baseline",
+        "median_pd_extremum_minus_pk_tmax_h",
+        "gmean_auc_window_per_mg"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_paired_baseline_and_postdose": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "median_change_from_pd_baseline": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "median_pd_extremum_minus_pk_tmax_h": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "gmean_auc_window_per_mg": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        }
+      }
     },
     "data_exclusion_log": {
       "type": "array",
@@ -25,7 +63,9 @@
           "usubjid",
           "defect_type",
           "action_taken",
-          "rationale"
+          "rationale",
+          "period",
+          "nominal_h"
         ],
         "properties": {
           "usubjid": {
@@ -39,6 +79,14 @@
           },
           "rationale": {
             "type": "string"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "nominal_h": {
+            "type": "number",
+            "minimum": 0
           }
         }
       }
@@ -69,6 +117,54 @@
         },
         "software_stack": {
           "type": "string"
+        }
+      }
+    },
+    "operations_review": {
+      "type": "object",
+      "required": [
+        "n_assigned_subjects",
+        "n_randomized_subjects",
+        "n_exploratory_subjects",
+        "n_documented_dose_modifications",
+        "n_confirmed_samples_excluded",
+        "n_assigned_treatment_discrepancies",
+        "n_primary_evaluable_first_period_auc_window",
+        "n_primary_evaluable_first_period_cmax"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_assigned_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_randomized_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_exploratory_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_documented_dose_modifications": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_confirmed_samples_excluded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_assigned_treatment_discrepancies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_primary_evaluable_first_period_auc_window": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_primary_evaluable_first_period_cmax": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

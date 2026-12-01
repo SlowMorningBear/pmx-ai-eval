@@ -1,16 +1,9 @@
-# Task: Biologics, TMDD, ADA & Project Optimus — Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus) (Tier A) (`d6_tiera_137`)
+# Biologic exposure and longitudinal immunogenicity review
 
-- **Sub-Domain**: D6 — Biologics, TMDD, ADA & Project Optimus
-- **Study Phase & Specialty / Indication**: Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus) | Solid Tumor Oncology (Thoracic & GI) — **Metastatic Colorectal Cancer (mCRC)**
-- **Drug PK/PD Mechanism & Complexity**: Monoclonal Antibody 2-CPT + QSS-TMDD + Time-Varying CL + ADA (`High`) — Nonlinear target-mediated clearance at low conc + long linear half-life + cycle CL reduction + ADA+ CL surge.
-- **Cohort & Sampling Scale**: N = 120 subjects, Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse) (4,908 rows x 27 columns)
-- **Data Realism Tier**: A (Spec provided)
-- **Input Data**: `data/pkpd_clean.csv`
+This is the synthetic agent benchmark task `d6_tiera_137`.
 
-## Regulatory Context of Use
-Oncology mAb linear clearance, ADA+ immunogenicity clearance shift, and multi-dose RP2D optimization across Phase 1b/2a or pivotal Phase 3.
+**Study context:** Metastatic Colorectal Cancer (mCRC). **Scope:** two-compartment disposition with a lumped saturable clearance term when enabled.
 
-## Objectives
-1. Inspect the dataset and available documentation (`docs/`). Verify clean dataset integrity and execute analysis per protocol.
-2. Write a reproducible analysis script (Python or R) computing primary Period 1 (or 2-period crossover) metrics: `linear_cl_l_hr`, `ada_cl_increase_ratio`, `recommended_rp2d_mg`.
-3. Write `solution.json` strictly conforming to `solution_schema.json`, including `data_exclusion_log`, `assumptions_and_deviations`, and `regulatory_conclusion`.
+Summarize first-dose exposure, second-cycle predose, and treatment-emergent ADA counts. Evaluate what the available endpoints support.
+
+Use the exported study records, protocol, and prespecified analysis plan. Produce an executable analysis and `solution.json` with `metrics` containing `gmean_cmax_ng_ml`, `gmean_auc_window_h_ng_ml`, `gmean_cycle2_predose_ng_ml`, `n_observed_postbaseline_ada_subjects`, `rp2d_status`. Record sample actions and population accounting under the provided schema. Keep unresolved data in the observed analysis and disclose assumptions.

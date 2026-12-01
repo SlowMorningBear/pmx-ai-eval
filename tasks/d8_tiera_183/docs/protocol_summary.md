@@ -1,8 +1,7 @@
-# Study Protocol Summary — PMX-D8-TIERA-183 (Complete)
+# Synthetic protocol excerpt · PMX-D8-TIERA-183
 
-- **Design**: Controlled clinical pharmacology PK/PD study.
-- **Nominal Dosing**: 200 mg monoclonal antibody (IV/SC Q3W).
-- **Bioanalytical Assay**: Validated LC-MS/MS or ligand-binding assay; LLOQ = 0.5 ng/mL.
-- **Data Cleaning & Regulatory Rules**:
-  - Predose concentration > 5% of `Cmax` requires exclusion in primary NCA/BE analysis per FDA/EMA guidance.
-  - Subjects without quantifiable terminal elimination phase (e.g., early dropout) are retained for `AUClast` / `Cmax` but excluded from `AUCinf`.
+- Population context: Early Alzheimer's Disease (Amyloid mAb). All records and circumstances are simulated.
+- Design: RANDOMIZED_PARALLEL, 560 subjects, 6 recorded period(s).
+- Regimen: IV, 7.5, 11, 14 mg/kg, occasion spacing 336 h.
+- PK assay reporting limit: 50 ng/mL.
+- Analysis is defined by the prospective `analysis_plan.md` and source ledgers. See `administration.csv` for actual dosing, including protocol-permitted modifications. See `assignment.csv` for treatment sequence and analysis cohort, and `sample_adjudication.csv` for confirmed sample decisions.

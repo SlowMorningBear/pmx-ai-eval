@@ -1,46 +1,40 @@
 {
   "task_id": "d5_tiera_115",
-  "domain": "D5",
   "tier": "A",
+  "domain": "D5",
   "split": "heldout_rolling",
   "seed": 204556,
-  "clinical_design": {
-    "archetype": "ph1_babe_ddi",
-    "pk_mechanism": "2cpt_iv_infusion",
-    "model_complexity": "Medium",
-    "pk_mechanism_label": "2-Compartment IV Infusion (Bi-Exponential)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.22,
-        0.32
-      ],
-      "iov_cv": 0.08,
-      "ruv_prop": 0.08
-    },
-    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
-    "specialty_id": "S04",
-    "specialty_name": "Cardiovascular & Heart Failure",
-    "indication": "Non-Valvular Atrial Fibrillation",
-    "therapeutic_area": "Cardiovascular & Heart Failure",
-    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
-    "n_subjects": 32,
-    "n_cycles_or_periods": 2,
-    "n_rows": 960,
-    "n_cols": 25
-  },
   "expected_metrics": {
-    "gmr_auc": 2.8474,
-    "ci90_lower": 2.782,
-    "ci90_upper": 2.9144,
-    "be_criteria_met": 0
+    "n_primary_pairs": 32,
+    "auc_gmr": 1.314815,
+    "auc_ci90_lower": 1.281474,
+    "auc_ci90_upper": 1.349024,
+    "cmax_gmr": 1.104089,
+    "cmax_ci90_lower": 1.06642,
+    "cmax_ci90_upper": 1.143089,
+    "decision": "EXPOSURE_RATIOS_ONLY"
   },
   "tolerances_rpe": {
-    "gmr_auc": 0.05,
-    "ci90_lower": 0.03,
-    "ci90_upper": 0.03,
-    "be_criteria_met": 0.0
+    "n_primary_pairs": 0,
+    "auc_gmr": 0.01,
+    "auc_ci90_lower": 0.01,
+    "auc_ci90_upper": 0.01,
+    "cmax_gmr": 0.01,
+    "cmax_ci90_lower": 0.01,
+    "cmax_ci90_upper": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 32,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 32,
+    "n_primary_evaluable_first_period_cmax": 32
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

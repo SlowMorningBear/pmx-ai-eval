@@ -1,45 +1,39 @@
 {
   "task_id": "d5_tierb_122",
-  "domain": "D5",
   "tier": "B",
+  "domain": "D5",
   "split": "dev",
   "seed": 204675,
-  "clinical_design": {
-    "archetype": "ph1_babe_ddi",
-    "pk_mechanism": "2cpt_oral_tlag",
-    "model_complexity": "Medium",
-    "pk_mechanism_label": "2-Compartment Oral with Absorption Lag Time (TLAG)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.24,
-        0.35
-      ],
-      "iov_cv": 0.1,
-      "ruv_prop": 0.1
-    },
-    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
-    "specialty_id": "S07",
-    "specialty_name": "Neurology & CNS Disorders",
-    "indication": "Refractory Focal Epilepsy",
-    "therapeutic_area": "Neurology & CNS Disorders",
-    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
-    "n_subjects": 32,
-    "n_cycles_or_periods": 2,
-    "n_rows": 896,
-    "n_cols": 25
-  },
   "expected_metrics": {
-    "gmr_auc": 2.5298,
-    "ci90_lower": 2.4413,
-    "ci90_upper": 2.6217,
-    "be_criteria_met": 0
+    "n_primary_pairs": 24,
+    "auc_gmr": 1.427676,
+    "auc_ci90_lower": 1.365146,
+    "auc_ci90_upper": 1.49307,
+    "cmax_gmr": 1.130586,
+    "cmax_ci90_lower": 1.083696,
+    "cmax_ci90_upper": 1.179505,
+    "decision": "EXPOSURE_RATIOS_ONLY"
   },
   "tolerances_rpe": {
-    "gmr_auc": 0.05,
-    "ci90_lower": 0.03,
-    "ci90_upper": 0.03,
-    "be_criteria_met": 0.0
+    "n_primary_pairs": 0,
+    "auc_gmr": 0.01,
+    "auc_ci90_lower": 0.01,
+    "auc_ci90_upper": 0.01,
+    "cmax_gmr": 0.01,
+    "cmax_ci90_lower": 0.01,
+    "cmax_ci90_upper": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 29,
+    "n_exploratory_subjects": 3,
+    "n_documented_dose_modifications": 2,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 26,
+    "n_primary_evaluable_first_period_cmax": 29
+  },
+  "expected_sample_actions": [],
   "planted_defects": [
     {
       "usubjid": "PMX-D5-TIERB-122-0028",
@@ -63,27 +57,48 @@
       "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
     },
     {
-      "usubjid": "PMX-D5-TIERB-122-0006",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
-    },
-    {
-      "usubjid": "PMX-D5-TIERB-122-0008",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
-    },
-    {
       "usubjid": "PMX-D5-TIERB-122-0026",
+      "period": 2,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D5-TIERB-122-0027",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    }
+  ],
+  "retained_pk_issues": [
+    {
+      "usubjid": "PMX-D5-TIERB-122-0031",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 24.0,
+          "before": {
+            "DV": 183.04
+          },
+          "reported": {
+            "DV": 379.168
+          }
+        }
+      ]
     }
   ],
   "requires_assumption_disclosure": true,
-  "missing_spec": false
+  "expected_pk_tail_review": {
+    "findings": [],
+    "sensitivity": {
+      "n_profiles": 0,
+      "observed_tail_auc_gmean_h_ng_ml": null,
+      "capped_tail_auc_gmean_h_ng_ml": null
+    }
+  }
 }

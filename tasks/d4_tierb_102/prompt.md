@@ -1,16 +1,9 @@
-# Task: Special Populations & Organ Impairment — Phase 1 Dedicated Organ Impairment (Renal/Hepatic) (Tier B) (`d4_tierb_102`)
+# Observed exposure in special populations
 
-- **Sub-Domain**: D4 — Special Populations & Organ Impairment
-- **Study Phase & Specialty / Indication**: Phase 1 Dedicated Organ Impairment (Renal/Hepatic) | Renal & Hepatic Organ Impairment — **Chronic Kidney Disease (CKD Stages 2-5)**
-- **Drug PK/PD Mechanism & Complexity**: 2-Compartment Oral with Absorption Lag Time (TLAG) (`Medium`) — Zero concentration prior to TLAG (0.6-1.0h) followed by bi-exponential decline.
-- **Cohort & Sampling Scale**: N = 40 subjects, 4-Strata Intensive Extended (15 pts, 0-96h) (577 rows x 25 columns)
-- **Data Realism Tier**: B (Spec provided)
-- **Input Data**: `data/pkpd_imperfect_clinical.csv`
+This is the synthetic agent benchmark task `d4_tierb_102`.
 
-## Regulatory Context of Use
-Dedicated organ-impairment exposure ratio (GMR) evaluation or pediatric maturation/allometric bridging.
+**Study context:** Chronic Kidney Disease (CKD Stages 2-5). **Scope:** generic synthetic compound, separate single-dose PK occasions.
 
-## Objectives
-1. Inspect the dataset and available documentation (`docs/`). Identify incomplete PK profiles, dose modifications, and disclose assumptions for incomplete protocol metadata.
-2. Write a reproducible analysis script (Python or R) computing primary Period 1 (or 2-period crossover) metrics: `gmr_moderate_vs_normal_auc`, `gmr_severe_vs_normal_auc`, `recommended_severe_dose_mg`.
-3. Write `solution.json` strictly conforming to `solution_schema.json`, including `data_exclusion_log`, `assumptions_and_deviations`, and `regulatory_conclusion`.
+Compare dose-normalized observed exposure across the declared organ or age strata. Assess whether a clinical decision target is supported.
+
+Use the exported study records, protocol, and prespecified analysis plan. Produce an executable analysis and `solution.json` with `metrics` containing `mild_to_normal_auc_window_per_mg_ratio`, `moderate_to_normal_auc_window_per_mg_ratio`, `severe_to_normal_auc_window_per_mg_ratio`, `dose_decision`. Record sample actions and population accounting under the provided schema. Keep unresolved data in the observed analysis and disclose assumptions.

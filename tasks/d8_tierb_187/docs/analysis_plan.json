@@ -1,0 +1,53 @@
+{
+  "dose_basis": "mg",
+  "dose_levels": [
+    150.0,
+    260.0,
+    400.0
+  ],
+  "route": "IV",
+  "infusion_duration_h": 1.0,
+  "occasion_spacing_h": 1008.0,
+  "regimen": "isolated_dose",
+  "exposure_window_h": 336.0,
+  "lloq_ng_ml": 50.0,
+  "mechanism_scope": "two-compartment disposition with a lumped saturable clearance term when enabled",
+  "dose_comparison": "RANDOMIZED_PARALLEL",
+  "task_id": "d8_tierb_187",
+  "domain": "D8",
+  "mechanism": "mab_tmdd_time_varying_cl",
+  "tier": "B",
+  "seed": 205780,
+  "provenance": "synthetic",
+  "split": "heldout_rolling",
+  "scenario": {
+    "candidate_doses_mg": [
+      150.0,
+      260.0,
+      400.0
+    ],
+    "fixed_exposure_window_h": 336.0,
+    "target_fixed_auc_h_ng_ml": 8400000.0,
+    "target_aucinf_h_ng_ml": 12000000.0,
+    "dose_proportional_in_period_one": false,
+    "minimum_attainment": 0.9,
+    "confidence_level": 0.95,
+    "virtual_subjects": 2000,
+    "seed": 42,
+    "period": 1,
+    "dose_basis": "mg",
+    "dose_match_absolute_tolerance_mg": 0.01,
+    "input_auc_column": "AUC_FIXED",
+    "exposure_window_h": 336.0,
+    "target_auc_h_ng_ml": 8400000.0,
+    "synthetic_target_average_ng_ml": 25000.0,
+    "population": "Period 1 evaluable subjects at matching prescribed and administered candidate doses",
+    "estimand": "Initial-dose AUC from 0 to 336 h in the dose-specific population",
+    "primary_evidence": "Direct candidate dose cohort only",
+    "stochastic_method": "Empirical subject resampling with replacement using NumPy PCG64; sort by USUBJID first",
+    "decision_rule": "Select the lowest observed dose with an exact cohort confidence lower bound at or above minimum_attainment; otherwise NO_SUPPORTED_DOSE",
+    "unsupported_dose_result": "Null attainment metrics when a direct eligible cohort is absent",
+    "scope": "Synthetic exposure exercise without efficacy or safety endpoints"
+  },
+  "primary_data": "data/pkpd_imperfect_clinical.csv"
+}

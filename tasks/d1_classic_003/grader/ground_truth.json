@@ -1,42 +1,33 @@
 {
   "task_id": "d1_classic_003",
-  "domain": "D1",
   "tier": "Classic",
+  "domain": "D1",
   "split": "heldout_rolling",
   "seed": 202652,
-  "clinical_design": {
-    "archetype": "ph1_babe_ddi",
-    "pk_mechanism": "2cpt_oral_tlag",
-    "model_complexity": "Medium",
-    "pk_mechanism_label": "2-Compartment Oral with Absorption Lag Time (TLAG)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.24,
-        0.35
-      ],
-      "iov_cv": 0.1,
-      "ruv_prop": 0.1
-    },
-    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
-    "specialty_id": "S12",
-    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
-    "indication": "FIH SAD / MAD Healthy Adults",
-    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
-    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
-    "n_subjects": 32,
-    "n_cycles_or_periods": 2,
-    "n_rows": 960,
-    "n_cols": 24
-  },
   "expected_metrics": {
-    "gmean_cmax_ng_ml": 1095.4384,
-    "gmean_auclast_hr_ng_ml": 12515.5678
+    "gmean_cmax_ng_ml": 1068.786125,
+    "gmean_auclast_h_ng_ml": 11487.33893,
+    "gmean_auc_window_h_ng_ml": 8910.746141,
+    "n_reliable_aucinf": 19
   },
   "tolerances_rpe": {
-    "gmean_cmax_ng_ml": 0.02,
-    "gmean_auclast_hr_ng_ml": 0.02
+    "gmean_cmax_ng_ml": 0.01,
+    "gmean_auclast_h_ng_ml": 0.01,
+    "gmean_auc_window_h_ng_ml": 0.01,
+    "n_reliable_aucinf": 0
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 32,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 32,
+    "n_primary_evaluable_first_period_cmax": 32
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

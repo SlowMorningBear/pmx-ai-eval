@@ -1,42 +1,33 @@
 {
   "task_id": "d1_tiera_010",
-  "domain": "D1",
   "tier": "A",
+  "domain": "D1",
   "split": "dev",
   "seed": 202771,
-  "clinical_design": {
-    "archetype": "ph1_babe_ddi",
-    "pk_mechanism": "ehc_double_peak",
-    "model_complexity": "High",
-    "pk_mechanism_label": "Enterohepatic Recirculation (EHC Secondary Peak)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.28,
-        0.44
-      ],
-      "iov_cv": 0.14,
-      "ruv_prop": 0.11
-    },
-    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
-    "specialty_id": "S12",
-    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
-    "indication": "BA/BE, Food Effect & Clinical DDI",
-    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
-    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
-    "n_subjects": 32,
-    "n_cycles_or_periods": 2,
-    "n_rows": 960,
-    "n_cols": 25
-  },
   "expected_metrics": {
-    "gmean_cmax_ng_ml": 1282.6403,
-    "gmean_auclast_hr_ng_ml": 16656.5524
+    "gmean_cmax_ng_ml": 1271.567846,
+    "gmean_auclast_h_ng_ml": 14564.095657,
+    "gmean_auc_window_h_ng_ml": 12222.664047,
+    "n_reliable_aucinf": 32
   },
   "tolerances_rpe": {
-    "gmean_cmax_ng_ml": 0.02,
-    "gmean_auclast_hr_ng_ml": 0.02
+    "gmean_cmax_ng_ml": 0.01,
+    "gmean_auclast_h_ng_ml": 0.01,
+    "gmean_auc_window_h_ng_ml": 0.01,
+    "n_reliable_aucinf": 0
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 32,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 32,
+    "n_primary_evaluable_first_period_cmax": 32
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

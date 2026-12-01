@@ -1,8 +1,7 @@
-# Study Protocol Summary — PMX-D7-TIERA-160 (Complete)
+# Synthetic protocol excerpt · PMX-D7-TIERA-160
 
-- **Design**: Controlled clinical pharmacology PK/PD study.
-- **Nominal Dosing**: 100 mg oral tablet.
-- **Bioanalytical Assay**: Validated LC-MS/MS or ligand-binding assay; LLOQ = 25 ng/mL.
-- **Data Cleaning & Regulatory Rules**:
-  - Predose concentration > 5% of `Cmax` requires exclusion in primary NCA/BE analysis per FDA/EMA guidance.
-  - Subjects without quantifiable terminal elimination phase (e.g., early dropout) are retained for `AUClast` / `Cmax` but excluded from `AUCinf`.
+- Population context: Idiopathic Pulmonary Fibrosis (IPF). All records and circumstances are simulated.
+- Design: PK_OCCASION, 220 subjects, 3 recorded period(s).
+- Regimen: ORAL, 100 mg, occasion spacing 336 h.
+- PK assay reporting limit: 25 ng/mL.
+- Analysis is defined by the prospective `analysis_plan.md` and source ledgers. See `administration.csv` for actual dosing, including protocol-permitted modifications. See `assignment.csv` for treatment sequence and analysis cohort, and `sample_adjudication.csv` for confirmed sample decisions.

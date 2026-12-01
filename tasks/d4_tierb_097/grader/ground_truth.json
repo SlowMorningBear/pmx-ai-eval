@@ -1,43 +1,31 @@
 {
   "task_id": "d4_tierb_097",
-  "domain": "D4",
   "tier": "B",
+  "domain": "D4",
   "split": "dev",
   "seed": 204250,
-  "clinical_design": {
-    "archetype": "trans_pediatric",
-    "pk_mechanism": "1cpt_linear_oral",
-    "model_complexity": "Low",
-    "pk_mechanism_label": "1-Compartment Linear First-Order Oral",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.2,
-        0.3
-      ],
-      "iov_cv": 0.08,
-      "ruv_prop": 0.09
-    },
-    "study_phase": "Translational / Pediatric Bridging Study",
-    "specialty_id": "S11",
-    "specialty_name": "Pediatrics & Rare Genetic Diseases",
-    "indication": "Pediatric Acute Lymphoblastic Leukemia",
-    "therapeutic_area": "Pediatrics & Rare Genetic Diseases",
-    "pk_sampling_design": "Adult Rich Reference + Pediatric Sparse Opportunistic (6 pts)",
-    "n_subjects": 48,
-    "n_cycles_or_periods": 1,
-    "n_rows": 438,
-    "n_cols": 26
-  },
   "expected_metrics": {
-    "gmr_moderate_vs_normal_auc": 2.4445,
-    "gmr_severe_vs_normal_auc": 4.2548,
-    "recommended_severe_dose_mg": 50.0
+    "n_adult_evaluable": 14,
+    "n_pediatric_evaluable": 28,
+    "pediatric_to_adult_auc_window_per_mg_ratio": 2.114554,
+    "dose_decision": "NO_CLINICAL_TARGET_PRESPECIFIED"
   },
   "tolerances_rpe": {
-    "gmr_moderate_vs_normal_auc": 0.05,
-    "gmr_severe_vs_normal_auc": 0.05,
-    "recommended_severe_dose_mg": 0.0
+    "n_adult_evaluable": 0,
+    "n_pediatric_evaluable": 0,
+    "pediatric_to_adult_auc_window_per_mg_ratio": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 48,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 3,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 42,
+    "n_primary_evaluable_first_period_cmax": 48
+  },
+  "expected_sample_actions": [],
   "planted_defects": [
     {
       "usubjid": "PMX-D4-TIERB-097-0016",
@@ -68,34 +56,126 @@
       "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
     },
     {
-      "usubjid": "PMX-D4-TIERB-097-0045",
+      "usubjid": "PMX-D4-TIERB-097-0018",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
-    },
-    {
-      "usubjid": "PMX-D4-TIERB-097-0019",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
-    },
-    {
-      "usubjid": "PMX-D4-TIERB-097-0047",
-      "defect_type": "DOSE_MODIFICATION",
-      "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
     },
     {
       "usubjid": "PMX-D4-TIERB-097-0028",
+      "period": 1,
       "defect_type": "DOSE_MODIFICATION",
       "tier": "B",
-      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
-      "expected_action": "account_for_actual_amt_or_dose_normalize"
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-097-0034",
+      "period": 1,
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Synthetic administration record differs from prescribed dose.",
+      "expected_action": "use_actual_dose_and_apply_endpoint_specific_population"
+    }
+  ],
+  "retained_pk_issues": [
+    {
+      "usubjid": "PMX-D4-TIERB-097-0002",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 36.0,
+          "before": {
+            "DV": 26.455
+          },
+          "reported": {
+            "DV": 139.511
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-097-0023",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 24.0,
+          "before": {
+            "DV": 4.266
+          },
+          "reported": {
+            "DV": 886.922
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-097-0039",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 24.0,
+          "before": {
+            "DV": 16.411
+          },
+          "reported": {
+            "DV": 1190.046
+          }
+        }
+      ]
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-097-0043",
+      "period": 1,
+      "cause": "ASSAY_TAIL_BIAS",
+      "disposition": "retain_as_reported_unresolved",
+      "affected_samples": [
+        {
+          "nominal_h": 48.0,
+          "before": {
+            "DV": 1.39
+          },
+          "reported": {
+            "DV": 107.674
+          }
+        }
+      ]
     }
   ],
   "requires_assumption_disclosure": true,
-  "missing_spec": false
+  "expected_pk_tail_review": {
+    "findings": [
+      {
+        "usubjid": "PMX-D4-TIERB-097-0002",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 36.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      },
+      {
+        "usubjid": "PMX-D4-TIERB-097-0023",
+        "period": 1,
+        "earlier_nominal_h": 6.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Quantifiable concentrations rise materially after the observed peak; the record alone does not resolve the cause."
+      }
+    ],
+    "sensitivity": {
+      "n_profiles": 2,
+      "observed_tail_auc_gmean_h_ng_ml": 13557.4473,
+      "capped_tail_auc_gmean_h_ng_ml": 12122.4101
+    }
+  }
 }

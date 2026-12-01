@@ -1,39 +1,29 @@
 task_id: d7_tierc_177
-title: "Diagnostics, VPC/NPDE & Convergence Repair \u2014 Phase 2b Non-Oncology Dose-Ranging\
-  \ (Cardiometabolic/Immunology) (Tier C)"
+title: Held-out structural PK diagnostics
 domain: D7
-domain_name: Diagnostics, VPC/NPDE & Convergence Repair
+domain_name: Held-out structural PK diagnostics
 tier: C
 split: dev
 seed: 205610
+data_file: data/raw_edc_extract.csv
 clinical_design:
   archetype: ph2b_non_onc
-  pk_mechanism: flip_flop_sr
-  model_complexity: Medium
-  pk_mechanism_label: Flip-Flop Kinetics (Sustained-Release / Depot, ka < ke)
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.28
-    - 0.42
-    iov_cv: 0.12
-    ruv_prop: 0.1
-  study_phase: Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)
   specialty_id: S05
-  specialty_name: Metabolic & Endocrine Disorders
   indication: Obesity (Incretin GLP-1/GIP)
-  therapeutic_area: Metabolic & Endocrine Disorders
-  pk_sampling_design: '5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)'
+  pk_mechanism: flip_flop_sr
   n_subjects: 220
   n_cycles_or_periods: 3
   n_rows: 5314
-  n_cols: 44
+  n_cols: 48
+  route: ORAL
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: Repair non-convergent/misspecified starter model, evaluate BLQ M3
-    requirement, and verify shrinkage/VPC diagnostics.
-  model_risk: High
-  guidance_anchors:
-  - ICH M15 MIDD Final Guideline (2026)
-  - FDA/EMA PopPK Model Evaluation Standards
-data_file: data/raw_edc_extract.csv
+  context_of_use: Check the supplied starter assumptions, fit the specified structural
+    candidate on training median summaries, and report its held-out log-concentration
+    error. Document the design's identifiability limitation.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/protocol_summary.md
+- docs/retained_pk_review.md

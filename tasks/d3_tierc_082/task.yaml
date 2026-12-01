@@ -1,38 +1,29 @@
 task_id: d3_tierc_082
-title: "Mechanistic PK/PD & Exposure-Response \u2014 Phase 2b Non-Oncology Dose-Ranging\
-  \ (Cardiometabolic/Immunology) (Tier C)"
+title: Longitudinal PK/PD and exposure response
 domain: D3
-domain_name: Mechanistic PK/PD & Exposure-Response
+domain_name: Longitudinal PK/PD and exposure response
 tier: C
 split: dev
 seed: 203995
+data_file: data/raw_edc_extract.csv
 clinical_design:
   archetype: ph2b_non_onc
-  pk_mechanism: pkpd_idr_hysteresis
-  model_complexity: High
-  pk_mechanism_label: Mechanistic Indirect Response (IDR Type I) PK/PD with Hysteresis
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.24
-    - 0.36
-    iov_cv: 0.1
-    ruv_prop: 0.09
-  study_phase: Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)
   specialty_id: S04
-  specialty_name: Cardiovascular & Heart Failure
   indication: Heart Failure (HFrEF/HFpEF)
-  therapeutic_area: Cardiovascular & Heart Failure
-  pk_sampling_design: '5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)'
+  pk_mechanism: pkpd_idr_hysteresis
   n_subjects: 220
   n_cycles_or_periods: 3
   n_rows: 5316
-  n_cols: 46
+  n_cols: 49
+  route: ORAL
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: Multi-dose Phase 2b / Oncology Phase 1b-2a exposure-response characterization
-    (E0, Emax, EC50) and response probability.
-  model_risk: High
-  guidance_anchors:
-  - FDA Exposure-Response Relationships Guidance
-data_file: data/raw_edc_extract.csv
+  context_of_use: Analyze the randomized dose cohorts. Compare within-subject biomarker
+    changes and the time of the PD extremum against PK Tmax. Report dose-normalized
+    exposure.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/protocol_summary.md
+- docs/retained_pk_review.md

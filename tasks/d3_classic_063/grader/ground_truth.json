@@ -1,46 +1,33 @@
 {
   "task_id": "d3_classic_063",
-  "domain": "D3",
   "tier": "Classic",
+  "domain": "D3",
   "split": "dev",
   "seed": 203672,
-  "clinical_design": {
-    "archetype": "ph2b_non_onc",
-    "pk_mechanism": "mm_nonlinear_saturation",
-    "model_complexity": "High",
-    "pk_mechanism_label": "Michaelis-Menten Saturable Elimination (Nonlinear PK)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.25,
-        0.38
-      ],
-      "iov_cv": 0.1,
-      "ruv_prop": 0.09
-    },
-    "study_phase": "Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)",
-    "specialty_id": "S04",
-    "specialty_name": "Cardiovascular & Heart Failure",
-    "indication": "Non-Valvular Atrial Fibrillation",
-    "therapeutic_area": "Cardiovascular & Heart Failure",
-    "pk_sampling_design": "5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)",
-    "n_subjects": 220,
-    "n_cycles_or_periods": 3,
-    "n_rows": 5544,
-    "n_cols": 27
-  },
   "expected_metrics": {
-    "e0_baseline": 16.8134,
-    "emax_true": 74.6113,
-    "ec50_ng_ml": 511.9375,
-    "overall_response_rate": 0.5091
+    "n_paired_baseline_and_postdose": 220,
+    "median_change_from_pd_baseline": 33.708,
+    "median_pd_extremum_minus_pk_tmax_h": 0.0,
+    "gmean_auc_window_per_mg": 144.27824
   },
   "tolerances_rpe": {
-    "e0_baseline": 0.1,
-    "emax_true": 0.1,
-    "ec50_ng_ml": 0.1,
-    "overall_response_rate": 0.05
+    "n_paired_baseline_and_postdose": 0,
+    "median_change_from_pd_baseline": 0.01,
+    "median_pd_extremum_minus_pk_tmax_h": 0.01,
+    "gmean_auc_window_per_mg": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 220,
+    "n_randomized_subjects": 220,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 219,
+    "n_primary_evaluable_first_period_cmax": 220
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

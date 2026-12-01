@@ -1,4 +1,4 @@
-# Clinical Pharmacology Dataset Specification (D7 · Tier A)
+# Clinical Pharmacology Dataset Specification (D7 · Tier Classic)
 
 ## Variable Dictionary
 | Variable | Type | Units | Description |

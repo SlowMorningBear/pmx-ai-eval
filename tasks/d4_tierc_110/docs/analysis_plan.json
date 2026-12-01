@@ -1,0 +1,25 @@
+{
+  "dose_basis": "mg",
+  "dose_levels": [
+    100.0
+  ],
+  "route": "IV",
+  "infusion_duration_h": 1.0,
+  "occasion_spacing_h": 336.0,
+  "regimen": "isolated_dose",
+  "exposure_window_h": 24.0,
+  "lloq_ng_ml": 0.5,
+  "dose_comparison": "PK_OCCASION",
+  "population": "renal",
+  "reference_treatment": "REFERENCE",
+  "test_treatment": "TEST",
+  "mechanism_scope": "generic synthetic compound, separate single-dose PK occasions",
+  "task_id": "d4_tierc_110",
+  "domain": "D4",
+  "mechanism": "2cpt_iv_infusion",
+  "tier": "C",
+  "seed": 204471,
+  "provenance": "synthetic",
+  "split": "heldout_rolling",
+  "primary_data": "data/raw_edc_extract.csv"
+}

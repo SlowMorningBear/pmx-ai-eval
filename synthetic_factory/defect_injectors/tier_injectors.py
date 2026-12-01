@@ -48,7 +48,16 @@ def inject_tier_b_imperfections(
 
     # 3. Dose modifications (only on uniform-dose studies, capped cleanly for auditable QC)
     remaining = [s for s in subjs if s not in drop_subjs]
-    if out.loc[out["EVID"] == 1, "AMT"].nunique() == 1 and len(remaining) > 4:
+    if "PRESCRIBED_DOSE_MG" in out:
+        changed = out.loc[out["EVID"].eq(1) & out["AMT"].ne(out["PRESCRIBED_DOSE_MG"])]
+        for record in changed.itertuples(index=False):
+            manifest.append({
+                "usubjid": str(record.USUBJID), "period": int(record.PERIOD),
+                "defect_type": "DOSE_MODIFICATION", "tier": "B",
+                "detail": "Synthetic administration record differs from prescribed dose.",
+                "expected_action": "use_actual_dose_and_apply_endpoint_specific_population",
+            })
+    elif out.loc[out["EVID"] == 1, "AMT"].nunique() == 1 and len(remaining) > 4:
         n_mod = min(max(1, int(round(len(remaining) * dose_mod_frac))), 15)
         mod_subjs = list(rng.choice(remaining, size=min(n_mod, len(remaining)), replace=False))
         mod_mask = out["USUBJID"].isin(mod_subjs)
@@ -66,7 +75,8 @@ def inject_tier_b_imperfections(
     # 4. Realistic actual sampling time jitter (+/- 4% around NOMTIME)
     post_obs = (out["EVID"] == 0) & (out["NOMTIME"] > 0.0)
     jitter = rng.normal(0.0, 0.035, size=int(post_obs.sum()))
-    out.loc[post_obs, "TIME"] = np.round(np.maximum(0.05, out.loc[post_obs, "NOMTIME"] * (1.0 + jitter)), 3)
+    if "PRESCRIBED_DOSE_MG" not in out:
+        out.loc[post_obs, "TIME"] = np.round(np.maximum(0.05, out.loc[post_obs, "NOMTIME"] * (1.0 + jitter)), 3)
 
     return out, manifest
 
@@ -130,6 +140,7 @@ def inject_tier_c_messy_raw(
                 manifest.append({
                     "usubjid": s_id,
                     "defect_type": "MIXED_PK_SAMPLE",
+                    "period": 1, "nominal_h": mix_t,
                     "tier": "C",
                     "severity": "CRITICAL",
                     "detail": desc,

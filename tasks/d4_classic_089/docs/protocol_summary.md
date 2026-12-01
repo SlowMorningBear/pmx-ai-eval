@@ -1,8 +1,7 @@
-# Study Protocol Summary — PMX-D4-CLASSIC-089 (Complete)
+# Synthetic protocol excerpt · PMX-D4-CLASSIC-089
 
-- **Design**: Controlled clinical pharmacology PK/PD study.
-- **Nominal Dosing**: 100 mg 1-hour IV infusion.
-- **Bioanalytical Assay**: Validated LC-MS/MS or ligand-binding assay; LLOQ = 0.5 ng/mL.
-- **Data Cleaning & Regulatory Rules**:
-  - Predose concentration > 5% of `Cmax` requires exclusion in primary NCA/BE analysis per FDA/EMA guidance.
-  - Subjects without quantifiable terminal elimination phase (e.g., early dropout) are retained for `AUClast` / `Cmax` but excluded from `AUCinf`.
+- Population context: Chronic Kidney Disease (CKD Stages 2-5). All records and circumstances are simulated.
+- Design: PK_OCCASION, 40 subjects, 1 recorded period(s).
+- Regimen: IV, 100 mg, occasion spacing 336 h.
+- PK assay reporting limit: 0.5 ng/mL.
+- Analysis is defined by the prospective `analysis_plan.md` and source ledgers. See `administration.csv` for actual dosing, including protocol-permitted modifications. See `assignment.csv` for treatment sequence and analysis cohort, and `sample_adjudication.csv` for confirmed sample decisions.

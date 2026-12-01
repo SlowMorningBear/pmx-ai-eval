@@ -1,48 +1,32 @@
 {
   "task_id": "d2_tiera_034",
-  "domain": "D2",
   "tier": "A",
+  "domain": "D2",
   "split": "dev",
   "seed": 203179,
-  "clinical_design": {
-    "archetype": "ph1b2a_oncology",
-    "pk_mechanism": "auto_induction_td_cl",
-    "model_complexity": "High",
-    "pk_mechanism_label": "Time-Dependent Auto-Induction (Multi-Cycle CL Escalation)",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.24,
-        0.36
-      ],
-      "iov_cv": 0.1,
-      "ruv_prop": 0.1
-    },
-    "study_phase": "Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)",
-    "specialty_id": "S01",
-    "specialty_name": "Solid Tumor Oncology (Thoracic & GI)",
-    "indication": "Extensive-Stage SCLC",
-    "therapeutic_area": "Solid Tumor Oncology (Thoracic & GI)",
-    "pk_sampling_design": "Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)",
-    "n_subjects": 120,
-    "n_cycles_or_periods": 5,
-    "n_rows": 5016,
-    "n_cols": 26
-  },
   "expected_metrics": {
-    "tv_cl_l_hr": 5.9497,
-    "tv_v_l": 50.645,
-    "beta_crcl_on_cl": 0.6159,
-    "significant_covariates_on_cl": [
-      "WT",
-      "CRCL"
-    ]
+    "n_evaluable_window_auc": 120,
+    "gmean_auc_window_per_mg": 179.407013,
+    "log_crcl_exposure_association_adjusted_for_log_wt": -0.409673,
+    "model_scope": "DESCRIPTIVE_POPULATION_EXPOSURE_SCREEN"
   },
   "tolerances_rpe": {
-    "tv_cl_l_hr": 0.05,
-    "tv_v_l": 0.05,
-    "beta_crcl_on_cl": 0.15
+    "n_evaluable_window_auc": 0,
+    "gmean_auc_window_per_mg": 0.01,
+    "log_crcl_exposure_association_adjusted_for_log_wt": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 120,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 120,
+    "n_primary_evaluable_first_period_cmax": 120
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

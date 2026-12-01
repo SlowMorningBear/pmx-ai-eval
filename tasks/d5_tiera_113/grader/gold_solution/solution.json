@@ -1,17 +1,33 @@
 {
   "task_id": "d5_tiera_113",
   "metrics": {
-    "gmr_auc": 2.8568,
-    "ci90_lower": 2.7569,
-    "ci90_upper": 2.9603,
-    "be_criteria_met": 0
+    "n_primary_pairs": 32,
+    "auc_gmr": 1.563087,
+    "auc_ci90_lower": 1.506399,
+    "auc_ci90_upper": 1.621907,
+    "cmax_gmr": 1.098709,
+    "cmax_ci90_lower": 1.072294,
+    "cmax_ci90_upper": 1.125775,
+    "decision": "EXPOSURE_RATIOS_ONLY"
+  },
+  "operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 32,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 32,
+    "n_primary_evaluable_first_period_cmax": 32
   },
   "data_exclusion_log": [],
-  "assumptions_and_deviations": [],
-  "regulatory_conclusion": "Completed reproducible D5 Tier A clinical pharmacology analysis on d5_tiera_113 (0 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "assumptions_and_deviations": [
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
+  ],
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 204522,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
   }
 }

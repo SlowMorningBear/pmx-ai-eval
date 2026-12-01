@@ -1,37 +1,43 @@
 # pmx-ai-eval
 
-**An open-source, agent-agnostic benchmark, diagnostic harness, and reference gold-solution suite for Clinical Pharmacology & Pharmacometrics AI Agents.**
+**An open benchmark and diagnostic harness for clinical pharmacology and
+pharmacometrics AI agents**, including CLI, IDE and SDK workflows.
 
-[![Version](https://img.shields.io/badge/version-2.0.0-0F766E)](catalog.json)
-[![Projects](https://img.shields.io/badge/projects-200%20(4.58M%20rows)-1D4ED8)](catalog.json)
-[![License: Code](https://img.shields.io/badge/Code-Apache%202.0-blue.svg)](LICENSE)
-[![License: Data](https://img.shields.io/badge/Data%20%26%20Docs-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+Version 2.1 provides 200 synthetic tasks spanning eight evaluation domains.
+The public data include typical PK/PD profiles, operational imperfections, and
+raw records with unresolved late observations. The task bundles include
+prespecified analysis plans, planned versus actual dose events, assignment and
+sample-level adjudication records, and executable reference answers. The
+scope and limitations of each question are part of its output contract.
 
-`pmx-ai-eval` provides **100% public, zero-compliance-risk PK/PD datasets** and a **deterministic, FDA/EMA/ICH M15-aligned grading engine** so any pharma quantitative clinical pharmacology team or AI developer can benchmark **arbitrary AI Agents** — including **Claude Code**, **GitHub Copilot**, **Kilo Code**, Codex CLI, or custom internal Multi-Agent pipelines — diagnose exact failure modes, and iteratively harden their systems.
-
----
-
-## Key Highlights (v2.0 Release)
-
-- **200 Standardized Projects (~4.58 Million Clinical PK/PD Rows)**: 125 Public Dev + 75 Quarterly Held-Out Rolling Test projects spanning **24 to 850 subjects** and **349 to 109,072 rows** per study (Phase 1 FIH SAD/MAD through Pooled Phase 1–3 Global Pivotal NDA/BLA datasets).
-- **12 Therapeutic Specialties & 40 Indications**: Strict clinical pathophysiology alignment across Solid & Hematologic Oncology, Cardiovascular, Metabolic/Endocrine, Autoimmune/IBD, CNS, Infectious Disease, Respiratory, Renal/Hepatic Impairment, Pediatrics, and Healthy Volunteers — with **zero** cross-disease biomarker bleed-through.
-- **10 Distinct PK/PD Drug Mechanisms (Low / Medium / High Complexity)**: 1-CPT oral, 2-CPT IV infusion, 2-CPT oral with TLAG, Flip-Flop sustained-release, Michaelis-Menten nonlinear saturation, solubility-limited saturable bioavailability, multi-cycle auto-induction, enterohepatic recirculation (EHC double peak), mAb 2-CPT + QSS-TMDD + time-varying oncology CL + ADA+, and mechanistic Indirect Response (IDR) PK/PD.
-- **3-Tier Data Realism Stratification**: Clean analysis-ready data (**Tier A**, 47 tasks), imperfect clinical trials with dropouts/dose modifications/incomplete protocols (**Tier B**, 71 tasks), and real-world messy 38–49 column raw EDC extracts with high predose (>5% Cmax), mixed PK samples, mis-labeled placebo arms, heterogeneous BLQ tokens, and missing specs (**Tier C**, 62 tasks) + 20 Classic open-dataset tasks.
-- **200/200 Live-Verified Executable Reference Gold Solutions**: Every task includes a standalone `grader/gold_solution/run_analysis.py` + `solution.json` + `script_metrics.json` executed inside an isolated workspace (zero access to `grader/`) and verified at **100.0/100.0**.
-- **Deterministic Regulatory Grading & Hard-Fail Gates**: 85% deterministic script/numerical assertions + 15% compliance/anti-hallucination audit, plus 3 regulatory hard-fail gates capping scores at `<= 40.0` for silent dirty-data fitting, hallucinated metrics, or missing assumption disclosures.
-
----
+- **Public scientific calibration.** The
+  [evidence and applicability notes](docs/calibration/README.md) explain broad
+  unit and route-specific comparison ranges, primary sources, and structural
+  checks. The data do not represent marketed compounds or clinical treatment
+  recommendations.
+- **Agent-ready task inputs.** Workspace export supplies observable data,
+  protocol and cohort assignments, and a precise output schema. Tier B/C tests
+  retained raw PK discrepancies, endpoint eligibility, and sensitivity analysis.
+- **Verification.** Standalone references run with only exported task inputs.
+  Each includes population accounting, sample actions and reproducible
+  endpoint results. Independent checks reconstruct observed exposure,
+  compare crossover estimates, and verify dose-attainment decisions.
+- **Scope.** D2 is descriptive exposure screening, D7 is held-out structural
+  diagnostics, and D8 is an exposure-attainment exercise. These scopes
+  differ from the original task snapshot. The legacy label
+  `heldout_rolling` is a public split identifier in this repository; it is
+  not a blind test.
 
 ## 5-Minute Quickstart
 
 ### 1. Install the Harness
 ```bash
-git clone https://github.com/<your-org>/pmx-ai-eval.git
+git clone https://github.com/SlowMorningBear/pmx-ai-eval.git
 cd pmx-ai-eval
 pip install -e .
 ```
 
-### 2. Verify Repository Integrity (Runs Full 10-Test CI Audit)
+### 2. Verify Repository Integrity (Runs the test suite)
 ```bash
 python3 -m unittest discover -s tests -v
 ```
@@ -58,6 +64,12 @@ pmx-eval list --domain D1,D6 --tier C --split dev
   pmx-eval run-suite --agent custom-sdk --entrypoint my_agent.runner:solve --tier C --out ./eval_runs/custom_c
   ```
 
+To regenerate the calibrated release and replay all 200 standalone references into a new staging directory, use:
+
+```bash
+python -m synthetic_factory.build_release --out ./calibrated-release
+```
+
 See [`docs/AGENT_INTEGRATION_GUIDE.md`](docs/AGENT_INTEGRATION_GUIDE.md) for complete setup templates, Docker execution, and debugging workflows.
 
 ---
@@ -68,55 +80,54 @@ See [`docs/AGENT_INTEGRATION_GUIDE.md`](docs/AGENT_INTEGRATION_GUIDE.md) for com
 pmx-ai-eval/
 ├── README.md                              # Project overview & quickstart
 ├── CONTRIBUTING.md                        # Task contribution & leaderboard PR guide
-├── LEADERBOARD.md                         # Stratified public standings (Classic / Tier A / B / C)
-├── catalog.json                           # Machine-readable index of all 200 projects (4.58M rows)
-├── pyproject.toml                         # Installable `pmx-eval` CLI package (v2.0.0)
+├── LEADERBOARD.md                         # Versioned standings and result policy
+├── catalog.json                           # Machine-readable index of all 200 projects (see catalog for row counts)
+├── pyproject.toml                         # Installable `pmx-eval` CLI package (v2.1.0)
 ├── docker/
 │   └── base-pmx.Dockerfile                # Reproducible R 4.4 (nlmixr2/rxode2/mrgsolve/PKNCA) + Python 3.11
 ├── docs/
-│   ├── DEVELOPMENT_PLAN.md                # Complete v2.0 architecture & 24-week roadmap
-│   ├── DATASET_AND_MECHANISM_CATALOG.md   # 12 Specialties, 40 Indications, 10 Mechanisms & 10 Archetypes
+│   ├── DEVELOPMENT_PLAN.md                # Historical v2.0 roadmap
+│   ├── DATASET_AND_MECHANISM_CATALOG.md   # Historical v2.0 catalog
 │   ├── AGENT_INTEGRATION_GUIDE.md         # Step-by-step integration for Claude Code, Copilot, Kilo Code & Custom
-│   ├── regulatory_alignment_matrix.md     # FDA / EMA / ICH M15 8-domain tolerance margins & review criteria
+│   ├── calibration/                       # Current evidence, comparisons, and applicability
 │   └── contributing_and_governance.md     # Governance SOP, dual-expert review & quarterly seed rotation
 ├── synthetic_factory/
 │   ├── core_simulators/                   # PK/PD analytical + RK4 ODE 10-mechanism & 12-specialty engines
 │   ├── defect_injectors/                  # Vectorized Tier B & Tier C real-world clinical defect injectors
 │   ├── doc_generators/                    # Tier-appropriate Data Spec & Protocol Summary generators
-│   └── build_catalog.py                   # Deterministic 200-project catalog builder (`--seed 202601`)
+│   └── build_release.py                   # Reproducible calibrated release and reference replay
 ├── tasks/<task_id>/                       # 200 self-contained task bundles
 │   ├── task.yaml                          # Clinical design, mechanism, specialty, COU, risk & metadata
 │   ├── prompt.md                          # Standardized clinical pharmacology brief for AI Agents
 │   ├── solution_schema.json               # Strict JSON output contract
 │   ├── data/                              # Public .csv (<10k rows) or .csv.gz (>=10k rows, GitHub-safe)
-│   ├── docs/                              # protocol_summary.md (+ data_spec.md where not intentionally omitted)
-│   ├── starter_model/                     # Deliberately broken R model scripts (D7 convergence repair tasks)
+│   ├── docs/                              # Protocol summary and prespecified analysis plan
+│   ├── starter_model/                     # Baseline R model used by D7 structural diagnostics
 │   └── grader/                            # Hidden from agent workspace during evaluation:
 │       ├── ground_truth.json              # Post-reconciliation verified truth, tolerances & defect manifest
-│       ├── regulatory_review_note.md      # Independent FDA/EMA/ICH M15 reviewer note
-│       └── gold_solution/                 # Live-verified standalone run_analysis.py, solution.json & script_metrics.json
+│       ├── regulatory_review_note.md      # Benchmark methods and clinical applicability
+│       └── gold_solution/                 # Standalone reference, outputs, and per-profile evidence
 ├── harness/
 │   ├── cli.py                             # `pmx-eval` CLI (`list`, `init-workspace`, `grade`, `run`, `run-suite`)
 │   ├── adapters/base.py                   # Claude Code, Kilo Code, Copilot IDE & Custom SDK adapters
-│   ├── scorers/regulatory_grader.py       # D1-D4 deterministic scorer + 3 Regulatory Hard-Fail Gates
+│   ├── scorers/regulatory_grader.py       # Deterministic benchmark scorer and diagnostics
 │   ├── diagnostics.py                     # 8-class actionable failure taxonomy & remediation engine
 │   └── leaderboard.py                     # Stratified aggregator with 95% Wilson confidence intervals
-└── tests/
-    └── test_full_200_audit.py             # 10-test automated CI & regulatory integrity audit suite
+└── tests/                                 # Reference, integration, and scientific regression checks
 ```
 
 ---
 
 ## Documentation Index
 
-- **[Complete Development Plan (`docs/DEVELOPMENT_PLAN.md`)](docs/DEVELOPMENT_PLAN.md)** — Strategic architecture, 200-project matrix, scoring formula, and 24-week roadmap.
+- **[Historical v2.0 Development Plan](docs/DEVELOPMENT_PLAN.md)** — Original project intent and roadmap.
 - **[Agent Integration & Debugging Guide (`docs/AGENT_INTEGRATION_GUIDE.md`)](docs/AGENT_INTEGRATION_GUIDE.md)** — How to plug in Claude Code, GitHub Copilot, Kilo Code, or custom agents and debug failures using `diagnostics.json` and `gold_solution/`.
-- **[Dataset, Disease & Mechanism Catalog (`docs/DATASET_AND_MECHANISM_CATALOG.md`)](docs/DATASET_AND_MECHANISM_CATALOG.md)** — Full reference of all 12 Specialties (40 Indications), 10 PK/PD Mechanisms, 10 Clinical Archetypes, and Tier A/B/C defect rules.
-- **[Regulatory Alignment Matrix (`docs/regulatory_alignment_matrix.md`)](docs/regulatory_alignment_matrix.md)** — Exact FDA, EMA, and ICH M15 quantitative tolerance margins and independent reviewer checklists.
+- **[Calibrated data, methods and evidence](docs/calibration/README.md)** — Current public anchors, scientific checks and limits.
+- **[Historical v2.0 alignment design](docs/regulatory_alignment_matrix.md)** — Original evaluation goals. Task-specific 2.1 parameters are in each public analysis plan.
 - **[Contributing & Governance (`CONTRIBUTING.md`)](CONTRIBUTING.md)** — How to submit leaderboard PRs or contribute new pharmacometrics tasks.
 
 ## License & Citation
 
 - **Code, Harness & Simulators**: Apache License 2.0
 - **Synthetic Datasets, Specifications, Review Notes & Gold Solutions**: CC-BY-4.0
-- **Zero Proprietary Data**: All datasets are generated deterministically from mathematical PK/PD equations or public classic references (`nlmixr2data`, O'Reilly 1968 Warfarin). No real patient records are included.
+- **Synthetic study data**: The release contains simulated subject records. The Classic split names refer to inspiration, and public studies and labels inform calibration.

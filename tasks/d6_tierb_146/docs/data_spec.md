@@ -14,8 +14,8 @@
 | `EVID` | Integer | — | Event ID (`1` = Dosing, `0` = PK Observation) |
 | `MDV` | Integer | — | Missing Dependent Variable (`1` = missing/dosing/BLQ, `0` = valid obs) |
 | `CMT` | Integer | — | Compartment (`1` = Depot/IV, `2` = Central Plasma) |
-| `DV` | Float | ng/mL | Plasma drug concentration (LLOQ = 0.5 ng/mL) |
-| `BLOQ` | Integer | — | `1` if concentration < 0.5 ng/mL, else `0` |
+| `DV` | Float | ng/mL | Plasma drug concentration (LLOQ = 50 ng/mL) |
+| `BLOQ` | Integer | — | `1` if concentration < 50 ng/mL, else `0` |
 | `WT` | Float | kg | Baseline body weight |
 | `CRCL` | Float | mL/min | Baseline creatinine clearance (Cockcroft-Gault) |
 

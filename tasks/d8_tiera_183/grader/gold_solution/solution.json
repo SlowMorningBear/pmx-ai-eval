@@ -1,16 +1,36 @@
 {
   "task_id": "d8_tiera_183",
   "metrics": {
-    "pta_base_dose_pct": 34.6,
-    "pta_high_dose_pct": 68.95,
-    "recommended_label_dose_mg": 300.0
+    "attainment_decision": "SUPPORTED_EXERCISE_DOSE",
+    "selected_scenario_dose": 11.0,
+    "candidate_1_observed_subjects": 187,
+    "candidate_1_observed_attainment_pct": 70.05347593582887,
+    "candidate_1_virtual_pta_pct": 70.3,
+    "candidate_2_observed_subjects": 187,
+    "candidate_2_observed_attainment_pct": 100.0,
+    "candidate_2_virtual_pta_pct": 100.0,
+    "candidate_3_observed_subjects": 186,
+    "candidate_3_observed_attainment_pct": 100.0,
+    "candidate_3_virtual_pta_pct": 100.0
+  },
+  "operations_review": {
+    "n_assigned_subjects": 560,
+    "n_randomized_subjects": 560,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 560,
+    "n_primary_evaluable_first_period_cmax": 560
   },
   "data_exclusion_log": [],
-  "assumptions_and_deviations": [],
-  "regulatory_conclusion": "Completed reproducible D8 Tier A clinical pharmacology analysis on d8_tiera_183 (0 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "assumptions_and_deviations": [
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
+  ],
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 205712,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
   }
 }

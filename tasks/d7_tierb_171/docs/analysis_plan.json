@@ -1,0 +1,86 @@
+{
+  "dose_basis": "mg",
+  "dose_levels": [
+    100.0
+  ],
+  "route": "ORAL",
+  "infusion_duration_h": 0.0,
+  "occasion_spacing_h": 336.0,
+  "regimen": "isolated_dose",
+  "exposure_window_h": 24.0,
+  "lloq_ng_ml": 25.0,
+  "dose_comparison": "PK_OCCASION",
+  "population": "general",
+  "reference_treatment": "REFERENCE",
+  "test_treatment": "TEST",
+  "mechanism_scope": "generic synthetic compound, separate single-dose PK occasions",
+  "task_id": "d7_tierb_171",
+  "domain": "D7",
+  "mechanism": "2cpt_oral_tlag",
+  "tier": "B",
+  "seed": 205508,
+  "provenance": "synthetic",
+  "split": "heldout_rolling",
+  "diagnostic": {
+    "period": 1,
+    "dose_mg": 100.0,
+    "lloq_ng_ml": 25.0,
+    "fit_weight_range_kg": [
+      60.0,
+      80.0
+    ],
+    "holdout_rule": "Sort subjects by SHA256 of UTF-8 USUBJID with USUBJID tie break, reserve first floor(n/4) for holdout",
+    "minimum_subjects": 16,
+    "starter": {
+      "clearance_l_h": 120.0,
+      "central_volume_l": 800.0,
+      "ka_h_inv": 0.05
+    },
+    "candidate": {
+      "model": "Oral two compartment with fixed lag",
+      "lag_h": 0.8,
+      "q_over_cl": 1.5,
+      "vp_over_vc": 1.8,
+      "parameter_order": [
+        "clearance_l_h",
+        "central_volume_l",
+        "ka_h_inv"
+      ],
+      "initial_parameters": [
+        [
+          5.5,
+          50.0,
+          1.1
+        ],
+        [
+          7.0,
+          65.0,
+          0.6
+        ],
+        [
+          5.0,
+          39.0,
+          2.5
+        ]
+      ],
+      "bounds": [
+        [
+          0.2,
+          2.0,
+          0.2
+        ],
+        [
+          50.0,
+          300.0,
+          7.0
+        ]
+      ]
+    },
+    "postdose_blq_estimand": "Period 1 EVID=0, positive recorded and nominal time, after upstream QC and before dose and body-weight restriction",
+    "median_rule": "Group by scheduled time and evaluate the model at each group's median recorded time. A group median is censored if at least half its records are BLQ. Otherwise calculate the median after ranking BLQ observations below quantifiable observations.",
+    "model_fit": "Minimize equally weighted nominal-bin log residuals in training medians using bounded log-parameter least squares with soft-L1 loss, scale 0.2; select the least training loss of the three published starts",
+    "holdout_score": "RMSE of log predicted/observed medians over holdout bins, using only excess log predicted/LLOQ for censored medians",
+    "scope": "Descriptive structural challenge and BLQ screening. Estimates refer to an aggregate dose and weight restricted median and do not measure population variability, convergence reliability, assay model parameters, or clinical transportability."
+  },
+  "primary_data": "data/pkpd_imperfect_clinical.csv"
+}

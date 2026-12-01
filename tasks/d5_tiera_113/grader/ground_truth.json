@@ -1,46 +1,40 @@
 {
   "task_id": "d5_tiera_113",
-  "domain": "D5",
   "tier": "A",
+  "domain": "D5",
   "split": "dev",
   "seed": 204522,
-  "clinical_design": {
-    "archetype": "ph1_babe_ddi",
-    "pk_mechanism": "1cpt_linear_oral",
-    "model_complexity": "Low",
-    "pk_mechanism_label": "1-Compartment Linear First-Order Oral",
-    "variability_profile": {
-      "iiv_cl_cv_range": [
-        0.2,
-        0.3
-      ],
-      "iov_cv": 0.08,
-      "ruv_prop": 0.09
-    },
-    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
-    "specialty_id": "S12",
-    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
-    "indication": "FIH SAD / MAD Healthy Adults",
-    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
-    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
-    "n_subjects": 32,
-    "n_cycles_or_periods": 2,
-    "n_rows": 960,
-    "n_cols": 24
-  },
   "expected_metrics": {
-    "gmr_auc": 2.8568,
-    "ci90_lower": 2.7569,
-    "ci90_upper": 2.9603,
-    "be_criteria_met": 0
+    "n_primary_pairs": 32,
+    "auc_gmr": 1.563087,
+    "auc_ci90_lower": 1.506399,
+    "auc_ci90_upper": 1.621907,
+    "cmax_gmr": 1.098709,
+    "cmax_ci90_lower": 1.072294,
+    "cmax_ci90_upper": 1.125775,
+    "decision": "EXPOSURE_RATIOS_ONLY"
   },
   "tolerances_rpe": {
-    "gmr_auc": 0.05,
-    "ci90_lower": 0.03,
-    "ci90_upper": 0.03,
-    "be_criteria_met": 0.0
+    "n_primary_pairs": 0,
+    "auc_gmr": 0.01,
+    "auc_ci90_lower": 0.01,
+    "auc_ci90_upper": 0.01,
+    "cmax_gmr": 0.01,
+    "cmax_ci90_lower": 0.01,
+    "cmax_ci90_upper": 0.01
   },
+  "expected_operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 32,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 32,
+    "n_primary_evaluable_first_period_cmax": 32
+  },
+  "expected_sample_actions": [],
   "planted_defects": [],
-  "requires_assumption_disclosure": false,
-  "missing_spec": false
+  "retained_pk_issues": [],
+  "requires_assumption_disclosure": false
 }

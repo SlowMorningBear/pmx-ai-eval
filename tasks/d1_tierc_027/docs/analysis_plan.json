@@ -1,0 +1,25 @@
+{
+  "dose_basis": "mg",
+  "dose_levels": [
+    100.0
+  ],
+  "route": "IV",
+  "infusion_duration_h": 1.0,
+  "occasion_spacing_h": 336.0,
+  "regimen": "isolated_dose",
+  "exposure_window_h": 24.0,
+  "lloq_ng_ml": 0.5,
+  "dose_comparison": "DDI",
+  "population": "general",
+  "reference_treatment": "VICTIM_ALONE",
+  "test_treatment": "VICTIM_WITH_INHIBITOR",
+  "mechanism_scope": "generic synthetic compound, separate single-dose PK occasions",
+  "task_id": "d1_tierc_027",
+  "domain": "D1",
+  "mechanism": "2cpt_iv_infusion",
+  "tier": "C",
+  "seed": 203060,
+  "provenance": "synthetic",
+  "split": "heldout_rolling",
+  "primary_data": "data/raw_edc_extract.csv"
+}

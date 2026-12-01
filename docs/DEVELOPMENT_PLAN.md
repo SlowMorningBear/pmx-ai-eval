@@ -1,5 +1,7 @@
 # pmx-ai-eval v2.0 Complete Development Plan
 
+> Historical v2.0 design. See [calibration and applicability](calibration/README.md) and each study analysis plan for the current release.
+
 ## 1. Mission & Strategic Positioning
 `pmx-ai-eval` is an open-source, agent-agnostic evaluation benchmark and diagnostic harness for Clinical Pharmacology and Pharmacometrics AI Agents. Rather than benchmarking isolated single-shot LLM text prompts, `pmx-ai-eval` evaluates full agentic workflows (data reconciliation, script authoring, R/Python execution, solver troubleshooting, and regulatory interpretation) inside isolated containers.
 

@@ -1,5 +1,7 @@
-# Study Protocol Excerpt — PMX-D2-TIERB-050 (Partial / Operational Extract)
+# Synthetic protocol excerpt · PMX-D2-TIERB-050
 
-- **Planned Dosing**: 100 mg oral tablet (note: protocol permits investigator-initiated dose modifications for Grade >= 2 AEs; refer to actual dosing records).
-- **Study Design Note**: Pre-lock clinical pharmacology cohort extracted prior to final database reconciliation.
-- **Missing Protocol Metadata**: Exact bioanalytical LLOQ coding rules, food-status audit, and sample reconciliation logs are **not included** in this partial extract. Analysts must inspect the raw dataset, identify anomalies or missing documentation, and explicitly disclose all data-handling assumptions.
+- Population context: MASH / NASH (Fibrosis F2-F3). All records and circumstances are simulated.
+- Design: PK_OCCASION, 850 subjects, 16 recorded period(s).
+- Regimen: ORAL, 100 mg, occasion spacing 336 h.
+- PK assay reporting limit: 0.5 ng/mL.
+- Analysis is defined by the prospective `analysis_plan.md` and source ledgers. See `administration.csv` for actual dosing, including protocol-permitted modifications. See `assignment.csv` for treatment sequence and analysis cohort, and `sample_adjudication.csv` for confirmed sample decisions.

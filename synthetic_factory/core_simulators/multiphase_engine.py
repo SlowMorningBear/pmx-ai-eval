@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Tuple
 import numpy as np
 import pandas as pd
 
+from synthetic_factory.core_simulators.clinical_events import actual_dose_matrix, cohort_assignment, dose_assignment
 from synthetic_factory.core_simulators.mechanistic_models import MECHANISMS, simulate_mechanism_ipred
 
 
@@ -199,6 +200,13 @@ def simulate_multiphase_vectorized(
     trt_rel_f: float = 1.0,
     multi_dose_arms: List[float] | None = None,
     mech_code: str = "1cpt_linear_oral",
+    *,
+    tier: str = "A",
+    organ_design: str | None = None,
+    renal_fraction: float = .5,
+    trt_cl_multiplier: float = 1.0,
+    export_ipred: bool = False,
+    heterogeneous_clinical_pk: bool = False,
 ) -> pd.DataFrame:
     """Fully vectorized multi-phase / multi-cycle PK simulation (runs 100k+ rows in <0.2s)."""
     rng = np.random.default_rng(seed)
@@ -223,26 +231,72 @@ def simulate_multiphase_vectorized(
 
     demo["PK_DENSITY"] = np.where(is_rich, "RICH", "SPARSE")
 
+    if organ_design == "renal":
+        # Prespecified strata from the actual simulated renal measurements.
+        strata_rng = np.random.default_rng(seed + 8351)
+        strata = strata_rng.permutation(np.resize(np.arange(4), n))
+        renal_bounds = np.asarray([(90, 132), (60, 89.9), (30, 59.9), (15, 29.9)])
+        limits = renal_bounds[strata]
+        demo["EGFR_ABS_ML_MIN"] = np.round(strata_rng.uniform(limits[:, 0], limits[:, 1]), 1)
+        demo["CRCL"] = demo["EGFR_ABS_ML_MIN"]
+        demo["ORGAN_GROUP"] = np.asarray(["NORMAL", "MILD", "MODERATE", "SEVERE"])[strata]
+    if organ_design == "hepatic":
+        strata_rng = np.random.default_rng(seed + 8351)
+        strata = strata_rng.permutation(np.resize(np.arange(4), n))
+        score_bounds = np.asarray([(0, 0), (5, 6), (7, 9), (10, 14)])[strata]
+        demo["CHILD_PUGH_SCORE"] = strata_rng.integers(score_bounds[:, 0], score_bounds[:, 1] + 1)
+        demo["ORGAN_GROUP"] = np.asarray(["NORMAL", "MILD", "MODERATE", "SEVERE"])[strata]
+        demo["ALB_GL"] = np.round(np.clip(demo["ALB_GL"].to_numpy() + 7 - 4 * strata, 20, 50), 1)
     # Individual PK parameters
     eta_cl = rng.normal(0.0, omega_cl, size=n)
     eta_v = rng.normal(0.0, omega_v, size=n)
     eta_ka = rng.normal(0.0, omega_ka, size=n)
 
     cl_i = tv_cl * ((demo["WT"].values / 70.0) ** 0.75) * ((demo["CRCL"].values / 90.0) ** beta_crcl_cl) * np.exp(eta_cl)
+    if organ_design == "renal":
+        cl_i *= (1 - renal_fraction) + renal_fraction * np.minimum(demo["EGFR_ABS_ML_MIN"].to_numpy() / 100, 1.2)
+    if organ_design == "hepatic":
+        score = demo["CHILD_PUGH_SCORE"].to_numpy()
+        cl_i *= np.exp(-.065 * np.maximum(score - 3, 0))
+    if organ_design == "pediatric":
+        pma_weeks = 40 + demo["AGE"].to_numpy() * 52
+        cl_i *= 1.0 / (1.0 + (47.0 / pma_weeks) ** 3.2)
+        demo["PMA_WKS"] = np.round(pma_weeks, 1)
     v_i = tv_v * (demo["WT"].values / 70.0) * np.exp(eta_v)
     ka_i = tv_ka * np.exp(eta_ka)
-    ke_i = cl_i / v_i
-    ke_i = np.where(np.abs(ka_i - ke_i) < 1e-5, ke_i * 0.999, ke_i)
+    clinical_rng = np.random.default_rng(seed + 56629)
+    f_i = np.ones(n)
+    if heterogeneous_clinical_pk:
+        # Study-wide mixture of slower and faster disposition, independent
+        # of allocation and stable across each participant's PK occasions.
+        clearance_group = clinical_rng.choice([.52, 1.0, 1.85], n, p=[.08, .82, .10])
+        cl_i *= clearance_group * np.exp(np.clip(clinical_rng.normal(0., .24, n), -.65, .65))
+        v_i *= np.exp(np.clip(clinical_rng.normal(0., .27, n), -.65, .65))
+        if mech_code != "2cpt_iv_infusion":
+            rate_group = clinical_rng.choice([.25, 1., 2.1], n, p=[.14, .76, .10])
+            ka_i *= rate_group * np.exp(np.clip(clinical_rng.normal(0., .24, n), -.60, .60))
+            f_i = clinical_rng.uniform(.80, 1., n)
+            limited_absorption = clinical_rng.random(n) < .13
+            f_i[limited_absorption] = clinical_rng.uniform(.28, .62, limited_absorption.sum())
 
     # Multi-dose arm assignment (e.g., Phase 2b D3)
     if multi_dose_arms:
-        subj_dose = np.array([multi_dose_arms[i % len(multi_dose_arms)] for i in range(n)], dtype=float)
+        subj_dose = dose_assignment(n, multi_dose_arms, seed)
         subj_trt = np.array([f"DOSE_{int(d)}MG" for d in subj_dose])
     else:
         subj_dose = np.full(n, dose_mg, dtype=float)
         subj_trt = np.full(n, trt_labels[0])
 
+    if organ_design == "pediatric":
+        subj_dose = np.round(np.minimum(dose_mg, dose_mg * demo["WT"].to_numpy() / 70), 3)
+        subj_trt = np.full(n, "WEIGHT_BASED")
     periods = [1, 2] if arch.crossover else list(range(1, arch.n_cycles + 1))
+    amounts = actual_dose_matrix(subj_dose, len(periods), tier, seed)
+    sequence = np.where(dose_assignment(n, [0.0, 1.0], seed + 3) == 0, "RT", "TR")
+    randomized = arch.crossover or multi_dose_arms is not None
+    demo["ANALYSIS_COHORT"] = cohort_assignment(
+        n, randomized, randomized and tier in {"B", "C"}, seed,
+    )
     rich_times = np.array(arch.sample_times, dtype=float)
     # Sparse subjects get a realistic 6-point subset (0, 1, 2, 4, 6, 24h) preserving 2/4/6h & terminal elimination
     if float(np.max(rich_times)) > 100.0:
@@ -255,7 +309,7 @@ def simulate_multiphase_vectorized(
     for per in periods:
         # Cycle 1 uses rich/sparse split; cycles >= 2 in longitudinal studies use full or trough/peak schedule
         if arch.crossover:
-            seq = np.where(demo["ID"].values % 2 == 1, "RT", "TR")
+            seq = sequence
             trt_per = np.where(((seq == "RT") & (per == 1)) | ((seq == "TR") & (per == 2)), trt_labels[0], trt_labels[1])
             f_mult = np.where(trt_per == trt_labels[0], 1.0, trt_rel_f)
             kappa = rng.normal(0.0, MECHANISMS[mech_code].iov_cv, size=n)
@@ -266,9 +320,8 @@ def simulate_multiphase_vectorized(
             kappa = rng.normal(0.0, MECHANISMS[mech_code].iov_cv * 0.7, size=n) if per > 1 else np.zeros(n)
 
         cl_p = cl_i * np.exp(kappa)
-        ke_p = cl_p / v_i
-        ke_p = np.where(np.abs(ka_i - ke_p) < 1e-5, ke_p * 0.999, ke_p)
-
+        if arch.crossover:
+            cl_p = cl_p * np.where(trt_per == trt_labels[0], 1.0, trt_cl_multiplier)
         # Dosing block (EVID=1)
         dose_blk = demo.copy()
         dose_blk["PERIOD"] = per
@@ -276,7 +329,8 @@ def simulate_multiphase_vectorized(
         dose_blk["TRT"] = trt_per
         dose_blk["NOMTIME"] = 0.0
         dose_blk["TIME"] = 0.0
-        dose_blk["AMT"] = subj_dose
+        dose_blk["AMT"] = amounts[:, per - 1]
+        dose_blk["PRESCRIBED_DOSE_MG"] = subj_dose
         dose_blk["EVID"] = 1
         dose_blk["MDV"] = 1
         dose_blk["CMT"] = 1
@@ -296,15 +350,34 @@ def simulate_multiphase_vectorized(
             rep_idx = np.repeat(idx_sub, m)
 
             mspec = MECHANISMS[mech_code]
-            d_sub = subj_dose[idx_sub] * f_mult[idx_sub]
+            d_sub = amounts[idx_sub, per - 1] * f_mult[idx_sub]
             cl_sub = cl_p[idx_sub]
             v_sub = v_i[idx_sub]
             ka_sub = ka_i[idx_sub]
-
-            ipred_mat = simulate_mechanism_ipred(mech_code, t_vec, d_sub, cl_sub, v_sub, ka_sub, period=per)
+            f_sub = np.minimum(f_i[idx_sub], 1 / f_mult[idx_sub])
+            if heterogeneous_clinical_pk:
+                # Real collection time varies within the visit windows.
+                # Interpolate a symmetric local PK grid rather than treating
+                # legitimately off-schedule samples as transcription errors.
+                gaps = np.diff(t_vec)
+                widths = np.r_[0., .32 * np.minimum(gaps[:-1], gaps[1:]), .32 * gaps[-1]]
+                bias = clinical_rng.normal(0., .16, (k, 1))
+                offsets = np.clip(bias + clinical_rng.normal(0., .32, (k, m)), -.98, .98)
+                t_actual = np.round(t_vec + offsets * widths, 3)
+                grid = np.unique((t_vec[:, None] + widths[:, None] * np.linspace(-1.01, 1.01, 11)).ravel())
+                prediction = simulate_mechanism_ipred(
+                    mech_code, grid, d_sub, cl_sub, v_sub, ka_sub, period=per, oral_fraction=f_sub,
+                )
+                ipred_mat = np.array([np.interp(times, grid, values) for times, values in zip(t_actual, prediction)])
+                actual_flat = t_actual.reshape(-1)
+            else:
+                ipred_mat = simulate_mechanism_ipred(mech_code, t_vec, d_sub, cl_sub, v_sub, ka_sub, period=per)
+                actual_flat = t_grid
             ipred = ipred_mat.reshape(-1)
 
             eps_p = rng.normal(0.0, mspec.ruv_prop, size=len(t_grid))
+            if heterogeneous_clinical_pk:
+                eps_p += clinical_rng.standard_t(5, len(t_grid)) * .08
             eps_a = rng.normal(0.0, 0.04, size=len(t_grid))
             obs = np.where(t_grid == 0.0, 0.0, np.maximum(ipred * (1.0 + eps_p) + eps_a, 0.0))
             bloq = np.where((t_grid > 0.0) & (obs < lloq), 1, 0)
@@ -315,8 +388,11 @@ def simulate_multiphase_vectorized(
             obs_blk["SEQUENCE"] = seq[rep_idx]
             obs_blk["TRT"] = trt_per[rep_idx]
             obs_blk["NOMTIME"] = t_grid
-            obs_blk["TIME"] = t_grid
+            obs_blk["TIME"] = actual_flat
             obs_blk["AMT"] = 0.0
+            obs_blk["PRESCRIBED_DOSE_MG"] = subj_dose[rep_idx]
+            if export_ipred:
+                obs_blk["_IPRED"] = ipred
             obs_blk["EVID"] = 0
             obs_blk["MDV"] = np.where(bloq == 1, 1, 0)
             obs_blk["CMT"] = 2

@@ -1,0 +1,24 @@
+{
+  "dose_basis": "mg",
+  "dose_levels": [
+    120.0,
+    220.0,
+    360.0
+  ],
+  "route": "IV",
+  "infusion_duration_h": 1.0,
+  "occasion_spacing_h": 504.0,
+  "regimen": "repeat_dose",
+  "exposure_window_h": 336.0,
+  "lloq_ng_ml": 50.0,
+  "mechanism_scope": "two-compartment disposition with a lumped saturable clearance term when enabled",
+  "dose_comparison": "RANDOMIZED_PARALLEL",
+  "task_id": "d6_tierb_144",
+  "domain": "D6",
+  "mechanism": "2cpt_iv_infusion",
+  "tier": "B",
+  "seed": 205049,
+  "provenance": "synthetic",
+  "split": "heldout_rolling",
+  "primary_data": "data/pkpd_imperfect_clinical.csv.gz"
+}

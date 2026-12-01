@@ -1,8 +1,7 @@
-# Study Protocol Summary — PMX-D8-TIERA-182 (Complete)
+# Synthetic protocol excerpt · PMX-D8-TIERA-182
 
-- **Design**: Controlled clinical pharmacology PK/PD study.
-- **Nominal Dosing**: 100 mg oral tablet.
-- **Bioanalytical Assay**: Validated LC-MS/MS or ligand-binding assay; LLOQ = 0.5 ng/mL.
-- **Data Cleaning & Regulatory Rules**:
-  - Predose concentration > 5% of `Cmax` requires exclusion in primary NCA/BE analysis per FDA/EMA guidance.
-  - Subjects without quantifiable terminal elimination phase (e.g., early dropout) are retained for `AUClast` / `Cmax` but excluded from `AUCinf`.
+- Population context: Systemic Lupus Erythematosus (SLE). All records and circumstances are simulated.
+- Design: PK_OCCASION, 850 subjects, 16 recorded period(s).
+- Regimen: ORAL, 100, 150 mg, occasion spacing 336 h.
+- PK assay reporting limit: 0.5 ng/mL.
+- Analysis is defined by the prospective `analysis_plan.md` and source ledgers. See `administration.csv` for actual dosing, including protocol-permitted modifications. See `assignment.csv` for treatment sequence and analysis cohort, and `sample_adjudication.csv` for confirmed sample decisions.

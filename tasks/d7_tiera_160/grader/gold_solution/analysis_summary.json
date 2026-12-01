@@ -1,0 +1,45 @@
+{
+  "operations_review": {
+    "n_assigned_subjects": 220,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 220,
+    "n_primary_evaluable_first_period_cmax": 220
+  },
+  "cohort_summaries": [
+    {
+      "cohort": "PK_COHORT",
+      "assigned_treatment": "REFERENCE",
+      "period": 1,
+      "subjects": 220,
+      "n_evaluable_window_auc": 220,
+      "n_evaluable_cmax": 220,
+      "gmean_auc_window_h_ng_ml": 15657.764749,
+      "gmean_cmax_ng_ml": 1440.828124
+    }
+  ],
+  "diagnostic": {
+    "mechanism": "ehc_double_peak",
+    "period1_postdose_observations": 1584,
+    "period1_postdose_blq_observations": 7,
+    "period1_postdose_blq_pct": 0.4419191919191919,
+    "training_subject_count": 45,
+    "holdout_subject_count": 14,
+    "training_bin_count": 10,
+    "holdout_bin_count": 10,
+    "fit_status": "AGGREGATE_FIT_COMPLETE",
+    "heldout_starter_log_rmse": 4.054811336706157,
+    "heldout_candidate_log_rmse": 0.21606297452297704,
+    "heldout_candidate_improves": true,
+    "candidate_parameters": {
+      "clearance_l_h": 5.517370459931641,
+      "central_volume_l": 49.37486520210007,
+      "ka_h_inv": 2.4907349474634493,
+      "clearance_interpretation": "Apparent structural clearance of the aggregate"
+    },
+    "flip_flop_equivalence": null
+  }
+}

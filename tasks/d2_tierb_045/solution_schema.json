@@ -8,14 +8,53 @@
     "data_exclusion_log",
     "assumptions_and_deviations",
     "regulatory_conclusion",
-    "execution_metadata"
+    "execution_metadata",
+    "pk_tail_review",
+    "operations_review"
   ],
   "properties": {
     "task_id": {
       "type": "string"
     },
     "metrics": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "n_evaluable_window_auc",
+        "gmean_auc_window_per_mg",
+        "log_crcl_exposure_association_adjusted_for_log_wt",
+        "model_scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_evaluable_window_auc": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "gmean_auc_window_per_mg": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "log_crcl_exposure_association_adjusted_for_log_wt": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "model_scope": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        }
+      }
     },
     "data_exclusion_log": {
       "type": "array",
@@ -25,7 +64,9 @@
           "usubjid",
           "defect_type",
           "action_taken",
-          "rationale"
+          "rationale",
+          "period",
+          "nominal_h"
         ],
         "properties": {
           "usubjid": {
@@ -39,6 +80,14 @@
           },
           "rationale": {
             "type": "string"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "nominal_h": {
+            "type": "number",
+            "minimum": 0
           }
         }
       }
@@ -69,6 +118,137 @@
         },
         "software_stack": {
           "type": "string"
+        }
+      }
+    },
+    "pk_tail_review": {
+      "type": "object",
+      "required": [
+        "findings",
+        "sensitivity"
+      ],
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "usubjid",
+              "period",
+              "earlier_nominal_h",
+              "later_nominal_h",
+              "signal",
+              "action",
+              "rationale"
+            ],
+            "properties": {
+              "usubjid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "period": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "earlier_nominal_h": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "later_nominal_h": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "signal": {
+                "enum": [
+                  "POST_PEAK_RISE",
+                  "SAMPLE_ORDER_INVERSION"
+                ]
+              },
+              "action": {
+                "const": "RETAIN_AND_REVIEW"
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 12
+              }
+            }
+          }
+        },
+        "sensitivity": {
+          "type": "object",
+          "required": [
+            "n_profiles",
+            "observed_tail_auc_gmean_h_ng_ml",
+            "capped_tail_auc_gmean_h_ng_ml"
+          ],
+          "properties": {
+            "n_profiles": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "observed_tail_auc_gmean_h_ng_ml": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "capped_tail_auc_gmean_h_ng_ml": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "operations_review": {
+      "type": "object",
+      "required": [
+        "n_assigned_subjects",
+        "n_randomized_subjects",
+        "n_exploratory_subjects",
+        "n_documented_dose_modifications",
+        "n_confirmed_samples_excluded",
+        "n_assigned_treatment_discrepancies",
+        "n_primary_evaluable_first_period_auc_window",
+        "n_primary_evaluable_first_period_cmax"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_assigned_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_randomized_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_exploratory_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_documented_dose_modifications": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_confirmed_samples_excluded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_assigned_treatment_discrepancies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_primary_evaluable_first_period_auc_window": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_primary_evaluable_first_period_cmax": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

@@ -5,12 +5,14 @@
 ## 1. The Workspace Isolation Contract
 When you run `pmx-eval init-workspace <task_id> --out <dir>` (or `pmx-eval run`), the harness exports **only** the agent-visible files:
 - `prompt.md` — clinical pharmacology brief and objectives
-- `data/` — raw `.csv` or `.csv.gz` dataset
-- `docs/` — `protocol_summary.md` (and `data_spec.md` unless intentionally omitted on Tier C)
+- `data/` — raw `.csv` or `.csv.gz` dataset plus assignment, administration, and adjudicated sample ledgers
+- `docs/` — `protocol_summary.md`, `analysis_plan.json`, `analysis_plan.md`, and `data_spec.md` where available
 - `solution_schema.json` — required JSON contract for `solution.json`
-- `starter_model/` — broken starter script (on `D7` convergence repair tasks)
+- `starter_model/` — R starter used as the specified baseline in D7 structural prediction
 
-The `grader/` folder (`ground_truth.json`, `regulatory_review_note.md`, and `gold_solution/`) is **never** copied into the agent workspace, preventing reward hacking.
+The workspace export excludes `grader/` and its reference solutions. For a fair
+benchmark, run the agent from the isolated workspace and limit its access to
+the checkout, internet, and other copies of the public answers.
 
 ## 2. Four Supported Integration Modes
 
@@ -76,4 +78,5 @@ Every graded run writes `diagnostics.json` inside the workspace with:
   - `SILENT_DATA_CONTAMINATION` → Add a mandatory defensive EDA pass before modeling (check predose >5% Cmax, log-linear sample mix-ups, mis-labeled placebo arms, dose modifications, early dropouts).
   - `HALLUCINATED_METRIC` → Force your agent to write `solution.json` directly from its executed script rather than transcribing numbers in prose.
   - `MISSING_ASSUMPTION_DISCLOSURE` → Require explicit entries in `assumptions_and_deviations` whenever `data_spec.md` or `protocol_summary.md` is incomplete.
+- **Retained PK discrepancies (Tier B/C)**: Workspaces include `docs/retained_pk_review.md`. Keep unresolved observations in the primary data, localize the review signal in `solution.json`, and report the specified fixed-window tail AUC sensitivity. `details.pk_tail_review` in `diagnostics.json` shows detection and disposition, the sensitivity checks, and whether unresolved subjects were put in the exclusion log. This component earns 12 of the 30 QC points. The other 18 points cover the existing reconciliation checks.
 - **Comparing against the Reference Gold Solution**: Inspect `tasks/<task_id>/grader/gold_solution/run_analysis.py` and `solution.json` alongside `grader/regulatory_review_note.md` to see the exact verified data-cleaning and modeling logic.

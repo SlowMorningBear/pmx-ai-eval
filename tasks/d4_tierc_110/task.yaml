@@ -1,39 +1,28 @@
 task_id: d4_tierc_110
-title: "Special Populations & Organ Impairment \u2014 Phase 1 Dedicated Organ Impairment\
-  \ (Renal/Hepatic) (Tier C)"
+title: Observed exposure in special populations
 domain: D4
-domain_name: Special Populations & Organ Impairment
+domain_name: Observed exposure in special populations
 tier: C
 split: heldout_rolling
 seed: 204471
+data_file: data/raw_edc_extract.csv
 clinical_design:
   archetype: ph1_organ_imp
-  pk_mechanism: 2cpt_iv_infusion
-  model_complexity: Medium
-  pk_mechanism_label: 2-Compartment IV Infusion (Bi-Exponential)
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.22
-    - 0.32
-    iov_cv: 0.08
-    ruv_prop: 0.08
-  study_phase: Phase 1 Dedicated Organ Impairment (Renal/Hepatic)
   specialty_id: S10
-  specialty_name: Renal & Hepatic Organ Impairment
   indication: Chronic Kidney Disease (CKD Stages 2-5)
-  therapeutic_area: Renal & Hepatic Organ Impairment
-  pk_sampling_design: 4-Strata Intensive Extended (15 pts, 0-96h)
+  pk_mechanism: 2cpt_iv_infusion
   n_subjects: 40
   n_cycles_or_periods: 1
   n_rows: 577
-  n_cols: 44
+  n_cols: 49
+  route: IV
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: Dedicated organ-impairment exposure ratio (GMR) evaluation or pediatric
-    maturation/allometric bridging.
-  model_risk: High
-  guidance_anchors:
-  - FDA Renal Impairment Guidance (Mar 2024)
-  - FDA Hepatic Impairment Guidance (Nov 2026)
-data_file: data/raw_edc_extract.csv
+  context_of_use: Compare dose-normalized observed exposure across the declared organ
+    or age strata. Assess whether a clinical decision target is supported.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/protocol_summary.md
+- docs/retained_pk_review.md

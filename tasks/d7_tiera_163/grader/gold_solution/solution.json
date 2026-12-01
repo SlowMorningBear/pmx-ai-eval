@@ -1,17 +1,31 @@
 {
   "task_id": "d7_tiera_163",
   "metrics": {
-    "tv_cl_repaired_l_hr": 4.415,
-    "tv_v_repaired_l": 45.2841,
-    "bloq_percentage": 10.7179,
-    "requires_m3_method": 1
+    "period1_postdose_blq_pct": 17.848101265822784,
+    "training_subject_count": 303,
+    "holdout_subject_count": 101,
+    "fit_status": "AGGREGATE_FIT_COMPLETE",
+    "heldout_starter_log_rmse": 3.8448951872100534,
+    "heldout_candidate_log_rmse": 0.1608153095546091
+  },
+  "operations_review": {
+    "n_assigned_subjects": 750,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 567,
+    "n_primary_evaluable_first_period_cmax": 750
   },
   "data_exclusion_log": [],
-  "assumptions_and_deviations": [],
-  "regulatory_conclusion": "Completed reproducible D7 Tier A clinical pharmacology analysis on d7_tiera_163 (0 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "assumptions_and_deviations": [
+    "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
+  ],
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 205372,
-    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+    "software_stack": "Python, NumPy, pandas and SciPy"
   }
 }

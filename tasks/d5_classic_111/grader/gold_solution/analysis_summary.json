@@ -1,0 +1,79 @@
+{
+  "operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 32,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 0,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 32,
+    "n_primary_evaluable_first_period_cmax": 32
+  },
+  "cohort_summaries": [
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_ALONE",
+      "period": 1,
+      "subjects": 16,
+      "n_evaluable_window_auc": 16,
+      "n_evaluable_cmax": 16,
+      "gmean_auc_window_h_ng_ml": 8882.991314,
+      "gmean_cmax_ng_ml": 1972.434281
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_ALONE",
+      "period": 2,
+      "subjects": 16,
+      "n_evaluable_window_auc": 16,
+      "n_evaluable_cmax": 16,
+      "gmean_auc_window_h_ng_ml": 8995.150536,
+      "gmean_cmax_ng_ml": 2030.37154
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_WITH_INHIBITOR",
+      "period": 1,
+      "subjects": 16,
+      "n_evaluable_window_auc": 16,
+      "n_evaluable_cmax": 16,
+      "gmean_auc_window_h_ng_ml": 11969.636639,
+      "gmean_cmax_ng_ml": 2300.934277
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "VICTIM_WITH_INHIBITOR",
+      "period": 2,
+      "subjects": 16,
+      "n_evaluable_window_auc": 16,
+      "n_evaluable_cmax": 16,
+      "gmean_auc_window_h_ng_ml": 11705.843417,
+      "gmean_cmax_ng_ml": 2202.324332
+    }
+  ],
+  "crossover": {
+    "design": "ddi",
+    "auc": {
+      "gmr": 1.421391107520848,
+      "ci90_lower": 1.381957139837831,
+      "ci90_upper": 1.4619503183553333,
+      "period2_vs_period1_ratio": 0.9984743591355837,
+      "within_subject_cv": 0.0663805729726391
+    },
+    "cmax": {
+      "gmr": 1.1248735778251957,
+      "ci90_lower": 1.0870880205234945,
+      "ci90_upper": 1.1639725047102658,
+      "period2_vs_period1_ratio": 0.992601710431037,
+      "within_subject_cv": 0.08065592705221766
+    },
+    "n_rt": 16,
+    "n_tr": 16,
+    "residual_df": 30,
+    "auc_bounds": null,
+    "cmax_bounds": null,
+    "be_criteria_met": null,
+    "ddi_no_effect": null,
+    "food_effect_no_effect": null
+  }
+}

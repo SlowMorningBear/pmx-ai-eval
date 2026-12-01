@@ -1,40 +1,29 @@
 task_id: d7_tiera_161
-title: "Diagnostics, VPC/NPDE & Convergence Repair \u2014 Pooled Phase 1b-3 Pivotal\
-  \ Oncology BLA/NDA Dataset (Tier A)"
+title: Held-out structural PK diagnostics
 domain: D7
-domain_name: Diagnostics, VPC/NPDE & Convergence Repair
+domain_name: Held-out structural PK diagnostics
 tier: A
 split: dev
 seed: 205338
+data_file: data/pkpd_clean.csv.gz
 clinical_design:
   archetype: pivotal_ph3_oncology
-  pk_mechanism: 2cpt_oral_tlag
-  model_complexity: Medium
-  pk_mechanism_label: 2-Compartment Oral with Absorption Lag Time (TLAG)
-  variability_profile:
-    iiv_cl_cv_range:
-    - 0.24
-    - 0.35
-    iov_cv: 0.1
-    ruv_prop: 0.1
-  study_phase: Pooled Phase 1b-3 Pivotal Oncology BLA/NDA Dataset
   specialty_id: S01
-  specialty_name: Solid Tumor Oncology (Thoracic & GI)
   indication: NSCLC (EGFR/KRAS-mutant)
-  therapeutic_area: Solid Tumor Oncology (Thoracic & GI)
-  pk_sampling_design: Longitudinal Multi-Cycle Oncology (12 cycles, >75k-115k rows)
+  pk_mechanism: 2cpt_oral_tlag
   n_subjects: 750
   n_cycles_or_periods: 12
   n_rows: 72240
-  n_cols: 26
+  n_cols: 30
+  route: ORAL
+  regimen: isolated_dose
 regulatory_metadata:
-  context_of_use: Repair non-convergent/misspecified starter model, evaluate BLQ M3
-    requirement, and verify shrinkage/VPC diagnostics.
-  model_risk: Low
-  guidance_anchors:
-  - ICH M15 MIDD Final Guideline (2026)
-  - FDA/EMA PopPK Model Evaluation Standards
-data_file: data/pkpd_clean.csv.gz
+  context_of_use: Check the supplied starter assumptions, fit the specified structural
+    candidate on training median summaries, and report its held-out log-concentration
+    error. Document the design's identifiability limitation.
+  model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
+- docs/analysis_plan.json
+- docs/analysis_plan.md
 - docs/data_spec.md
 - docs/protocol_summary.md

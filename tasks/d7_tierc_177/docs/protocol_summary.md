@@ -1,5 +1,7 @@
-# Study Protocol Excerpt — PMX-D7-TIERC-177 (Partial / Operational Extract)
+# Synthetic protocol excerpt · PMX-D7-TIERC-177
 
-- **Planned Dosing**: 100 mg oral tablet (note: protocol permits investigator-initiated dose modifications for Grade >= 2 AEs; refer to actual dosing records).
-- **Study Design Note**: Pre-lock clinical pharmacology cohort extracted prior to final database reconciliation.
-- **Missing Protocol Metadata**: Exact bioanalytical LLOQ coding rules, food-status audit, and sample reconciliation logs are **not included** in this partial extract. Analysts must inspect the raw dataset, identify anomalies or missing documentation, and explicitly disclose all data-handling assumptions.
+- Population context: Obesity (Incretin GLP-1/GIP). All records and circumstances are simulated.
+- Design: PK_OCCASION, 220 subjects, 3 recorded period(s).
+- Regimen: ORAL, 100 mg, occasion spacing 336 h.
+- PK assay reporting limit: 25 ng/mL.
+- Analysis is defined by the prospective `analysis_plan.md` and source ledgers. See `administration.csv` for actual dosing, including protocol-permitted modifications. See `assignment.csv` for treatment sequence and analysis cohort, and `sample_adjudication.csv` for confirmed sample decisions.

@@ -1,0 +1,125 @@
+{
+  "operations_review": {
+    "n_assigned_subjects": 32,
+    "n_randomized_subjects": 29,
+    "n_exploratory_subjects": 3,
+    "n_documented_dose_modifications": 1,
+    "n_confirmed_samples_excluded": 0,
+    "n_assigned_treatment_discrepancies": 0,
+    "n_primary_evaluable_first_period_auc_window": 26,
+    "n_primary_evaluable_first_period_cmax": 29
+  },
+  "cohort_summaries": [
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "REFERENCE",
+      "period": 1,
+      "subjects": 2,
+      "n_evaluable_window_auc": 2,
+      "n_evaluable_cmax": 2,
+      "gmean_auc_window_h_ng_ml": 13446.772298,
+      "gmean_cmax_ng_ml": 1491.662485
+    },
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "REFERENCE",
+      "period": 2,
+      "subjects": 1,
+      "n_evaluable_window_auc": 1,
+      "n_evaluable_cmax": 1,
+      "gmean_auc_window_h_ng_ml": 15136.828705,
+      "gmean_cmax_ng_ml": 1319.093
+    },
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "TEST",
+      "period": 1,
+      "subjects": 1,
+      "n_evaluable_window_auc": 1,
+      "n_evaluable_cmax": 1,
+      "gmean_auc_window_h_ng_ml": 15630.847219,
+      "gmean_cmax_ng_ml": 1414.66
+    },
+    {
+      "cohort": "EXPLORATORY_LEAD_IN",
+      "assigned_treatment": "TEST",
+      "period": 2,
+      "subjects": 2,
+      "n_evaluable_window_auc": 2,
+      "n_evaluable_cmax": 2,
+      "gmean_auc_window_h_ng_ml": 15342.581202,
+      "gmean_cmax_ng_ml": 1585.691736
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "REFERENCE",
+      "period": 1,
+      "subjects": 14,
+      "n_evaluable_window_auc": 12,
+      "n_evaluable_cmax": 14,
+      "gmean_auc_window_h_ng_ml": 16088.932152,
+      "gmean_cmax_ng_ml": 1716.327437
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "REFERENCE",
+      "period": 2,
+      "subjects": 14,
+      "n_evaluable_window_auc": 14,
+      "n_evaluable_cmax": 14,
+      "gmean_auc_window_h_ng_ml": 15053.642281,
+      "gmean_cmax_ng_ml": 1697.305255
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "TEST",
+      "period": 1,
+      "subjects": 15,
+      "n_evaluable_window_auc": 14,
+      "n_evaluable_cmax": 15,
+      "gmean_auc_window_h_ng_ml": 16028.842366,
+      "gmean_cmax_ng_ml": 1784.474677
+    },
+    {
+      "cohort": "RANDOMIZED",
+      "assigned_treatment": "TEST",
+      "period": 2,
+      "subjects": 12,
+      "n_evaluable_window_auc": 12,
+      "n_evaluable_cmax": 12,
+      "gmean_auc_window_h_ng_ml": 16433.713221,
+      "gmean_cmax_ng_ml": 1788.153615
+    }
+  ],
+  "crossover": {
+    "design": "be",
+    "auc": {
+      "gmr": 1.0265360505440324,
+      "ci90_lower": 0.9799181701938277,
+      "ci90_upper": 1.075371694412099,
+      "period2_vs_period1_ratio": 0.9942360731694047,
+      "within_subject_cv": 0.09601910314476549
+    },
+    "cmax": {
+      "gmr": 1.0325515074415637,
+      "ci90_lower": 1.005320870229043,
+      "ci90_upper": 1.0605197276735545,
+      "period2_vs_period1_ratio": 1.014445680053335,
+      "within_subject_cv": 0.05513092500355205
+    },
+    "n_rt": 12,
+    "n_tr": 13,
+    "residual_df": 23,
+    "auc_bounds": [
+      0.8,
+      1.25
+    ],
+    "cmax_bounds": [
+      0.8,
+      1.25
+    ],
+    "be_criteria_met": true,
+    "ddi_no_effect": null,
+    "food_effect_no_effect": null
+  }
+}
