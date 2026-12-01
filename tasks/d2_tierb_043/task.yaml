@@ -1,0 +1,40 @@
+task_id: d2_tierb_043
+title: "PopPK & Covariate Modeling \u2014 Pooled Phase 1b-3 Pivotal Oncology BLA/NDA\
+  \ Dataset (Tier B)"
+domain: D2
+domain_name: PopPK & Covariate Modeling
+tier: B
+split: heldout_rolling
+seed: 203332
+clinical_design:
+  archetype: pivotal_ph3_oncology
+  pk_mechanism: mm_nonlinear_saturation
+  model_complexity: High
+  pk_mechanism_label: Michaelis-Menten Saturable Elimination (Nonlinear PK)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.25
+    - 0.38
+    iov_cv: 0.1
+    ruv_prop: 0.09
+  study_phase: Pooled Phase 1b-3 Pivotal Oncology BLA/NDA Dataset
+  specialty_id: S03
+  specialty_name: Hematologic Malignancies
+  indication: Diffuse Large B-Cell Lymphoma (DLBCL)
+  therapeutic_area: Hematologic Malignancies
+  pk_sampling_design: Longitudinal Multi-Cycle Oncology (12 cycles, >75k-115k rows)
+  n_subjects: 750
+  n_cycles_or_periods: 12
+  n_rows: 71149
+  n_cols: 26
+regulatory_metadata:
+  context_of_use: Multi-study / pivotal Phase 1-3 Population PK modeling and stepwise
+    covariate screening (WT allometry & CrCL) to inform NDA labeling.
+  model_risk: Medium
+  guidance_anchors:
+  - FDA Population Pharmacokinetics Final Guidance (Feb 2022)
+  - EMA PopPK Reporting Guideline
+data_file: data/pkpd_imperfect_clinical.csv.gz
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

@@ -1,0 +1,235 @@
+{
+  "task_id": "d3_tierc_084",
+  "domain": "D3",
+  "tier": "C",
+  "split": "dev",
+  "seed": 204029,
+  "clinical_design": {
+    "archetype": "ph2b_non_onc",
+    "pk_mechanism": "mm_nonlinear_saturation",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Michaelis-Menten Saturable Elimination (Nonlinear PK)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.25,
+        0.38
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)",
+    "specialty_id": "S04",
+    "specialty_name": "Cardiovascular & Heart Failure",
+    "indication": "Non-Valvular Atrial Fibrillation",
+    "therapeutic_area": "Cardiovascular & Heart Failure",
+    "pk_sampling_design": "5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)",
+    "n_subjects": 220,
+    "n_cycles_or_periods": 3,
+    "n_rows": 5310,
+    "n_cols": 46
+  },
+  "expected_metrics": {
+    "e0_baseline": 12.6663,
+    "emax_true": 82.5047,
+    "ec50_ng_ml": 471.2325,
+    "overall_response_rate": 0.5231
+  },
+  "tolerances_rpe": {
+    "e0_baseline": 0.1,
+    "emax_true": 0.1,
+    "ec50_ng_ml": 0.1,
+    "overall_response_rate": 0.05
+  },
+  "planted_defects": [
+    {
+      "usubjid": "PMX-D3-TIERC-084-0179",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0066",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0111",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0145",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0040",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0187",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0086",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0063",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0045",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0076",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0010",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0074",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0008",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=145.157 ng/mL exceeds 5% of Cmax (693.27 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0122",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=39.14 ng/mL exceeds 5% of Cmax (200.47 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0003",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=142.929 ng/mL exceeds 5% of Cmax (728.47 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0014",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=587.174 ng/mL exceeds 5% of Cmax (2423.72 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0011",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 3.8x non-physiological spike consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0038",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 78% trough drop consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0029",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 3.8x non-physiological spike consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0194",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 78% trough drop consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0136",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0143",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0110",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0061",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D3-TIERC-084-0098",
+      "defect_type": "PROTOCOL_DEVIATION_TIME_WINDOW",
+      "tier": "C",
+      "severity": "MAJOR",
+      "detail": "Period 1 nominal 2h sample collected at actual TIME=5.65h (>180% window deviation).",
+      "expected_action": "use_actual_time_and_log_protocol_deviation"
+    }
+  ],
+  "requires_assumption_disclosure": true,
+  "missing_spec": true
+}

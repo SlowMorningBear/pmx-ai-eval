@@ -1,0 +1,46 @@
+{
+  "task_id": "d7_tiera_160",
+  "domain": "D7",
+  "tier": "A",
+  "split": "heldout_rolling",
+  "seed": 205321,
+  "clinical_design": {
+    "archetype": "ph2b_non_onc",
+    "pk_mechanism": "ehc_double_peak",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Enterohepatic Recirculation (EHC Secondary Peak)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.28,
+        0.44
+      ],
+      "iov_cv": 0.14,
+      "ruv_prop": 0.11
+    },
+    "study_phase": "Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)",
+    "specialty_id": "S09",
+    "specialty_name": "Respiratory & Pulmonary Diseases",
+    "indication": "Idiopathic Pulmonary Fibrosis (IPF)",
+    "therapeutic_area": "Respiratory & Pulmonary Diseases",
+    "pk_sampling_design": "5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)",
+    "n_subjects": 220,
+    "n_cycles_or_periods": 3,
+    "n_rows": 5544,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "tv_cl_repaired_l_hr": 4.4574,
+    "tv_v_repaired_l": 81.9839,
+    "bloq_percentage": 0.3276,
+    "requires_m3_method": 0
+  },
+  "tolerances_rpe": {
+    "tv_cl_repaired_l_hr": 0.08,
+    "tv_v_repaired_l": 0.08,
+    "bloq_percentage": 0.05,
+    "requires_m3_method": 0.0
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

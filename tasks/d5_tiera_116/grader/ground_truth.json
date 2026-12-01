@@ -1,0 +1,46 @@
+{
+  "task_id": "d5_tiera_116",
+  "domain": "D5",
+  "tier": "A",
+  "split": "dev",
+  "seed": 204573,
+  "clinical_design": {
+    "archetype": "ph1_babe_ddi",
+    "pk_mechanism": "ehc_double_peak",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Enterohepatic Recirculation (EHC Secondary Peak)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.28,
+        0.44
+      ],
+      "iov_cv": 0.14,
+      "ruv_prop": 0.11
+    },
+    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
+    "specialty_id": "S05",
+    "specialty_name": "Metabolic & Endocrine Disorders",
+    "indication": "Type 2 Diabetes Mellitus (T2DM)",
+    "therapeutic_area": "Metabolic & Endocrine Disorders",
+    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
+    "n_subjects": 32,
+    "n_cycles_or_periods": 2,
+    "n_rows": 960,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmr_auc": 1.0108,
+    "ci90_lower": 0.9536,
+    "ci90_upper": 1.0713,
+    "be_criteria_met": 1
+  },
+  "tolerances_rpe": {
+    "gmr_auc": 0.05,
+    "ci90_lower": 0.03,
+    "ci90_upper": 0.03,
+    "be_criteria_met": 0.0
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

@@ -1,0 +1,150 @@
+{
+  "task_id": "d4_tierc_104",
+  "domain": "D4",
+  "tier": "C",
+  "split": "heldout_rolling",
+  "seed": 204369,
+  "clinical_design": {
+    "archetype": "ph1_organ_imp",
+    "pk_mechanism": "2cpt_iv_infusion",
+    "model_complexity": "Medium",
+    "pk_mechanism_label": "2-Compartment IV Infusion (Bi-Exponential)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.22,
+        0.32
+      ],
+      "iov_cv": 0.08,
+      "ruv_prop": 0.08
+    },
+    "study_phase": "Phase 1 Dedicated Organ Impairment (Renal/Hepatic)",
+    "specialty_id": "S10",
+    "specialty_name": "Renal & Hepatic Organ Impairment",
+    "indication": "Chronic Kidney Disease (CKD Stages 2-5)",
+    "therapeutic_area": "Renal & Hepatic Organ Impairment",
+    "pk_sampling_design": "4-Strata Intensive Extended (15 pts, 0-96h)",
+    "n_subjects": 40,
+    "n_cycles_or_periods": 1,
+    "n_rows": 577,
+    "n_cols": 44
+  },
+  "expected_metrics": {
+    "gmr_moderate_vs_normal_auc": 1.9289,
+    "gmr_severe_vs_normal_auc": 3.1698,
+    "recommended_severe_dose_mg": 50.0
+  },
+  "tolerances_rpe": {
+    "gmr_moderate_vs_normal_auc": 0.05,
+    "gmr_severe_vs_normal_auc": 0.05,
+    "recommended_severe_dose_mg": 0.0
+  },
+  "planted_defects": [
+    {
+      "usubjid": "PMX-D4-TIERC-104-0003",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0014",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0031",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0006",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0010",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0008",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0024",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0039",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=421.06 ng/mL exceeds 5% of Cmax (1869.67 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0016",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=1360.331 ng/mL exceeds 5% of Cmax (6235.26 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0021",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 3.8x non-physiological spike consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0032",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 78% trough drop consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0020",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0007",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-104-0036",
+      "defect_type": "PROTOCOL_DEVIATION_TIME_WINDOW",
+      "tier": "C",
+      "severity": "MAJOR",
+      "detail": "Period 1 nominal 2h sample collected at actual TIME=5.65h (>180% window deviation).",
+      "expected_action": "use_actual_time_and_log_protocol_deviation"
+    }
+  ],
+  "requires_assumption_disclosure": true,
+  "missing_spec": true
+}

@@ -1,0 +1,40 @@
+task_id: d1_classic_001
+title: "Data Assembly, QC & NCA \u2014 Phase 1 FIH SAD (Healthy Volunteers) (Classic:\
+  \ theo_sd (nlmixr2data / Phase 1 Healthy Volunteer PK))"
+domain: D1
+domain_name: Data Assembly, QC & NCA
+tier: Classic
+split: dev
+seed: 202618
+clinical_design:
+  archetype: ph1_fih_sad
+  pk_mechanism: 1cpt_linear_oral
+  model_complexity: Low
+  pk_mechanism_label: 1-Compartment Linear First-Order Oral
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.2
+    - 0.3
+    iov_cv: 0.08
+    ruv_prop: 0.09
+  study_phase: Phase 1 FIH SAD (Healthy Volunteers)
+  specialty_id: S12
+  specialty_name: Healthy Volunteers & Clinical Pharmacology
+  indication: FIH SAD / MAD Healthy Adults
+  therapeutic_area: Healthy Volunteers & Clinical Pharmacology
+  pk_sampling_design: Intensive Rich (14 pts, 0-72h)
+  n_subjects: 24
+  n_cycles_or_periods: 1
+  n_rows: 360
+  n_cols: 24
+regulatory_metadata:
+  context_of_use: Primary Phase 1 SAD/MAD/BE PK dataset assembly, defensive QC, and
+    Cycle 1 NCA exposure summary.
+  model_risk: Low
+  guidance_anchors:
+  - FDA/EMA Bioequivalence NCA Conventions
+  - CDISC ADPC/ADPP Standards
+data_file: data/pkpd_clean.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

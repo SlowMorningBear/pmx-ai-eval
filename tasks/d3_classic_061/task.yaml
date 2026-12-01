@@ -1,0 +1,40 @@
+task_id: d3_classic_061
+title: "Mechanistic PK/PD & Exposure-Response \u2014 Phase 2b Non-Oncology Dose-Ranging\
+  \ (Cardiometabolic/Immunology) (Classic: warfarin (O'Reilly 1968 Indirect Response\
+  \ PK/PD))"
+domain: D3
+domain_name: Mechanistic PK/PD & Exposure-Response
+tier: Classic
+split: dev
+seed: 203638
+clinical_design:
+  archetype: ph2b_non_onc
+  pk_mechanism: pkpd_idr_hysteresis
+  model_complexity: High
+  pk_mechanism_label: Mechanistic Indirect Response (IDR Type I) PK/PD with Hysteresis
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.24
+    - 0.36
+    iov_cv: 0.1
+    ruv_prop: 0.09
+  study_phase: Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)
+  specialty_id: S04
+  specialty_name: Cardiovascular & Heart Failure
+  indication: Heart Failure (HFrEF/HFpEF)
+  therapeutic_area: Cardiovascular & Heart Failure
+  pk_sampling_design: '5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)'
+  n_subjects: 220
+  n_cycles_or_periods: 3
+  n_rows: 5544
+  n_cols: 27
+regulatory_metadata:
+  context_of_use: Multi-dose Phase 2b / Oncology Phase 1b-2a exposure-response characterization
+    (E0, Emax, EC50) and response probability.
+  model_risk: Low
+  guidance_anchors:
+  - FDA Exposure-Response Relationships Guidance
+data_file: data/pkpd_clean.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

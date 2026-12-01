@@ -1,0 +1,48 @@
+{
+  "task_id": "d2_classic_032",
+  "domain": "D2",
+  "tier": "Classic",
+  "split": "heldout_rolling",
+  "seed": 203145,
+  "clinical_design": {
+    "archetype": "ph2b_non_onc",
+    "pk_mechanism": "2cpt_oral_tlag",
+    "model_complexity": "Medium",
+    "pk_mechanism_label": "2-Compartment Oral with Absorption Lag Time (TLAG)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.24,
+        0.35
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.1
+    },
+    "study_phase": "Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)",
+    "specialty_id": "S09",
+    "specialty_name": "Respiratory & Pulmonary Diseases",
+    "indication": "Idiopathic Pulmonary Fibrosis (IPF)",
+    "therapeutic_area": "Respiratory & Pulmonary Diseases",
+    "pk_sampling_design": "5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)",
+    "n_subjects": 220,
+    "n_cycles_or_periods": 3,
+    "n_rows": 5544,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "tv_cl_l_hr": 6.0717,
+    "tv_v_l": 139.3195,
+    "beta_crcl_on_cl": 0.4235,
+    "significant_covariates_on_cl": [
+      "WT",
+      "CRCL"
+    ]
+  },
+  "tolerances_rpe": {
+    "tv_cl_l_hr": 0.05,
+    "tv_v_l": 0.05,
+    "beta_crcl_on_cl": 0.15
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

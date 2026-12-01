@@ -1,0 +1,338 @@
+{
+  "task_id": "d8_tierc_196",
+  "domain": "D8",
+  "tier": "C",
+  "split": "dev",
+  "seed": 205933,
+  "clinical_design": {
+    "archetype": "pivotal_ph3_oncology",
+    "pk_mechanism": "mm_nonlinear_saturation",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Michaelis-Menten Saturable Elimination (Nonlinear PK)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.25,
+        0.38
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Pooled Phase 1b-3 Pivotal Oncology BLA/NDA Dataset",
+    "specialty_id": "S01",
+    "specialty_name": "Solid Tumor Oncology (Thoracic & GI)",
+    "indication": "Hepatocellular Carcinoma (HCC)",
+    "therapeutic_area": "Solid Tumor Oncology (Thoracic & GI)",
+    "pk_sampling_design": "Longitudinal Multi-Cycle Oncology (12 cycles, >75k-115k rows)",
+    "n_subjects": 750,
+    "n_cycles_or_periods": 12,
+    "n_rows": 71149,
+    "n_cols": 45
+  },
+  "expected_metrics": {
+    "pta_base_dose_pct": 80.6,
+    "pta_high_dose_pct": 95.45,
+    "recommended_label_dose_mg": 150.0
+  },
+  "tolerances_rpe": {
+    "pta_base_dose_pct": 0.03,
+    "pta_high_dose_pct": 0.03,
+    "recommended_label_dose_mg": 0.0
+  },
+  "planted_defects": [
+    {
+      "usubjid": "PMX-D8-TIERC-196-0407",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0736",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0273",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0695",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0294",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0289",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0460",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0466",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0039",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0497",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0305",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0042",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0336",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0529",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0141",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0263",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0359",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0652",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0638",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0696",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0451",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0626",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0228",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0464",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0476",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0052",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0539",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0330",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=394.487 ng/mL exceeds 5% of Cmax (2050.58 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0209",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=415.104 ng/mL exceeds 5% of Cmax (1881.21 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0550",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=322.799 ng/mL exceeds 5% of Cmax (1446.52 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0707",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=235.236 ng/mL exceeds 5% of Cmax (1296.02 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0069",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 3.8x non-physiological spike consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0578",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 78% trough drop consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0030",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 3.8x non-physiological spike consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0675",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 78% trough drop consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0175",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0161",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0040",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0666",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D8-TIERC-196-0376",
+      "defect_type": "PROTOCOL_DEVIATION_TIME_WINDOW",
+      "tier": "C",
+      "severity": "MAJOR",
+      "detail": "Period 1 nominal 2h sample collected at actual TIME=5.65h (>180% window deviation).",
+      "expected_action": "use_actual_time_and_log_protocol_deviation"
+    }
+  ],
+  "requires_assumption_disclosure": true,
+  "missing_spec": true
+}

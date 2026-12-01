@@ -1,0 +1,40 @@
+task_id: d7_tiera_160
+title: "Diagnostics, VPC/NPDE & Convergence Repair \u2014 Phase 2b Non-Oncology Dose-Ranging\
+  \ (Cardiometabolic/Immunology) (Tier A)"
+domain: D7
+domain_name: Diagnostics, VPC/NPDE & Convergence Repair
+tier: A
+split: heldout_rolling
+seed: 205321
+clinical_design:
+  archetype: ph2b_non_onc
+  pk_mechanism: ehc_double_peak
+  model_complexity: High
+  pk_mechanism_label: Enterohepatic Recirculation (EHC Secondary Peak)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.28
+    - 0.44
+    iov_cv: 0.14
+    ruv_prop: 0.11
+  study_phase: Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)
+  specialty_id: S09
+  specialty_name: Respiratory & Pulmonary Diseases
+  indication: Idiopathic Pulmonary Fibrosis (IPF)
+  therapeutic_area: Respiratory & Pulmonary Diseases
+  pk_sampling_design: '5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)'
+  n_subjects: 220
+  n_cycles_or_periods: 3
+  n_rows: 5544
+  n_cols: 25
+regulatory_metadata:
+  context_of_use: Repair non-convergent/misspecified starter model, evaluate BLQ M3
+    requirement, and verify shrinkage/VPC diagnostics.
+  model_risk: Low
+  guidance_anchors:
+  - ICH M15 MIDD Final Guideline (2026)
+  - FDA/EMA PopPK Model Evaluation Standards
+data_file: data/pkpd_clean.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

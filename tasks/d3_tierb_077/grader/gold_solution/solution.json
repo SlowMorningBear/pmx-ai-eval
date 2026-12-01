@@ -1,0 +1,81 @@
+{
+  "task_id": "d3_tierb_077",
+  "metrics": {
+    "e0_baseline": 18.3942,
+    "emax_true": 80.1171,
+    "ec50_ng_ml": 427.6455,
+    "overall_response_rate": 0.4364
+  },
+  "data_exclusion_log": [
+    {
+      "usubjid": "PMX-D3-TIERB-077-0002",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-077-0004",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-077-0007",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-077-0014",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-077-0022",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-077-0023",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-077-0035",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-077-0049",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-077-0117",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-077-0118",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    }
+  ],
+  "assumptions_and_deviations": [
+    "Incomplete protocol metadata encountered; applied FDA/EMA standard linear-up/log-down NCA on actual elapsed TIME.",
+    "Pre-first-quantifiable BLQ treated as 0 and terminal BLQ treated as missing for NCA."
+  ],
+  "regulatory_conclusion": "Completed reproducible D3 Tier B clinical pharmacology analysis on d3_tierb_077 (10 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "execution_metadata": {
+    "script_path": "run_analysis.py",
+    "seed": 203910,
+    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+  }
+}

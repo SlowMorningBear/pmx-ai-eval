@@ -1,0 +1,39 @@
+task_id: d7_tierc_179
+title: "Diagnostics, VPC/NPDE & Convergence Repair \u2014 Pooled Phase 1-3 Global\
+  \ Pivotal Longitudinal Study (Non-Oncology) (Tier C)"
+domain: D7
+domain_name: Diagnostics, VPC/NPDE & Convergence Repair
+tier: C
+split: heldout_rolling
+seed: 205644
+clinical_design:
+  archetype: pivotal_ph3_longitudinal
+  pk_mechanism: auto_induction_td_cl
+  model_complexity: High
+  pk_mechanism_label: Time-Dependent Auto-Induction (Multi-Cycle CL Escalation)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.24
+    - 0.36
+    iov_cv: 0.1
+    ruv_prop: 0.1
+  study_phase: Pooled Phase 1-3 Global Pivotal Longitudinal Study (Non-Oncology)
+  specialty_id: S06
+  specialty_name: Autoimmune & Inflammatory Diseases
+  indication: Moderate-to-Severe Rheumatoid Arthritis
+  therapeutic_area: Autoimmune & Inflammatory Diseases
+  pk_sampling_design: Hybrid Ph1 Rich + Ph2/3 16-Visit Longitudinal (>105,000 rows)
+  n_subjects: 850
+  n_cycles_or_periods: 16
+  n_rows: 107600
+  n_cols: 44
+regulatory_metadata:
+  context_of_use: Repair non-convergent/misspecified starter model, evaluate BLQ M3
+    requirement, and verify shrinkage/VPC diagnostics.
+  model_risk: High
+  guidance_anchors:
+  - ICH M15 MIDD Final Guideline (2026)
+  - FDA/EMA PopPK Model Evaluation Standards
+data_file: data/raw_edc_extract.csv.gz
+docs_present:
+- docs/protocol_summary.md

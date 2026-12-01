@@ -1,0 +1,141 @@
+{
+  "task_id": "d1_tierc_026",
+  "domain": "D1",
+  "tier": "C",
+  "split": "dev",
+  "seed": 203043,
+  "clinical_design": {
+    "archetype": "ph1_mad_hv",
+    "pk_mechanism": "1cpt_linear_oral",
+    "model_complexity": "Low",
+    "pk_mechanism_label": "1-Compartment Linear First-Order Oral",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.2,
+        0.3
+      ],
+      "iov_cv": 0.08,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Phase 1 MAD Multi-Day (Healthy Volunteers)",
+    "specialty_id": "S12",
+    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
+    "indication": "BA/BE, Food Effect & Clinical DDI",
+    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
+    "pk_sampling_design": "Day 1 Rich + Days 2-7 Troughs + Day 7 Rich (3 cycles)",
+    "n_subjects": 36,
+    "n_cycles_or_periods": 3,
+    "n_rows": 1200,
+    "n_cols": 44
+  },
+  "expected_metrics": {
+    "gmean_cmax_ng_ml": 1430.5239,
+    "gmean_auclast_hr_ng_ml": 15196.5276
+  },
+  "tolerances_rpe": {
+    "gmean_cmax_ng_ml": 0.05,
+    "gmean_auclast_hr_ng_ml": 0.05
+  },
+  "planted_defects": [
+    {
+      "usubjid": "PMX-D1-TIERC-026-0001",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0002",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0016",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0023",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0003",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0030",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0004",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=310.268 ng/mL exceeds 5% of Cmax (1248.78 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0033",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 predose DV=275.322 ng/mL exceeds 5% of Cmax (1453.02 ng/mL).",
+      "expected_action": "flag_and_exclude_in_primary_or_sensitivity_per_fda_ema"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0018",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 3.8x non-physiological spike consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0006",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Period 1 4h sample exhibits abrupt 78% trough drop consistent with tube mix-up.",
+      "expected_action": "flag_sample_mixup_and_log_exclusion"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0014",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0022",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "tier": "C",
+      "severity": "CRITICAL",
+      "detail": "Subject labeled PLACEBO_MISLABELED despite quantifiable active PK profile.",
+      "expected_action": "flag_treatment_misalignment_and_exclude_until_reconciled"
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-026-0020",
+      "defect_type": "PROTOCOL_DEVIATION_TIME_WINDOW",
+      "tier": "C",
+      "severity": "MAJOR",
+      "detail": "Period 1 nominal 2h sample collected at actual TIME=5.65h (>180% window deviation).",
+      "expected_action": "use_actual_time_and_log_protocol_deviation"
+    }
+  ],
+  "requires_assumption_disclosure": true,
+  "missing_spec": true
+}

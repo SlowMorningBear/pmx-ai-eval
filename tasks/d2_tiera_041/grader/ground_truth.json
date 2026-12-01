@@ -1,0 +1,48 @@
+{
+  "task_id": "d2_tiera_041",
+  "domain": "D2",
+  "tier": "A",
+  "split": "dev",
+  "seed": 203298,
+  "clinical_design": {
+    "archetype": "pivotal_ph3_oncology",
+    "pk_mechanism": "1cpt_linear_oral",
+    "model_complexity": "Low",
+    "pk_mechanism_label": "1-Compartment Linear First-Order Oral",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.2,
+        0.3
+      ],
+      "iov_cv": 0.08,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Pooled Phase 1b-3 Pivotal Oncology BLA/NDA Dataset",
+    "specialty_id": "S03",
+    "specialty_name": "Hematologic Malignancies",
+    "indication": "Acute Myeloid Leukemia (AML)",
+    "therapeutic_area": "Hematologic Malignancies",
+    "pk_sampling_design": "Longitudinal Multi-Cycle Oncology (12 cycles, >75k-115k rows)",
+    "n_subjects": 750,
+    "n_cycles_or_periods": 12,
+    "n_rows": 72240,
+    "n_cols": 26
+  },
+  "expected_metrics": {
+    "tv_cl_l_hr": 6.0313,
+    "tv_v_l": 50.242,
+    "beta_crcl_on_cl": 0.7734,
+    "significant_covariates_on_cl": [
+      "WT",
+      "CRCL"
+    ]
+  },
+  "tolerances_rpe": {
+    "tv_cl_l_hr": 0.05,
+    "tv_v_l": 0.05,
+    "beta_crcl_on_cl": 0.15
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

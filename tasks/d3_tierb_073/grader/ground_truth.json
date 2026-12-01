@@ -1,0 +1,117 @@
+{
+  "task_id": "d3_tierb_073",
+  "domain": "D3",
+  "tier": "B",
+  "split": "dev",
+  "seed": 203842,
+  "clinical_design": {
+    "archetype": "ph1b2a_oncology",
+    "pk_mechanism": "pkpd_idr_hysteresis",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Mechanistic Indirect Response (IDR Type I) PK/PD with Hysteresis",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.24,
+        0.36
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)",
+    "specialty_id": "S01",
+    "specialty_name": "Solid Tumor Oncology (Thoracic & GI)",
+    "indication": "Extensive-Stage SCLC",
+    "therapeutic_area": "Solid Tumor Oncology (Thoracic & GI)",
+    "pk_sampling_design": "Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)",
+    "n_subjects": 120,
+    "n_cycles_or_periods": 5,
+    "n_rows": 4662,
+    "n_cols": 28
+  },
+  "expected_metrics": {
+    "e0_baseline": 13.4798,
+    "emax_true": 82.1405,
+    "ec50_ng_ml": 422.7603,
+    "overall_response_rate": 0.4909
+  },
+  "tolerances_rpe": {
+    "e0_baseline": 0.1,
+    "emax_true": 0.1,
+    "ec50_ng_ml": 0.1,
+    "overall_response_rate": 0.05
+  },
+  "planted_defects": [
+    {
+      "usubjid": "PMX-D3-TIERB-073-0025",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-073-0097",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-073-0078",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-073-0115",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-073-0003",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-073-0002",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-073-0083",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-073-0044",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-073-0062",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D3-TIERB-073-0073",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    }
+  ],
+  "requires_assumption_disclosure": true,
+  "missing_spec": false
+}

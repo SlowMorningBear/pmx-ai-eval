@@ -1,0 +1,40 @@
+task_id: d7_tierb_169
+title: "Diagnostics, VPC/NPDE & Convergence Repair \u2014 Phase 1b/2a Oncology Dose\
+  \ Escalation & Expansion (Project Optimus) (Tier B)"
+domain: D7
+domain_name: Diagnostics, VPC/NPDE & Convergence Repair
+tier: B
+split: dev
+seed: 205474
+clinical_design:
+  archetype: ph1b2a_oncology
+  pk_mechanism: auto_induction_td_cl
+  model_complexity: High
+  pk_mechanism_label: Time-Dependent Auto-Induction (Multi-Cycle CL Escalation)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.24
+    - 0.36
+    iov_cv: 0.1
+    ruv_prop: 0.1
+  study_phase: Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)
+  specialty_id: S03
+  specialty_name: Hematologic Malignancies
+  indication: Acute Myeloid Leukemia (AML)
+  therapeutic_area: Hematologic Malignancies
+  pk_sampling_design: 'Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)'
+  n_subjects: 120
+  n_cycles_or_periods: 5
+  n_rows: 4662
+  n_cols: 26
+regulatory_metadata:
+  context_of_use: Repair non-convergent/misspecified starter model, evaluate BLQ M3
+    requirement, and verify shrinkage/VPC diagnostics.
+  model_risk: Medium
+  guidance_anchors:
+  - ICH M15 MIDD Final Guideline (2026)
+  - FDA/EMA PopPK Model Evaluation Standards
+data_file: data/pkpd_imperfect_clinical.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

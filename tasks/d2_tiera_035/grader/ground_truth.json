@@ -1,0 +1,48 @@
+{
+  "task_id": "d2_tiera_035",
+  "domain": "D2",
+  "tier": "A",
+  "split": "heldout_rolling",
+  "seed": 203196,
+  "clinical_design": {
+    "archetype": "pivotal_ph3_oncology",
+    "pk_mechanism": "flip_flop_sr",
+    "model_complexity": "Medium",
+    "pk_mechanism_label": "Flip-Flop Kinetics (Sustained-Release / Depot, ka < ke)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.28,
+        0.42
+      ],
+      "iov_cv": 0.12,
+      "ruv_prop": 0.1
+    },
+    "study_phase": "Pooled Phase 1b-3 Pivotal Oncology BLA/NDA Dataset",
+    "specialty_id": "S01",
+    "specialty_name": "Solid Tumor Oncology (Thoracic & GI)",
+    "indication": "Metastatic Colorectal Cancer (mCRC)",
+    "therapeutic_area": "Solid Tumor Oncology (Thoracic & GI)",
+    "pk_sampling_design": "Longitudinal Multi-Cycle Oncology (12 cycles, >75k-115k rows)",
+    "n_subjects": 750,
+    "n_cycles_or_periods": 12,
+    "n_rows": 72240,
+    "n_cols": 26
+  },
+  "expected_metrics": {
+    "tv_cl_l_hr": 10.9357,
+    "tv_v_l": 271.5685,
+    "beta_crcl_on_cl": 0.9409,
+    "significant_covariates_on_cl": [
+      "WT",
+      "CRCL"
+    ]
+  },
+  "tolerances_rpe": {
+    "tv_cl_l_hr": 0.05,
+    "tv_v_l": 0.05,
+    "beta_crcl_on_cl": 0.15
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

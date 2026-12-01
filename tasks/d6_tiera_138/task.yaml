@@ -1,0 +1,39 @@
+task_id: d6_tiera_138
+title: "Biologics, TMDD, ADA & Project Optimus \u2014 Pooled Phase 1b-3 Pivotal Oncology\
+  \ BLA/NDA Dataset (Tier A)"
+domain: D6
+domain_name: Biologics, TMDD, ADA & Project Optimus
+tier: A
+split: dev
+seed: 204947
+clinical_design:
+  archetype: pivotal_ph3_oncology
+  pk_mechanism: 2cpt_iv_infusion
+  model_complexity: Medium
+  pk_mechanism_label: 2-Compartment IV Infusion (Bi-Exponential)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.22
+    - 0.32
+    iov_cv: 0.08
+    ruv_prop: 0.08
+  study_phase: Pooled Phase 1b-3 Pivotal Oncology BLA/NDA Dataset
+  specialty_id: S01
+  specialty_name: Solid Tumor Oncology (Thoracic & GI)
+  indication: Hepatocellular Carcinoma (HCC)
+  therapeutic_area: Solid Tumor Oncology (Thoracic & GI)
+  pk_sampling_design: Longitudinal Multi-Cycle Oncology (12 cycles, >75k-115k rows)
+  n_subjects: 750
+  n_cycles_or_periods: 12
+  n_rows: 72120
+  n_cols: 27
+regulatory_metadata:
+  context_of_use: Oncology mAb linear clearance, ADA+ immunogenicity clearance shift,
+    and multi-dose RP2D optimization across Phase 1b/2a or pivotal Phase 3.
+  model_risk: Low
+  guidance_anchors:
+  - FDA Project Optimus Oncology Dose Optimization Guidance (Aug 2024)
+data_file: data/pkpd_clean.csv.gz
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

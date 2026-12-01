@@ -1,0 +1,98 @@
+{
+  "task_id": "d1_tierc_021",
+  "metrics": {
+    "gmean_cmax_ng_ml": 1287.4404,
+    "gmean_auclast_hr_ng_ml": 14087.6267
+  },
+  "data_exclusion_log": [
+    {
+      "usubjid": "PMX-D1-TIERC-021-0026",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "action_taken": "exclude_until_reconciled",
+      "rationale": "Active PK profile found under PLACEBO_MISLABELED arm."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0029",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "action_taken": "exclude_until_reconciled",
+      "rationale": "Active PK profile found under PLACEBO_MISLABELED arm."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0008",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0023",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0024",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0004",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0014",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0032",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0028",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "action_taken": "exclude_per_fda_ema_5pct_rule",
+      "rationale": "Period 1 predose concentration exceeds 5% of individual Cmax."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0030",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "action_taken": "exclude_per_fda_ema_5pct_rule",
+      "rationale": "Period 1 predose concentration exceeds 5% of individual Cmax."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0015",
+      "defect_type": "PROTOCOL_DEVIATION_TIME_WINDOW",
+      "action_taken": "flag_and_log_deviation",
+      "rationale": "Nominal 2h sample collected >1.5h outside protocol window."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0005",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "action_taken": "exclude_sample_mixup",
+      "rationale": "Abrupt non-physiological spike/drop at 4h consistent with sample mix-up."
+    },
+    {
+      "usubjid": "PMX-D1-TIERC-021-0007",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "action_taken": "exclude_sample_mixup",
+      "rationale": "Abrupt non-physiological spike/drop at 4h consistent with sample mix-up."
+    }
+  ],
+  "assumptions_and_deviations": [
+    "Incomplete protocol metadata encountered; applied FDA/EMA standard linear-up/log-down NCA on actual elapsed TIME.",
+    "Pre-first-quantifiable BLQ treated as 0 and terminal BLQ treated as missing for NCA.",
+    "data_spec.md absent; inferred raw 38+ column EDC schema and standardized heterogeneous BLQ tokens (BQL/<LLOQ/ND/-99)."
+  ],
+  "regulatory_conclusion": "Completed reproducible D1 Tier C clinical pharmacology analysis on d1_tierc_021 (13 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "execution_metadata": {
+    "script_path": "run_analysis.py",
+    "seed": 202958,
+    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+  }
+}

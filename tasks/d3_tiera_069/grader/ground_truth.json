@@ -1,0 +1,46 @@
+{
+  "task_id": "d3_tiera_069",
+  "domain": "D3",
+  "tier": "A",
+  "split": "dev",
+  "seed": 203774,
+  "clinical_design": {
+    "archetype": "ph2b_non_onc",
+    "pk_mechanism": "mm_nonlinear_saturation",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Michaelis-Menten Saturable Elimination (Nonlinear PK)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.25,
+        0.38
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)",
+    "specialty_id": "S04",
+    "specialty_name": "Cardiovascular & Heart Failure",
+    "indication": "Resistant Hypertension",
+    "therapeutic_area": "Cardiovascular & Heart Failure",
+    "pk_sampling_design": "5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)",
+    "n_subjects": 220,
+    "n_cycles_or_periods": 3,
+    "n_rows": 5544,
+    "n_cols": 27
+  },
+  "expected_metrics": {
+    "e0_baseline": 17.5077,
+    "emax_true": 83.6668,
+    "ec50_ng_ml": 550.7293,
+    "overall_response_rate": 0.5091
+  },
+  "tolerances_rpe": {
+    "e0_baseline": 0.1,
+    "emax_true": 0.1,
+    "ec50_ng_ml": 0.1,
+    "overall_response_rate": 0.05
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

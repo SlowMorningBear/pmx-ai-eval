@@ -1,0 +1,94 @@
+{
+  "task_id": "d4_tierb_102",
+  "domain": "D4",
+  "tier": "B",
+  "split": "heldout_rolling",
+  "seed": 204335,
+  "clinical_design": {
+    "archetype": "ph1_organ_imp",
+    "pk_mechanism": "2cpt_oral_tlag",
+    "model_complexity": "Medium",
+    "pk_mechanism_label": "2-Compartment Oral with Absorption Lag Time (TLAG)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.24,
+        0.35
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.1
+    },
+    "study_phase": "Phase 1 Dedicated Organ Impairment (Renal/Hepatic)",
+    "specialty_id": "S10",
+    "specialty_name": "Renal & Hepatic Organ Impairment",
+    "indication": "Chronic Kidney Disease (CKD Stages 2-5)",
+    "therapeutic_area": "Renal & Hepatic Organ Impairment",
+    "pk_sampling_design": "4-Strata Intensive Extended (15 pts, 0-96h)",
+    "n_subjects": 40,
+    "n_cycles_or_periods": 1,
+    "n_rows": 577,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmr_moderate_vs_normal_auc": 2.1378,
+    "gmr_severe_vs_normal_auc": 3.6907,
+    "recommended_severe_dose_mg": 50.0
+  },
+  "tolerances_rpe": {
+    "gmr_moderate_vs_normal_auc": 0.05,
+    "gmr_severe_vs_normal_auc": 0.05,
+    "recommended_severe_dose_mg": 0.0
+  },
+  "planted_defects": [
+    {
+      "usubjid": "PMX-D4-TIERB-102-0001",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-102-0023",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-102-0005",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-102-0038",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-102-0016",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-102-0027",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-102-0019",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    }
+  ],
+  "requires_assumption_disclosure": true,
+  "missing_spec": false
+}

@@ -1,0 +1,41 @@
+task_id: d8_tierb_189
+title: "MIDD Virtual Trial Simulation & Labeling \u2014 Pooled Phase 1-3 Global Pivotal\
+  \ Longitudinal Study (Non-Oncology) (Tier B)"
+domain: D8
+domain_name: MIDD Virtual Trial Simulation & Labeling
+tier: B
+split: dev
+seed: 205814
+clinical_design:
+  archetype: pivotal_ph3_longitudinal
+  pk_mechanism: 2cpt_oral_tlag
+  model_complexity: Medium
+  pk_mechanism_label: 2-Compartment Oral with Absorption Lag Time (TLAG)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.24
+    - 0.35
+    iov_cv: 0.1
+    ruv_prop: 0.1
+  study_phase: Pooled Phase 1-3 Global Pivotal Longitudinal Study (Non-Oncology)
+  specialty_id: S08
+  specialty_name: Infectious Diseases & Antimicrobials
+  indication: Chronic Hepatitis B (HBV)
+  therapeutic_area: Infectious Diseases & Antimicrobials
+  pk_sampling_design: Hybrid Ph1 Rich + Ph2/3 16-Visit Longitudinal (>105,000 rows)
+  n_subjects: 850
+  n_cycles_or_periods: 16
+  n_rows: 107598
+  n_cols: 25
+regulatory_metadata:
+  context_of_use: Pivotal Phase 1-3 PopPK-driven Monte Carlo virtual trial simulation
+    (N=2000) to compute PTA and support regulatory labeling dosage.
+  model_risk: Medium
+  guidance_anchors:
+  - ICH M15 MIDD Final Guideline (2026)
+  - FDA Draft AI Guidance (2025)
+  - EMA AI Reflection Paper (2024)
+data_file: data/pkpd_imperfect_clinical.csv.gz
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

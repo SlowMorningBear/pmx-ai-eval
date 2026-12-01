@@ -1,0 +1,40 @@
+task_id: d4_tierb_099
+title: "Special Populations & Organ Impairment \u2014 Translational / Pediatric Bridging\
+  \ Study (Tier B)"
+domain: D4
+domain_name: Special Populations & Organ Impairment
+tier: B
+split: heldout_rolling
+seed: 204284
+clinical_design:
+  archetype: trans_pediatric
+  pk_mechanism: 2cpt_oral_tlag
+  model_complexity: Medium
+  pk_mechanism_label: 2-Compartment Oral with Absorption Lag Time (TLAG)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.24
+    - 0.35
+    iov_cv: 0.1
+    ruv_prop: 0.1
+  study_phase: Translational / Pediatric Bridging Study
+  specialty_id: S11
+  specialty_name: Pediatrics & Rare Genetic Diseases
+  indication: Duchenne Muscular Dystrophy (DMD)
+  therapeutic_area: Pediatrics & Rare Genetic Diseases
+  pk_sampling_design: Adult Rich Reference + Pediatric Sparse Opportunistic (6 pts)
+  n_subjects: 48
+  n_cycles_or_periods: 1
+  n_rows: 438
+  n_cols: 26
+regulatory_metadata:
+  context_of_use: Dedicated organ-impairment exposure ratio (GMR) evaluation or pediatric
+    maturation/allometric bridging.
+  model_risk: Medium
+  guidance_anchors:
+  - FDA Renal Impairment Guidance (Mar 2024)
+  - FDA Hepatic Impairment Guidance (Nov 2026)
+data_file: data/pkpd_imperfect_clinical.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

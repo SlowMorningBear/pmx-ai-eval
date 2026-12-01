@@ -1,0 +1,57 @@
+{
+  "task_id": "d5_tierb_125",
+  "metrics": {
+    "gmr_auc": 1.0038,
+    "ci90_lower": 0.9603,
+    "ci90_upper": 1.0494,
+    "be_criteria_met": 1
+  },
+  "data_exclusion_log": [
+    {
+      "usubjid": "PMX-D5-TIERB-125-0009",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D5-TIERB-125-0014",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D5-TIERB-125-0016",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D5-TIERB-125-0007",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D5-TIERB-125-0015",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D5-TIERB-125-0019",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    }
+  ],
+  "assumptions_and_deviations": [
+    "Incomplete protocol metadata encountered; applied FDA/EMA standard linear-up/log-down NCA on actual elapsed TIME.",
+    "Pre-first-quantifiable BLQ treated as 0 and terminal BLQ treated as missing for NCA."
+  ],
+  "regulatory_conclusion": "Completed reproducible D5 Tier B clinical pharmacology analysis on d5_tierb_125 (6 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "execution_metadata": {
+    "script_path": "run_analysis.py",
+    "seed": 204726,
+    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+  }
+}

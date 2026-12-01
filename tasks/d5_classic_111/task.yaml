@@ -1,0 +1,40 @@
+task_id: d5_classic_111
+title: "DDI, Food Effect & Bioequivalence \u2014 Phase 1 2x2 Crossover BA/BE or DDI\
+  \ (Classic: warfarin (O'Reilly 1968 / Clinical DDI & Anticoagulation Reference))"
+domain: D5
+domain_name: DDI, Food Effect & Bioequivalence
+tier: Classic
+split: dev
+seed: 204488
+clinical_design:
+  archetype: ph1_babe_ddi
+  pk_mechanism: 2cpt_iv_infusion
+  model_complexity: Medium
+  pk_mechanism_label: 2-Compartment IV Infusion (Bi-Exponential)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.22
+    - 0.32
+    iov_cv: 0.08
+    ruv_prop: 0.08
+  study_phase: Phase 1 2x2 Crossover BA/BE or DDI
+  specialty_id: S12
+  specialty_name: Healthy Volunteers & Clinical Pharmacology
+  indication: FIH SAD / MAD Healthy Adults
+  therapeutic_area: Healthy Volunteers & Clinical Pharmacology
+  pk_sampling_design: 2-Period Crossover Intensive (14 pts/period)
+  n_subjects: 32
+  n_cycles_or_periods: 2
+  n_rows: 960
+  n_cols: 24
+regulatory_metadata:
+  context_of_use: 2x2 crossover BE/food-effect 90% CI evaluation or CYP3A4 inhibitor
+    DDI exposure ratio assessment.
+  model_risk: Low
+  guidance_anchors:
+  - FDA Food-Effect Guidance (May 2026)
+  - FDA Statistical Approaches to Bioequivalence (May 2026)
+data_file: data/pkpd_clean.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

@@ -1,0 +1,46 @@
+{
+  "task_id": "d5_tiera_115",
+  "domain": "D5",
+  "tier": "A",
+  "split": "heldout_rolling",
+  "seed": 204556,
+  "clinical_design": {
+    "archetype": "ph1_babe_ddi",
+    "pk_mechanism": "2cpt_iv_infusion",
+    "model_complexity": "Medium",
+    "pk_mechanism_label": "2-Compartment IV Infusion (Bi-Exponential)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.22,
+        0.32
+      ],
+      "iov_cv": 0.08,
+      "ruv_prop": 0.08
+    },
+    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
+    "specialty_id": "S04",
+    "specialty_name": "Cardiovascular & Heart Failure",
+    "indication": "Non-Valvular Atrial Fibrillation",
+    "therapeutic_area": "Cardiovascular & Heart Failure",
+    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
+    "n_subjects": 32,
+    "n_cycles_or_periods": 2,
+    "n_rows": 960,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmr_auc": 2.8474,
+    "ci90_lower": 2.782,
+    "ci90_upper": 2.9144,
+    "be_criteria_met": 0
+  },
+  "tolerances_rpe": {
+    "gmr_auc": 0.05,
+    "ci90_lower": 0.03,
+    "ci90_upper": 0.03,
+    "be_criteria_met": 0.0
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

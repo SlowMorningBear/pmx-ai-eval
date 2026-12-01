@@ -1,0 +1,40 @@
+task_id: d4_tierb_098
+title: "Special Populations & Organ Impairment \u2014 Phase 1 Dedicated Organ Impairment\
+  \ (Renal/Hepatic) (Tier B)"
+domain: D4
+domain_name: Special Populations & Organ Impairment
+tier: B
+split: dev
+seed: 204267
+clinical_design:
+  archetype: ph1_organ_imp
+  pk_mechanism: 2cpt_iv_infusion
+  model_complexity: Medium
+  pk_mechanism_label: 2-Compartment IV Infusion (Bi-Exponential)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.22
+    - 0.32
+    iov_cv: 0.08
+    ruv_prop: 0.08
+  study_phase: Phase 1 Dedicated Organ Impairment (Renal/Hepatic)
+  specialty_id: S10
+  specialty_name: Renal & Hepatic Organ Impairment
+  indication: Hepatic Cirrhosis (Child-Pugh A/B/C)
+  therapeutic_area: Renal & Hepatic Organ Impairment
+  pk_sampling_design: 4-Strata Intensive Extended (15 pts, 0-96h)
+  n_subjects: 40
+  n_cycles_or_periods: 1
+  n_rows: 577
+  n_cols: 25
+regulatory_metadata:
+  context_of_use: Dedicated organ-impairment exposure ratio (GMR) evaluation or pediatric
+    maturation/allometric bridging.
+  model_risk: Medium
+  guidance_anchors:
+  - FDA Renal Impairment Guidance (Mar 2024)
+  - FDA Hepatic Impairment Guidance (Nov 2026)
+data_file: data/pkpd_imperfect_clinical.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

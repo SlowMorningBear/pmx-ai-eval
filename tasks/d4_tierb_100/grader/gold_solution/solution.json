@@ -1,0 +1,62 @@
+{
+  "task_id": "d4_tierb_100",
+  "metrics": {
+    "gmr_moderate_vs_normal_auc": 1.7361,
+    "gmr_severe_vs_normal_auc": 2.7496,
+    "recommended_severe_dose_mg": 50.0
+  },
+  "data_exclusion_log": [
+    {
+      "usubjid": "PMX-D4-TIERB-100-0004",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-100-0010",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-100-0012",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-100-0025",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-100-0024",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-100-0027",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D4-TIERB-100-0036",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    }
+  ],
+  "assumptions_and_deviations": [
+    "Incomplete protocol metadata encountered; applied FDA/EMA standard linear-up/log-down NCA on actual elapsed TIME.",
+    "Pre-first-quantifiable BLQ treated as 0 and terminal BLQ treated as missing for NCA."
+  ],
+  "regulatory_conclusion": "Completed reproducible D4 Tier B clinical pharmacology analysis on d4_tierb_100 (7 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "execution_metadata": {
+    "script_path": "run_analysis.py",
+    "seed": 204301,
+    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+  }
+}

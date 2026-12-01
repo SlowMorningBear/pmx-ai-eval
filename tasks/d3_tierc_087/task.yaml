@@ -1,0 +1,38 @@
+task_id: d3_tierc_087
+title: "Mechanistic PK/PD & Exposure-Response \u2014 Phase 1b/2a Oncology Dose Escalation\
+  \ & Expansion (Project Optimus) (Tier C)"
+domain: D3
+domain_name: Mechanistic PK/PD & Exposure-Response
+tier: C
+split: dev
+seed: 204080
+clinical_design:
+  archetype: ph1b2a_oncology
+  pk_mechanism: mm_nonlinear_saturation
+  model_complexity: High
+  pk_mechanism_label: Michaelis-Menten Saturable Elimination (Nonlinear PK)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.25
+    - 0.38
+    iov_cv: 0.1
+    ruv_prop: 0.09
+  study_phase: Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)
+  specialty_id: S01
+  specialty_name: Solid Tumor Oncology (Thoracic & GI)
+  indication: Hepatocellular Carcinoma (HCC)
+  therapeutic_area: Solid Tumor Oncology (Thoracic & GI)
+  pk_sampling_design: 'Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)'
+  n_subjects: 120
+  n_cycles_or_periods: 5
+  n_rows: 4670
+  n_cols: 47
+regulatory_metadata:
+  context_of_use: Multi-dose Phase 2b / Oncology Phase 1b-2a exposure-response characterization
+    (E0, Emax, EC50) and response probability.
+  model_risk: High
+  guidance_anchors:
+  - FDA Exposure-Response Relationships Guidance
+data_file: data/raw_edc_extract.csv
+docs_present:
+- docs/protocol_summary.md

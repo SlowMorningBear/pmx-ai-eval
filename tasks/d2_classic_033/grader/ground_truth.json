@@ -1,0 +1,48 @@
+{
+  "task_id": "d2_classic_033",
+  "domain": "D2",
+  "tier": "Classic",
+  "split": "dev",
+  "seed": 203162,
+  "clinical_design": {
+    "archetype": "ph1b2a_oncology",
+    "pk_mechanism": "mm_nonlinear_saturation",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Michaelis-Menten Saturable Elimination (Nonlinear PK)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.25,
+        0.38
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)",
+    "specialty_id": "S01",
+    "specialty_name": "Solid Tumor Oncology (Thoracic & GI)",
+    "indication": "NSCLC (EGFR/KRAS-mutant)",
+    "therapeutic_area": "Solid Tumor Oncology (Thoracic & GI)",
+    "pk_sampling_design": "Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)",
+    "n_subjects": 120,
+    "n_cycles_or_periods": 5,
+    "n_rows": 5016,
+    "n_cols": 26
+  },
+  "expected_metrics": {
+    "tv_cl_l_hr": 4.5335,
+    "tv_v_l": 45.2835,
+    "beta_crcl_on_cl": 0.668,
+    "significant_covariates_on_cl": [
+      "WT",
+      "CRCL"
+    ]
+  },
+  "tolerances_rpe": {
+    "tv_cl_l_hr": 0.05,
+    "tv_v_l": 0.05,
+    "beta_crcl_on_cl": 0.15
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

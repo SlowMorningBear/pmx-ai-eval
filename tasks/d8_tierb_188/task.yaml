@@ -1,0 +1,42 @@
+task_id: d8_tierb_188
+title: "MIDD Virtual Trial Simulation & Labeling \u2014 Pooled Phase 1-3 Pivotal NDA\
+  \ PopPK/E-R Dataset (Non-Oncology) (Tier B)"
+domain: D8
+domain_name: MIDD Virtual Trial Simulation & Labeling
+tier: B
+split: dev
+seed: 205797
+clinical_design:
+  archetype: pivotal_ph13_pool
+  pk_mechanism: mm_nonlinear_saturation
+  model_complexity: High
+  pk_mechanism_label: Michaelis-Menten Saturable Elimination (Nonlinear PK)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.25
+    - 0.38
+    iov_cv: 0.1
+    ruv_prop: 0.09
+  study_phase: Pooled Phase 1-3 Pivotal NDA PopPK/E-R Dataset (Non-Oncology)
+  specialty_id: S08
+  specialty_name: Infectious Diseases & Antimicrobials
+  indication: HIV-1 Antiretroviral Therapy
+  therapeutic_area: Infectious Diseases & Antimicrobials
+  pk_sampling_design: 'Hybrid Pool: Ph1 Rich + Ph2 Semi-Rich + Ph3 Longitudinal (6
+    visits)'
+  n_subjects: 560
+  n_cycles_or_periods: 6
+  n_rows: 26545
+  n_cols: 25
+regulatory_metadata:
+  context_of_use: Pivotal Phase 1-3 PopPK-driven Monte Carlo virtual trial simulation
+    (N=2000) to compute PTA and support regulatory labeling dosage.
+  model_risk: Medium
+  guidance_anchors:
+  - ICH M15 MIDD Final Guideline (2026)
+  - FDA Draft AI Guidance (2025)
+  - EMA AI Reflection Paper (2024)
+data_file: data/pkpd_imperfect_clinical.csv.gz
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

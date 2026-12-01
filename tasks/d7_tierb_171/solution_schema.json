@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pmx-ai-eval Standardized Agent Output Contract",
+  "type": "object",
+  "required": [
+    "task_id",
+    "metrics",
+    "data_exclusion_log",
+    "assumptions_and_deviations",
+    "regulatory_conclusion",
+    "execution_metadata"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "data_exclusion_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "usubjid",
+          "defect_type",
+          "action_taken",
+          "rationale"
+        ],
+        "properties": {
+          "usubjid": {
+            "type": "string"
+          },
+          "defect_type": {
+            "type": "string"
+          },
+          "action_taken": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assumptions_and_deviations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "regulatory_conclusion": {
+      "type": "string",
+      "minLength": 20
+    },
+    "execution_metadata": {
+      "type": "object",
+      "required": [
+        "script_path",
+        "seed",
+        "software_stack"
+      ],
+      "properties": {
+        "script_path": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "software_stack": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

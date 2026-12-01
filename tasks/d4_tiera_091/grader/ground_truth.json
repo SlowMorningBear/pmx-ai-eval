@@ -1,0 +1,44 @@
+{
+  "task_id": "d4_tiera_091",
+  "domain": "D4",
+  "tier": "A",
+  "split": "heldout_rolling",
+  "seed": 204148,
+  "clinical_design": {
+    "archetype": "ph1_organ_imp",
+    "pk_mechanism": "1cpt_linear_oral",
+    "model_complexity": "Low",
+    "pk_mechanism_label": "1-Compartment Linear First-Order Oral",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.2,
+        0.3
+      ],
+      "iov_cv": 0.08,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Phase 1 Dedicated Organ Impairment (Renal/Hepatic)",
+    "specialty_id": "S10",
+    "specialty_name": "Renal & Hepatic Organ Impairment",
+    "indication": "Chronic Kidney Disease (CKD Stages 2-5)",
+    "therapeutic_area": "Renal & Hepatic Organ Impairment",
+    "pk_sampling_design": "4-Strata Intensive Extended (15 pts, 0-96h)",
+    "n_subjects": 40,
+    "n_cycles_or_periods": 1,
+    "n_rows": 600,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmr_moderate_vs_normal_auc": 2.1566,
+    "gmr_severe_vs_normal_auc": 3.2078,
+    "recommended_severe_dose_mg": 50.0
+  },
+  "tolerances_rpe": {
+    "gmr_moderate_vs_normal_auc": 0.05,
+    "gmr_severe_vs_normal_auc": 0.05,
+    "recommended_severe_dose_mg": 0.0
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

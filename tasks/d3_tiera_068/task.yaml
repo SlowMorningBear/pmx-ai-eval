@@ -1,0 +1,39 @@
+task_id: d3_tiera_068
+title: "Mechanistic PK/PD & Exposure-Response \u2014 Phase 1b/2a Oncology Dose Escalation\
+  \ & Expansion (Project Optimus) (Tier A)"
+domain: D3
+domain_name: Mechanistic PK/PD & Exposure-Response
+tier: A
+split: dev
+seed: 203757
+clinical_design:
+  archetype: ph1b2a_oncology
+  pk_mechanism: dose_dependent_f_saturation
+  model_complexity: High
+  pk_mechanism_label: Dose-Dependent Saturable Oral Bioavailability
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.25
+    - 0.38
+    iov_cv: 0.1
+    ruv_prop: 0.1
+  study_phase: Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)
+  specialty_id: S01
+  specialty_name: Solid Tumor Oncology (Thoracic & GI)
+  indication: Metastatic Colorectal Cancer (mCRC)
+  therapeutic_area: Solid Tumor Oncology (Thoracic & GI)
+  pk_sampling_design: 'Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)'
+  n_subjects: 120
+  n_cycles_or_periods: 5
+  n_rows: 5016
+  n_cols: 28
+regulatory_metadata:
+  context_of_use: Multi-dose Phase 2b / Oncology Phase 1b-2a exposure-response characterization
+    (E0, Emax, EC50) and response probability.
+  model_risk: Low
+  guidance_anchors:
+  - FDA Exposure-Response Relationships Guidance
+data_file: data/pkpd_clean.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

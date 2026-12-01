@@ -1,0 +1,46 @@
+{
+  "task_id": "d3_classic_062",
+  "domain": "D3",
+  "tier": "Classic",
+  "split": "heldout_rolling",
+  "seed": 203655,
+  "clinical_design": {
+    "archetype": "ph1b2a_oncology",
+    "pk_mechanism": "dose_dependent_f_saturation",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Dose-Dependent Saturable Oral Bioavailability",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.25,
+        0.38
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.1
+    },
+    "study_phase": "Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)",
+    "specialty_id": "S01",
+    "specialty_name": "Solid Tumor Oncology (Thoracic & GI)",
+    "indication": "Extensive-Stage SCLC",
+    "therapeutic_area": "Solid Tumor Oncology (Thoracic & GI)",
+    "pk_sampling_design": "Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)",
+    "n_subjects": 120,
+    "n_cycles_or_periods": 5,
+    "n_rows": 5016,
+    "n_cols": 28
+  },
+  "expected_metrics": {
+    "e0_baseline": 17.0636,
+    "emax_true": 82.6233,
+    "ec50_ng_ml": 462.9808,
+    "overall_response_rate": 0.475
+  },
+  "tolerances_rpe": {
+    "e0_baseline": 0.1,
+    "emax_true": 0.1,
+    "ec50_ng_ml": 0.1,
+    "overall_response_rate": 0.05
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

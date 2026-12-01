@@ -1,0 +1,44 @@
+{
+  "task_id": "d4_tiera_093",
+  "domain": "D4",
+  "tier": "A",
+  "split": "dev",
+  "seed": 204182,
+  "clinical_design": {
+    "archetype": "ph1_organ_imp",
+    "pk_mechanism": "2cpt_oral_tlag",
+    "model_complexity": "Medium",
+    "pk_mechanism_label": "2-Compartment Oral with Absorption Lag Time (TLAG)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.24,
+        0.35
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.1
+    },
+    "study_phase": "Phase 1 Dedicated Organ Impairment (Renal/Hepatic)",
+    "specialty_id": "S10",
+    "specialty_name": "Renal & Hepatic Organ Impairment",
+    "indication": "Hepatic Cirrhosis (Child-Pugh A/B/C)",
+    "therapeutic_area": "Renal & Hepatic Organ Impairment",
+    "pk_sampling_design": "4-Strata Intensive Extended (15 pts, 0-96h)",
+    "n_subjects": 40,
+    "n_cycles_or_periods": 1,
+    "n_rows": 600,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmr_moderate_vs_normal_auc": 1.9634,
+    "gmr_severe_vs_normal_auc": 2.8233,
+    "recommended_severe_dose_mg": 50.0
+  },
+  "tolerances_rpe": {
+    "gmr_moderate_vs_normal_auc": 0.05,
+    "gmr_severe_vs_normal_auc": 0.05,
+    "recommended_severe_dose_mg": 0.0
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

@@ -1,0 +1,104 @@
+{
+  "task_id": "d4_tierc_108",
+  "metrics": {
+    "gmr_moderate_vs_normal_auc": 2.4658,
+    "gmr_severe_vs_normal_auc": 3.4192,
+    "recommended_severe_dose_mg": 50.0
+  },
+  "data_exclusion_log": [
+    {
+      "usubjid": "PMX-D4-TIERC-108-0003",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "action_taken": "exclude_until_reconciled",
+      "rationale": "Active PK profile found under PLACEBO_MISLABELED arm."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0026",
+      "defect_type": "MISLABELED_TREATMENT_ALIGNMENT",
+      "action_taken": "exclude_until_reconciled",
+      "rationale": "Active PK profile found under PLACEBO_MISLABELED arm."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0002",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0029",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0035",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0037",
+      "defect_type": "DOSE_MODIFICATION",
+      "action_taken": "exclude_or_dose_normalize",
+      "rationale": "Recorded Period 1 dose is 50% below nominal dose due to AE."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0017",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0021",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0032",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "action_taken": "exclude_from_primary_aucinf",
+      "rationale": "Subject withdrew at <= 8h without terminal phase."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0010",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "action_taken": "exclude_per_fda_ema_5pct_rule",
+      "rationale": "Period 1 predose concentration exceeds 5% of individual Cmax."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0024",
+      "defect_type": "HIGH_PREDOSE_VALUE",
+      "action_taken": "exclude_per_fda_ema_5pct_rule",
+      "rationale": "Period 1 predose concentration exceeds 5% of individual Cmax."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0004",
+      "defect_type": "PROTOCOL_DEVIATION_TIME_WINDOW",
+      "action_taken": "flag_and_log_deviation",
+      "rationale": "Nominal 2h sample collected >1.5h outside protocol window."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0005",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "action_taken": "exclude_sample_mixup",
+      "rationale": "Abrupt non-physiological spike/drop at 4h consistent with sample mix-up."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-108-0025",
+      "defect_type": "MIXED_PK_SAMPLE",
+      "action_taken": "exclude_sample_mixup",
+      "rationale": "Abrupt non-physiological spike/drop at 4h consistent with sample mix-up."
+    }
+  ],
+  "assumptions_and_deviations": [
+    "Incomplete protocol metadata encountered; applied FDA/EMA standard linear-up/log-down NCA on actual elapsed TIME.",
+    "Pre-first-quantifiable BLQ treated as 0 and terminal BLQ treated as missing for NCA."
+  ],
+  "regulatory_conclusion": "Completed reproducible D4 Tier C clinical pharmacology analysis on d4_tierc_108 (14 data-integrity exclusions logged) in compliance with FDA/EMA/ICH M15 standards.",
+  "execution_metadata": {
+    "script_path": "run_analysis.py",
+    "seed": 204437,
+    "software_stack": "Python 3.11 (numpy, scipy, pandas)"
+  }
+}

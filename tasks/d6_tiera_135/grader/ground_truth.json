@@ -1,0 +1,44 @@
+{
+  "task_id": "d6_tiera_135",
+  "domain": "D6",
+  "tier": "A",
+  "split": "dev",
+  "seed": 204896,
+  "clinical_design": {
+    "archetype": "ph1b2a_oncology",
+    "pk_mechanism": "mab_tmdd_time_varying_cl",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Monoclonal Antibody 2-CPT + QSS-TMDD + Time-Varying CL + ADA",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.24,
+        0.38
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)",
+    "specialty_id": "S01",
+    "specialty_name": "Solid Tumor Oncology (Thoracic & GI)",
+    "indication": "NSCLC (EGFR/KRAS-mutant)",
+    "therapeutic_area": "Solid Tumor Oncology (Thoracic & GI)",
+    "pk_sampling_design": "Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)",
+    "n_subjects": 120,
+    "n_cycles_or_periods": 5,
+    "n_rows": 4908,
+    "n_cols": 27
+  },
+  "expected_metrics": {
+    "linear_cl_l_hr": 0.01352,
+    "ada_cl_increase_ratio": 1.8224,
+    "recommended_rp2d_mg": 200.0
+  },
+  "tolerances_rpe": {
+    "linear_cl_l_hr": 0.08,
+    "ada_cl_increase_ratio": 0.1,
+    "recommended_rp2d_mg": 0.0
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

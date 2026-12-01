@@ -1,0 +1,40 @@
+task_id: d2_classic_029
+title: "PopPK & Covariate Modeling \u2014 Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)\
+  \ (Classic: theo_sd (Non-Oncology Respiratory/Metabolic PopPK Reference))"
+domain: D2
+domain_name: PopPK & Covariate Modeling
+tier: Classic
+split: dev
+seed: 203094
+clinical_design:
+  archetype: ph2b_non_onc
+  pk_mechanism: auto_induction_td_cl
+  model_complexity: High
+  pk_mechanism_label: Time-Dependent Auto-Induction (Multi-Cycle CL Escalation)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.24
+    - 0.36
+    iov_cv: 0.1
+    ruv_prop: 0.1
+  study_phase: Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)
+  specialty_id: S08
+  specialty_name: Infectious Diseases & Antimicrobials
+  indication: Chronic Hepatitis B (HBV)
+  therapeutic_area: Infectious Diseases & Antimicrobials
+  pk_sampling_design: '5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)'
+  n_subjects: 220
+  n_cycles_or_periods: 3
+  n_rows: 5544
+  n_cols: 25
+regulatory_metadata:
+  context_of_use: Multi-study / pivotal Phase 1-3 Population PK modeling and stepwise
+    covariate screening (WT allometry & CrCL) to inform NDA labeling.
+  model_risk: Low
+  guidance_anchors:
+  - FDA Population Pharmacokinetics Final Guidance (Feb 2022)
+  - EMA PopPK Reporting Guideline
+data_file: data/pkpd_clean.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

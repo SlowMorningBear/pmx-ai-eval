@@ -1,0 +1,46 @@
+{
+  "task_id": "d5_tiera_117",
+  "domain": "D5",
+  "tier": "A",
+  "split": "dev",
+  "seed": 204590,
+  "clinical_design": {
+    "archetype": "ph1_babe_ddi",
+    "pk_mechanism": "1cpt_linear_oral",
+    "model_complexity": "Low",
+    "pk_mechanism_label": "1-Compartment Linear First-Order Oral",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.2,
+        0.3
+      ],
+      "iov_cv": 0.08,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
+    "specialty_id": "S07",
+    "specialty_name": "Neurology & CNS Disorders",
+    "indication": "Refractory Focal Epilepsy",
+    "therapeutic_area": "Neurology & CNS Disorders",
+    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
+    "n_subjects": 32,
+    "n_cycles_or_periods": 2,
+    "n_rows": 960,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmr_auc": 2.9271,
+    "ci90_lower": 2.8345,
+    "ci90_upper": 3.0227,
+    "be_criteria_met": 0
+  },
+  "tolerances_rpe": {
+    "gmr_auc": 0.05,
+    "ci90_lower": 0.03,
+    "ci90_upper": 0.03,
+    "be_criteria_met": 0.0
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

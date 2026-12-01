@@ -1,0 +1,48 @@
+{
+  "task_id": "d2_classic_029",
+  "domain": "D2",
+  "tier": "Classic",
+  "split": "dev",
+  "seed": 203094,
+  "clinical_design": {
+    "archetype": "ph2b_non_onc",
+    "pk_mechanism": "auto_induction_td_cl",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Time-Dependent Auto-Induction (Multi-Cycle CL Escalation)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.24,
+        0.36
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.1
+    },
+    "study_phase": "Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)",
+    "specialty_id": "S08",
+    "specialty_name": "Infectious Diseases & Antimicrobials",
+    "indication": "Chronic Hepatitis B (HBV)",
+    "therapeutic_area": "Infectious Diseases & Antimicrobials",
+    "pk_sampling_design": "5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)",
+    "n_subjects": 220,
+    "n_cycles_or_periods": 3,
+    "n_rows": 5544,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "tv_cl_l_hr": 6.3532,
+    "tv_v_l": 51.2805,
+    "beta_crcl_on_cl": 0.4775,
+    "significant_covariates_on_cl": [
+      "WT",
+      "CRCL"
+    ]
+  },
+  "tolerances_rpe": {
+    "tv_cl_l_hr": 0.05,
+    "tv_v_l": 0.05,
+    "beta_crcl_on_cl": 0.15
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

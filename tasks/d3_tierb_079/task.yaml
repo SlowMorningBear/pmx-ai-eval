@@ -1,0 +1,39 @@
+task_id: d3_tierb_079
+title: "Mechanistic PK/PD & Exposure-Response \u2014 Phase 1b/2a Oncology Dose Escalation\
+  \ & Expansion (Project Optimus) (Tier B)"
+domain: D3
+domain_name: Mechanistic PK/PD & Exposure-Response
+tier: B
+split: dev
+seed: 203944
+clinical_design:
+  archetype: ph1b2a_oncology
+  pk_mechanism: pkpd_idr_hysteresis
+  model_complexity: High
+  pk_mechanism_label: Mechanistic Indirect Response (IDR Type I) PK/PD with Hysteresis
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.24
+    - 0.36
+    iov_cv: 0.1
+    ruv_prop: 0.09
+  study_phase: Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)
+  specialty_id: S02
+  specialty_name: Solid Tumor Oncology (Breast, GU, Gyn & Melanoma)
+  indication: HER2+/TNBC Breast Cancer
+  therapeutic_area: Solid Tumor Oncology (Breast, GU, Gyn & Melanoma)
+  pk_sampling_design: 'Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)'
+  n_subjects: 120
+  n_cycles_or_periods: 5
+  n_rows: 4658
+  n_cols: 28
+regulatory_metadata:
+  context_of_use: Multi-dose Phase 2b / Oncology Phase 1b-2a exposure-response characterization
+    (E0, Emax, EC50) and response probability.
+  model_risk: Medium
+  guidance_anchors:
+  - FDA Exposure-Response Relationships Guidance
+data_file: data/pkpd_imperfect_clinical.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

@@ -1,0 +1,46 @@
+{
+  "task_id": "d7_classic_159",
+  "domain": "D7",
+  "tier": "Classic",
+  "split": "dev",
+  "seed": 205304,
+  "clinical_design": {
+    "archetype": "ph2b_non_onc",
+    "pk_mechanism": "auto_induction_td_cl",
+    "model_complexity": "High",
+    "pk_mechanism_label": "Time-Dependent Auto-Induction (Multi-Cycle CL Escalation)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.24,
+        0.36
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.1
+    },
+    "study_phase": "Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)",
+    "specialty_id": "S09",
+    "specialty_name": "Respiratory & Pulmonary Diseases",
+    "indication": "Moderate-to-Severe COPD",
+    "therapeutic_area": "Respiratory & Pulmonary Diseases",
+    "pk_sampling_design": "5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)",
+    "n_subjects": 220,
+    "n_cycles_or_periods": 3,
+    "n_rows": 5544,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "tv_cl_repaired_l_hr": 5.64,
+    "tv_v_repaired_l": 52.1208,
+    "bloq_percentage": 14.5577,
+    "requires_m3_method": 1
+  },
+  "tolerances_rpe": {
+    "tv_cl_repaired_l_hr": 0.08,
+    "tv_v_repaired_l": 0.08,
+    "bloq_percentage": 0.05,
+    "requires_m3_method": 0.0
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

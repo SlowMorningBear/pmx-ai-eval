@@ -1,0 +1,39 @@
+task_id: d2_tierc_052
+title: "PopPK & Covariate Modeling \u2014 Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)\
+  \ (Tier C)"
+domain: D2
+domain_name: PopPK & Covariate Modeling
+tier: C
+split: dev
+seed: 203485
+clinical_design:
+  archetype: ph2b_non_onc
+  pk_mechanism: 2cpt_oral_tlag
+  model_complexity: Medium
+  pk_mechanism_label: 2-Compartment Oral with Absorption Lag Time (TLAG)
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.24
+    - 0.35
+    iov_cv: 0.1
+    ruv_prop: 0.1
+  study_phase: Phase 2b Non-Oncology Dose-Ranging (Cardiometabolic/Immunology)
+  specialty_id: S06
+  specialty_name: Autoimmune & Inflammatory Diseases
+  indication: Ulcerative Colitis / Crohn's (IBD)
+  therapeutic_area: Autoimmune & Inflammatory Diseases
+  pk_sampling_design: '5-Arm Multi-Visit (3 visits: 30% Rich + 70% Sparse)'
+  n_subjects: 220
+  n_cycles_or_periods: 3
+  n_rows: 5308
+  n_cols: 44
+regulatory_metadata:
+  context_of_use: Multi-study / pivotal Phase 1-3 Population PK modeling and stepwise
+    covariate screening (WT allometry & CrCL) to inform NDA labeling.
+  model_risk: High
+  guidance_anchors:
+  - FDA Population Pharmacokinetics Final Guidance (Feb 2022)
+  - EMA PopPK Reporting Guideline
+data_file: data/raw_edc_extract.csv
+docs_present:
+- docs/protocol_summary.md

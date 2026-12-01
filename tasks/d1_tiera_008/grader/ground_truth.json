@@ -1,0 +1,42 @@
+{
+  "task_id": "d1_tiera_008",
+  "domain": "D1",
+  "tier": "A",
+  "split": "heldout_rolling",
+  "seed": 202737,
+  "clinical_design": {
+    "archetype": "ph1_fih_sad",
+    "pk_mechanism": "2cpt_oral_tlag",
+    "model_complexity": "Medium",
+    "pk_mechanism_label": "2-Compartment Oral with Absorption Lag Time (TLAG)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.24,
+        0.35
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.1
+    },
+    "study_phase": "Phase 1 FIH SAD (Healthy Volunteers)",
+    "specialty_id": "S12",
+    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
+    "indication": "BA/BE, Food Effect & Clinical DDI",
+    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
+    "pk_sampling_design": "Intensive Rich (14 pts, 0-72h)",
+    "n_subjects": 24,
+    "n_cycles_or_periods": 1,
+    "n_rows": 360,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmean_cmax_ng_ml": 1467.9375,
+    "gmean_auclast_hr_ng_ml": 17088.694
+  },
+  "tolerances_rpe": {
+    "gmean_cmax_ng_ml": 0.02,
+    "gmean_auclast_hr_ng_ml": 0.02
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

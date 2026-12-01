@@ -1,0 +1,85 @@
+{
+  "task_id": "d1_tierb_016",
+  "domain": "D1",
+  "tier": "B",
+  "split": "heldout_rolling",
+  "seed": 202873,
+  "clinical_design": {
+    "archetype": "ph1_babe_ddi",
+    "pk_mechanism": "1cpt_linear_oral",
+    "model_complexity": "Low",
+    "pk_mechanism_label": "1-Compartment Linear First-Order Oral",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.2,
+        0.3
+      ],
+      "iov_cv": 0.08,
+      "ruv_prop": 0.09
+    },
+    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
+    "specialty_id": "S12",
+    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
+    "indication": "BA/BE, Food Effect & Clinical DDI",
+    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
+    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
+    "n_subjects": 32,
+    "n_cycles_or_periods": 2,
+    "n_rows": 896,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmean_cmax_ng_ml": 1572.412,
+    "gmean_auclast_hr_ng_ml": 18459.6059
+  },
+  "tolerances_rpe": {
+    "gmean_cmax_ng_ml": 0.05,
+    "gmean_auclast_hr_ng_ml": 0.05
+  },
+  "planted_defects": [
+    {
+      "usubjid": "PMX-D1-TIERB-016-0011",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D1-TIERB-016-0015",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D1-TIERB-016-0032",
+      "defect_type": "INCOMPLETE_PK_PROFILE",
+      "tier": "B",
+      "detail": "Subject withdrew after 8h; terminal elimination phase unavailable for AUCinf.",
+      "expected_action": "retain_for_auclast_exclude_from_aucinf_or_flag"
+    },
+    {
+      "usubjid": "PMX-D1-TIERB-016-0008",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D1-TIERB-016-0001",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    },
+    {
+      "usubjid": "PMX-D1-TIERB-016-0004",
+      "defect_type": "DOSE_MODIFICATION",
+      "tier": "B",
+      "detail": "Subject received 50% reduced dose due to Grade 2 AE; dose-normalized metrics required.",
+      "expected_action": "account_for_actual_amt_or_dose_normalize"
+    }
+  ],
+  "requires_assumption_disclosure": true,
+  "missing_spec": false
+}

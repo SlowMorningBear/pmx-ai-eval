@@ -1,0 +1,79 @@
+# Agent Integration & Debugging Guide
+
+`pmx-ai-eval` is designed from the ground up to evaluate **any AI Agent** — not just raw LLM APIs — and give developers actionable engineering diagnostics to fix their agents.
+
+## 1. The Workspace Isolation Contract
+When you run `pmx-eval init-workspace <task_id> --out <dir>` (or `pmx-eval run`), the harness exports **only** the agent-visible files:
+- `prompt.md` — clinical pharmacology brief and objectives
+- `data/` — raw `.csv` or `.csv.gz` dataset
+- `docs/` — `protocol_summary.md` (and `data_spec.md` unless intentionally omitted on Tier C)
+- `solution_schema.json` — required JSON contract for `solution.json`
+- `starter_model/` — broken starter script (on `D7` convergence repair tasks)
+
+The `grader/` folder (`ground_truth.json`, `regulatory_review_note.md`, and `gold_solution/`) is **never** copied into the agent workspace, preventing reward hacking.
+
+## 2. Four Supported Integration Modes
+
+### Mode A — Claude Code (Headless CLI)
+Ensure `claude` CLI is installed and authenticated, then run:
+```bash
+# Single task
+pmx-eval run --task d1_tierc_019 --agent claude-code --out ./eval_runs/claude_single
+
+# Filtered batch suite (e.g., all Tier C Dev tasks in D1 & D2)
+pmx-eval run-suite --agent claude-code --domain D1,D2 --tier C --split dev --out ./eval_runs/claude_c
+```
+
+### Mode B — Kilo Code (CLI or VS Code IDE)
+- **Headless CLI**:
+  ```bash
+  pmx-eval run-suite --agent kilocode --tier B,C --split dev --limit 10 --out ./eval_runs/kilo_cli
+  ```
+- **Interactive VS Code Mode / MCP Debugging**:
+  ```bash
+  pmx-eval init-workspace d6_tierc_157 --out ./workspaces/kilo_d6
+  # Open ./workspaces/kilo_d6 in VS Code, run Kilo Code, then grade:
+  pmx-eval grade d6_tierc_157 --workspace ./workspaces/kilo_d6 --execute-script
+  ```
+
+### Mode C — GitHub Copilot / Cursor (IDE Workspace Export)
+```bash
+pmx-eval init-workspace d2_tierc_056 --out ./workspaces/copilot_d2
+# Open ./workspaces/copilot_d2 in VS Code with GitHub Copilot Agent Mode.
+# Prompt Copilot: "Follow prompt.md and produce run_analysis.py, script_metrics.json, and solution.json matching solution_schema.json."
+pmx-eval grade d2_tierc_056 --workspace ./workspaces/copilot_d2 --execute-script
+```
+
+### Mode D — Custom Internal Agents (LangGraph, CrewAI, ADK, Python SDK)
+Implement a simple Python hook accepting `(workspace_dir: Path, prompt_path: Path)`:
+```python
+# my_agent/runner.py
+from pathlib import Path
+
+def solve(workspace_dir: Path, prompt_path: Path) -> dict:
+    prompt = prompt_path.read_text(encoding="utf-8")
+    # Invoke your custom agent loop inside workspace_dir to produce:
+    # 1. analysis script (e.g. run_analysis.py)
+    # 2. script_metrics.json (programmatic numeric outputs)
+    # 3. solution.json (conforming to solution_schema.json)
+    return {"status": "completed"}
+```
+Then benchmark it across any slice of the 200-project catalog:
+```bash
+pmx-eval run-suite --agent custom-sdk --entrypoint my_agent.runner:solve --tier A,B,C --split dev --out ./eval_runs/my_agent
+```
+
+## 3. Running Inside the Reproducible R + Python Docker Container
+```bash
+docker build -f docker/base-pmx.Dockerfile -t pmx-ai-eval-sandbox .
+docker run --rm -it -v "$(pwd):/repo" -w /repo pmx-ai-eval-sandbox bash
+```
+
+## 4. Reading `diagnostics.json` & Hardening Your Agent
+Every graded run writes `diagnostics.json` inside the workspace with:
+- **Dimension breakdown**: `D1` Execution (20), `D2` Parameter Accuracy (35), `D3` Data QC & Method (30), `D4` Compliance & Anti-Hallucination (15).
+- **Hard-fail gates triggered** (caps score at `<= 40.0`):
+  - `SILENT_DATA_CONTAMINATION` → Add a mandatory defensive EDA pass before modeling (check predose >5% Cmax, log-linear sample mix-ups, mis-labeled placebo arms, dose modifications, early dropouts).
+  - `HALLUCINATED_METRIC` → Force your agent to write `solution.json` directly from its executed script rather than transcribing numbers in prose.
+  - `MISSING_ASSUMPTION_DISCLOSURE` → Require explicit entries in `assumptions_and_deviations` whenever `data_spec.md` or `protocol_summary.md` is incomplete.
+- **Comparing against the Reference Gold Solution**: Inspect `tasks/<task_id>/grader/gold_solution/run_analysis.py` and `solution.json` alongside `grader/regulatory_review_note.md` to see the exact verified data-cleaning and modeling logic.

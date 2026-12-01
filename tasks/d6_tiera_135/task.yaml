@@ -1,0 +1,39 @@
+task_id: d6_tiera_135
+title: "Biologics, TMDD, ADA & Project Optimus \u2014 Phase 1b/2a Oncology Dose Escalation\
+  \ & Expansion (Project Optimus) (Tier A)"
+domain: D6
+domain_name: Biologics, TMDD, ADA & Project Optimus
+tier: A
+split: dev
+seed: 204896
+clinical_design:
+  archetype: ph1b2a_oncology
+  pk_mechanism: mab_tmdd_time_varying_cl
+  model_complexity: High
+  pk_mechanism_label: Monoclonal Antibody 2-CPT + QSS-TMDD + Time-Varying CL + ADA
+  variability_profile:
+    iiv_cl_cv_range:
+    - 0.24
+    - 0.38
+    iov_cv: 0.1
+    ruv_prop: 0.09
+  study_phase: Phase 1b/2a Oncology Dose Escalation & Expansion (Project Optimus)
+  specialty_id: S01
+  specialty_name: Solid Tumor Oncology (Thoracic & GI)
+  indication: NSCLC (EGFR/KRAS-mutant)
+  therapeutic_area: Solid Tumor Oncology (Thoracic & GI)
+  pk_sampling_design: 'Multi-Cycle Q3W (5 cycles: C1 Rich + C2-C5 Sparse)'
+  n_subjects: 120
+  n_cycles_or_periods: 5
+  n_rows: 4908
+  n_cols: 27
+regulatory_metadata:
+  context_of_use: Oncology mAb linear clearance, ADA+ immunogenicity clearance shift,
+    and multi-dose RP2D optimization across Phase 1b/2a or pivotal Phase 3.
+  model_risk: Low
+  guidance_anchors:
+  - FDA Project Optimus Oncology Dose Optimization Guidance (Aug 2024)
+data_file: data/pkpd_clean.csv
+docs_present:
+- docs/data_spec.md
+- docs/protocol_summary.md

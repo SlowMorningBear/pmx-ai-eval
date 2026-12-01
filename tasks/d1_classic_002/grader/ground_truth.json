@@ -1,0 +1,42 @@
+{
+  "task_id": "d1_classic_002",
+  "domain": "D1",
+  "tier": "Classic",
+  "split": "dev",
+  "seed": 202635,
+  "clinical_design": {
+    "archetype": "ph1_mad_hv",
+    "pk_mechanism": "2cpt_iv_infusion",
+    "model_complexity": "Medium",
+    "pk_mechanism_label": "2-Compartment IV Infusion (Bi-Exponential)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.22,
+        0.32
+      ],
+      "iov_cv": 0.08,
+      "ruv_prop": 0.08
+    },
+    "study_phase": "Phase 1 MAD Multi-Day (Healthy Volunteers)",
+    "specialty_id": "S12",
+    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
+    "indication": "BA/BE, Food Effect & Clinical DDI",
+    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
+    "pk_sampling_design": "Day 1 Rich + Days 2-7 Troughs + Day 7 Rich (3 cycles)",
+    "n_subjects": 36,
+    "n_cycles_or_periods": 3,
+    "n_rows": 1296,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmean_cmax_ng_ml": 1449.0263,
+    "gmean_auclast_hr_ng_ml": 13102.9544
+  },
+  "tolerances_rpe": {
+    "gmean_cmax_ng_ml": 0.02,
+    "gmean_auclast_hr_ng_ml": 0.02
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}

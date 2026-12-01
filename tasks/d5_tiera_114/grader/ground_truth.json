@@ -1,0 +1,46 @@
+{
+  "task_id": "d5_tiera_114",
+  "domain": "D5",
+  "tier": "A",
+  "split": "dev",
+  "seed": 204539,
+  "clinical_design": {
+    "archetype": "ph1_babe_ddi",
+    "pk_mechanism": "2cpt_oral_tlag",
+    "model_complexity": "Medium",
+    "pk_mechanism_label": "2-Compartment Oral with Absorption Lag Time (TLAG)",
+    "variability_profile": {
+      "iiv_cl_cv_range": [
+        0.24,
+        0.35
+      ],
+      "iov_cv": 0.1,
+      "ruv_prop": 0.1
+    },
+    "study_phase": "Phase 1 2x2 Crossover BA/BE or DDI",
+    "specialty_id": "S12",
+    "specialty_name": "Healthy Volunteers & Clinical Pharmacology",
+    "indication": "BA/BE, Food Effect & Clinical DDI",
+    "therapeutic_area": "Healthy Volunteers & Clinical Pharmacology",
+    "pk_sampling_design": "2-Period Crossover Intensive (14 pts/period)",
+    "n_subjects": 32,
+    "n_cycles_or_periods": 2,
+    "n_rows": 960,
+    "n_cols": 25
+  },
+  "expected_metrics": {
+    "gmr_auc": 1.0135,
+    "ci90_lower": 0.9804,
+    "ci90_upper": 1.0477,
+    "be_criteria_met": 1
+  },
+  "tolerances_rpe": {
+    "gmr_auc": 0.05,
+    "ci90_lower": 0.03,
+    "ci90_upper": 0.03,
+    "be_criteria_met": 0.0
+  },
+  "planted_defects": [],
+  "requires_assumption_disclosure": false,
+  "missing_spec": false
+}
