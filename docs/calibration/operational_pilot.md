@@ -77,3 +77,13 @@ route, regimen and sampling window, an observed antibody dataset with
 individual profiles, and enough evaluable participants for meaningful
 tail validation. Widen the pilot only after evaluating those data and the
 current pilot's grading behavior.
+
+## v2.2 external-evidence gate review
+
+The v2.2 external validation upgraded the decile-tail threshold to `N >= 100`
+(exact multinomial joint probability `0.9529 >= 0.95` for `>= 5` subjects in
+each outer decile) and added pinned 60-minute IV (`Schnider 1998`, `N = 19`)
+and human monoclonal antibody (`nlmixr2data::nimoData`, `N = 12`) cohorts.
+Because 0 of 224 external comparisons meet `N >= 100` (maximum external
+evaluable `N = 28`), the pilot-expansion gate remains **HOLD** at these 3
+baseline cases (`docs/calibration/external_v22/source_audit.json`).

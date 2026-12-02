@@ -15,5 +15,43 @@
     "selected_rows": 1016,
     "dose_mg_min": 1.385,
     "dose_mg_max": 2.998
+  },
+  "schnider_propofol_60min": {
+    "source_study": "Schnider 1998",
+    "source_rows_schnider": 873,
+    "source_profiles_schnider": 38,
+    "selected_subjects": 19,
+    "selected_rows": 436,
+    "infusion_duration_min": 60.0,
+    "pre_infusion_carryover_over_c_eoi_p50": 0.0657,
+    "deduplication_rule": "First alphabetical session ('a') per unique subject ID"
+  },
+  "nimotuzumab": {
+    "source_rows": 441,
+    "source_dose_rows": 120,
+    "source_obs_rows": 321,
+    "source_subjects": 12,
+    "selected_subjects": 12,
+    "dose_mg_levels": [
+      50,
+      100,
+      200,
+      400
+    ],
+    "max_observation_time_h": 2252.34,
+    "occ10_over_occ1_cmax_p50": 1.0778,
+    "distributed_vs_paper_obs_note": "321 observations in distributed nimoData vs 443 reported in Rodriguez-Vera et al. 2015"
+  },
+  "pilot_expansion_gate": {
+    "tail_min_n": 100,
+    "tail_min_per_decile": 5,
+    "tail_target_joint_probability": 0.95,
+    "tail_exact_joint_probability_at_min_n": 0.952909,
+    "n_comparisons_total": 224,
+    "n_comparisons_meeting_tail_gate": 0,
+    "max_external_evaluable_n": 28,
+    "pilot_expansion_allowed": false,
+    "decision": "HOLD_AT_3_BASELINE_CASES",
+    "rationale": "Zero external cohorts meet the prespecified N >= 100 decile-tail gate (max external N = 28)."
   }
 }

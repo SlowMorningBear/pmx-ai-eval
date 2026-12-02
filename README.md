@@ -45,7 +45,7 @@ Task inputs include analysis plans, planned and actual dosing, cohort assignment
 ## Versions and reproducibility
 
 - **v2.1** is the benchmark on `main`. The [verification table](docs/calibration/verification.csv) records independent endpoint checks by task. Report the benchmark commit alongside agent results.
-- **v2.2-pilot.1** is available on `main`. The [external PK report](docs/calibration/external_v22/README.md) documents sampling support and comparison limits. The [operational pilot](docs/calibration/operational_pilot.md) provides three separately generated source-reconciliation cases with their own scoring workflow. Report pilot scores separately from the v2.1 benchmark.
+- **v2.2.0-rc.1** (package `2.2.0rc1`, upgrading `v2.2-pilot.1`) upgrades the [external PK validation](docs/calibration/external_v22/README.md) decile-tail gate to `N >= 100` (exact multinomial joint probability `0.9529 >= 0.95` for `>= 5` subjects per outer decile) and evaluates 224 comparisons across four pinned public human cohorts (`medicaldata::theoph`, `nlme::Remifentanil`, 60-minute IV `Schnider 1998`, and longitudinal human mAb `nlmixr2data::nimoData`, with 26/26 D6 mAb 7-day retention checks within the `0.5-2.0x` exploratory median band). Because 0/224 external comparisons reach `N >= 100` (max external `N = 28`), the [operational pilot](docs/calibration/operational_pilot.md) expansion gate remains formally **HOLD** at its three baseline source-reconciliation cases. Report pilot scores separately from the v2.1 benchmark.
 
 Run the audit suite with `python -m unittest discover -s tests -v`. To regenerate v2.1 and replay its reference analyses, run `python -m synthetic_factory.build_release --out ./calibrated-release` with a fresh output path.
 

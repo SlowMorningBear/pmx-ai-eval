@@ -2,6 +2,7 @@
   "repository_revision": "1dcc2bf5f955cc1224a3e1307256e1fe86b68dae",
   "sources": {
     "theophylline": {
+      "format": "csv",
       "data": {
         "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/medicaldata/theoph.csv",
         "sha256": "f9b77033090644cf38c83056c25c8137bca71cf629d7c0159a72ef18095726b0"
@@ -11,9 +12,11 @@
         "sha256": "e65f99e289e8fe3e6add23a6912c024b77585658db1d0e6b91a982eca81c443c"
       },
       "source_reference": "Boeckmann AJ, Sheiner LB, Beal SL (1994), NONMEM Users Guide: Part V, reporting observations attributed to Robert A. Upton. The original clinical report is uncertain.",
-      "public_package": "medicaldata::theoph"
+      "public_package": "medicaldata::theoph",
+      "inclusion_rules": "All 12 adult subjects in medicaldata::theoph; primary dose computed as Wt * Dose (mg), with fixed 300 mg sensitivity check."
     },
     "remifentanil": {
+      "format": "csv",
       "data": {
         "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/nlme/Remifentanil.csv",
         "sha256": "16492abd6b316646a17355afecf15466a608e8e13436679c2227586874b5f1d5"
@@ -22,9 +25,43 @@
         "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/doc/nlme/Remifentanil.html",
         "sha256": "60fee82d5527505eeedb5b39b2c4c63c85bf1e04d7d3dc910728cd6e265c896d"
       },
-      "source_reference": "Minto CF et al. Anesthesiology 1997;86:10–23.",
+      "source_reference": "Minto CF et al. Anesthesiology 1997;86:10-23.",
       "primary_publication": "https://doi.org/10.1097/00000542-199701000-00004",
-      "public_package": "nlme::Remifentanil"
+      "public_package": "nlme::Remifentanil",
+      "inclusion_rules": "Adults with contiguous 10-minute constant-rate IV infusion at 3 +/- 0.05 ug/kg/min whose Amt and Rate reconcile within 0.01 min."
+    },
+    "schnider_propofol_60min": {
+      "format": "xlsx",
+      "repository_revision": "b171d65ad97ad9eb5e60cdc1a48d550b3c3f9947",
+      "data": {
+        "url": "https://raw.githubusercontent.com/Open-Systems-Pharmacology/Database-for-observed-data/b171d65ad97ad9eb5e60cdc1a48d550b3c3f9947/ObsDataPK_OSP.xlsx",
+        "sha256": "e77e3c99c059f97ea45785508f7b0cbb52382306b8257737c9cd1ac83d83e86b"
+      },
+      "documentation": {
+        "url": "https://raw.githubusercontent.com/Open-Systems-Pharmacology/Database-for-observed-data/b171d65ad97ad9eb5e60cdc1a48d550b3c3f9947/README.md",
+        "sha256": "076a198cd4488f9fb117d7e97e1774199bf26a9494f207bf44ba1b088014ba7e"
+      },
+      "source_reference": "Schnider TW et al. Anesthesiology 1998;88(5):1170-1182 (digitized individual profiles in Open Systems Pharmacology Database-for-observed-data).",
+      "primary_publication": "https://pubmed.ncbi.nlm.nih.gov/9605675/",
+      "public_package": "Open-Systems-Pharmacology/Database-for-observed-data::ObsDataPK_OSP.xlsx",
+      "inclusion_rules": "Study == 'Schnider 1998', AvgType == 'individual' (case-insensitive), Route == 'IV', Infusion duration [min] == '0.33 + 60'; deduplicated to 1 profile per unique subject (lexicographically first Grouping, 'a' session) to prevent repeated-subject double-counting; 60-minute constant-rate infusion segment isolated from Time >= 60 min (EOI at 120 min, t_rel_h = (Time - 60) / 60)."
+    },
+    "nimotuzumab": {
+      "format": "rda",
+      "object_name": "nimoData",
+      "repository_revision": "f2cfb01ade88d4d30e66f56b19efce2a2c6e26bd",
+      "data": {
+        "url": "https://raw.githubusercontent.com/nlmixr2/nlmixr2data/f2cfb01ade88d4d30e66f56b19efce2a2c6e26bd/data/nimoData.rda",
+        "sha256": "896d256aee8919061b76358c5e723a786571182f88e5069bf5aa79fc24b82352"
+      },
+      "documentation": {
+        "url": "https://raw.githubusercontent.com/nlmixr2/nlmixr2data/f2cfb01ade88d4d30e66f56b19efce2a2c6e26bd/man/nimoData.Rd",
+        "sha256": "344078c7941c0af32d9ea20d4d0ee22a80b437862aa3a2f8ad65351d5f60f25f"
+      },
+      "source_reference": "Rodriguez-Vera L et al. J Clin Pharmacol 2015;55(8):888-898 (distributed in nlmixr2data::nimoData, GPL >= 3).",
+      "primary_publication": "https://doi.org/10.1002/jcph.496",
+      "public_package": "nlmixr2data::nimoData",
+      "inclusion_rules": "All 12 adult patients (3 each at 50, 100, 200, and 400 mg weekly IV infusions over 10 occasions; 321 concentration observations in distributed table vs 443 in primary report). Natural-log concentrations converted via exp(DV) * 1000 to ng/mL. Occasion 1 (0-168 h) used for first-dose Cmax/mg, AUC0-168/mg, and 7-day retention (C168/Cmax); Occasion 10 washout used for 21-day retention (C504/Cmax)."
     }
   }
 }

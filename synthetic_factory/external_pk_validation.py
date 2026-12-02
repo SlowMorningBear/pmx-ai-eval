@@ -1,4 +1,4 @@
-"""Validate observable PK distributions against two pinned human cohorts."""
+"""Validate observable PK distributions against pinned public human cohorts."""
 
 from __future__ import annotations
 
@@ -6,8 +6,9 @@ import argparse
 import hashlib
 from io import BytesIO
 import json
+import math
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import numpy as np
 import pandas as pd
@@ -15,19 +16,40 @@ import pandas as pd
 from synthetic_factory.reference_exposure import log_auc, standardize_records
 
 MANIFEST = Path("docs/calibration/external_v22/sources.json")
-MECHANISM_SOURCE = {
-    "1cpt_linear_oral": "theophylline",
-    "2cpt_iv_infusion": "remifentanil",
+USER_AGENT = (
+    "Mozilla/5.0 (compatible; Google-Agent; "
+    "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+)
+DOMAIN_MECHANISM_SOURCES = {
+    ("D1", "1cpt_linear_oral"): ("theophylline",),
+    ("D1", "2cpt_iv_infusion"): ("remifentanil", "schnider_propofol_60min"),
+    ("D6", "mab_tmdd_time_varying_cl"): ("nimotuzumab",),
 }
-ORAL_MATCH = {0.0: (0.0, 0.0), 0.5: (0.14, 0.6), 1.0: (0.18, 1.1),
-              2.0: (0.30, 2.0), 4.0: (0.65, 2.6), 6.0: (0.45, 2.6),
-              8.0: (0.55, 3.0), 12.0: (0.50, 4.5)}
-IV_MATCH = {0.0: (2 / 60, 0.0), 0.5: (3 / 60, 0.0), 1.0: (3 / 60, 0.0)}
+ORAL_MATCH = {
+    0.0: (0.0, 0.0), 0.5: (0.14, 0.6), 1.0: (0.18, 1.1),
+    2.0: (0.30, 2.0), 4.0: (0.65, 2.6), 6.0: (0.45, 2.6),
+    8.0: (0.55, 3.0), 12.0: (0.50, 4.5),
+}
+IV_MATCH = {
+    0.0: (5 / 60, 0.0),
+    0.5: (5 / 60, 0.0),
+    1.0: (5 / 60, 0.0),
+    2.0: (10 / 60, 0.0),
+    3.0: (10 / 60, 0.0),
+}
+REMIFENTANIL_MATCH = {
+    0.0: (2 / 60, 0.0),
+    0.5: (3 / 60, 0.0),
+    1.0: (3 / 60, 0.0),
+}
 MEDIAN_MIN_N = 8
-TAIL_MIN_N = 20
+TAIL_MIN_PER_DECILE = 5
+TAIL_PROB = 0.10
+TAIL_TARGET_JOINT_PROB = 0.95
 MIN_COVERAGE = 0.8
 RATIO_LIMIT = 2.0
 FULL_TASK_DOSE_MG = 100.0
+ELIGIBLE_MEDIAN_POLICIES = {"oral_shape", "mab_retention_shape"}
 
 # (reporting unit, comparison policy)
 ORAL_METRICS = {
@@ -36,13 +58,60 @@ ORAL_METRICS = {
     "grid_auc_0_12_per_mg": ("h·ng/mL/mg", "dose_basis_uncertain"),
     "c12_over_grid_cmax": ("ratio", "oral_shape"),
 }
-IV_METRICS = {
+IV_REMIFENTANIL_METRICS = {
     "c30min_over_c_eoi": ("ratio", "infusion_duration_differs"),
     "c60min_over_c_eoi": ("ratio", "infusion_duration_differs"),
 }
+IV_60MIN_METRICS = {
+    "c30min_over_c_eoi": ("ratio", "bolus_carryover_and_drug_class"),
+    "c60min_over_c_eoi": ("ratio", "bolus_carryover_and_drug_class"),
+    "c120min_over_c_eoi": ("ratio", "bolus_carryover_and_drug_class"),
+    "c180min_over_c_eoi": ("ratio", "bolus_carryover_and_drug_class"),
+}
+MAB_METRICS = {
+    "c168_over_cmax": ("ratio", "mab_retention_shape"),
+    "cmax_per_mg": ("ng/mL/mg", "mab_nonlinear_tmdd_and_regimen"),
+    "auc_0_168_per_mg": ("h·ng/mL/mg", "mab_nonlinear_tmdd_and_regimen"),
+    "c504_over_cmax": ("ratio", "mab_washout_shape"),
+}
 
 
-def read_source(source, cache):
+def tail_decile_joint_probability(n, min_per_tail=TAIL_MIN_PER_DECILE, tail_prob=TAIL_PROB):
+    """Exact multinomial probability that both outer deciles contain >= min_per_tail subjects."""
+    if n < 2 * min_per_tail:
+        return 0.0
+    p_lt = sum(
+        math.comb(n, i) * (tail_prob ** i) * ((1.0 - tail_prob) ** (n - i))
+        for i in range(min_per_tail)
+    )
+    p_both_lt = 0.0
+    for i in range(min_per_tail):
+        for j in range(min_per_tail):
+            if i + j <= n:
+                p_both_lt += (
+                    math.comb(n, i) * math.comb(n - i, j)
+                    * (tail_prob ** (i + j))
+                    * ((1.0 - 2.0 * tail_prob) ** (n - i - j))
+                )
+    return 1.0 - 2.0 * p_lt + p_both_lt
+
+
+def minimum_tail_sample_size(
+    min_per_tail=TAIL_MIN_PER_DECILE,
+    tail_prob=TAIL_PROB,
+    target_prob=TAIL_TARGET_JOINT_PROB,
+):
+    """Return smallest integer N with joint decile-tail count probability >= target_prob."""
+    n = 2 * min_per_tail
+    while tail_decile_joint_probability(n, min_per_tail=min_per_tail, tail_prob=tail_prob) < target_prob:
+        n += 1
+    return n
+
+
+TAIL_MIN_N = minimum_tail_sample_size()
+
+
+def read_source_bytes(source, cache):
     contents = {}
     for kind in ("data", "documentation"):
         artifact = source[kind]
@@ -50,14 +119,34 @@ def read_source(source, cache):
         if path.exists():
             data = path.read_bytes()
         else:
-            with urlopen(artifact["url"], timeout=30) as response:
+            request = Request(artifact["url"], headers={"User-Agent": USER_AGENT})
+            with urlopen(request, timeout=40) as response:
                 data = response.read()
         if hashlib.sha256(data).hexdigest() != artifact["sha256"]:
             raise ValueError(f"SHA-256 mismatch for {path.name}")
         if not path.exists():
             path.write_bytes(data)
         contents[kind] = data
-    return pd.read_csv(BytesIO(contents["data"]))
+    return contents
+
+
+def read_source(source, cache):
+    contents = read_source_bytes(source, cache)
+    fmt = source.get("format", "csv")
+    if fmt == "csv":
+        return pd.read_csv(BytesIO(contents["data"]))
+    if fmt == "xlsx":
+        xl = pd.ExcelFile(BytesIO(contents["data"]))
+        return {
+            "Studies": xl.parse("Studies", header=1),
+            "PK-Profiles": xl.parse("PK-Profiles"),
+        }
+    if fmt == "rda":
+        import rdata
+        parsed = rdata.parser.parse_data(contents["data"])
+        converted = rdata.conversion.convert(parsed)
+        return converted[source["object_name"]]
+    raise ValueError(f"Unsupported source format: {fmt}")
 
 
 def match_sample(samples, target, bounds):
@@ -96,13 +185,58 @@ def oral_metrics(samples, dose, density):
     return out
 
 
-def iv_metrics(samples, infusion_h):
-    samples = samples.copy()
-    samples.index = samples.index - infusion_h
-    end, half_hour, hour = (match_sample(samples, target, bounds) for target, bounds in IV_MATCH.items())
-    if not end > 0:
-        return dict.fromkeys(IV_METRICS, np.nan)
-    return {"c30min_over_c_eoi": half_hour / end, "c60min_over_c_eoi": hour / end}
+def iv_metrics(samples, infusion_h, match_spec=None, metric_names=None):
+    spec = match_spec or REMIFENTANIL_MATCH
+    names = metric_names or tuple(IV_REMIFENTANIL_METRICS)
+    shifted = samples.copy()
+    shifted.index = shifted.index - infusion_h
+    end = match_sample(shifted, 0.0, spec[0.0])
+    if not (pd.notna(end) and end > 0):
+        return dict.fromkeys(names, np.nan)
+    target_map = {
+        "c30min_over_c_eoi": 0.5,
+        "c60min_over_c_eoi": 1.0,
+        "c120min_over_c_eoi": 2.0,
+        "c180min_over_c_eoi": 3.0,
+    }
+    out = {}
+    for metric in names:
+        t_h = target_map[metric]
+        val = match_sample(shifted, t_h, spec[t_h])
+        out[metric] = val / end if pd.notna(val) else np.nan
+    return out
+
+
+def mab_metrics(samples, dose, density, washout_samples=None):
+    """Compute longitudinal mAb metrics on first-dose 0-168 h window and optional 504 h washout."""
+    out = dict.fromkeys(MAB_METRICS, np.nan)
+    positive = samples.dropna()
+    positive = positive[positive > 0].sort_index()
+    if len(positive) == 0:
+        return out
+    cmax = float(positive.max())
+    if not cmax > 0:
+        return out
+    out["cmax_per_mg"] = cmax / dose
+    # 7-day retention (168 +/- 12 h)
+    w168 = positive[(positive.index >= 156.0) & (positive.index <= 180.0)]
+    if len(w168):
+        nearest_168 = w168.iloc[int(np.argmin(np.abs(w168.index.to_numpy() - 168.0)))]
+        out["c168_over_cmax"] = float(nearest_168) / cmax
+    # 0-168 h AUC (requires >= 3 points spanning early peak <= 24 h and >= 156 h)
+    g168 = positive[positive.index <= 180.0]
+    if density == "RICH" and len(g168) >= 3 and g168.index.min() <= 24.0 and g168.index.max() >= 156.0:
+        out["auc_0_168_per_mg"] = float(log_auc(g168.index.to_numpy(), g168.to_numpy())) / dose
+    # 21-day retention (504 +/- 24 h)
+    w_src = positive if washout_samples is None else washout_samples.dropna()
+    w_src = w_src[w_src > 0].sort_index()
+    if len(w_src):
+        w_peak = float(w_src.max())
+        w504 = w_src[(w_src.index >= 480.0) & (w_src.index <= 528.0)]
+        if len(w504) and w_peak > 0:
+            nearest_504 = w504.iloc[int(np.argmin(np.abs(w504.index.to_numpy() - 504.0)))]
+            out["c504_over_cmax"] = float(nearest_504) / w_peak
+    return out
 
 
 def theophylline(frame):
@@ -121,7 +255,7 @@ def theophylline(frame):
         evaluations[density] = pd.DataFrame(metrics)
         sensitivities[density] = pd.DataFrame(alternate)
     return evaluations, sensitivities, {
-        "source_rows": len(frame), "source_subjects": frame["Subject"].nunique(),
+        "source_rows": len(frame), "source_subjects": int(frame["Subject"].nunique()),
         "selected_subjects": len(doses), "selected_rows": len(frame),
         "dose_mg_min": round(min(doses), 3), "dose_mg_max": round(max(doses), 3),
         "nonzero_predose_subjects": int(frame.loc[frame["Time"].eq(0) & frame["conc"].gt(0), "Subject"].nunique()),
@@ -144,16 +278,88 @@ def remifentanil(frame):
         doses.append(total_ug / 1000)
         concentration = rows.dropna(subset=["conc"]).set_index("Time")["conc"].sort_index()
         concentration.index = concentration.index / 60
-        profiles.append(iv_metrics(concentration, first_zero / 60))
+        profiles.append(iv_metrics(concentration, first_zero / 60, REMIFENTANIL_MATCH, tuple(IV_REMIFENTANIL_METRICS)))
         kept_rows += len(rows)
     return pd.DataFrame(profiles), {
-        "source_rows": len(frame), "source_subjects": frame["Subject"].nunique(),
+        "source_rows": len(frame), "source_subjects": int(frame["Subject"].nunique()),
         "selected_subjects": len(profiles), "selected_rows": kept_rows,
         "dose_mg_min": round(min(doses), 6), "dose_mg_max": round(max(doses), 6),
     }
 
 
-def synthetic_profiles(root, task):
+def schnider_propofol_60min(sheets):
+    """Extract deduplicated 60-minute constant-rate IV infusion profiles from Schnider 1998."""
+    studies = sheets["Studies"]
+    profiles_df = sheets["PK-Profiles"]
+    indiv = profiles_df[profiles_df["AvgType"].astype(str).str.lower().str.strip() == "individual"]
+    sch = indiv[indiv["Study"] == "Schnider 1998"].merge(studies, on="ID", how="left", suffixes=("", "_st"))
+    sch = sch[
+        sch["Route"].astype(str).str.upper().str.strip().eq("IV")
+        & sch["Infusion duration [min]"].astype(str).str.strip().eq("0.33 + 60")
+    ].copy()
+    sch["subj_base"] = sch["Grouping"].astype(str).str.extract(r"(ID\d+)")[0]
+    if sch["subj_base"].isna().any():
+        raise ValueError("Unable to parse unique subject identifier in Schnider 1998")
+    first_ids = sch.sort_values("Grouping").groupby("subj_base")["ID"].first().tolist()
+    dedup = sch[sch["ID"].isin(first_ids)].copy()
+
+    records, carryover_ratios = [], []
+    for _, rows in dedup.groupby("ID"):
+        rows = rows.sort_values("Time")
+        pre = rows[(rows["Time"] >= 55.0) & (rows["Time"] < 60.0)]["Avg"]
+        inf_rows = rows[rows["Time"] >= 60.0].copy()
+        conc = pd.to_numeric(inf_rows["Avg"], errors="coerce").dropna()
+        times_h = (inf_rows.loc[conc.index, "Time"].to_numpy(float) - 60.0) / 60.0
+        series = pd.Series(conc.to_numpy(float), index=times_h).groupby(level=0).mean().sort_index()
+        eoi = match_sample(series, 1.0, IV_MATCH[0.0])
+        if len(pre) and pd.notna(eoi) and eoi > 0:
+            carryover_ratios.append(float(pre.iloc[-1]) / float(eoi))
+        records.append(iv_metrics(series, 1.0, IV_MATCH, tuple(IV_60MIN_METRICS)))
+
+    return pd.DataFrame(records), {
+        "source_study": "Schnider 1998",
+        "source_rows_schnider": int(len(sch)),
+        "source_profiles_schnider": int(sch["ID"].nunique()),
+        "selected_subjects": int(dedup["subj_base"].nunique()),
+        "selected_rows": int(len(dedup)),
+        "infusion_duration_min": 60.0,
+        "pre_infusion_carryover_over_c_eoi_p50": round(float(np.median(carryover_ratios)), 4) if carryover_ratios else None,
+        "deduplication_rule": "First alphabetical session ('a') per unique subject ID",
+    }
+
+
+def nimotuzumab(frame):
+    """Extract longitudinal individual human mAb profiles from nlmixr2data::nimoData."""
+    obs = frame[frame["EVID"].eq(0)].copy()
+    obs["conc_ng_ml"] = np.exp(pd.to_numeric(obs["DV"], errors="coerce")) * 1000.0
+    doses_all = frame[frame["EVID"].eq(1)]
+    occ1_records, doses = [], []
+    occ10_accum = []
+    for _, rows in obs.groupby("ID"):
+        dose = float(rows["DOS"].iloc[0])
+        doses.append(dose)
+        g1 = rows[rows["OCC"].eq(1)].sort_values("TAD")
+        s1 = g1.groupby("TAD")["conc_ng_ml"].mean()
+        g10 = rows[rows["OCC"].eq(10)].sort_values("TAD")
+        s10 = g10.groupby("TAD")["conc_ng_ml"].mean()
+        occ1_records.append(mab_metrics(s1, dose, "RICH", washout_samples=s10))
+        if len(s1) and len(s10) and s1.max() > 0:
+            occ10_accum.append(float(s10.max()) / float(s1.max()))
+    df_rich = pd.DataFrame(occ1_records)
+    return {"RICH": df_rich, "SPARSE": df_rich.copy()}, {
+        "source_rows": int(len(frame)),
+        "source_dose_rows": int(len(doses_all)),
+        "source_obs_rows": int(len(obs)),
+        "source_subjects": int(frame["ID"].nunique()),
+        "selected_subjects": int(len(doses)),
+        "dose_mg_levels": sorted(int(d) for d in set(doses)),
+        "max_observation_time_h": round(float(obs["TIME"].max()), 2),
+        "occ10_over_occ1_cmax_p50": round(float(np.median(occ10_accum)), 4) if occ10_accum else None,
+        "distributed_vs_paper_obs_note": "321 observations in distributed nimoData vs 443 reported in Rodriguez-Vera et al. 2015",
+    }
+
+
+def synthetic_profiles(root, task, source_name):
     folder = root / "tasks" / task["task_id"]
     plan = json.loads((folder / "docs" / "analysis_plan.json").read_text())
     ledger = pd.read_csv(folder / "data" / "administration.csv")
@@ -161,12 +367,25 @@ def synthetic_profiles(root, task):
     adjudication = pd.read_csv(folder / "data" / "sample_adjudication.csv")
     observed = standardize_records(pd.read_csv(folder / task["data_file"], low_memory=False))
     selected = ledger.merge(assignment, on=["USUBJID", "PERIOD"], validate="one_to_one")
-    selected = selected.loc[
-        selected["PERIOD"].eq(1) & selected["ASSIGNED_TREATMENT"].eq(plan["reference_treatment"])
-        & selected["ANALYSIS_COHORT"].ne("EXPLORATORY_LEAD_IN")
-        & selected["ADMINISTERED_DOSE_MG"].eq(FULL_TASK_DOSE_MG) & selected["ROUTE"].eq(plan["route"])
-        & selected["INFUSION_DURATION_H"].eq(plan["infusion_duration_h"])
-    ]
+    if source_name == "nimotuzumab":
+        selected = selected.loc[
+            selected["PERIOD"].eq(1)
+            & selected["ANALYSIS_COHORT"].ne("EXPLORATORY_LEAD_IN")
+            & selected["ROUTE"].eq(plan["route"])
+            & selected["INFUSION_DURATION_H"].eq(plan["infusion_duration_h"])
+        ]
+        arm_label = "ALL_IV_ARMS"
+        dose_label = ";".join(format(d, "g") for d in plan["dose_levels"])
+    else:
+        selected = selected.loc[
+            selected["PERIOD"].eq(1) & selected["ASSIGNED_TREATMENT"].eq(plan["reference_treatment"])
+            & selected["ANALYSIS_COHORT"].ne("EXPLORATORY_LEAD_IN")
+            & selected["ADMINISTERED_DOSE_MG"].eq(FULL_TASK_DOSE_MG) & selected["ROUTE"].eq(plan["route"])
+            & selected["INFUSION_DURATION_H"].eq(plan["infusion_duration_h"])
+        ]
+        arm_label = plan["reference_treatment"]
+        dose_label = FULL_TASK_DOSE_MG
+
     observations = observed.loc[observed["EVID"].eq(0) & observed["PERIOD"].eq(1)].copy()
     key = ["USUBJID", "NOMTIME"]
     rejected = adjudication.loc[adjudication["DECISION"].eq("EXCLUDE_SAMPLE") & adjudication["PERIOD"].eq(1), key]
@@ -181,19 +400,31 @@ def synthetic_profiles(root, task):
     for row in selected.itertuples():
         profile = by_subject.get(row.USUBJID, analyzed.iloc[:0])
         samples = profile.groupby("TIME")["DV"].mean().dropna()
-        if row.ROUTE == "ORAL":
+        if source_name == "theophylline":
             values = oral_metrics(samples, row.ADMINISTERED_DOSE_MG, row.PK_DENSITY)
+        elif source_name == "remifentanil":
+            values = iv_metrics(samples, row.INFUSION_DURATION_H, REMIFENTANIL_MATCH, tuple(IV_REMIFENTANIL_METRICS))
+        elif source_name == "schnider_propofol_60min":
+            values = iv_metrics(samples, row.INFUSION_DURATION_H, IV_MATCH, tuple(IV_60MIN_METRICS))
+        elif source_name == "nimotuzumab":
+            values = mab_metrics(samples, row.ADMINISTERED_DOSE_MG, row.PK_DENSITY)
         else:
-            values = iv_metrics(samples, row.INFUSION_DURATION_H)
+            raise ValueError(f"Unknown source: {source_name}")
         results[row.PK_DENSITY].append(values)
-    columns = ORAL_METRICS if plan["route"] == "ORAL" else IV_METRICS
+
+    columns = {
+        "theophylline": ORAL_METRICS,
+        "remifentanil": IV_REMIFENTANIL_METRICS,
+        "schnider_propofol_60min": IV_60MIN_METRICS,
+        "nimotuzumab": MAB_METRICS,
+    }[source_name]
     schedules = observations.merge(selected[["USUBJID"]], on="USUBJID", validate="many_to_one")
     output = {group: pd.DataFrame(rows, columns=list(columns)) for group, rows in results.items()}
     schedule = {
         group: ";".join(format(t, "g") for t in sorted(rows["NOMTIME"].unique()))
         for group, rows in schedules.groupby("PK_DENSITY")
     }
-    return output, plan, schedule
+    return output, arm_label, dose_label, schedule
 
 
 def distribution(values):
@@ -207,14 +438,21 @@ def distribution(values):
 
 def compare(clinical, synthetic, policy):
     ratio = synthetic["p50"] / clinical["p50"] if clinical["p50"] > 0 else np.nan
-    support = all(x["n_evaluable"] >= MEDIAN_MIN_N and x["n_evaluable"] >= MIN_COVERAGE * x["n_total"]
-                  for x in (clinical, synthetic))
-    tails = all(x["n_evaluable"] >= TAIL_MIN_N and x["p10"] > 0 for x in (clinical, synthetic))
+    support = all(
+        x["n_evaluable"] >= MEDIAN_MIN_N and x["n_evaluable"] >= MIN_COVERAGE * x["n_total"]
+        for x in (clinical, synthetic)
+    )
+    tails = all(
+        x["n_evaluable"] >= TAIL_MIN_N
+        and x["n_evaluable"] >= MIN_COVERAGE * x["n_total"]
+        and x["p10"] > 0
+        for x in (clinical, synthetic)
+    )
     if synthetic["n_total"] == 0:
         status = "NO_SYNTHETIC_STRATUM"
     elif not support:
         status = "INSUFFICIENT_SAMPLING_OR_N"
-    elif policy != "oral_shape":
+    elif policy not in ELIGIBLE_MEDIAN_POLICIES:
         status = "DESCRIPTIVE_COMPARISON"
     elif 1 / RATIO_LIMIT <= ratio <= RATIO_LIMIT:
         status = "WITHIN_PILOT_MEDIAN_BAND"
@@ -224,46 +462,93 @@ def compare(clinical, synthetic, policy):
     if tails:
         spread_ratio = (synthetic["p90"] / synthetic["p10"]) / (clinical["p90"] / clinical["p10"])
     return {
-        "synthetic_to_clinical_p50": ratio, "median_status": status,
-        "both_tails_n_ge_20": tails, "synthetic_to_clinical_p90_p10_spread": spread_ratio,
+        "synthetic_to_clinical_p50": ratio,
+        "median_status": status,
+        "both_tails_n_ge_100": tails,
+        "synthetic_to_clinical_p90_p10_spread": spread_ratio,
     }
 
 
 def validate(root, cache, out):
     manifest = json.loads((root / MANIFEST).read_text())
     oral, sensitivity, oral_audit = theophylline(read_source(manifest["sources"]["theophylline"], cache))
-    iv, iv_audit = remifentanil(read_source(manifest["sources"]["remifentanil"], cache))
+    iv_remi, remi_audit = remifentanil(read_source(manifest["sources"]["remifentanil"], cache))
+    iv_60min, schnider_audit = schnider_propofol_60min(read_source(manifest["sources"]["schnider_propofol_60min"], cache))
+    mab, nimo_audit = nimotuzumab(read_source(manifest["sources"]["nimotuzumab"], cache))
+
     catalog = json.loads((root / "catalog.json").read_text())
     records = []
+    endpoint_map = {
+        "theophylline": ORAL_METRICS,
+        "remifentanil": IV_REMIFENTANIL_METRICS,
+        "schnider_propofol_60min": IV_60MIN_METRICS,
+        "nimotuzumab": MAB_METRICS,
+    }
     for task in catalog["tasks"]:
-        source = MECHANISM_SOURCE.get(task["pk_mechanism"])
-        if task["domain"] != "D1" or source is None:
+        sources = DOMAIN_MECHANISM_SOURCES.get((task["domain"], task["pk_mechanism"]))
+        if not sources:
             continue
-        synthetic, plan, schedules = synthetic_profiles(root, task)
-        for density, synthetic_values in synthetic.items():
-            external_values = oral[density] if source == "theophylline" else iv
-            endpoint_specs = ORAL_METRICS if source == "theophylline" else IV_METRICS
-            for metric, (unit, policy) in endpoint_specs.items():
-                clinical_stats = distribution(external_values[metric])
-                synthetic_stats = distribution(synthetic_values[metric])
-                alternate_p50 = np.nan
-                if policy == "dose_basis_uncertain":
-                    alternate_p50 = distribution(sensitivity[density][metric])["p50"]
-                records.append({
-                    "external_source": source, "task_id": task["task_id"], "tier": task["tier"],
-                    "pk_density": density, "synthetic_arm": plan["reference_treatment"],
-                    "synthetic_nominal_hours": schedules.get(density, ""),
-                    "synthetic_dose_mg": FULL_TASK_DOSE_MG, "metric": metric, "unit": unit,
-                    "comparison_scope": policy,
-                    **{f"external_{k}": v for k, v in clinical_stats.items()},
-                    **{f"synthetic_{k}": v for k, v in synthetic_stats.items()},
-                    "external_p50_if_fixed_300_mg": alternate_p50,
-                    **compare(clinical_stats, synthetic_stats, policy),
-                })
+        for source in sources:
+            synthetic, arm_label, dose_label, schedules = synthetic_profiles(root, task, source)
+            for density, synthetic_values in synthetic.items():
+                if source == "theophylline":
+                    external_values = oral[density]
+                elif source == "remifentanil":
+                    external_values = iv_remi
+                elif source == "schnider_propofol_60min":
+                    external_values = iv_60min
+                else:
+                    external_values = mab[density]
+                for metric, (unit, policy) in endpoint_map[source].items():
+                    clinical_stats = distribution(external_values[metric])
+                    synthetic_stats = distribution(synthetic_values[metric])
+                    alternate_p50 = np.nan
+                    if policy == "dose_basis_uncertain":
+                        alternate_p50 = distribution(sensitivity[density][metric])["p50"]
+                    records.append({
+                        "external_source": source,
+                        "task_id": task["task_id"],
+                        "tier": task["tier"],
+                        "pk_density": density,
+                        "synthetic_arm": arm_label,
+                        "synthetic_nominal_hours": schedules.get(density, ""),
+                        "synthetic_dose_mg": dose_label,
+                        "metric": metric,
+                        "unit": unit,
+                        "comparison_scope": policy,
+                        **{f"external_{k}": v for k, v in clinical_stats.items()},
+                        **{f"synthetic_{k}": v for k, v in synthetic_stats.items()},
+                        "external_p50_if_fixed_300_mg": alternate_p50,
+                        **compare(clinical_stats, synthetic_stats, policy),
+                    })
     if not records:
         raise ValueError("No eligible synthetic task records")
-    pd.DataFrame(records).to_csv(out / "comparisons.csv", index=False, float_format="%.6g")
-    audits = {"theophylline": oral_audit, "remifentanil": iv_audit}
+    df = pd.DataFrame(records)
+    df.to_csv(out / "comparisons.csv", index=False, float_format="%.6g")
+    n_tail_eligible = int(df["both_tails_n_ge_100"].sum())
+    max_ext_n = int(df["external_n_evaluable"].max())
+    audits = {
+        "theophylline": oral_audit,
+        "remifentanil": remi_audit,
+        "schnider_propofol_60min": schnider_audit,
+        "nimotuzumab": nimo_audit,
+        "pilot_expansion_gate": {
+            "tail_min_n": TAIL_MIN_N,
+            "tail_min_per_decile": TAIL_MIN_PER_DECILE,
+            "tail_target_joint_probability": TAIL_TARGET_JOINT_PROB,
+            "tail_exact_joint_probability_at_min_n": round(tail_decile_joint_probability(TAIL_MIN_N), 6),
+            "n_comparisons_total": int(len(df)),
+            "n_comparisons_meeting_tail_gate": n_tail_eligible,
+            "max_external_evaluable_n": max_ext_n,
+            "pilot_expansion_allowed": n_tail_eligible > 0,
+            "decision": "EXPAND_PILOT" if n_tail_eligible > 0 else "HOLD_AT_3_BASELINE_CASES",
+            "rationale": (
+                "At least one external cohort meets the N >= 100 decile-tail gate."
+                if n_tail_eligible > 0
+                else f"Zero external cohorts meet the prespecified N >= {TAIL_MIN_N} decile-tail gate (max external N = {max_ext_n})."
+            ),
+        },
+    }
     (out / "source_audit.json").write_text(json.dumps(audits, indent=2) + "\n")
 
 
