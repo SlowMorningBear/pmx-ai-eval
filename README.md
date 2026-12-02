@@ -45,7 +45,7 @@ Task inputs include analysis plans, planned and actual dosing, cohort assignment
 ## Versions and reproducibility
 
 - **v2.1** is the benchmark on `main`. The [verification table](docs/calibration/verification.csv) records independent endpoint checks by task. Report the benchmark commit alongside agent results.
-- **v2.2-pilot.1** is under review in [draft PR #1](https://github.com/SlowMorningBear/pmx-ai-eval/pull/1). It adds limited external PK comparisons and three separately generated source-reconciliation cases. Report pilot scores with their own version.
+- **v2.2-pilot.1** is available on `main`. The [external PK report](docs/calibration/external_v22/README.md) documents sampling support and comparison limits. The [operational pilot](docs/calibration/operational_pilot.md) provides three separately generated source-reconciliation cases with their own scoring workflow. Report pilot scores separately from the v2.1 benchmark.
 
 Run the audit suite with `python -m unittest discover -s tests -v`. To regenerate v2.1 and replay its reference analyses, run `python -m synthetic_factory.build_release --out ./calibrated-release` with a fresh output path.
 
