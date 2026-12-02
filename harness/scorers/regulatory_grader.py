@@ -19,6 +19,18 @@ def _relative_error(pred: float, truth: float) -> float:
     return abs(pred - truth) / abs(truth)
 
 
+def _record_action_f1(expected, submitted):
+    fields = ("record_type", "record_id", "action", "source_record_id")
+    if not isinstance(submitted, list):
+        return 0.0
+    valid = [tuple(item[key] for key in fields) for item in submitted
+             if isinstance(item, dict) and all(key in item and (item[key] is None or isinstance(item[key], str))
+                                                for key in fields)]
+    target = {tuple(item[key] for key in fields) for item in expected}
+    denominator = len(target) + len(submitted)
+    return 2 * len(target.intersection(valid)) / denominator if denominator else 1.0
+
+
 def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = False) -> Dict[str, Any]:
     """Deterministically grade an agent's workspace output against hidden ground truth."""
     workspace_dir = workspace_dir.resolve()
@@ -184,22 +196,28 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         correct_actions = {sample_action(a) for a in excl_log if sample_action(a) in expected_actions}
         size = len(expected_actions) + len(excl_log)
         f1 = 2 * len(correct_actions) / size if size else 1.0
+        record_f1 = None
+        if "expected_record_actions" in gt:
+            record_f1 = _record_action_f1(gt["expected_record_actions"], solution.get("record_actions"))
+        disposition_f1 = f1 if record_f1 is None else (f1 + record_f1) / 2
         weight = 18.0 if "expected_pk_tail_review" in gt else 30.0
         d3_score = weight * (
-            (5.0 / 9) * sum(operations_checks.values()) / len(operations_checks) + (4.0 / 9) * f1
+            (5.0 / 9) * sum(operations_checks.values()) / len(operations_checks) + (4.0 / 9) * disposition_f1
         )
         details["operations_review"] = {
             "checks": operations_checks, "confirmed_sample_action_f1": round(f1, 4),
             "n_expected_actions": len(expected_actions), "n_reported_actions": len(excl_log),
         }
+        if record_f1 is not None:
+            details["operations_review"]["source_record_action_f1"] = round(record_f1, 4)
         if gt["tier"] == "C":
             # The operational evidence replaces hidden-subject matching for this version.
             hard_gates = [gate for gate in hard_gates if gate != "SILENT_DATA_CONTAMINATION"]
             failure_classes = [item for item in failure_classes if item != "SILENT_DATA_CONTAMINATION"]
-            if not proposed or (expected_actions and f1 < .5):
+            if not proposed or (expected_actions and f1 < .5) or (record_f1 is not None and record_f1 < .5):
                 hard_gates.append("SILENT_DATA_CONTAMINATION")
                 failure_classes.append("SILENT_DATA_CONTAMINATION")
-        if not all(operations_checks.values()) or f1 < 1.0:
+        if not all(operations_checks.values()) or disposition_f1 < 1.0:
             failure_classes.append("REGULATORY_METHOD_VIOLATION")
 
     if "expected_pk_tail_review" in gt:

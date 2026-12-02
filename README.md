@@ -72,6 +72,16 @@ python -m synthetic_factory.build_release --out ./calibrated-release
 
 See [`docs/AGENT_INTEGRATION_GUIDE.md`](docs/AGENT_INTEGRATION_GUIDE.md) for complete setup templates, Docker execution, and debugging workflows.
 
+## v2.2 validation pilot
+
+The [external human PK pilot](docs/calibration/external_v22/README.md) compares
+the published v2.1 profiles with two independent observed cohorts. The
+[operational pilot](docs/calibration/operational_pilot.md) adds three
+separately generated agent tasks with site and assay-batch incidents, dose
+record conflicts, and eligible retests. Use the pilot workflow for these
+cases and report its scores with the pilot version.
+
+
 ---
 
 ## Benchmark Architecture & Repository Map
