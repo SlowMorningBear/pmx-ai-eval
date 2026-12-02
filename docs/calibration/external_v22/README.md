@@ -1,0 +1,42 @@
+# External human PK distribution pilot
+
+This pilot evaluates the released v2.1 task data at revision `793f623` using two independent historical human cohorts. The drug names and observations were absent from the v2.1 [small-molecule](../small_molecule_anchors.csv) and [biologic](../biologic_anchors.csv) calibration anchors. The simulation, task data, and graders are the v2.1 versions.
+
+## Cohorts and scope
+
+| Observed cohort | Selection and sampling | Applicability |
+| --- | --- | --- |
+| Theophylline | Twelve participants with 132 observations after a single oral dose. The 11 collections per participant were centered on predose, 0.25, 0.5, 1, 2, 3.5, 5, 7, 9, 12 and 24 hours. Original formulation, assay LLOQ, fasting state, and site are undocumented in the archived dataset. | Single-dose rapid oral absorption profile compared with D1 first-order oral. A formal formulation, bioavailability, or compound-specific comparison requires additional information. |
+| Remifentanil | Twenty-nine of 65 healthy adults (1,016 of 2,107 archived rows) received a single 10-minute infusion at a recorded rate within 0.05 µg/kg/min of 3 µg/kg/min. Start, end, and dose were reconstructed from `Rate`, `Time` and `Amt`. Concentrations came from frequent arterial collections with different follow-up durations. | Compare conditional decline at matched minutes after the end of infusion (EOI). The clinical infusion was 10 minutes and the synthetic infusion was 60 minutes. Remifentanil is a short-acting compound and the clinical study used a three-compartment model. Absolute peak and exposure comparisons require a closer regimen and mechanism match. |
+
+The dose entries for theophylline are in mg/kg. Multiplying by recorded weight gives doses from 267.84 to 320.65 mg, whereas the package documentation describes a common 300 mg dose. The analysis uses the row-derived doses and reports a separate fixed-300-mg sensitivity for the median. Nonzero predose concentrations in three participants are retained as measured for grid AUC. Concentrations in µg/mL (numerically equivalent to mg/L) are multiplied by 1,000 to obtain ng/mL. Remifentanil concentrations are already in ng/mL. Missing concentration rows in the source include dosing or sampling events and are omitted. [Pinned sources and citation metadata](sources.json)
+
+The source packages are publicly downloadable. Rdatasets notes that historic data redistribution licenses are uncertain, so this directory contains only aggregate results, citations and source checksums. The reproduction command caches source bytes outside the release. [Rdatasets licensing notes](https://github.com/vincentarelbundock/Rdatasets/tree/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae#license)
+
+## Comparison method
+
+- Select the first PK occasion from all six D1 first-order oral and all six D1 two-compartment IV tasks. Within each task, select the authoritative assignment ledger's reference or victim-alone arm, excluding exploratory lead-ins. Compare subjects who received the documented 100 mg dose and planned route and infusion duration. Use recorded sample times. Exclude documented specimen exclusions, missing observations and measured BLQ observations from profile reconstruction. Retain unresolved reported values. Calculate each task and collection-density group separately. The synthetic nominal schedule and both participant denominators are included in the CSV. D1 has no sparse participants in these selected cohorts.
+- Oral concentration summaries use a common rich grid at 0, 0.5, 1, 2, 4, 6, 8 and 12 hours and a sparse peak grid at 1, 2, 4 and 6 hours. Use the nearest measured value within the fixed matching tolerance. Otherwise interpolate between bracketing observations if their separation falls within the endpoint's prescribed limit. Use linear-up/log-down interpolation, with no extrapolation. Integrate the matched 0–12 h grid by linear-up/log-down trapezoids. Compute the grid Tmax at the earliest postdose maximum. A complete postdose grid with a positive peak is required for the peak metrics and C12/Cmax. Grid AUC also requires predose. These estimates describe the standardized sampling grid. [Matching tolerances and interpolation limits](../../../synthetic_factory/external_pk_validation.py)
+- IV concentrations use the nearest values to EOI (±2 min), EOI + 30 min (±3 min) and EOI + 60 min (±3 min). No interpolation or replacement is used for these endpoints. Both the EOI denominator and the relevant follow-up value must be available. A denominator just before EOI is eligible within the same ±2 min window. Amount divided by infusion rate reconciles clinical EOI in the selected cohort.
+- Report participant counts and empirical P10, P50 and P90 using linear sample quantiles. A median comparison requires at least eight evaluable participants on each side and at least 80% coverage within each selected cohort. For the two oral shape metrics, the exploratory median band is a synthetic-to-clinical ratio of 0.5–2, inclusive. This is a broad benchmark screen with no bioequivalence or inferential interpretation. Reports distinguish `WITHIN_PILOT_MEDIAN_BAND`, `OUTSIDE_PILOT_MEDIAN_BAND`, `DESCRIPTIVE_COMPARISON`, `INSUFFICIENT_SAMPLING_OR_N`, and `NO_SYNTHETIC_STRATUM`. Two-sided P90/P10 spread ratios are only computed when both groups have at least 20 observations and positive P10. Even that yields only about two observations per tail. Individual cohort comparisons reuse the same external observations.
+
+## Results
+
+- Four oral synthetic cohorts met the sample support rule. All eight eligible median checks fell within the exploratory band. Median grid Tmax was 1 h in theophylline and 2 h in all four supported synthetic cohorts, at the upper bound. Median C12/Cmax was 0.441 in the clinical cohort and 0.221–0.436 in these synthetic cohorts. The two Tier C oral cohorts had 9/16 and 21/35 evaluable, below 80% coverage. Theophylline's 12 participants provide limited P10 and P90 support.
+- The median oral grid Cmax per mg was 26.517 ng/mL/mg from row-derived doses and 28.217 ng/mL/mg at a fixed 300 mg. Supported synthetic medians were 15.011–16.710 ng/mL/mg. The median grid AUC0–12 per mg was 220.737 or 231.074 h·ng/mL/mg under the two dose conventions. Supported synthetic medians were 107.854–123.859 h·ng/mL/mg. The dose discrepancy, absent formulation data, and different compounds limit these scale comparisons to descriptive signals.
+- Twenty-eight of the 29 selected remifentanil participants supported the +30-minute ratio. The median C30/C_EOI was 0.02236. The two synthetic cohorts with sufficient matching coverage had medians of 0.704 and 0.732, roughly 31.5 and 32.7 times the clinical ratio. The released scenarios do not reproduce this short-acting post-infusion decline under their 60-minute regimen. The infusion-duration and compound differences preclude a matched-regimen acceptance claim. For the +60-minute ratio, 19/29 clinical participants had eligible samples, below coverage. Only one +30-minute comparison had at least 20 evaluable participants in each group, and its spread ratio is descriptive. [Comparison rows](comparisons.csv) · [Source attrition and dose range](source_audit.json)
+
+The pilot leaves comparable IV Cmax/Tmax/AUC, verified terminal half-life, trough, accumulation, BLQ frequency, and site clustering open. The source datasets lack matching infusion conditions, documented terminal sampling adequacy, repeat dosing, shared bioanalytical censoring metadata, or site identifiers as appropriate. It also leaves antibody distributions open, pending an independent observed human dataset with a suitable sampling window and analyte, route, and dosing information.
+
+## Reproduce
+
+Run from the repository root with the existing Python project dependencies. Downloadable inputs are pinned by revision and SHA-256, including their accompanying documentation. The command reuses checksum-verified cached files when present. It produces aggregate tables independently of the benchmark's grading and ground truth.
+
+```bash
+python -m synthetic_factory.external_pk_validation \
+  --release-root . \
+  --source-cache /tmp/pmx-external-pk-sources \
+  --out /tmp/pmx-external-pk-results
+diff -u docs/calibration/external_v22/comparisons.csv /tmp/pmx-external-pk-results/comparisons.csv
+diff -u docs/calibration/external_v22/source_audit.json /tmp/pmx-external-pk-results/source_audit.json
+```

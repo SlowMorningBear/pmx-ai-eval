@@ -47,8 +47,12 @@ def _dump(path, value):
 
 
 def _standalone_source(domain):
-    root = Path(__file__).resolve().parent
     modules = ["reference_exposure", "tail_review", "clinical_crossover", "diagnostic_challenge", "trial_scenarios", "reference_workflow"]
+    return _compose_standalone(modules, "evaluate_release_task")
+
+
+def _compose_standalone(modules, entry_point):
+    root = Path(__file__).resolve().parent
     imports, bodies = {}, []
     for module in modules:
         source = (root / f"{module}.py").read_text(encoding="utf-8")
@@ -68,7 +72,7 @@ def _standalone_source(domain):
     return (
         '"""Standalone reference. Run with the exported task inputs."""\n\nfrom __future__ import annotations\n'
         + "\n".join(imports) + "\n\n" + "\n\n".join(bodies)
-        + '\n\nif __name__ == "__main__":\n    evaluate_release_task(Path(__file__).resolve().parent, True)\n'
+        + f'\n\nif __name__ == "__main__":\n    {entry_point}(Path(__file__).resolve().parent, True)\n'
     )
 
 
