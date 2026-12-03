@@ -273,6 +273,36 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direct_dose_population"
+      ],
+      "properties": {
+        "direct_dose_population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "usubjid",
+              "assigned_dose_mg"
+            ],
+            "properties": {
+              "usubjid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "assigned_dose_mg": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
     }
   }
 }

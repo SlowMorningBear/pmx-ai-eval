@@ -875,7 +875,7 @@ def calculate_metrics(joined, profiles, primary, plan):
             "gmean_auc_window_per_mg": gmean(viable["AUC_PER_MG"]),
             "log_crcl_exposure_association_adjusted_for_log_wt": exponent,
             "model_scope": "DESCRIPTIVE_POPULATION_EXPOSURE_SCREEN",
-        }, {}
+        }, {"population": [{"usubjid": str(subject)} for subject in viable["USUBJID"]]}
     if domain == "D3":
         usable = joined.loc[
             joined["PERIOD"].eq(1) & joined["ANALYSIS_COHORT"].eq("RANDOMIZED")
@@ -990,6 +990,7 @@ def evaluate_release_task(workspace, write_outputs=False):
         "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
         "execution_metadata": {"script_path": "run_analysis.py", "seed": plan["seed"], "software_stack": "Python, NumPy, pandas and SciPy"},
     }
+    solution["benchmark_evidence"] = {"exposure_screen_population": diagnostics.pop("population")}
     if plan["tier"] in {"B", "C"}:
         # The unresolved screen and sensitivity both use the adjudicated
         # observation set. Known ineligible specimens stay in the source file.
