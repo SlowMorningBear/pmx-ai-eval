@@ -68,3 +68,11 @@ The analysis plan and references are part of a synthetic benchmark.
 ## Domain-specific estimand
 
 Summarize the period-1 PK endpoints as geometric means of positive values in the primary population. For AUCinf use the last three positive observations strictly after observed Tmax. Require a negative log-linear slope, R² of at least 0.80, and no more than 20% extrapolated AUC.
+
+## Evidence for reproducibility
+
+Report these arrays under `benchmark_evidence` in `solution.json`. Each array contains one row per assigned period-1 subject and identifies the subject and occasion with `usubjid` and `period`. Use the adjudicated observed profiles throughout.
+
+- `population` gives `in_primary_population` for a non-exploratory subject with a period-1 retained profile and a positive administered dose. The flags `cmax_eligible`, `auclast_eligible` and `auc_window_eligible` require primary membership and a finite positive value for their respective endpoints. The flag `aucinf_reliable` requires primary membership and an AUCinf meeting the terminal rules above.
+- `subject_exposure` gives `cmax_ng_ml`, `auclast_h_ng_ml`, `auc_window_h_ng_ml` and `aucinf_h_ng_ml`. Use `null` for unavailable endpoints. Evaluate common-window coverage and AUCinf reliability independently.
+- `terminal_diagnostics` gives `tmax_h` and `last_auc_time_h`, the last actual elapsed time contributing to AUClast. Give `terminal_r_squared` for a candidate fit whenever three terminal points and positive log-concentration variance are available. Give `lambda_z_per_h` and `extrapolated_fraction` when the candidate slope is negative and R² is at least 0.80. The extrapolated fraction is the last terminal concentration divided by lambda-z, expressed as a fraction of AUClast plus that projected area. Use `null` for unavailable diagnostics.

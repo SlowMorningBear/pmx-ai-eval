@@ -296,6 +296,211 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "required": [
+        "population",
+        "subject_exposure",
+        "crossover_model"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "usubjid",
+              "cohort",
+              "sequence",
+              "period_1_has_profile",
+              "period_2_has_profile",
+              "period_1_eligible",
+              "period_2_eligible",
+              "included_in_primary_pairs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "usubjid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cohort": {
+                "enum": [
+                  "RANDOMIZED",
+                  "EXPLORATORY_LEAD_IN"
+                ]
+              },
+              "sequence": {
+                "enum": [
+                  "RT",
+                  "TR"
+                ]
+              },
+              "period_1_has_profile": {
+                "type": "boolean"
+              },
+              "period_2_has_profile": {
+                "type": "boolean"
+              },
+              "period_1_eligible": {
+                "type": "boolean"
+              },
+              "period_2_eligible": {
+                "type": "boolean"
+              },
+              "included_in_primary_pairs": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "subject_exposure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "usubjid",
+              "period",
+              "assigned_treatment",
+              "prescribed_dose_mg",
+              "administered_dose_mg",
+              "predose_ng_ml",
+              "cmax_ng_ml",
+              "auclast_h_ng_ml",
+              "auc_window_h_ng_ml"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "usubjid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "period": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "assigned_treatment": {
+                "enum": [
+                  "VICTIM_ALONE",
+                  "VICTIM_WITH_INHIBITOR"
+                ]
+              },
+              "prescribed_dose_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "administered_dose_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "predose_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cmax_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc_window_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "crossover_model": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "endpoint",
+              "n_rt",
+              "n_tr",
+              "residual_df",
+              "gmr",
+              "ci90_lower",
+              "ci90_upper",
+              "period2_vs_period1_ratio",
+              "within_subject_cv"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "endpoint": {
+                "enum": [
+                  "AUCLAST",
+                  "CMAX"
+                ]
+              },
+              "n_rt": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_tr": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "residual_df": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "gmr": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci90_lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci90_upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "period2_vs_period1_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "within_subject_cv": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

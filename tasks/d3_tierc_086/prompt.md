@@ -7,3 +7,7 @@ This is the synthetic agent benchmark task `d3_tierc_086`.
 Analyze the randomized dose cohorts. Compare within-subject biomarker changes and the time of the PD extremum against PK Tmax. Report dose-normalized exposure.
 
 Use the exported study records, protocol, and prespecified analysis plan. Produce an executable analysis and `solution.json` with `metrics` containing `n_paired_baseline_and_postdose`, `median_change_from_pd_baseline`, `median_pd_extremum_minus_pk_tmax_h`, `gmean_auc_window_per_mg`. Your main script must create both `solution.json` and `script_metrics.json` on a clean run. The latter must contain the same flat metric keys and values as the solution's `metrics`. Record sample actions and population accounting under the provided schema. Keep unresolved data in the observed analysis and disclose assumptions.
+
+## Rubric 3 evidence
+
+Add the `benchmark_evidence.pd_population` array to `solution.json`. Generate it from the same analysis as the reported metrics. Include one row keyed by `usubjid` for each randomized first-period subject contributing to either PD summary. Set `paired_baseline_postdose` to true if the subject contributes to the PD change median and `paired_pk_tmax_postdose` to true if the subject contributes to the PD–PK time lag median.
