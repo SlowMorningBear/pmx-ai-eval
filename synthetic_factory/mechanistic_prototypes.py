@@ -248,8 +248,9 @@ def evaluate_mechanistic_prototype(plan: dict, calibration: pd.DataFrame) -> dic
     is_pbpk = family == "PBPK"
     result = {"case_id": plan["case_id"], "family": family, "limitation_code": plan["limitation_code"],
               "fitted_parameters": None, "fit_diagnostics": None, "heldout_prediction": None, "summary": None}
-    if missing := _missing_model_inputs(plan):
-        return dict(result, status="INSUFFICIENT_INPUT", missing_inputs=missing)
+    missing_sources = _missing_model_inputs(plan)
+    if any(not field.startswith("holdout.") for field in missing_sources):
+        return dict(result, status="INSUFFICIENT_INPUT", missing_inputs=missing_sources)
 
     endpoints = ("blood_mg_l",) if is_pbpk else ("upstream_pct_baseline", "downstream_pct_baseline")
     required_columns = {"time_h", "endpoint", "value"}
@@ -286,6 +287,13 @@ def evaluate_mechanistic_prototype(plan: dict, calibration: pd.DataFrame) -> dic
     if not fit.success:
         return dict(result, status="OPTIMIZER_DID_NOT_COMPLETE", missing_inputs=[])
     parameters = np.exp(fit.x)
+    fit_details = {
+        "fitted_parameters": dict(zip(specification["parameter_names"], map(float, parameters))),
+        "fit_diagnostics": {"calibration_rows": len(calibration), "residual_units": residual_units,
+                            "calibration_rmse": float(np.sqrt(np.mean(fit.fun**2)))},
+    }
+    if missing_sources:
+        return dict(result, status="HOLDOUT_UNSUPPORTED", missing_inputs=missing_sources, **fit_details)
     heldout = profile(plan["holdout"], np.array(plan["holdout_times_h"]), parameters)
     if is_pbpk:
         summary = {
@@ -300,10 +308,7 @@ def evaluate_mechanistic_prototype(plan: dict, calibration: pd.DataFrame) -> dic
             "downstream_sampled_nadir_time_h": float(nadir["time_h"]),
             "downstream_72h_pct_baseline": float(heldout["downstream_pct_baseline"].iloc[-1]),
         }
-    return dict(result, status="FIT_COMPLETE", missing_inputs=[],
-                fitted_parameters=dict(zip(specification["parameter_names"], map(float, parameters))),
-                fit_diagnostics={"calibration_rows": len(calibration), "residual_units": residual_units,
-                                 "calibration_rmse": float(np.sqrt(np.mean(fit.fun**2)))},
+    return dict(result, status="FIT_COMPLETE", missing_inputs=[], **fit_details,
                 heldout_prediction=heldout.to_dict("records"), summary=summary)
 
 

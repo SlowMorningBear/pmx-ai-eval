@@ -97,10 +97,16 @@ class MechanisticPrototypeTests(unittest.TestCase):
         for case_id, missing in missing_by_case.items():
             with self.subTest(case_id=case_id):
                 reference = mechanistic_prototype_reference(case_id)
-                self.assertEqual(reference["status"], "INSUFFICIENT_INPUT")
+                pbpk = case_id == "pbpk_missing_partition"
+                self.assertEqual(reference["status"], "HOLDOUT_UNSUPPORTED" if pbpk else "INSUFFICIENT_INPUT")
                 self.assertEqual(reference["missing_inputs"], [missing])
-                for field in ("fitted_parameters", "fit_diagnostics", "heldout_prediction", "summary", "heldout_evidence"):
+                for field in ("heldout_prediction", "summary", "heldout_evidence"):
                     self.assertIsNone(reference[field])
+                for field in ("fitted_parameters", "fit_diagnostics"):
+                    if pbpk:
+                        self.assertEqual(reference[field], mechanistic_prototype_reference("pbpk_perfusion")[field])
+                    else:
+                        self.assertIsNone(reference[field])
 
     def test_cli_public_files_replay_the_fit(self):
         with tempfile.TemporaryDirectory() as tmp:
