@@ -74,6 +74,26 @@ The results directory contains `run_manifest.json`, per-task
 the checkout fingerprint before replay. Keep one results directory per
 configuration to compare paired runs.
 
+## Exploratory agent runs
+
+Three internal configurations ran the same two Tier C case exports. The
+following results are exploratory. The agents shared a host, and the D7
+low-effort run resumed after interruption.
+
+| Task | Low | Medium | High |
+| --- | ---: | ---: | ---: |
+| `d1_tierc_026` | 83.85 | 100.00 | 100.00 |
+| `d7_tierc_176` | 91.46 | 100.00 | 100.00 |
+
+For D1, the low-effort implementation used the preceding segment to
+approximate fixed-window concentrations. Its cohort flags matched, but
+26 subject-level fixed-window AUCs failed. For D7, it fit with ordinary
+least squares and calculated the soft-L1 objective afterward. Its
+population and direction of bias matched, but the required refitted
+predictions and residuals had discrepancies. See the
+[exploratory score evidence](v3_exploratory_results.json). Run the
+full calibration matrix before making a cross-agent ranking.
+
 ## Modeling prototypes
 
 The three runnable prototypes validate reference methods for future task
@@ -95,11 +115,25 @@ python -m synthetic_factory.mechanistic_prototypes qsp_biomarker_turnover ./repo
 - The QSP prototype has two coupled biomarker turnover states. It calibrates
   on one regimen and predicts a separate schedule. An independent solution
   using turnover kernels and quadrature checks the prediction.
-- PBPK and QSP each have a missing-source-input control. These controls report
-  the missing field and withhold the unsupported prediction.
+- PBPK and QSP each have a missing-source-input control. The PBPK case keeps
+  its supported training fit and withholds the unsupported holdout prediction.
+  The missing QSP exposure driver prevents both fitting and prediction. The
+  PopPK time-zero training design requests positive-time predictions to test
+  whether the agent limits the use of unidentified elimination parameters.
 
 The next release milestones are independent agent calibration across tiers,
 generation of the 18 planned model tasks with validated references, and
 migration of the rest of the rubric contracts. The base release builder
 remains the reproducible v2 study generator. The rubric 3 pilots are versioned
 task bundles within this checkpoint.
+
+To export the six model cases for a first independent agent trial, run:
+
+```bash
+python -m synthetic_factory.model_pilot_bundles ./results/model-trial
+```
+
+Give each agent one directory under `public/` in a fresh session. Keep
+`grader/` with the evaluator. Each grader manifest records fresh replay
+requirements, comparison keys, and provisional tolerances. These model
+trials use a separate contract and currently sit outside the 200-task score.
