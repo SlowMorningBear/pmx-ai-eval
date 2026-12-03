@@ -49,6 +49,12 @@ Task inputs include analysis plans, planned and actual dosing, cohort assignment
 
 Run the audit suite with `python -m unittest discover -s tests -v`. To regenerate v2.1 and replay its reference analyses, run `python -m synthetic_factory.build_release --out ./calibrated-release` with a fresh output path.
 
+## Rubric 3 pilot
+
+Twenty-four versioned calibration tasks add auditable evidence for cohort membership, endpoint
+calculations, or diagnostics. See the pilot task list, replay commands, and modeling
+prototypes in the [rubric 3 checkpoint](docs/calibration/v3_checkpoint.md).
+
 ## Contributing and licenses
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for task and leaderboard submissions. The code is Apache 2.0 licensed. Synthetic datasets, specifications, review notes, and gold solutions are CC BY 4.0. Public clinical studies inform calibration. The benchmark is for evaluating agents on simulated records.

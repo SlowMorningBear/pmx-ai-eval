@@ -21,12 +21,11 @@ DIMENSIONS = {
 }
 
 
-def write_suite_manifest(repo_root, workspace, task_ids, agent, entrypoint=None, revision=None, *, rubric_version=2):
-    """Record the exact grader and task inputs outside individual agent workspaces."""
-    names = sorted(set(task_ids))
+def suite_fingerprint(repo_root, task_ids):
+    """Hash the score contract and public inputs for a fixed task selection."""
     sources = list((repo_root / "harness/scorers").glob("*.py"))
     sources.append(repo_root / "harness/diagnostics.py")
-    for name in names:
+    for name in sorted(set(task_ids)):
         task = repo_root / "tasks" / name
         sources.extend(task / filename for filename in ("prompt.md", "task.yaml", "solution_schema.json",
                                                         "grader/ground_truth.json"))
@@ -40,8 +39,14 @@ def write_suite_manifest(repo_root, workspace, task_ids, agent, entrypoint=None,
             for chunk in iter(lambda: stream.read(1 << 20), b""):
                 content.update(chunk)
         digest.update(content.digest())
+    return digest.hexdigest()
+
+
+def write_suite_manifest(repo_root, workspace, task_ids, agent, entrypoint=None, revision=None, *, rubric_version=2):
+    """Record the exact grader and task inputs outside individual agent workspaces."""
+    names = sorted(set(task_ids))
     payload = {
-        "format": 1, "benchmark_sha256": digest.hexdigest(), "task_ids": names,
+        "format": 1, "benchmark_sha256": suite_fingerprint(repo_root, names), "task_ids": names,
         "agent": agent, "entrypoint": entrypoint, "agent_revision": revision,
         "rubric_version": rubric_version,
     }
