@@ -400,11 +400,28 @@ _D7_BOUNDS = ((.2, 2., .2), (50., 300., 7.))
 
 _D7_FLIP_FLOP_BOUNDS = ((.005, 15., .025), (3., 250., .070))
 
+_D7_BASELINE_STARTS = ((5.5, 50., 1.1), (7., 65., .6), (6., 50., .05))
+
+_D7_BASELINE_BOUNDS = ((.2, 2., .025), (100., 500., 7.))
+
+_D7_IDENTIFIABILITY = {
+    "auto_induction_td_cl": "ONE_OCCASION_CANNOT_IDENTIFY_INDUCTION",
+    "2cpt_oral_tlag": "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED",
+    "ehc_double_peak": "ADDITIVE_PULSE_DOES_NOT_IDENTIFY_BILIARY_RECYCLING",
+    "flip_flop_sr": "ORAL_RATE_LABELS_CAN_BE_EXCHANGED",
+    "mm_nonlinear_saturation": "SINGLE_DOSE_AND_FIXED_KM_LIMIT_SATURATION_INFERENCE",
+}
+
 def diagnostic_challenge_plan(mechanism: str) -> dict:
     """Supply the public design, assumptions, and decision metrics."""
     if mechanism not in _D7_MODEL_ASSUMPTIONS:
         raise ValueError(f"No D7 diagnostic challenge for mechanism {mechanism!r}")
-    candidate = _D7_MODEL_ASSUMPTIONS[mechanism]
+    candidate = dict(_D7_MODEL_ASSUMPTIONS[mechanism])
+    if mechanism == "ehc_double_peak":
+        candidate["secondary_input_rule"] = (
+            "Give the full modeled initial gut input at time zero, plus 0.38 times that same input "
+            "at 5 hours. The initial input is not reduced to 62 percent."
+        )
     is_flip_flop = mechanism == "flip_flop_sr"
     return {
         "period": 1,
@@ -418,10 +435,23 @@ def diagnostic_challenge_plan(mechanism: str) -> dict:
                       "parameter_order": ["ke_minus_ka_h_inv" if is_flip_flop else "clearance_l_h", "central_volume_l", "ka_h_inv"],
                       "initial_parameters": list(_D7_FLIP_FLOP_STARTS if is_flip_flop else _D7_STARTS),
                       "bounds": list(_D7_FLIP_FLOP_BOUNDS if is_flip_flop else _D7_BOUNDS)},
+        "refitted_baseline": {
+            "model": "First-order oral one compartment with no lag and no imposed ordering of absorption versus elimination",
+            "parameter_order": ["clearance_l_h", "central_volume_l", "ka_h_inv"],
+            "initial_parameters": list(_D7_BASELINE_STARTS),
+            "bounds": list(_D7_BASELINE_BOUNDS),
+        },
         "postdose_blq_estimand": "Period 1 EVID=0, positive recorded and nominal time, after upstream QC and before dose and body-weight restriction",
-        "median_rule": "Group by scheduled time and evaluate the model at each group's median recorded time. A group median is censored if at least half its records are BLQ. Otherwise calculate the median after ranking BLQ observations below quantifiable observations.",
-        "model_fit": "Minimize equally weighted nominal-bin log residuals in training medians using bounded log-parameter least squares with soft-L1 loss, scale 0.2; select the least training loss of the three published starts",
-        "holdout_score": "RMSE of log predicted/observed medians over holdout bins, using only excess log predicted/LLOQ for censored medians",
+        "median_rule": "Group by scheduled time and evaluate at each group's median recorded time. Censor the bin if at least half its records are BLQ. Otherwise rank BLQ as zero below quantified observations and use the arithmetic mean of the two middle ranks for an even bin.",
+        "model_fit": "Use the same training bins for the candidate and refitted baseline. Minimize equally weighted log residuals over the published log-parameter bounds. The soft-L1 objective is 0.2^2 times sum(sqrt(1 + (residual / 0.2)^2) - 1). Select the smallest objective among converged fits from the three published starts.",
+        "holdout_score": "Floor predicted concentrations at 0.01 times LLOQ before taking logs in training and holdout. For quantified bins use ln(predicted/observed); for censored bins use max(0, ln(predicted/LLOQ)). Report RMSE with equal weight across all holdout bins and separately for quantified holdout bins of the candidate.",
+        "diagnostics_contract": (
+            "Report the number of censored training and holdout bins, the selected training candidate soft-L1 objective, "
+            "and both refitted baseline and candidate holdout errors. Report INSUFFICIENT_DATA below 16 eligible "
+            "subjects, below 3 quantified training bins, or with an empty holdout. If either model cannot converge "
+            "from any start, report OPTIMIZER_DID_NOT_COMPLETE. Use null for fit-dependent outputs in either case. "
+            "For a completed fit, select the identifiability limitation supported by the study and model specification."
+        ),
         "scope": "Descriptive structural challenge and BLQ screening. Estimates refer to an aggregate dose and weight restricted median and do not measure population variability, convergence reliability, assay model parameters, or clinical transportability.",
     }
 
@@ -492,6 +522,16 @@ def _d7_log_residuals(log_parameters, trajectory, dose, lloq, mechanism):
     result[censored] = np.maximum(0., predicted_log[censored] - np.log(lloq))
     return result
 
+def _d7_fit(specification, training, dose, lloq, mechanism):
+    fits = [
+        least_squares(
+            _d7_log_residuals, np.log(initial), bounds=np.log(specification["bounds"]),
+            args=(training, dose, lloq, mechanism), max_nfev=100, loss="soft_l1", f_scale=.2,
+        )
+        for initial in specification["initial_parameters"]
+    ]
+    return min((fit for fit in fits if fit.success), key=lambda fit: fit.cost, default=None)
+
 def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
     """Fit and assess the public D7 median-profile challenge.
 
@@ -530,9 +570,15 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
         "holdout_subject_count": len(holdout_members),
         "training_bin_count": len(training),
         "holdout_bin_count": len(holdout),
+        "training_censored_bin_count": int(training["blq_fraction"].ge(.5).sum()),
+        "holdout_censored_bin_count": int(holdout["blq_fraction"].ge(.5).sum()),
         "fit_status": "INSUFFICIENT_DATA",
         "heldout_starter_log_rmse": None,
         "heldout_candidate_log_rmse": None,
+        "heldout_refitted_baseline_log_rmse": None,
+        "holdout_candidate_quantified_log_rmse": None,
+        "training_candidate_soft_l1_loss": None,
+        "identifiability_limit": None,
         "heldout_candidate_improves": None,
         "candidate_parameters": None,
         "flip_flop_equivalence": None,
@@ -540,23 +586,18 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
     if len(subjects) < plan["minimum_subjects"] or training["blq_fraction"].lt(.5).sum() < 3 or holdout.empty:
         return result
 
-    optimization = [
-        least_squares(
-            _d7_log_residuals, np.log(initial), bounds=np.log(plan["candidate"]["bounds"]),
-            args=(training, dose, lloq, mechanism), max_nfev=100, loss="soft_l1", f_scale=.2,
-        )
-        for initial in plan["candidate"]["initial_parameters"]
-    ]
-    completed = [fit for fit in optimization if fit.success]
-    if not completed:
+    fit = _d7_fit(plan["candidate"], training, dose, lloq, mechanism)
+    baseline = _d7_fit(plan["refitted_baseline"], training, dose, lloq, "starter")
+    if fit is None or baseline is None:
         result["fit_status"] = "OPTIMIZER_DID_NOT_COMPLETE"
         return result
-    fit = min(completed, key=lambda model: model.cost)
     clearance, volume, ka = np.exp(fit.x)
     candidate_error = _d7_log_residuals(fit.x, holdout, dose, lloq, mechanism)
     starter_error = _d7_log_residuals(np.log(_D7_STARTER), holdout, dose, lloq, "starter")
+    baseline_error = _d7_log_residuals(baseline.x, holdout, dose, lloq, "starter")
     candidate_rmse = float(np.sqrt(np.mean(candidate_error**2)))
     starter_rmse = float(np.sqrt(np.mean(starter_error**2)))
+    quantified = holdout["blq_fraction"].lt(.5).to_numpy()
     if mechanism == "flip_flop_sr":
         ke = clearance + ka
         clearance = ke * volume
@@ -571,6 +612,20 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
     result.update(
         fit_status="AGGREGATE_FIT_COMPLETE", heldout_starter_log_rmse=starter_rmse,
         heldout_candidate_log_rmse=candidate_rmse, heldout_candidate_improves=candidate_rmse < starter_rmse,
+        heldout_refitted_baseline_log_rmse=float(np.sqrt(np.mean(baseline_error**2))),
+        holdout_candidate_quantified_log_rmse=(
+            float(np.sqrt(np.mean(candidate_error[quantified]**2))) if quantified.any() else None
+        ),
+        training_candidate_soft_l1_loss=float(fit.cost),
+        identifiability_limit=_D7_IDENTIFIABILITY[mechanism],
+        refitted_baseline_parameters=dict(zip(plan["refitted_baseline"]["parameter_order"], np.exp(baseline.x).tolist())),
+        holdout_bin_diagnostics=[
+            {"nominal_time_h": float(row.nominal_time_h), "recorded_time_h": float(row.time),
+             "n_observations": int(row.n), "censored": not bool(quant),
+             "quantified_median_ng_ml": float(row.concentration) if quant else None,
+             "candidate_log_residual": float(rc), "refitted_baseline_log_residual": float(rb)}
+            for row, quant, rc, rb in zip(holdout.itertuples(index=False), quantified, candidate_error, baseline_error)
+        ],
         candidate_parameters={
             "clearance_l_h": float(clearance), "central_volume_l": float(volume), "ka_h_inv": float(ka),
             "clearance_interpretation": "Low-concentration Vmax/Km" if mechanism == "mm_nonlinear_saturation" else "Apparent structural clearance of the aggregate",
@@ -866,12 +921,20 @@ def calculate_metrics(joined, profiles, primary, plan):
             joined["PERIOD"].eq(2) & joined["NOMTIME"].eq(0)
             & joined["ANALYSIS_COHORT"].eq("RANDOMIZED") & joined["SAMPLE_DISPOSITION"].eq("RETAIN")
         ]
-        later = joined.loc[joined["PERIOD"].gt(1) & joined["EVID"].eq(0)]
+        ada = joined.loc[
+            joined["PERIOD"].gt(1) & joined["EVID"].eq(0)
+            & joined["SAMPLE_DISPOSITION"].eq("RETAIN") & joined["ADA_STATUS"].eq(1)
+        ]
         return {
             "gmean_cmax_ng_ml": gmean(first["CMAX"]),
             "gmean_auc_window_h_ng_ml": gmean(first["AUC_FIXED"]),
             "gmean_cycle2_predose_ng_ml": gmean(trough["DV"]),
-            "n_observed_postbaseline_ada_subjects": int(later.loc[later["ADA_STATUS"].eq(1), "USUBJID"].nunique()),
+            "n_observed_postbaseline_ada_subjects": int(ada.loc[
+                ada["ANALYSIS_COHORT"].eq("RANDOMIZED"), "USUBJID"
+            ].nunique()),
+            "n_exploratory_postbaseline_ada_subjects": int(ada.loc[
+                ada["ANALYSIS_COHORT"].eq("EXPLORATORY_LEAD_IN"), "USUBJID"
+            ].nunique()),
             "rp2d_status": "NO_COMPARATIVE_BENEFIT_RISK_ENDPOINTS",
         }, {}
     if domain == "D7":
@@ -884,7 +947,10 @@ def calculate_metrics(joined, profiles, primary, plan):
         distinct["EVID"] = 1
         diagnostic = evaluate_diagnostic_challenge(pd.concat([analysis, distinct], ignore_index=True), plan["mechanism"])
         keys = ("period1_postdose_blq_pct", "training_subject_count", "holdout_subject_count",
-                "fit_status", "heldout_starter_log_rmse", "heldout_candidate_log_rmse")
+                "training_censored_bin_count", "holdout_censored_bin_count",
+                "fit_status", "heldout_starter_log_rmse", "heldout_candidate_log_rmse",
+                "heldout_refitted_baseline_log_rmse", "holdout_candidate_quantified_log_rmse",
+                "training_candidate_soft_l1_loss", "identifiability_limit")
         return {k: diagnostic[k] for k in keys}, {"diagnostic": diagnostic}
     if domain == "D8":
         scenario = evaluate_exposure_scenarios(
@@ -895,6 +961,10 @@ def calculate_metrics(joined, profiles, primary, plan):
             metrics[f"candidate_{i}_observed_subjects"] = candidate["source_subjects"]
             metrics[f"candidate_{i}_observed_attainment_pct"] = candidate["empirical_attainment_pct"]
             metrics[f"candidate_{i}_virtual_pta_pct"] = candidate["virtual_pta_pct"]
+            for name, interval_key in (("cohort_exact", "cohort_exact_ci_pct"), ("virtual_wilson", "virtual_wilson_ci_pct")):
+                lo, hi = candidate[interval_key] or (None, None)
+                metrics[f"candidate_{i}_{name}_ci95_lower_pct"] = lo
+                metrics[f"candidate_{i}_{name}_ci95_upper_pct"] = hi
         return metrics, {"exposure_scenario": scenario}
     raise ValueError(f"Unknown task domain {domain}")
 
@@ -909,7 +979,7 @@ def evaluate_release_task(workspace, write_outputs=False):
     metrics, diagnostics = calculate_metrics(joined, profiles, primary, plan)
     actions = [
         {"usubjid": row.USUBJID, "period": int(row.PERIOD), "nominal_h": float(row.NOMTIME),
-         "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY", "action_taken": "EXCLUDE_SAMPLE_ONLY",
+         "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY", "action_taken": "EXCLUDE_SAMPLE",
          "rationale": str(row.REASON)}
         for row in resolution.itertuples(index=False)
     ]

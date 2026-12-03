@@ -8,16 +8,27 @@
     "period1_postdose_blq_pct": 12.30605738575983,
     "training_subject_count": 295,
     "holdout_subject_count": 98,
+    "training_censored_bin_count": 1,
+    "holdout_censored_bin_count": 1,
     "fit_status": "AGGREGATE_FIT_COMPLETE",
     "heldout_starter_log_rmse": 3.8582926514566527,
-    "heldout_candidate_log_rmse": 0.1336480094123884
+    "heldout_candidate_log_rmse": 0.1336480094123884,
+    "heldout_refitted_baseline_log_rmse": 0.16537599266352068,
+    "holdout_candidate_quantified_log_rmse": 0.14087737149692306,
+    "training_candidate_soft_l1_loss": 0.02334682022747535,
+    "identifiability_limit": "SINGLE_DOSE_AND_FIXED_KM_LIMIT_SATURATION_INFERENCE"
   },
   "tolerances_rpe": {
     "period1_postdose_blq_pct": 0.01,
     "training_subject_count": 0,
     "holdout_subject_count": 0,
+    "training_censored_bin_count": 0,
+    "holdout_censored_bin_count": 0,
     "heldout_starter_log_rmse": 0.01,
-    "heldout_candidate_log_rmse": 0.01
+    "heldout_candidate_log_rmse": 0.01,
+    "heldout_refitted_baseline_log_rmse": 0.01,
+    "holdout_candidate_quantified_log_rmse": 0.01,
+    "training_candidate_soft_l1_loss": 0.01
   },
   "expected_operations_review": {
     "n_assigned_subjects": 750,

@@ -11,6 +11,6 @@
 | `Dose_mg_Raw` | Float | mg | Administered dose (`Ev_Flag = 1`) |
 | `CONC_ng_mL` | String | ng/mL | Raw plasma concentration (LLOQ = 25 ng/mL; mixed `BQL`/`<25`/`ND`/`-99` tokens) |
 | `LLOQ_Flag_Raw` | Integer | — | `1` if below LLOQ (25 ng/mL), else `0` |
-| `BodyWt_kg` / `CrCL_mL_min` | Float | kg / mL/min | Baseline body weight and creatinine clearance |
+| `BodyWt_kg` / `CrCL_mL_min` | Float | kg / mL/min | Baseline body weight and synthetic renal function proxy |
 
 *Note: Remaining 20+ clinical CRF/vital/lab columns are unmapped raw EDC fields.*

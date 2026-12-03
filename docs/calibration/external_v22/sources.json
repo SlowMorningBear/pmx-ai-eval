@@ -44,7 +44,7 @@
       "source_reference": "Schnider TW et al. Anesthesiology 1998;88(5):1170-1182 (digitized individual profiles in Open Systems Pharmacology Database-for-observed-data).",
       "primary_publication": "https://pubmed.ncbi.nlm.nih.gov/9605675/",
       "public_package": "Open-Systems-Pharmacology/Database-for-observed-data::ObsDataPK_OSP.xlsx",
-      "inclusion_rules": "Study == 'Schnider 1998', AvgType == 'individual' (case-insensitive), Route == 'IV', Infusion duration [min] == '0.33 + 60'; deduplicated to 1 profile per unique subject (lexicographically first Grouping, 'a' session) to prevent repeated-subject double-counting; 60-minute constant-rate infusion segment isolated from Time >= 60 min (EOI at 120 min, t_rel_h = (Time - 60) / 60)."
+      "inclusion_rules": "Select individual IV bolus plus 60-minute infusion records with verified workbook clocks and units. Select the first alphabetical session per subject, then exclude sessions with listed infusion rates outside the four primary-publication infusion groups. Time is indexed from the infusion at minute 60, with end of infusion at minute 120 after the bolus. Measurements retain prior bolus contribution."
     },
     "nimotuzumab": {
       "format": "rda",
@@ -61,7 +61,7 @@
       "source_reference": "Rodriguez-Vera L et al. J Clin Pharmacol 2015;55(8):888-898 (distributed in nlmixr2data::nimoData, GPL >= 3).",
       "primary_publication": "https://doi.org/10.1002/jcph.496",
       "public_package": "nlmixr2data::nimoData",
-      "inclusion_rules": "All 12 adult patients (3 each at 50, 100, 200, and 400 mg weekly IV infusions over 10 occasions; 321 concentration observations in distributed table vs 443 in primary report). Natural-log concentrations converted via exp(DV) * 1000 to ng/mL. Occasion 1 (0-168 h) used for first-dose Cmax/mg, AUC0-168/mg, and 7-day retention (C168/Cmax); Occasion 10 washout used for 21-day retention (C504/Cmax)."
+      "inclusion_rules": "All 12 adult patients (3 each at 50, 100, 200, and 400 mg weekly IV infusions over 10 occasions; 321 concentration observations in distributed table vs 443 in primary report). Natural-log concentrations converted via exp(DV) * 1000 to ng/mL. The first-occasion 0-168 h observed Cmax/mg and near-168 h retention are descriptive. AUC0-168/mg is available only with documented time-zero concentration and sufficient endpoint coverage. Occasion 10 washout is kept separate from the first-dose comparison."
     }
   }
 }

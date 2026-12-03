@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 from pathlib import Path
 from typing import List
 import yaml
 
 from harness.adapters.base import get_adapter
 from harness.leaderboard import aggregate_leaderboard
-from harness.scorers.regulatory_grader import grade_workspace
+from harness.regression import write_suite_manifest
+from harness.scorers.regulatory_grader import copy_public_inputs, grade_workspace
 
 
 def _repo_root() -> Path:
@@ -53,17 +53,10 @@ def init_task_workspace(task_id: str, out_dir: Path, repo_root: Path | None = No
     task_dir = root / "tasks" / task_id
     if not task_dir.exists():
         raise FileNotFoundError(f"Task not found: {task_id}")
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-
-    for rel in ["prompt.md", "solution_schema.json", "data", "docs", "starter_model"]:
-        src = task_dir / rel
-        dst = out_dir / rel
-        if src.is_dir():
-            shutil.copytree(src, dst)
-        elif src.is_file():
-            shutil.copy2(src, dst)
+    if any(out_dir.iterdir()):
+        raise FileExistsError(f"Choose a fresh workspace directory: {out_dir}")
+    copy_public_inputs(task_dir, out_dir)
     return out_dir
 
 
@@ -86,7 +79,7 @@ def cmd_run(args: argparse.Namespace) -> None:
     (ws / "agent_telemetry.json").write_text(json.dumps(telemetry, indent=2), encoding="utf-8")
     if args.agent != "copilot-ide":
         task_dir = _repo_root() / "tasks" / args.task
-        report = grade_workspace(task_dir=task_dir, workspace_dir=ws)
+        report = grade_workspace(task_dir=task_dir, workspace_dir=ws, execute_script=True)
         print(json.dumps(report, indent=2))
     else:
         print(telemetry["message"])
@@ -109,10 +102,12 @@ def cmd_run_suite(args: argparse.Namespace) -> None:
         telemetry = adapter.run(workspace_dir=ws, prompt_path=ws / "prompt.md")
         (ws / "agent_telemetry.json").write_text(json.dumps(telemetry, indent=2), encoding="utf-8")
         if args.agent != "copilot-ide":
-            rep = grade_workspace(task_dir=root / "tasks" / tid, workspace_dir=ws)
+            rep = grade_workspace(task_dir=root / "tasks" / tid, workspace_dir=ws, execute_script=True)
             reports.append(rep)
     if reports:
         summary = aggregate_leaderboard(reports)
+        write_suite_manifest(root, out_root, [m["task_id"] for m in metas],
+                             args.agent, args.entrypoint, args.agent_revision)
         (out_root / "eval_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(json.dumps(summary, indent=2))
     else:
@@ -137,7 +132,10 @@ def main() -> None:
     p_grade = sub.add_parser("grade", help="Grade a completed agent workspace deterministically.")
     p_grade.add_argument("task_id", help="Task identifier")
     p_grade.add_argument("--workspace", required=True, help="Path to agent workspace containing solution.json")
-    p_grade.add_argument("--execute-script", action="store_true", help="Re-execute Python script to verify reproducibility.")
+    p_grade.add_argument(
+        "--execute-script", action="store_true",
+        help="Replay a trusted Python or R script with fresh inputs and grade its new outputs.",
+    )
     p_grade.set_defaults(func=cmd_grade)
 
     p_run = sub.add_parser("run", help="Initialize workspace, run an AI Agent adapter, and grade outputs.")
@@ -155,6 +153,7 @@ def main() -> None:
     p_suite.add_argument("--split", default="dev", choices=["dev", "heldout_rolling"])
     p_suite.add_argument("--limit", type=int, default=None, help="Optional max tasks to run")
     p_suite.add_argument("--entrypoint", default=None, help="Python hook 'module:func' when --agent custom-sdk")
+    p_suite.add_argument("--agent-revision", default=None, help="Agent or configuration identifier for paired comparisons")
     p_suite.set_defaults(func=cmd_run_suite)
 
     args = parser.parse_args()

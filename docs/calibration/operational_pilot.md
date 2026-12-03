@@ -69,21 +69,12 @@ unresolved-record sensitivity, and the effect of incorrect citations on scores.
 
 ## Scientific expansion
 
-Use the [external human PK report](external_v22/README.md) as a separate
-readout of the baseline. The current public samples support an initial
-single-dose oral check and a descriptive short-infusion IV comparison.
-The next coverage priorities are a verified combination of compound class,
-route, regimen and sampling window, an observed antibody dataset with
-individual profiles, and enough evaluable participants for meaningful
-tail validation. Widen the pilot only after evaluating those data and the
-current pilot's grading behavior.
+The [external human PK report](external_v22/README.md) provides exploratory
+oral and descriptive IV and antibody comparisons. Its bilateral tail-count
+and coverage criterion is satisfied by 0 of 198 comparison rows. The largest
+evaluable clinical and synthetic strata have 28 and 66 subjects, respectively.
 
-## v2.2 external-evidence gate review
-
-The v2.2 external validation upgraded the decile-tail threshold to `N >= 100`
-(exact multinomial joint probability `0.9529 >= 0.95` for `>= 5` subjects in
-each outer decile) and added pinned 60-minute IV (`Schnider 1998`, `N = 19`)
-and human monoclonal antibody (`nlmixr2data::nimoData`, `N = 12`) cohorts.
-Because 0 of 224 external comparisons meet `N >= 100` (maximum external
-evaluable `N = 28`), the pilot-expansion gate remains **HOLD** at these 3
-baseline cases (`docs/calibration/external_v22/source_audit.json`).
+The pilot remains at three cases. Expansion requires comparable analytes,
+regimens and sampling, evidence of agreement under prespecified effect and
+precision limits, and a separate review of scoring behavior. Adequate counts
+support that review and do not automatically approve expansion.

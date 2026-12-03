@@ -25,7 +25,7 @@ Give your agent only the exported workspace. Ask it to follow `prompt.md` and pr
 pmx-eval grade d1_tierc_019 --workspace ./workspaces/d1_example --execute-script
 ```
 
-The grader reports a score and diagnostic details. For headless CLI agents, custom SDKs, batch runs, and Docker setup, see the [integration guide](docs/AGENT_INTEGRATION_GUIDE.md). To find other cases, run `pmx-eval list --domain D1,D6 --tier C`.
+The grader runs the submitted analysis in a fresh copy of the task inputs and scores the newly written outputs. It supports a self-contained Python or R script. Use a separate runtime with restricted filesystem and network access to evaluate code from an untrusted agent. For headless CLI agents, custom SDKs, batch runs, and Docker setup, see the [integration guide](docs/AGENT_INTEGRATION_GUIDE.md). To find other cases, run `pmx-eval list --domain D1,D6 --tier C`.
 
 ## What the benchmark tests
 
@@ -44,8 +44,8 @@ Task inputs include analysis plans, planned and actual dosing, cohort assignment
 
 ## Versions and reproducibility
 
-- **v2.1** is the benchmark on `main`. The [verification table](docs/calibration/verification.csv) records independent endpoint checks by task. Report the benchmark commit alongside agent results.
-- **v2.2.0-rc.1** (package `2.2.0rc1`, upgrading `v2.2-pilot.1`) upgrades the [external PK validation](docs/calibration/external_v22/README.md) decile-tail gate to `N >= 100` (exact multinomial joint probability `0.9529 >= 0.95` for `>= 5` subjects per outer decile) and evaluates 224 comparisons across four pinned public human cohorts (`medicaldata::theoph`, `nlme::Remifentanil`, 60-minute IV `Schnider 1998`, and longitudinal human mAb `nlmixr2data::nimoData`, with 26/26 D6 mAb 7-day retention checks within the `0.5-2.0x` exploratory median band). Because 0/224 external comparisons reach `N >= 100` (max external `N = 28`), the [operational pilot](docs/calibration/operational_pilot.md) expansion gate remains formally **HOLD** at its three baseline source-reconciliation cases. Report pilot scores separately from the v2.1 benchmark.
+- **v2.1** identifies the synthetic study data. The [verification table](docs/calibration/verification.csv) records independent endpoint checks by task. Report the benchmark commit alongside agent results.
+- **v2.2.0-rc.2** (package `2.2.0rc2`) revises the scoring and reference contract over the v2.1 study data. Use the [regression workflow](docs/AGENT_INTEGRATION_GUIDE.md#compare-agent-versions) to compare agents on matching task and grader fingerprints. The [external PK evidence](docs/calibration/external_v22/README.md) records endpoint eligibility and comparison scope. The [operational pilot](docs/calibration/operational_pilot.md) has its own three separately scored cases.
 
 Run the audit suite with `python -m unittest discover -s tests -v`. To regenerate v2.1 and replay its reference analyses, run `python -m synthetic_factory.build_release --out ./calibrated-release` with a fresh output path.
 

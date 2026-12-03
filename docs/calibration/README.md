@@ -114,8 +114,10 @@ an eCTD structure, or regulatory review or endorsement. See the FDA [study
 data technical conformance guide](https://www.fda.gov/media/153632/download).
 
 The current D2 tasks use a descriptive apparent-exposure screen. D7 measures
-structural fit and held-out aggregate prediction and uses the R starter as a
-specified baseline. These exercises do not verify an NLME fit, solver repair,
+structural fit and held-out aggregate prediction against the fixed R starter
+and a one-compartment baseline fitted on the same training bins. It scores
+censored-bin counts, fit loss, quantified-only error, and the stated
+identifiability limitation. These exercises do not verify an NLME fit, solver repair,
 VPC, or NPDE. D8 tests a synthetic exposure decision using directly observed
 cohorts. Its scenario thresholds are synthetic, and a regimen that cannot be
 supported by these inputs is explicit. D6 contains no comparative benefit-risk

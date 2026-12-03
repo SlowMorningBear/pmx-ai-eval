@@ -20,10 +20,17 @@
     "source_study": "Schnider 1998",
     "source_rows_schnider": 873,
     "source_profiles_schnider": 38,
-    "selected_subjects": 19,
-    "selected_rows": 436,
+    "selected_subjects_before_dose_check": 19,
+    "excluded_sessions_inconsistent_infusion_dose": [
+      "ID21a",
+      "ID22a"
+    ],
+    "selected_subjects": 17,
+    "selected_rows": 390,
+    "infusion_start_after_bolus_min": 60.0,
     "infusion_duration_min": 60.0,
-    "pre_infusion_carryover_over_c_eoi_p50": 0.0657,
+    "pre_infusion_observed_concentration_over_c_eoi_p50": 0.0691,
+    "bolus_concentration_subtracted": false,
     "deduplication_rule": "First alphabetical session ('a') per unique subject ID"
   },
   "nimotuzumab": {
@@ -38,8 +45,14 @@
       200,
       400
     ],
+    "first_infusion_hours_min": 0.48,
+    "first_infusion_hours_max": 2.0,
+    "first_infusion_hours_median": 0.815,
     "max_observation_time_h": 2252.34,
     "occ10_over_occ1_cmax_p50": 1.0778,
+    "occ10_day21_observed_subjects_not_compared": 1,
+    "first_occasion_auc_0_168_supported_subjects": 0,
+    "external_sampling_density": "Same observed cohort reused across both synthetic sampling strata",
     "distributed_vs_paper_obs_note": "321 observations in distributed nimoData vs 443 reported in Rodriguez-Vera et al. 2015"
   },
   "pilot_expansion_gate": {
@@ -47,11 +60,15 @@
     "tail_min_per_decile": 5,
     "tail_target_joint_probability": 0.95,
     "tail_exact_joint_probability_at_min_n": 0.952909,
-    "n_comparisons_total": 224,
+    "n_comparisons_total": 198,
     "n_comparisons_meeting_tail_gate": 0,
     "max_external_evaluable_n": 28,
+    "max_synthetic_evaluable_n": 66,
+    "clinical_analyte_regimen_and_sampling_comparability": "NOT_ESTABLISHED",
+    "agreement_at_prespecified_effect_and_precision_limits": "NOT_EVALUATED",
+    "operational_grader_acceptance_for_expansion": "REQUIRES_SEPARATE_REVIEW",
     "pilot_expansion_allowed": false,
     "decision": "HOLD_AT_3_BASELINE_CASES",
-    "rationale": "Zero external cohorts meet the prespecified N >= 100 decile-tail gate (max external N = 28)."
+    "rationale": "0 comparisons meet bilateral N >= 100 and coverage requirements (max external N = 28, max synthetic N = 66). Expansion also requires a matched comparator, prespecified effect and precision limits, and a separate review of the pilot grader."
   }
 }

@@ -30,9 +30,15 @@
     "holdout_subject_count": 17,
     "training_bin_count": 10,
     "holdout_bin_count": 10,
+    "training_censored_bin_count": 1,
+    "holdout_censored_bin_count": 1,
     "fit_status": "AGGREGATE_FIT_COMPLETE",
     "heldout_starter_log_rmse": 3.2004572307982935,
     "heldout_candidate_log_rmse": 0.12991829990474374,
+    "heldout_refitted_baseline_log_rmse": 0.725944794002646,
+    "holdout_candidate_quantified_log_rmse": 0.13694591247860896,
+    "training_candidate_soft_l1_loss": 0.015584049801835616,
+    "identifiability_limit": "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED",
     "heldout_candidate_improves": true,
     "candidate_parameters": {
       "clearance_l_h": 6.747990286482056,
@@ -40,6 +46,103 @@
       "ka_h_inv": 1.2030986573632203,
       "clearance_interpretation": "Apparent structural clearance of the aggregate"
     },
-    "flip_flop_equivalence": null
+    "flip_flop_equivalence": null,
+    "refitted_baseline_parameters": {
+      "clearance_l_h": 7.430938880940684,
+      "central_volume_l": 10.891371366055525,
+      "ka_h_inv": 0.0498697749280239
+    },
+    "holdout_bin_diagnostics": [
+      {
+        "nominal_time_h": 0.5,
+        "recorded_time_h": 0.5,
+        "n_observations": 9,
+        "censored": true,
+        "quantified_median_ng_ml": null,
+        "candidate_log_residual": 0.0,
+        "refitted_baseline_log_residual": 2.03571715409532
+      },
+      {
+        "nominal_time_h": 1.0,
+        "recorded_time_h": 1.0,
+        "n_observations": 17,
+        "censored": false,
+        "quantified_median_ng_ml": 398.948,
+        "candidate_log_residual": -0.1967082325197751,
+        "refitted_baseline_log_residual": -0.21168137885619842
+      },
+      {
+        "nominal_time_h": 2.0,
+        "recorded_time_h": 2.0,
+        "n_observations": 17,
+        "censored": false,
+        "quantified_median_ng_ml": 1098.346,
+        "candidate_log_residual": -0.09685348912515934,
+        "refitted_baseline_log_residual": -0.8481565649111458
+      },
+      {
+        "nominal_time_h": 4.0,
+        "recorded_time_h": 4.0,
+        "n_observations": 17,
+        "censored": false,
+        "quantified_median_ng_ml": 871.511,
+        "candidate_log_residual": -0.011894469713187306,
+        "refitted_baseline_log_residual": -0.46791533688512743
+      },
+      {
+        "nominal_time_h": 6.0,
+        "recorded_time_h": 6.0,
+        "n_observations": 17,
+        "censored": false,
+        "quantified_median_ng_ml": 584.532,
+        "candidate_log_residual": 0.014440026215658541,
+        "refitted_baseline_log_residual": -0.10794718727931851
+      },
+      {
+        "nominal_time_h": 8.0,
+        "recorded_time_h": 8.0,
+        "n_observations": 9,
+        "censored": false,
+        "quantified_median_ng_ml": 551.123,
+        "candidate_log_residual": -0.25054367962680857,
+        "refitted_baseline_log_residual": -0.13245149174779236
+      },
+      {
+        "nominal_time_h": 12.0,
+        "recorded_time_h": 12.0,
+        "n_observations": 8,
+        "censored": false,
+        "quantified_median_ng_ml": 337.119,
+        "candidate_log_residual": -0.18595670364934946,
+        "refitted_baseline_log_residual": 0.1654557592791317
+      },
+      {
+        "nominal_time_h": 24.0,
+        "recorded_time_h": 24.0,
+        "n_observations": 16,
+        "censored": false,
+        "quantified_median_ng_ml": 172.1045,
+        "candidate_log_residual": -0.03103635339306532,
+        "refitted_baseline_log_residual": 0.23985850581568435
+      },
+      {
+        "nominal_time_h": 36.0,
+        "recorded_time_h": 36.0,
+        "n_observations": 8,
+        "censored": false,
+        "quantified_median_ng_ml": 132.3065,
+        "candidate_log_residual": -0.12055120311979106,
+        "refitted_baseline_log_residual": -0.09559788758647247
+      },
+      {
+        "nominal_time_h": 48.0,
+        "recorded_time_h": 48.0,
+        "n_observations": 16,
+        "censored": false,
+        "quantified_median_ng_ml": 75.9855,
+        "candidate_log_residual": 0.08668937535309684,
+        "refitted_baseline_log_residual": -0.1394565185258081
+      }
+    ]
   }
 }

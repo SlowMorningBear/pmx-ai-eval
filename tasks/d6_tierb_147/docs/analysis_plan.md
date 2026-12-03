@@ -36,18 +36,35 @@ Plasma concentration units are ng/mL and elapsed times are hours. Calculate
 Cmax from quantified post-dose observations. AUClast and AUC0–336 use
 linear-up/log-down interpolation on recorded elapsed time, with no extension
 for incomplete profiles. Apply the fixed-window endpoint only if the observation
-span reaches 336 h. Before the first quantified postdose sample, a
+span from the predose anchor through the last quantified postdose observation
+reaches 336 h. A terminal BLQ record cannot establish this coverage.
+Average values entered into integration at identical recorded times after applying the
+BLQ rule. Before the first quantified postdose sample, a
 recorded BLQ is zero for integration. Interior and terminal BLQ remain
 unquantified. A valid predose or an explicitly justified zero anchors the
 initial integration of an isolated dose. Do not impute a predose for a repeated
 dose profile without source support. When informative, report a separate
 terminal-extrapolation assessment and the observed common-window endpoint.
 
-Report `operations_review`, including subject/period counts, documented
-sample actions, and the primary analysis counts. Report the separate retained
-tail signal screen when the task includes it. The analysis plan and references
-are part of a synthetic benchmark.
+## Output accounting
+
+Use the `EXCLUDE_SAMPLE` action code for a confirmed sample exclusion.
+The legacy spelling `EXCLUDE_SAMPLE_ONLY` has the same meaning. Use
+`pk_tail_review` for unresolved findings when the task includes it.
+
+Report `operations_review` using these definitions.
+
+- `n_assigned_subjects` — Unique subject IDs in the joined assignment and administration ledgers.
+- `n_randomized_subjects` — Unique subject IDs labeled RANDOMIZED in those ledgers.
+- `n_exploratory_subjects` — Unique subject IDs labeled EXPLORATORY_LEAD_IN in those ledgers.
+- `n_documented_dose_modifications` — Ledger subject-period rows whose administered and prescribed amounts differ.
+- `n_confirmed_samples_excluded` — Delivered observation rows removed by the confirmed sample ledger.
+- `n_assigned_treatment_discrepancies` — Delivered EVID=0 observation rows whose reported treatment differs from assigned treatment, across all periods and before removing adjudicated samples.
+- `n_primary_evaluable_first_period_auc_window` — Non-exploratory first-period subject profiles with defined fixed-window AUC after sample exclusions, before dose-match and complete-pair restrictions.
+- `n_primary_evaluable_first_period_cmax` — Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions.
+
+The analysis plan and references are part of a synthetic benchmark.
 
 ## Domain-specific estimand
 
-Use first-dose geometric means and second-cycle nominal predose concentrations within the randomized PK cohort for trough. Report subjects observed ADA positive after period 1 as a descriptive count. The exercise does not contain comparative efficacy and safety.
+Use first-dose geometric means and second-cycle nominal predose concentrations within the randomized PK cohort for trough. Report unique subjects with ADA_STATUS=1 at any retained EVID=0 record after period 1. Report randomized patients in n_observed_postbaseline_ada_subjects and exploratory lead-in patients separately in n_exploratory_postbaseline_ada_subjects. These counts describe observed status in this synthetic dataset. The exercise does not contain comparative efficacy and safety.

@@ -17,7 +17,7 @@
 | `DV` | Float | ng/mL | Plasma drug concentration (LLOQ = 25 ng/mL) |
 | `BLOQ` | Integer | — | `1` if concentration < 25 ng/mL, else `0` |
 | `WT` | Float | kg | Baseline body weight |
-| `CRCL` | Float | mL/min | Baseline creatinine clearance (Cockcroft-Gault) |
+| `CRCL` | Float | mL/min | Synthetic renal function proxy. In renal-impairment tasks, mirrors the supplied absolute eGFR. |
 
 ## BLQ & Calculation Conventions
 - **NCA Method**: Linear-up / log-down trapezoidal rule using **actual time (`TIME`)**.

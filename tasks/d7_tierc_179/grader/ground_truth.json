@@ -8,16 +8,27 @@
     "period1_postdose_blq_pct": 11.694152923538232,
     "training_subject_count": 195,
     "holdout_subject_count": 65,
+    "training_censored_bin_count": 1,
+    "holdout_censored_bin_count": 1,
     "fit_status": "AGGREGATE_FIT_COMPLETE",
     "heldout_starter_log_rmse": 3.502405756407198,
-    "heldout_candidate_log_rmse": 0.2592365422128173
+    "heldout_candidate_log_rmse": 0.2592365422128173,
+    "heldout_refitted_baseline_log_rmse": 0.2592379329313302,
+    "holdout_candidate_quantified_log_rmse": 0.26994548626997467,
+    "training_candidate_soft_l1_loss": 0.1579712034598569,
+    "identifiability_limit": "ONE_OCCASION_CANNOT_IDENTIFY_INDUCTION"
   },
   "tolerances_rpe": {
     "period1_postdose_blq_pct": 0.01,
     "training_subject_count": 0,
     "holdout_subject_count": 0,
+    "training_censored_bin_count": 0,
+    "holdout_censored_bin_count": 0,
     "heldout_starter_log_rmse": 0.01,
-    "heldout_candidate_log_rmse": 0.01
+    "heldout_candidate_log_rmse": 0.01,
+    "heldout_refitted_baseline_log_rmse": 0.01,
+    "holdout_candidate_quantified_log_rmse": 0.01,
+    "training_candidate_soft_l1_loss": 0.01
   },
   "expected_operations_review": {
     "n_assigned_subjects": 850,
@@ -35,7 +46,7 @@
       "period": 1,
       "nominal_h": 4.0,
       "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY",
-      "action_taken": "EXCLUDE_SAMPLE_ONLY",
+      "action_taken": "EXCLUDE_SAMPLE",
       "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
     },
     {
@@ -43,7 +54,7 @@
       "period": 1,
       "nominal_h": 4.0,
       "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY",
-      "action_taken": "EXCLUDE_SAMPLE_ONLY",
+      "action_taken": "EXCLUDE_SAMPLE",
       "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
     },
     {
@@ -51,7 +62,7 @@
       "period": 1,
       "nominal_h": 4.0,
       "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY",
-      "action_taken": "EXCLUDE_SAMPLE_ONLY",
+      "action_taken": "EXCLUDE_SAMPLE",
       "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
     },
     {
@@ -59,7 +70,7 @@
       "period": 1,
       "nominal_h": 4.0,
       "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY",
-      "action_taken": "EXCLUDE_SAMPLE_ONLY",
+      "action_taken": "EXCLUDE_SAMPLE",
       "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
     }
   ],

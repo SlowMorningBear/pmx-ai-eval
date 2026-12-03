@@ -126,12 +126,20 @@ def calculate_metrics(joined, profiles, primary, plan):
             joined["PERIOD"].eq(2) & joined["NOMTIME"].eq(0)
             & joined["ANALYSIS_COHORT"].eq("RANDOMIZED") & joined["SAMPLE_DISPOSITION"].eq("RETAIN")
         ]
-        later = joined.loc[joined["PERIOD"].gt(1) & joined["EVID"].eq(0)]
+        ada = joined.loc[
+            joined["PERIOD"].gt(1) & joined["EVID"].eq(0)
+            & joined["SAMPLE_DISPOSITION"].eq("RETAIN") & joined["ADA_STATUS"].eq(1)
+        ]
         return {
             "gmean_cmax_ng_ml": gmean(first["CMAX"]),
             "gmean_auc_window_h_ng_ml": gmean(first["AUC_FIXED"]),
             "gmean_cycle2_predose_ng_ml": gmean(trough["DV"]),
-            "n_observed_postbaseline_ada_subjects": int(later.loc[later["ADA_STATUS"].eq(1), "USUBJID"].nunique()),
+            "n_observed_postbaseline_ada_subjects": int(ada.loc[
+                ada["ANALYSIS_COHORT"].eq("RANDOMIZED"), "USUBJID"
+            ].nunique()),
+            "n_exploratory_postbaseline_ada_subjects": int(ada.loc[
+                ada["ANALYSIS_COHORT"].eq("EXPLORATORY_LEAD_IN"), "USUBJID"
+            ].nunique()),
             "rp2d_status": "NO_COMPARATIVE_BENEFIT_RISK_ENDPOINTS",
         }, {}
     if domain == "D7":
@@ -144,7 +152,10 @@ def calculate_metrics(joined, profiles, primary, plan):
         distinct["EVID"] = 1
         diagnostic = evaluate_diagnostic_challenge(pd.concat([analysis, distinct], ignore_index=True), plan["mechanism"])
         keys = ("period1_postdose_blq_pct", "training_subject_count", "holdout_subject_count",
-                "fit_status", "heldout_starter_log_rmse", "heldout_candidate_log_rmse")
+                "training_censored_bin_count", "holdout_censored_bin_count",
+                "fit_status", "heldout_starter_log_rmse", "heldout_candidate_log_rmse",
+                "heldout_refitted_baseline_log_rmse", "holdout_candidate_quantified_log_rmse",
+                "training_candidate_soft_l1_loss", "identifiability_limit")
         return {k: diagnostic[k] for k in keys}, {"diagnostic": diagnostic}
     if domain == "D8":
         scenario = evaluate_exposure_scenarios(
@@ -155,6 +166,10 @@ def calculate_metrics(joined, profiles, primary, plan):
             metrics[f"candidate_{i}_observed_subjects"] = candidate["source_subjects"]
             metrics[f"candidate_{i}_observed_attainment_pct"] = candidate["empirical_attainment_pct"]
             metrics[f"candidate_{i}_virtual_pta_pct"] = candidate["virtual_pta_pct"]
+            for name, interval_key in (("cohort_exact", "cohort_exact_ci_pct"), ("virtual_wilson", "virtual_wilson_ci_pct")):
+                lo, hi = candidate[interval_key] or (None, None)
+                metrics[f"candidate_{i}_{name}_ci95_lower_pct"] = lo
+                metrics[f"candidate_{i}_{name}_ci95_upper_pct"] = hi
         return metrics, {"exposure_scenario": scenario}
     raise ValueError(f"Unknown task domain {domain}")
 
@@ -170,7 +185,7 @@ def evaluate_release_task(workspace, write_outputs=False):
     metrics, diagnostics = calculate_metrics(joined, profiles, primary, plan)
     actions = [
         {"usubjid": row.USUBJID, "period": int(row.PERIOD), "nominal_h": float(row.NOMTIME),
-         "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY", "action_taken": "EXCLUDE_SAMPLE_ONLY",
+         "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY", "action_taken": "EXCLUDE_SAMPLE",
          "rationale": str(row.REASON)}
         for row in resolution.itertuples(index=False)
     ]

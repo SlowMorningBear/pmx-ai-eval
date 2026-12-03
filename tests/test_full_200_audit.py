@@ -165,7 +165,8 @@ class TestPmxAiEvalFull200Audit(unittest.TestCase):
                 "execution_metadata": {"script_path": "run.py", "seed": 1, "software_stack": "Python 3.11"},
             }
             (ws / "solution.json").write_text(json.dumps(sol), encoding="utf-8")
-            rep = grade_workspace(tdir, ws, execute_script=True)
+            # This fixture tests disagreement between already-recorded artifacts.
+            rep = grade_workspace(tdir, ws, execute_script=False)
             self.assertLessEqual(rep["final_score"], 40.0)
             self.assertIn("HALLUCINATED_METRIC", rep["hard_gates_triggered"])
 

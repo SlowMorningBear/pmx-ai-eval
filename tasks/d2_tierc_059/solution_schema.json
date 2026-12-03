@@ -14,7 +14,7 @@
   ],
   "properties": {
     "task_id": {
-      "type": "string"
+      "const": "d2_tierc_059"
     },
     "metrics": {
       "type": "object",
@@ -48,10 +48,8 @@
           ]
         },
         "model_scope": {
-          "type": [
-            "number",
-            "string",
-            "null"
+          "enum": [
+            "DESCRIPTIVE_POPULATION_EXPOSURE_SCREEN"
           ]
         }
       }
@@ -76,7 +74,10 @@
             "type": "string"
           },
           "action_taken": {
-            "type": "string"
+            "enum": [
+              "EXCLUDE_SAMPLE",
+              "EXCLUDE_SAMPLE_ONLY"
+            ]
           },
           "rationale": {
             "type": "string"
@@ -220,35 +221,43 @@
       "properties": {
         "n_assigned_subjects": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Unique subject IDs in the joined assignment and administration ledgers."
         },
         "n_randomized_subjects": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Unique subject IDs labeled RANDOMIZED in those ledgers."
         },
         "n_exploratory_subjects": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Unique subject IDs labeled EXPLORATORY_LEAD_IN in those ledgers."
         },
         "n_documented_dose_modifications": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Ledger subject-period rows whose administered and prescribed amounts differ."
         },
         "n_confirmed_samples_excluded": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Delivered observation rows removed by the confirmed sample ledger."
         },
         "n_assigned_treatment_discrepancies": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Delivered EVID=0 observation rows whose reported treatment differs from assigned treatment, across all periods and before removing adjudicated samples."
         },
         "n_primary_evaluable_first_period_auc_window": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Non-exploratory first-period subject profiles with defined fixed-window AUC after sample exclusions, before dose-match and complete-pair restrictions."
         },
         "n_primary_evaluable_first_period_cmax": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
     }

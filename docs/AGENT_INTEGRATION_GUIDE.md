@@ -56,7 +56,7 @@ def solve(workspace_dir: Path, prompt_path: Path) -> dict:
     prompt = prompt_path.read_text(encoding="utf-8")
     # Invoke your custom agent loop inside workspace_dir to produce:
     # 1. analysis script (e.g. run_analysis.py)
-    # 2. script_metrics.json (programmatic numeric outputs)
+    # 2. script_metrics.json (flat object mirroring all computed metrics)
     # 3. solution.json (conforming to solution_schema.json)
     return {"status": "completed"}
 ```
@@ -64,6 +64,35 @@ Then benchmark it across any slice of the 200-project catalog:
 ```bash
 pmx-eval run-suite --agent custom-sdk --entrypoint my_agent.runner:solve --tier A,B,C --split dev --out ./eval_runs/my_agent
 ```
+
+## Analysis replay
+
+`grade --execute-script`, `run`, and graded `run-suite` runs replay the
+declared self-contained `.py` or `.R` script using a fresh copy of the
+exported task inputs. The script must write a new `solution.json` and a
+`script_metrics.json` object next to the task data. R runs require
+`Rscript` and the packages used by the submission. Plain `grade` performs
+a static review. A replay directory separates files for reproducibility.
+Use OS-level isolation and least-privilege credentials for third-party scripts.
+
+## Compare agent versions
+
+Run both configurations over the same task filters in fresh output directories.
+Use `--agent-revision` to label each configuration, including the model, prompt
+or workflow revision where available. A completed suite records a fingerprint
+of the selected task inputs, expected endpoints, and grader implementation.
+
+```bash
+python -m harness.regression \
+  --pair ./eval_runs/baseline_01 ./eval_runs/candidate_01 \
+  --pair ./eval_runs/baseline_02 ./eval_runs/candidate_02
+```
+
+The comparison rejects differing benchmark fingerprints. It reports
+task-paired changes for endpoint accuracy, data handling, replay and overall
+score, plus hard-gate transitions. Each paired run should use the same
+resource limits and fresh, isolated agent workspaces. The result summarizes
+the supplied runs. Repeated pairs help expose run-to-run variability.
 
 ## 3. Running Inside the Reproducible R + Python Docker Container
 ```bash

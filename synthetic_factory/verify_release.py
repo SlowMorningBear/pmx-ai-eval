@@ -98,7 +98,7 @@ def _verify_crossover(gold, detail, profile, plan):
     return "fixed_subject_ols"
 
 
-def _verify_pta(detail, profiles, plan):
+def _verify_pta(detail, profiles, plan, metrics):
     scenarios = detail["exposure_scenario"]
     first = profiles.loc[
         profiles["PERIOD"].eq(1) & profiles["COHORT"].ne("EXPLORATORY_LEAD_IN")
@@ -112,14 +112,22 @@ def _verify_pta(detail, profiles, plan):
     simulation_size = supplied["virtual_subjects"]
     critical = norm.ppf((1 + supplied["confidence_level"]) / 2)
     alpha = (1 - supplied["confidence_level"]) / 2
-    for estimate in scenarios["candidates"]:
+    for i, estimate in enumerate(scenarios["candidates"], 1):
         dose_level = estimate["dose_level"]
         values = first.loc[np.isclose(first[basis], dose_level, atol=.01, rtol=0), "AUC_FIXED"].to_numpy()
         size = len(values)
         assert size == estimate["source_subjects"]
+        prefix = f"candidate_{i}_"
+        interval_fields = [
+            f"{prefix}{label}_ci95_{side}_pct"
+            for label in ("cohort_exact", "virtual_wilson") for side in ("lower", "upper")
+        ]
+        has_scored_intervals = interval_fields[0] in metrics
         if not size:
             assert estimate["empirical_attainment_pct"] is None
             assert estimate["virtual_pta_pct"] is None
+            if has_scored_intervals:
+                assert all(metrics[key] is None for key in interval_fields)
             continue
         hits = values >= supplied["target_auc_h_ng_ml"]
         n = int(hits.sum())
@@ -133,8 +141,11 @@ def _verify_pta(detail, profiles, plan):
         width = critical * np.sqrt(virtual * (1 - virtual) / simulation_size
                                    + critical**2 / (4 * simulation_size**2)) / denominator
         np.testing.assert_allclose(estimate["virtual_pta_pct"], 100 * virtual, atol=1e-10)
-        np.testing.assert_allclose(estimate["virtual_wilson_ci_pct"],
-                                   100 * np.clip([center - width, center + width], 0, 1), atol=1e-10)
+        wilson = 100 * np.clip([center - width, center + width], 0, 1)
+        np.testing.assert_allclose(estimate["virtual_wilson_ci_pct"], wilson, atol=1e-10)
+        if has_scored_intervals:
+            np.testing.assert_allclose([metrics[key] for key in interval_fields],
+                                       [100 * low, 100 * high, *wilson], atol=1e-8)
         if low >= supplied["minimum_attainment"]:
             eligible.append(dose_level)
     assert scenarios["selected_exercise_dose_level"] == (min(eligible) if eligible else None)
@@ -208,7 +219,7 @@ def _diagnostic_numeric_prediction(times, dose, parameters, candidate=None):
     return concentrations
 
 
-def _verify_diagnostic(raw, detail, plan):
+def _verify_diagnostic(raw, detail, plan, metrics):
     design = plan["diagnostic"]
     diagnostics = detail["diagnostic"]
     p = raw.loc[raw["PERIOD"].eq(design["period"])]
@@ -221,10 +232,15 @@ def _verify_diagnostic(raw, detail, plan):
     holdout = set(ordered[:len(ordered)//4])
     assert diagnostics["holdout_subject_count"] == len(holdout)
     assert diagnostics["training_subject_count"] == len(ordered) - len(holdout)
+    observations = eligible.loc[eligible["USUBJID"].isin(holdout)]
+    training = eligible.loc[~eligible["USUBJID"].isin(holdout)]
+    enhanced = "training_censored_bin_count" in metrics
+    if enhanced:
+        assert metrics["training_censored_bin_count"] == training.groupby("NOMTIME")["BLOQ"].mean().ge(.5).sum()
+        assert metrics["holdout_censored_bin_count"] == observations.groupby("NOMTIME")["BLOQ"].mean().ge(.5).sum()
     if diagnostics["fit_status"] != "AGGREGATE_FIT_COMPLETE":
         assert diagnostics["heldout_candidate_log_rmse"] is None
         return "independent_diagnostic_eligibility"
-    observations = eligible.loc[eligible["USUBJID"].isin(holdout)]
     observed = []
     for _, part in observations.groupby("NOMTIME", sort=True):
         values = part["DV"].fillna(0.).to_numpy(float)
@@ -233,17 +249,37 @@ def _verify_diagnostic(raw, detail, plan):
     dose = design["dose_mg"]
     limit = design["lloq_ng_ml"]
     assert len(observed) == diagnostics["holdout_bin_count"]
-    for label, parameters, model in (
+    models = [
         ("starter", design["starter"], None),
         ("candidate", diagnostics["candidate_parameters"], design["candidate"]),
-    ):
-        estimate = _diagnostic_numeric_prediction(times, dose, parameters, model)
+    ]
+    if enhanced:
+        models.append(("refitted_baseline", diagnostics["refitted_baseline_parameters"], None))
+
+    def independent_residuals(elapsed, observations, is_censored, parameters, model):
+        estimate = _diagnostic_numeric_prediction(elapsed, dose, parameters, model)
         clipped = np.maximum(estimate, limit * .01)
-        residuals = np.empty(len(observed))
-        residuals[censor] = np.log(np.maximum(1., clipped[censor] / limit))
-        residuals[~censor] = np.log(clipped[~censor] / medians[~censor])
+        residuals = np.empty(len(elapsed))
+        residuals[is_censored] = np.log(np.maximum(1., clipped[is_censored] / limit))
+        residuals[~is_censored] = np.log(clipped[~is_censored] / observations[~is_censored])
+        return residuals
+
+    for label, parameters, model in models:
+        residuals = independent_residuals(times, medians, censor, parameters, model)
         actual = np.linalg.norm(residuals) / np.sqrt(len(residuals))
+        np.testing.assert_allclose(metrics[f"heldout_{label}_log_rmse"], actual, atol=3e-5, rtol=3e-5)
         np.testing.assert_allclose(diagnostics[f"heldout_{label}_log_rmse"], actual, atol=3e-5, rtol=3e-5)
+        if enhanced and label == "candidate":
+            if (~censor).any():
+                quant_rmse = np.sqrt(np.mean(residuals[~censor]**2))
+                np.testing.assert_allclose(metrics["holdout_candidate_quantified_log_rmse"], quant_rmse, atol=3e-5)
+            else:
+                assert metrics["holdout_candidate_quantified_log_rmse"] is None
+            train = training.assign(DV=training["DV"].fillna(0.)).groupby("NOMTIME")
+            train_residuals = independent_residuals(train["TIME"].median().to_numpy(), train["DV"].median().to_numpy(),
+                                                    train["BLOQ"].mean().ge(.5).to_numpy(), parameters, model)
+            loss = .2**2 * (np.hypot(1., train_residuals / .2) - 1).sum()
+            np.testing.assert_allclose(metrics["training_candidate_soft_l1_loss"], loss, atol=3e-5)
     return "independent_blq_and_numeric_holdout_prediction"
 
 
@@ -298,7 +334,7 @@ def _verify_unresolved_tails(raw, review, limit):
             np.testing.assert_allclose(actual, expected, atol=5.1e-5, rtol=1e-10)
 
 
-def _verify_domain_summaries(metrics, detail, profiles, raw, plan):
+def _verify_domain_summaries(metrics, detail, profiles, raw, plan, assignments):
     domain = plan["domain"]
     first = profiles.loc[profiles["PERIOD"].eq(1) & profiles["COHORT"].ne("EXPLORATORY_LEAD_IN")].copy()
     first["NORMALIZED"] = first["AUC_FIXED"] / first["AMT"]
@@ -359,13 +395,23 @@ def _verify_domain_summaries(metrics, detail, profiles, raw, plan):
         a = raw.loc[raw["PERIOD"].gt(1) & raw["EVID"].eq(0)]
         equal(metrics["gmean_cmax_ng_ml"], _geom(first["CMAX"]))
         equal(metrics["gmean_auc_window_h_ng_ml"], _geom(first["AUC_FIXED"]))
-        assert metrics["n_observed_postbaseline_ada_subjects"] == a.loc[a["ADA_STATUS"].eq(1), "USUBJID"].nunique()
-        assigned = first.loc[first["COHORT"].eq("RANDOMIZED"), "USUBJID"]
-        equal(metrics["gmean_cycle2_predose_ng_ml"], _geom(a.loc[a["PERIOD"].eq(2) & a["NOMTIME"].eq(0) & a["USUBJID"].isin(assigned), "DV"]))
+        a = a.drop(columns="ANALYSIS_COHORT", errors="ignore").merge(
+            assignments[["USUBJID", "PERIOD", "ANALYSIS_COHORT"]],
+            on=["USUBJID", "PERIOD"], validate="many_to_one",
+        )
+        positive = a.loc[a["ADA_STATUS"].eq(1)]
+        if "n_exploratory_postbaseline_ada_subjects" in metrics:
+            counts = positive.groupby("ANALYSIS_COHORT")["USUBJID"].nunique()
+            assert metrics["n_observed_postbaseline_ada_subjects"] == counts.get("RANDOMIZED", 0)
+            assert metrics["n_exploratory_postbaseline_ada_subjects"] == counts.get("EXPLORATORY_LEAD_IN", 0)
+        else:
+            assert metrics["n_observed_postbaseline_ada_subjects"] == positive["USUBJID"].nunique()
+        trough = a.loc[a["PERIOD"].eq(2) & a["NOMTIME"].eq(0) & a["ANALYSIS_COHORT"].eq("RANDOMIZED"), "DV"]
+        equal(metrics["gmean_cycle2_predose_ng_ml"], _geom(trough))
         return "independent_biologic_exposure_ada_summary"
     if domain == "D7":
-        return _verify_diagnostic(raw, detail, plan)
-    return _verify_pta(detail, profiles, plan)
+        return _verify_diagnostic(raw, detail, plan, metrics)
+    return _verify_pta(detail, profiles, plan, metrics)
 
 
 def _audit_case(item):
@@ -437,7 +483,7 @@ def _audit_case(item):
         assert second_predose.gt(0).any()
     if "pk_tail_review" in solution:
         _verify_unresolved_tails(raw.loc[~reject], solution["pk_tail_review"], plan["lloq_ng_ml"])
-    independent = _verify_domain_summaries(solution["metrics"], detail, profile, raw.loc[~reject], plan)
+    independent = _verify_domain_summaries(solution["metrics"], detail, profile, raw.loc[~reject], plan, assignments)
     return {
         "task_id": entry["task_id"], "domain": plan["domain"], "tier": plan["tier"], "mechanism": plan["mechanism"],
         "route": plan["route"], "dose_units": plan["dose_basis"], "assigned_dose_min_mg": operators["PRESCRIBED_DOSE_MG"].min(),

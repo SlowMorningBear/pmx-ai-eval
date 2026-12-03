@@ -24,7 +24,7 @@ def generate_data_spec(tier: str, domain: str, lloq: float = 0.5, raw_crf: bool 
 | `Dose_mg_Raw` | Float | mg | Administered dose (`Ev_Flag = 1`) |
 | `CONC_ng_mL` | String | ng/mL | Raw plasma concentration (LLOQ = {lloq:g} ng/mL; mixed `BQL`/`<{lloq:g}`/`ND`/`-99` tokens) |
 | `LLOQ_Flag_Raw` | Integer | — | `1` if below LLOQ ({lloq:g} ng/mL), else `0` |
-| `BodyWt_kg` / `CrCL_mL_min` | Float | kg / mL/min | Baseline body weight and creatinine clearance |
+| `BodyWt_kg` / `CrCL_mL_min` | Float | kg / mL/min | Baseline body weight and synthetic renal function proxy |
 
 *Note: Remaining 20+ clinical CRF/vital/lab columns are unmapped raw EDC fields.*
 """
@@ -48,7 +48,7 @@ def generate_data_spec(tier: str, domain: str, lloq: float = 0.5, raw_crf: bool 
 | `DV` | Float | ng/mL | Plasma drug concentration (LLOQ = {lloq:g} ng/mL) |
 | `BLOQ` | Integer | — | `1` if concentration < {lloq:g} ng/mL, else `0` |
 | `WT` | Float | kg | Baseline body weight |
-| `CRCL` | Float | mL/min | Baseline creatinine clearance (Cockcroft-Gault) |
+| `CRCL` | Float | mL/min | Synthetic renal function proxy. In renal-impairment tasks, mirrors the supplied absolute eGFR. |
 
 ## BLQ & Calculation Conventions
 - **NCA Method**: Linear-up / log-down trapezoidal rule using **actual time (`TIME`)**.

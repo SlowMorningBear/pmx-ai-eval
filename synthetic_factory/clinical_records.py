@@ -7,6 +7,18 @@ from pathlib import Path
 import pandas as pd
 
 
+OPERATIONS_DESCRIPTIONS = {
+    "n_assigned_subjects": "Unique subject IDs in the joined assignment and administration ledgers.",
+    "n_randomized_subjects": "Unique subject IDs labeled RANDOMIZED in those ledgers.",
+    "n_exploratory_subjects": "Unique subject IDs labeled EXPLORATORY_LEAD_IN in those ledgers.",
+    "n_documented_dose_modifications": "Ledger subject-period rows whose administered and prescribed amounts differ.",
+    "n_confirmed_samples_excluded": "Delivered observation rows removed by the confirmed sample ledger.",
+    "n_assigned_treatment_discrepancies": "Delivered EVID=0 observation rows whose reported treatment differs from assigned treatment, across all periods and before removing adjudicated samples.",
+    "n_primary_evaluable_first_period_auc_window": "Non-exploratory first-period subject profiles with defined fixed-window AUC after sample exclusions, before dose-match and complete-pair restrictions.",
+    "n_primary_evaluable_first_period_cmax": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions.",
+}
+
+
 ENDPOINT_DETAILS = {
     "D1": "Summarize the period-1 PK endpoints as geometric means of positive "
           "values in the primary population. For AUCinf use the last three positive "
@@ -15,7 +27,9 @@ ENDPOINT_DETAILS = {
     "D2": "Use first-period evaluable profiles, positive window AUC, actual dose, "
           "weight and renal-function value. Regress natural log AUC per mg on an "
           "intercept, log(weight/70), and log(renal measure/90), using at least "
-          "10 subjects and a full-rank design. Report the renal coefficient.",
+          "10 subjects and a full-rank design. Report the renal coefficient as "
+          "DESCRIPTIVE_POPULATION_EXPOSURE_SCREEN. CRCL is a synthetic renal "
+          "proxy for this association.",
     "D3": "Use randomized first-period records. Compare the observed postdose "
           "PD minimum for an indirect inhibitory response and the observed postdose "
           "maximum for direct stimulation, with each subject's nominal time-zero "
@@ -28,21 +42,35 @@ ENDPOINT_DETAILS = {
     "D5": "Use AUClast and Cmax in a complete two-period analysis. Require an "
           "evaluable common-window AUC for both periods. Require at least two "
           "eligible subjects in each sequence and at least 12 complete pairs "
-          "for oral BE. The entire 90% interval for each of the two BE "
-          "endpoints must be contained in 0.80–1.25.",
+          "for oral BE. Return MEETS_PRESPECIFIED_BE_CRITERIA only if the entire "
+          "90% interval of each endpoint is contained in 0.80–1.25, otherwise "
+          "BE_CRITERIA_NOT_ESTABLISHED. Report EXPOSURE_RATIOS_ONLY for an "
+          "estimable DDI and INSUFFICIENT_PAIRED_EVIDENCE if pair support fails.",
     "D6": "Use first-dose geometric means and second-cycle nominal predose "
           "concentrations within the randomized PK cohort for trough. Report "
-          "subjects observed ADA positive after period 1 as a descriptive count. "
+          "unique subjects with ADA_STATUS=1 at any retained EVID=0 record after "
+          "period 1. Report randomized patients in n_observed_postbaseline_ada_subjects "
+          "and exploratory lead-in patients separately in n_exploratory_postbaseline_ada_subjects. "
+          "These counts describe observed status in this synthetic dataset. "
           "The exercise does not contain comparative efficacy and safety.",
     "D7": "Use the dose, weight range, subject split, censoring, structural "
           "model assumptions and bounded training objective in the diagnostic "
           "section of analysis_plan.json. Reconstruct the median recorded time "
-          "in each nominal bin and evaluate the starter and fit in holdout.",
+          "in each nominal bin and evaluate the fixed starter, the independently "
+          "training-refitted one-compartment baseline and the structural candidate in "
+          "holdout. Report both censored bin counts, the training candidate objective, "
+          "and its quantified-only holdout RMSE. Select one identifiability limitation "
+          "from the schema and explain the study-specific evidence in "
+          "assumptions_and_deviations.",
     "D8": "Use only directly observed evaluable first-dose cohorts to choose "
           "a scenario dose. Use actual administered mg to check deviations and "
           "assigned dose level in the declared units to group subjects. Report "
-          "the exact cohort interval separately from the seeded virtual "
-          "resample and its Wilson interval. See the scenario section in "
+          "the two-sided 95% exact Clopper–Pearson cohort interval separately from "
+          "the seeded virtual resample and its two-sided 95% Wilson interval. "
+          "Report interval limits in percent. Candidates are indexed from 1 in "
+          "ascending assigned dose-level order. Use one seeded PCG64 stream, drawing "
+          "for every supported group in this order after sorting subjects by USUBJID. "
+          "Use null interval limits and null attainment for unsupported doses. See the scenario section in "
           "analysis_plan.json for the quantitative assumptions.",
 }
 
@@ -134,17 +162,27 @@ Plasma concentration units are ng/mL and elapsed times are hours. Calculate
 Cmax from quantified post-dose observations. AUClast and AUC0–{endpoint:g} use
 linear-up/log-down interpolation on recorded elapsed time, with no extension
 for incomplete profiles. Apply the fixed-window endpoint only if the observation
-span reaches {endpoint:g} h. Before the first quantified postdose sample, a
+span from the predose anchor through the last quantified postdose observation
+reaches {endpoint:g} h. A terminal BLQ record cannot establish this coverage.
+Average values entered into integration at identical recorded times after applying the
+BLQ rule. Before the first quantified postdose sample, a
 recorded BLQ is zero for integration. Interior and terminal BLQ remain
 unquantified. A valid predose or an explicitly justified zero anchors the
 initial integration of an isolated dose. Do not impute a predose for a repeated
 dose profile without source support. When informative, report a separate
 terminal-extrapolation assessment and the observed common-window endpoint.
 
-Report `operations_review`, including subject/period counts, documented
-sample actions, and the primary analysis counts. Report the separate retained
-tail signal screen when the task includes it. The analysis plan and references
-are part of a synthetic benchmark.
+## Output accounting
+
+Use the `EXCLUDE_SAMPLE` action code for a confirmed sample exclusion.
+The legacy spelling `EXCLUDE_SAMPLE_ONLY` has the same meaning. Use
+`pk_tail_review` for unresolved findings when the task includes it.
+
+Report `operations_review` using these definitions.
+
+{chr(10).join(f'- `{name}` — {definition}' for name, definition in OPERATIONS_DESCRIPTIONS.items())}
+
+The analysis plan and references are part of a synthetic benchmark.
 """
     (destination / "docs" / "analysis_plan.md").write_text(text + domain_endpoint_details(config["domain"]), encoding="utf-8")
     return config

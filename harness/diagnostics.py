@@ -8,11 +8,11 @@ REMEDIATION_HINTS: Dict[str, str] = {
     "SYNTAX_OR_ENV_ERROR": "Verify script syntax, R/Python package imports, and ensure solution.json conforms strictly to solution_schema.json.",
     "SOLVER_NON_CONVERGENCE": "Check initial parameter estimates, ODE solver tolerances, and Hessian/covariance condition number (< 1000).",
     "UNIT_OR_TIME_MISMATCH": "Verify dose (mg) vs concentration (ng/mL) unit scaling and ensure actual elapsed TIME (not nominal NOMTIME) is used.",
-    "SILENT_DATA_CONTAMINATION": "Add a mandatory defensive EDA step before modeling: flag predose > 5% Cmax, sample mix-ups, and mis-labeled treatment arms in data_exclusion_log.",
-    "COVARIATE_MISSPECIFICATION": "Enforce stepwise covariate screening thresholds (forward p<0.01, backward p<0.001) and check WT/CRCL collinearity.",
-    "REGULATORY_METHOD_VIOLATION": "Align analysis with FDA/EMA common practice (linear-up/log-down NCA, BLQ rules, M3 when BLQ > 10-20%, shrinkage checks).",
+    "SILENT_DATA_CONTAMINATION": "Reconcile the source ledgers and log each required sample disposition. Apply exclusions at the scope prescribed by the task.",
+    "COVARIATE_MISSPECIFICATION": "Check the task-specific covariate definitions, transformations, and analysis population.",
+    "REGULATORY_METHOD_VIOLATION": "Check the documented estimand, endpoint-specific population, integration window, and BLQ handling.",
     "HALLUCINATED_METRIC": "Bind solution.json fields programmatically to executed script outputs; forbid manual transcription of unexecuted numbers.",
-    "LABELING_DECISION_ERROR": "Re-verify therapeutic window boundaries, PTA targets, and clinical relevance (80-125% exposure reference) before dose recommendation.",
+    "LABELING_DECISION_ERROR": "Check the task's decision rule, its uncertainty interval, and the limits of the evidence for the requested conclusion.",
 }
 
 

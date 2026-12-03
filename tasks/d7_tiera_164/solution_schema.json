@@ -13,7 +13,7 @@
   ],
   "properties": {
     "task_id": {
-      "type": "string"
+      "const": "d7_tiera_164"
     },
     "metrics": {
       "type": "object",
@@ -21,9 +21,15 @@
         "period1_postdose_blq_pct",
         "training_subject_count",
         "holdout_subject_count",
+        "training_censored_bin_count",
+        "holdout_censored_bin_count",
         "fit_status",
         "heldout_starter_log_rmse",
-        "heldout_candidate_log_rmse"
+        "heldout_candidate_log_rmse",
+        "heldout_refitted_baseline_log_rmse",
+        "holdout_candidate_quantified_log_rmse",
+        "training_candidate_soft_l1_loss",
+        "identifiability_limit"
       ],
       "additionalProperties": false,
       "properties": {
@@ -48,11 +54,26 @@
             "null"
           ]
         },
-        "fit_status": {
+        "training_censored_bin_count": {
           "type": [
             "number",
             "string",
             "null"
+          ]
+        },
+        "holdout_censored_bin_count": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "fit_status": {
+          "enum": [
+            "AGGREGATE_FIT_COMPLETE",
+            "INSUFFICIENT_DATA",
+            "OPTIMIZER_DID_NOT_COMPLETE",
+            "SUCCESS"
           ]
         },
         "heldout_starter_log_rmse": {
@@ -67,6 +88,37 @@
             "number",
             "string",
             "null"
+          ]
+        },
+        "heldout_refitted_baseline_log_rmse": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "holdout_candidate_quantified_log_rmse": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "training_candidate_soft_l1_loss": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "identifiability_limit": {
+          "enum": [
+            "ONE_OCCASION_CANNOT_IDENTIFY_INDUCTION",
+            "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED",
+            "ADDITIVE_PULSE_DOES_NOT_IDENTIFY_BILIARY_RECYCLING",
+            "ORAL_RATE_LABELS_CAN_BE_EXCHANGED",
+            "SINGLE_DOSE_AND_FIXED_KM_LIMIT_SATURATION_INFERENCE",
+            null
           ]
         }
       }
@@ -91,7 +143,10 @@
             "type": "string"
           },
           "action_taken": {
-            "type": "string"
+            "enum": [
+              "EXCLUDE_SAMPLE",
+              "EXCLUDE_SAMPLE_ONLY"
+            ]
           },
           "rationale": {
             "type": "string"
@@ -152,35 +207,43 @@
       "properties": {
         "n_assigned_subjects": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Unique subject IDs in the joined assignment and administration ledgers."
         },
         "n_randomized_subjects": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Unique subject IDs labeled RANDOMIZED in those ledgers."
         },
         "n_exploratory_subjects": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Unique subject IDs labeled EXPLORATORY_LEAD_IN in those ledgers."
         },
         "n_documented_dose_modifications": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Ledger subject-period rows whose administered and prescribed amounts differ."
         },
         "n_confirmed_samples_excluded": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Delivered observation rows removed by the confirmed sample ledger."
         },
         "n_assigned_treatment_discrepancies": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Delivered EVID=0 observation rows whose reported treatment differs from assigned treatment, across all periods and before removing adjudicated samples."
         },
         "n_primary_evaluable_first_period_auc_window": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Non-exploratory first-period subject profiles with defined fixed-window AUC after sample exclusions, before dose-match and complete-pair restrictions."
         },
         "n_primary_evaluable_first_period_cmax": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
     }

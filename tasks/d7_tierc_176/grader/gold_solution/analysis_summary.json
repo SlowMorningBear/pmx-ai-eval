@@ -30,9 +30,15 @@
     "holdout_subject_count": 58,
     "training_bin_count": 10,
     "holdout_bin_count": 10,
+    "training_censored_bin_count": 1,
+    "holdout_censored_bin_count": 1,
     "fit_status": "AGGREGATE_FIT_COMPLETE",
     "heldout_starter_log_rmse": 3.008028553480743,
     "heldout_candidate_log_rmse": 0.12310210559480737,
+    "heldout_refitted_baseline_log_rmse": 0.6976937946303335,
+    "holdout_candidate_quantified_log_rmse": 0.1297610128140494,
+    "training_candidate_soft_l1_loss": 0.00785725544736697,
+    "identifiability_limit": "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED",
     "heldout_candidate_improves": true,
     "candidate_parameters": {
       "clearance_l_h": 8.89805871797754,
@@ -40,6 +46,103 @@
       "ka_h_inv": 0.9019739486040615,
       "clearance_interpretation": "Apparent structural clearance of the aggregate"
     },
-    "flip_flop_equivalence": null
+    "flip_flop_equivalence": null,
+    "refitted_baseline_parameters": {
+      "clearance_l_h": 9.416952952802866,
+      "central_volume_l": 15.101872755154561,
+      "ka_h_inv": 0.054785647167801946
+    },
+    "holdout_bin_diagnostics": [
+      {
+        "nominal_time_h": 0.5,
+        "recorded_time_h": 0.5455000000000001,
+        "n_observations": 2,
+        "censored": true,
+        "quantified_median_ng_ml": null,
+        "candidate_log_residual": 0.0,
+        "refitted_baseline_log_residual": 1.8878399384559121
+      },
+      {
+        "nominal_time_h": 1.0,
+        "recorded_time_h": 1.0005,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 271.204,
+        "candidate_log_residual": -0.03813177382353938,
+        "refitted_baseline_log_residual": -0.034478440698313406
+      },
+      {
+        "nominal_time_h": 2.0,
+        "recorded_time_h": 1.9820000000000002,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 928.1210000000001,
+        "candidate_log_residual": -0.09188791390250994,
+        "refitted_baseline_log_residual": -0.8751165877271747
+      },
+      {
+        "nominal_time_h": 4.0,
+        "recorded_time_h": 3.979,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 776.4405,
+        "candidate_log_residual": -0.01624205230931519,
+        "refitted_baseline_log_residual": -0.524502830388955
+      },
+      {
+        "nominal_time_h": 6.0,
+        "recorded_time_h": 6.0329999999999995,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 525.5875,
+        "candidate_log_residual": -0.04066410377005525,
+        "refitted_baseline_log_residual": -0.16986599135468428
+      },
+      {
+        "nominal_time_h": 8.0,
+        "recorded_time_h": 8.1735,
+        "n_observations": 2,
+        "censored": false,
+        "quantified_median_ng_ml": 372.1295,
+        "candidate_log_residual": -0.061420260984452746,
+        "refitted_baseline_log_residual": 0.08139706776054378
+      },
+      {
+        "nominal_time_h": 12.0,
+        "recorded_time_h": 12.235,
+        "n_observations": 2,
+        "censored": false,
+        "quantified_median_ng_ml": 278.12199999999996,
+        "candidate_log_residual": -0.17001689649408203,
+        "refitted_baseline_log_residual": 0.15873498935696784
+      },
+      {
+        "nominal_time_h": 24.0,
+        "recorded_time_h": 23.878,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 151.7495,
+        "candidate_log_residual": -0.09457385771206361,
+        "refitted_baseline_log_residual": 0.12764368549309424
+      },
+      {
+        "nominal_time_h": 36.0,
+        "recorded_time_h": 35.771,
+        "n_observations": 2,
+        "censored": false,
+        "quantified_median_ng_ml": 101.426,
+        "candidate_log_residual": -0.16414376853819324,
+        "refitted_baseline_log_residual": -0.12101908724998633
+      },
+      {
+        "nominal_time_h": 48.0,
+        "recorded_time_h": 48.263999999999996,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 68.463,
+        "candidate_log_residual": -0.26676001323003184,
+        "refitted_baseline_log_residual": -0.4124201606651794
+      }
+    ]
   }
 }

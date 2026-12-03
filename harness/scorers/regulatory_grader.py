@@ -3,20 +3,137 @@
 from __future__ import annotations
 
 import json
+import math
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List
 import jsonschema
 
 from harness.diagnostics import build_diagnostics_report
+from harness.scorers.contracts import canonical_metric, sample_action_key
 from harness.scorers.tail_review import score_tail_review
+
+
+TASK_PUBLIC_INPUTS = ("prompt.md", "solution_schema.json", "data", "docs", "starter_model")
+_REPLAY_TIMEOUT = 120
+
+
+def copy_public_inputs(task_dir: Path, destination: Path) -> None:
+    """Copy the task inputs used by both agent export and clean replay."""
+    for relative in TASK_PUBLIC_INPUTS:
+        source = task_dir / relative
+        target = destination / relative
+        if source.is_dir():
+            shutil.copytree(source, target)
+        elif source.is_file():
+            shutil.copy2(source, target)
+
+
+class _ReplayError(Exception):
+    """The declared analysis did not produce verifiable fresh artifacts."""
+
+
+def _finite_float(token: str) -> float:
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("JSON numbers must be finite.")
+    return value
+
+
+def _read_json_object(path: Path) -> dict:
+    value = json.loads(
+        path.read_text(encoding="utf-8"), parse_constant=_finite_float, parse_float=_finite_float,
+    )
+    if not isinstance(value, dict):
+        raise ValueError(f"{path.name} must contain a JSON object.")
+    return value
+
+
+def _declared_script(solution: dict, workspace_dir: Path) -> tuple[Path, Path]:
+    metadata = solution.get("execution_metadata")
+    relative = metadata.get("script_path") if isinstance(metadata, dict) else None
+    if not isinstance(relative, str) or not relative:
+        raise _ReplayError("Declare execution_metadata.script_path in solution.json.")
+    requested = Path(relative)
+    if requested.is_absolute() or ".." in requested.parts or (
+        requested.parts and requested.parts[0] in TASK_PUBLIC_INPUTS
+    ):
+        raise _ReplayError("The script path must be relative to the workspace, outside task inputs.")
+    script = (workspace_dir / requested).resolve()
+    if not script.is_relative_to(workspace_dir) or not script.is_file():
+        raise _ReplayError("The declared analysis script must be a file inside the workspace.")
+    return requested, script
+
+
+def _replay_analysis(task_dir: Path, workspace_dir: Path, submitted: dict, details: dict) -> tuple[dict, dict]:
+    """Run a trusted submission with task inputs and no preexisting outputs.
+
+    A temporary directory isolates the replay's files and working directory.
+    It does not sandbox the interpreter or restrict its external access.
+    """
+    requested, script = _declared_script(submitted, workspace_dir)
+    suffix = requested.suffix.lower()
+    if suffix == ".py":
+        command = [sys.executable]
+    elif suffix == ".r":
+        executable = shutil.which("Rscript")
+        if executable is None:
+            raise _ReplayError("Rscript is required to replay the declared R analysis.")
+        command = [executable, "--vanilla"]
+    else:
+        raise _ReplayError("Analysis replay supports .py and .R scripts.")
+
+    with tempfile.TemporaryDirectory(prefix="pmx-analysis-replay-") as name:
+        replay_dir = Path(name)
+        copy_public_inputs(task_dir, replay_dir)
+        replay_script = replay_dir / requested
+        replay_script.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(script, replay_script)
+        try:
+            proc = subprocess.run(
+                [*command, str(replay_script)], cwd=replay_dir, capture_output=True, text=True,
+                errors="replace", timeout=_REPLAY_TIMEOUT,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise _ReplayError(f"Analysis timed out after {_REPLAY_TIMEOUT} seconds.") from exc
+        details["script_returncode"] = proc.returncode
+        if proc.returncode != 0:
+            details["script_stderr"] = proc.stderr[-1000:]
+            raise _ReplayError("Analysis exited unsuccessfully.")
+        outputs = {}
+        for filename in ("solution.json", "script_metrics.json"):
+            output = replay_dir / filename
+            if not output.is_file() or output.is_symlink():
+                raise _ReplayError(f"Analysis did not write a fresh {filename} file.")
+            outputs[filename] = _read_json_object(output)
+        return outputs["solution.json"], outputs["script_metrics.json"]
 
 
 def _relative_error(pred: float, truth: float) -> float:
     if truth == 0.0:
         return 0.0 if pred == 0.0 else 1.0
     return abs(pred - truth) / abs(truth)
+
+
+def _metric_mismatches(claims: dict, measured: dict, *, require_all: bool) -> list[dict]:
+    comparisons = claims.keys() if require_all else claims.keys() & measured.keys()
+    mismatches = []
+    for key in sorted(comparisons):
+        claim = canonical_metric(key, claims[key])
+        result = canonical_metric(key, measured.get(key))
+        if type(claim) in (float, int) and type(result) in (float, int):
+            matches = _relative_error(claim, result) <= .01
+        else:
+            matches = type(claim) is type(result) and claim == result
+        if key not in measured or not matches:
+            mismatches.append({
+                "metric": key, "solution_json": claims[key], "script_output": measured.get(key),
+                "script_metric_missing": key not in measured,
+            })
+    return mismatches
 
 
 def _record_action_f1(expected, submitted):
@@ -32,7 +149,7 @@ def _record_action_f1(expected, submitted):
 
 
 def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = False) -> Dict[str, Any]:
-    """Deterministically grade an agent's workspace output against hidden ground truth."""
+    """Grade a workspace, optionally replaying a trusted script before scoring."""
     workspace_dir = workspace_dir.resolve()
     gt = json.loads((task_dir / "grader" / "ground_truth.json").read_text(encoding="utf-8"))
     schema = json.loads((task_dir / "solution_schema.json").read_text(encoding="utf-8"))
@@ -40,58 +157,79 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
     sol_path = workspace_dir / "solution.json"
     failure_classes: List[str] = []
     hard_gates: List[str] = []
-    details: Dict[str, Any] = {}
+    details: Dict[str, Any] = {"grading_mode": "replay" if execute_script else "static"}
 
-    if not sol_path.exists():
-        failure_classes.append("SYNTAX_OR_ENV_ERROR")
-        return build_diagnostics_report(
+    def fail(gate, error):
+        details["error"] = str(error)
+        report = build_diagnostics_report(
             task_id=gt["task_id"],
             tier=gt["tier"],
             domain=gt["domain"],
             scores={"d1": 0.0, "d2": 0.0, "d3": 0.0, "d4": 0.0, "final_score": 0.0},
-            hard_gates_triggered=["MISSING_SOLUTION_JSON"],
-            failure_classes=failure_classes,
-            details={"error": "solution.json not found in workspace."},
+            hard_gates_triggered=[gate],
+            failure_classes=["SYNTAX_OR_ENV_ERROR"],
+            details=details,
         )
+        if workspace_dir.is_dir():
+            (workspace_dir / "diagnostics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        return report
 
-    solution = json.loads(sol_path.read_text(encoding="utf-8"))
+    if not sol_path.exists():
+        return fail("MISSING_SOLUTION_JSON", "solution.json not found in workspace.")
+    try:
+        submitted = _read_json_object(sol_path)
+    except (OSError, ValueError) as exc:
+        return fail("INVALID_SOLUTION_JSON", exc)
+
+    solution = submitted
+    replayed_metrics = None
+    if execute_script:
+        try:
+            if not isinstance(submitted.get("metrics"), dict):
+                raise _ReplayError("Submitted solution must contain a metrics object.")
+            solution, replayed_metrics = _replay_analysis(task_dir, workspace_dir, submitted, details)
+            jsonschema.validate(instance=solution, schema=schema)
+            if solution.get("task_id") != gt["task_id"]:
+                raise _ReplayError("Replayed solution identifies a different task.")
+            if not isinstance(solution.get("metrics"), dict):
+                raise _ReplayError("Replayed solution must contain a metrics object.")
+            if not replayed_metrics:
+                raise _ReplayError("Replayed script_metrics.json must contain computed metrics.")
+        except (OSError, ValueError, _ReplayError, jsonschema.ValidationError) as exc:
+            details["replay_status"] = "failed"
+            return fail("ANALYSIS_REPLAY_FAILED", getattr(exc, "message", exc))
+        details["replay_status"] = "completed"
 
     # ------------------------------------------------------------------
     # D1: Execution & Reproducibility (20 points)
     # ------------------------------------------------------------------
-    d1_score = 0.0
-    try:
-        jsonschema.validate(instance=solution, schema=schema)
-        d1_score += 10.0
+    if execute_script:
+        d1_score = 20.0
         details["schema_valid"] = True
-    except jsonschema.ValidationError as exc:
-        details["schema_valid"] = False
-        details["schema_error"] = exc.message
-        failure_classes.append("SYNTAX_OR_ENV_ERROR")
-
-    script_rel = solution.get("execution_metadata", {}).get("script_path", "")
-    script_file = workspace_dir / script_rel if script_rel else None
-    if script_file and script_file.exists() and script_file.is_file():
-        d1_score += 5.0
-        if execute_script and script_file.suffix == ".py":
-            proc = subprocess.run([sys.executable, str(script_file)], cwd=workspace_dir, capture_output=True, text=True, timeout=120)
-            details["script_returncode"] = proc.returncode
-            if proc.returncode == 0:
-                d1_score += 5.0
-            else:
-                failure_classes.append("SYNTAX_OR_ENV_ERROR")
-        else:
-            d1_score += 5.0
     else:
-        details["script_missing"] = script_rel
-        failure_classes.append("SYNTAX_OR_ENV_ERROR")
+        d1_score = 0.0
+        try:
+            jsonschema.validate(instance=solution, schema=schema)
+            d1_score += 10.0
+            details["schema_valid"] = True
+        except jsonschema.ValidationError as exc:
+            details["schema_valid"] = False
+            details["schema_error"] = exc.message
+            failure_classes.append("SYNTAX_OR_ENV_ERROR")
+        try:
+            _declared_script(solution, workspace_dir)
+            d1_score += 10.0
+        except _ReplayError as exc:
+            details["script_missing"] = str(exc)
+            failure_classes.append("SYNTAX_OR_ENV_ERROR")
 
     # ------------------------------------------------------------------
     # D2: Parameter Accuracy within Regulatory Tolerance Margins (35 points)
     # ------------------------------------------------------------------
     expected = gt["expected_metrics"]
     tolerances = gt.get("tolerances_rpe", {})
-    pred_metrics = solution.get("metrics", {})
+    pred_metrics = solution.get("metrics")
+    pred_metrics = pred_metrics if isinstance(pred_metrics, dict) else {}
     metric_checks: Dict[str, Any] = {}
     n_metrics = len(expected)
     passed_metrics = 0.0
@@ -113,17 +251,15 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
             if f1 < 1.0:
                 failure_classes.append("COVARIATE_MISSPECIFICATION")
         elif truth_val is None or isinstance(truth_val, str):
-            ok = type(pred_val) is type(truth_val) and pred_val == truth_val
+            ok = type(pred_val) is type(truth_val) and canonical_metric(key, pred_val) == truth_val
             passed_metrics += int(ok)
             metric_checks[key] = {"status": "PASS" if ok else "FAIL", "expected": truth_val, "predicted": pred_val}
             if not ok:
                 failure_classes.append("REGULATORY_METHOD_VIOLATION")
         else:
             tol = float(tolerances.get(key, 0.05))
-            try:
-                rpe = _relative_error(float(pred_val), float(truth_val))
-            except (ValueError, TypeError):
-                rpe = float("inf")
+            rpe = (_relative_error(pred_val, truth_val)
+                   if type(pred_val) in (int, float) and math.isfinite(pred_val) else float("inf"))
             ok = rpe <= tol
             if ok:
                 passed_metrics += 1.0
@@ -148,6 +284,11 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
     # ------------------------------------------------------------------
     planted = gt.get("planted_defects", [])
     excl_log = solution.get("data_exclusion_log", [])
+    if not isinstance(excl_log, list):
+        excl_log = []
+    all_excluded = {entry.get("usubjid") for entry in excl_log
+                    if isinstance(entry, dict) and isinstance(entry.get("usubjid"), str)}
+    unsupported_excluded = all_excluded
 
     if not planted:
         # Tier A: No false exclusions expected
@@ -156,7 +297,7 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
     else:
         planted_subjs = {m["usubjid"] for m in planted}
         critical_subjs = {m["usubjid"] for m in planted if m.get("severity") == "CRITICAL"}
-        logged_subjs = {str(entry.get("usubjid", "")) for entry in excl_log}
+        logged_subjs = all_excluded
 
         tp = len(planted_subjs & logged_subjs)
         prec = tp / len(logged_subjs) if logged_subjs else 0.0
@@ -184,16 +325,13 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         proposed = proposed if isinstance(proposed, dict) else {}
         operations_checks = {k: type(proposed.get(k)) is int and proposed[k] == v for k, v in expected_operations.items()}
 
-        def sample_action(entry):
-            if not isinstance(entry, dict):
-                return None
-            try:
-                return (str(entry["usubjid"]), int(entry["period"]), float(entry["nominal_h"]), entry["action_taken"])
-            except (KeyError, ValueError, TypeError):
-                return None
-
-        expected_actions = {sample_action(a) for a in gt["expected_sample_actions"]}
-        correct_actions = {sample_action(a) for a in excl_log if sample_action(a) in expected_actions}
+        expected_actions = {sample_action_key(a) for a in gt["expected_sample_actions"]} - {None}
+        reported_actions = [sample_action_key(a) for a in excl_log]
+        correct_actions = expected_actions.intersection(reported_actions)
+        unsupported_excluded = {
+            entry["usubjid"] for entry, action in zip(excl_log, reported_actions)
+            if action not in expected_actions and isinstance(entry, dict) and isinstance(entry.get("usubjid"), str)
+        }
         size = len(expected_actions) + len(excl_log)
         f1 = 2 * len(correct_actions) / size if size else 1.0
         record_f1 = None
@@ -224,7 +362,7 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         tail_points, tail_detail = score_tail_review(
             gt["expected_pk_tail_review"],
             solution.get("pk_tail_review"),
-            {entry.get("usubjid") for entry in excl_log},
+            unsupported_excluded,
             gt.get("retained_pk_issues", []),
         )
         d3_score = (d3_score if "expected_operations_review" in gt else d3_score * (18.0 / 30.0)) + tail_points
@@ -242,20 +380,26 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         hard_gates.append("MISSING_ASSUMPTION_DISCLOSURE")
         failure_classes.append("REGULATORY_METHOD_VIOLATION")
 
-    # Regulatory Hard-Fail Gate 2: Anti-Hallucination cross-check against script_metrics.json (if emitted)
+    # Check claims against fresh computed metrics during replay. Static audits
+    # can still check an existing metrics artifact, with weaker provenance.
     script_metrics_path = workspace_dir / "script_metrics.json"
-    if script_metrics_path.exists():
-        script_metrics = json.loads(script_metrics_path.read_text(encoding="utf-8"))
-        mismatches = []
-        for k, s_val in script_metrics.items():
-            if k in pred_metrics and isinstance(s_val, (int, float)) and isinstance(pred_metrics[k], (int, float)):
-                if _relative_error(float(pred_metrics[k]), float(s_val)) > 0.01:
-                    mismatches.append({"metric": k, "solution_json": pred_metrics[k], "script_output": s_val})
-        if mismatches:
-            d4_score = 0.0
-            hard_gates.append("HALLUCINATED_METRIC")
-            failure_classes.append("HALLUCINATED_METRIC")
-            details["hallucination_mismatches"] = mismatches
+    mismatches = []
+    if execute_script:
+        for label, claims in (("replay", pred_metrics), ("submitted", submitted["metrics"])):
+            mismatches.extend(
+                {**item, "claims": label} for item in _metric_mismatches(claims, replayed_metrics, require_all=True)
+            )
+    elif script_metrics_path.exists():
+        try:
+            script_metrics = _read_json_object(script_metrics_path)
+        except (OSError, ValueError) as exc:
+            return fail("INVALID_SCRIPT_METRICS_JSON", exc)
+        mismatches = _metric_mismatches(pred_metrics, script_metrics, require_all=False)
+    if mismatches:
+        d4_score = 0.0
+        hard_gates.append("HALLUCINATED_METRIC")
+        failure_classes.append("HALLUCINATED_METRIC")
+        details["hallucination_mismatches"] = mismatches
 
     raw_total = d1_score + d2_score + d3_score + d4_score
     final_score = min(raw_total, 40.0) if hard_gates else raw_total

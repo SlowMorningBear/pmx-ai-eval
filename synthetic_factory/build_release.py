@@ -16,15 +16,16 @@ import tempfile
 import pandas as pd
 import yaml
 
+from harness.scorers.contracts import METRIC_ALIASES, SAMPLE_EXCLUSION_CODES
 from harness.scorers.regulatory_grader import grade_workspace
 from synthetic_factory.build_catalog import _select_clinically_aligned_design, DOMAIN_META
 from synthetic_factory.build_tasks import COMMON_SOLUTION_SCHEMA
 from synthetic_factory.calibrated_studies import generate_calibrated_study
-from synthetic_factory.clinical_records import write_clinical_records
+from synthetic_factory.clinical_records import OPERATIONS_DESCRIPTIONS, write_clinical_records
 from synthetic_factory.core_simulators.disease_matrix import attach_disease_biomarkers
 from synthetic_factory.defect_injectors.retained_tail_issues import inject_retained_tail_issues
 from synthetic_factory.defect_injectors.tier_injectors import inject_tier_b_imperfections, inject_tier_c_messy_raw
-from synthetic_factory.diagnostic_challenge import diagnostic_challenge_plan
+from synthetic_factory.diagnostic_challenge import _D7_IDENTIFIABILITY, diagnostic_challenge_plan
 from synthetic_factory.doc_generators.spec_protocol_gen import generate_data_spec
 from synthetic_factory.tail_review_contract import TAIL_REVIEW_GUIDE, with_tail_review
 from synthetic_factory.trial_scenarios import exposure_scenario_plan
@@ -39,6 +40,17 @@ DOMAINS = {
     "D6": ("Biologic exposure and longitudinal immunogenicity review", "Summarize first-dose exposure, second-cycle predose, and treatment-emergent ADA counts. Evaluate what the available endpoints support."),
     "D7": ("Held-out structural PK diagnostics", "Check the supplied starter assumptions, fit the specified structural candidate on training median summaries, and report its held-out log-concentration error. Document the design's identifiability limitation."),
     "D8": ("Prespecified exposure-attainment scenarios", "Use directly observed eligible dose cohorts to estimate exposure attainment and uncertainty. Report unsupported doses and apply the public scenario decision rule."),
+}
+
+METRIC_CODES = {
+    "model_scope": ("DESCRIPTIVE_POPULATION_EXPOSURE_SCREEN",),
+    "dose_decision": ("NO_CLINICAL_TARGET_PRESPECIFIED",),
+    "decision": ("MEETS_PRESPECIFIED_BE_CRITERIA", "BE_CRITERIA_NOT_ESTABLISHED",
+                 "EXPOSURE_RATIOS_ONLY", "INSUFFICIENT_PAIRED_EVIDENCE"),
+    "rp2d_status": ("NO_COMPARATIVE_BENEFIT_RISK_ENDPOINTS",),
+    "fit_status": ("AGGREGATE_FIT_COMPLETE", "INSUFFICIENT_DATA", "OPTIMIZER_DID_NOT_COMPLETE"),
+    "identifiability_limit": (*_D7_IDENTIFIABILITY.values(), None),
+    "attainment_decision": ("SUPPORTED_EXERCISE_DOSE", "NO_SUPPORTED_DOSE"),
 }
 
 
@@ -76,7 +88,7 @@ def _compose_standalone(modules, entry_point):
     )
 
 
-def _schema(solution, tier):
+def _schema(solution, tier, *, release_contract=False):
     import copy
 
     schema = with_tail_review(COMMON_SOLUTION_SCHEMA) if tier in {"B", "C"} else copy.deepcopy(COMMON_SOLUTION_SCHEMA)
@@ -93,6 +105,15 @@ def _schema(solution, tier):
     item = schema["properties"]["data_exclusion_log"]["items"]
     item["required"].extend(["period", "nominal_h"])
     item["properties"].update({"period": {"type": "integer", "minimum": 1}, "nominal_h": {"type": "number", "minimum": 0}})
+    if release_contract:
+        schema["properties"]["task_id"] = {"const": solution["task_id"]}
+        metrics = schema["properties"]["metrics"]["properties"]
+        for key in metrics:
+            if key in METRIC_CODES:
+                metrics[key] = {"enum": [*METRIC_CODES[key], *METRIC_ALIASES.get(key, {})]}
+        for key, definition in OPERATIONS_DESCRIPTIONS.items():
+            schema["properties"]["operations_review"]["properties"][key]["description"] = definition
+        item["properties"]["action_taken"] = {"enum": sorted(SAMPLE_EXCLUSION_CODES)}
     return schema
 
 
@@ -204,7 +225,7 @@ def _build_task(job):
         if "pk_tail_review" in result:
             truth["expected_pk_tail_review"] = result["pk_tail_review"]
         _dump(task / "grader/ground_truth.json", truth)
-        _dump(task / "solution_schema.json", _schema(result, tier))
+        _dump(task / "solution_schema.json", _schema(result, tier, release_contract=True))
         grade = grade_workspace(task, ws)
         if grade["final_score"] != 100.0 or grade["hard_gates_triggered"]:
             raise ValueError(f"{task_id}: reference validation failed: {grade}")
@@ -215,6 +236,8 @@ def _build_task(job):
         f"{goal}\n\n"
         "Use the exported study records, protocol, and prespecified analysis plan. Produce an executable "
         f"analysis and `solution.json` with `metrics` containing {outputs}. "
+        "Your main script must create both `solution.json` and `script_metrics.json` on a clean run. "
+        "The latter must contain the same flat metric keys and values as the solution's `metrics`. "
         "Record sample actions and population accounting under the provided schema. "
         "Keep unresolved data in the observed analysis and disclose assumptions.\n"
     )
