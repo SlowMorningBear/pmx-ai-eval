@@ -1,6 +1,7 @@
 name: pmx-ai-eval CI & Regulatory Self-Audit
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
   pull_request:
@@ -19,3 +20,14 @@ jobs:
         run: pip install -e .
       - name: Run full 200-project regulatory & harness audit suite
         run: python3 -m unittest discover -s tests -v
+      - name: Replay the rubric 3 reference pilots
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: python -m harness.replay_references --pilots-only --out "${{ runner.temp }}/reference-pilots.json" --jobs 2
+      - name: Replay all 200 release references
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: python -m harness.replay_references --out "${{ runner.temp }}/reference-full.json" --jobs 2
