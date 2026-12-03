@@ -14,6 +14,7 @@ import jsonschema
 
 from harness.diagnostics import build_diagnostics_report
 from harness.scorers.contracts import canonical_metric, sample_action_key
+from harness.scorers.evidence import WEIGHTS, evidence_matches_replay, score_evidence
 from harness.scorers.tail_review import score_tail_review
 
 
@@ -148,11 +149,20 @@ def _record_action_f1(expected, submitted):
     return 2 * len(target.intersection(valid)) / denominator if denominator else 1.0
 
 
-def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = False) -> Dict[str, Any]:
+def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = False,
+                    *, rubric_version: int = 2) -> Dict[str, Any]:
     """Grade a workspace, optionally replaying a trusted script before scoring."""
     workspace_dir = workspace_dir.resolve()
     gt = json.loads((task_dir / "grader" / "ground_truth.json").read_text(encoding="utf-8"))
     schema = json.loads((task_dir / "solution_schema.json").read_text(encoding="utf-8"))
+
+    if rubric_version not in (2, 3):
+        raise ValueError("Choose rubric 2 or 3.")
+    if rubric_version == 3:
+        if "evidence_rubric" not in gt:
+            raise ValueError(f"{gt['task_id']} does not have a rubric 3 pilot contract.")
+        if not execute_script:
+            raise ValueError("Rubric 3 requires clean replay (--execute-script).")
 
     sol_path = workspace_dir / "solution.json"
     failure_classes: List[str] = []
@@ -170,6 +180,9 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
             failure_classes=["SYNTAX_OR_ENV_ERROR"],
             details=details,
         )
+        if rubric_version == 3:
+            report["rubric_version"] = 3
+            report["dimension_scores"] = dict.fromkeys(WEIGHTS, 0.)
         if workspace_dir.is_dir():
             (workspace_dir / "diagnostics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         return report
@@ -187,6 +200,8 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         try:
             if not isinstance(submitted.get("metrics"), dict):
                 raise _ReplayError("Submitted solution must contain a metrics object.")
+            if rubric_version == 3:
+                jsonschema.validate(instance=submitted, schema=schema)
             solution, replayed_metrics = _replay_analysis(task_dir, workspace_dir, submitted, details)
             jsonschema.validate(instance=solution, schema=schema)
             if solution.get("task_id") != gt["task_id"]:
@@ -401,17 +416,34 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         failure_classes.append("HALLUCINATED_METRIC")
         details["hallucination_mismatches"] = mismatches
 
-    raw_total = d1_score + d2_score + d3_score + d4_score
-    final_score = min(raw_total, 40.0) if hard_gates else raw_total
+    legacy_scores = {"d1": d1_score, "d2": d2_score, "d3": d3_score, "d4": d4_score}
+    scores = legacy_scores
+    if rubric_version == 3:
+        rubric = gt["evidence_rubric"]
+        scores, groups = score_evidence(rubric, solution.get("benchmark_evidence"),
+                                        metric_checks, execute_script, d3_score)
+        if not evidence_matches_replay(rubric, submitted.get("benchmark_evidence"),
+                                       solution.get("benchmark_evidence")):
+            hard_gates.append("REPLAY_EVIDENCE_MISMATCH")
+            failure_classes.append("REPLAY_EVIDENCE_MISMATCH")
+            details["evidence_claim_mismatch"] = True
+        if any(group["status"] in {"FAIL", "PARTIAL", "MISSING"} for group in groups.values()):
+            failure_classes.append("EVIDENCE_DISAGREEMENT")
+        details["evidence_checks"] = groups
 
+    raw_total = sum(scores.values())
+    final_score = min(raw_total, 40.0) if hard_gates else raw_total
     report = build_diagnostics_report(
         task_id=gt["task_id"],
         tier=gt["tier"],
         domain=gt["domain"],
-        scores={"d1": d1_score, "d2": d2_score, "d3": d3_score, "d4": d4_score, "final_score": final_score},
+        scores={**legacy_scores, "final_score": final_score},
         hard_gates_triggered=hard_gates,
         failure_classes=failure_classes,
         details=details,
     )
+    if rubric_version == 3:
+        report["rubric_version"] = 3
+        report["dimension_scores"] = {name: round(value, 2) for name, value in scores.items()}
     (workspace_dir / "diagnostics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report

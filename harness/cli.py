@@ -68,30 +68,49 @@ def cmd_init_workspace(args: argparse.Namespace) -> None:
 
 def cmd_grade(args: argparse.Namespace) -> None:
     task_dir = _repo_root() / "tasks" / args.task_id
-    report = grade_workspace(task_dir=task_dir, workspace_dir=Path(args.workspace), execute_script=args.execute_script)
+    report = grade_workspace(task_dir=task_dir, workspace_dir=Path(args.workspace),
+                             execute_script=args.execute_script, rubric_version=args.rubric)
     print(json.dumps(report, indent=2))
 
 
 def cmd_run(args: argparse.Namespace) -> None:
-    ws = init_task_workspace(args.task, Path(args.out))
+    root = _repo_root()
+    _check_rubric(root, [args.task], args.rubric)
+    ws = init_task_workspace(args.task, Path(args.out), repo_root=root)
     adapter = get_adapter(args.agent, custom_entrypoint=args.entrypoint)
     telemetry = adapter.run(workspace_dir=ws, prompt_path=ws / "prompt.md")
     (ws / "agent_telemetry.json").write_text(json.dumps(telemetry, indent=2), encoding="utf-8")
     if args.agent != "copilot-ide":
         task_dir = _repo_root() / "tasks" / args.task
-        report = grade_workspace(task_dir=task_dir, workspace_dir=ws, execute_script=True)
+        report = grade_workspace(task_dir=task_dir, workspace_dir=ws, execute_script=True,
+                                 rubric_version=args.rubric)
         print(json.dumps(report, indent=2))
     else:
         print(telemetry["message"])
+
+
+def _check_rubric(root, task_ids, version):
+    if version == 3:
+        for task_id in task_ids:
+            truth = root / "tasks" / task_id / "grader/ground_truth.json"
+            if not truth.is_file() or "evidence_rubric" not in json.loads(truth.read_text(encoding="utf-8")):
+                raise ValueError(f"{task_id} does not have a rubric 3 pilot contract.")
 
 
 def cmd_run_suite(args: argparse.Namespace) -> None:
     root = _repo_root()
     domains = args.domain.split(",") if args.domain else None
     tiers = args.tier.split(",") if args.tier else None
-    metas = list(_iter_task_metas(root, domains=domains, tiers=tiers, split=args.split))
+    metas = list(_iter_task_metas(root, domains=domains, tiers=tiers, split=None if args.task else args.split))
+    if args.task:
+        selection = set(args.task)
+        metas = [meta for meta in metas if meta["task_id"] in selection]
+        missing = selection - {meta["task_id"] for meta in metas}
+        if missing:
+            raise ValueError(f"Selected tasks not found: {', '.join(sorted(missing))}")
     if args.limit:
         metas = metas[: args.limit]
+    _check_rubric(root, [meta["task_id"] for meta in metas], args.rubric)
     adapter = get_adapter(args.agent, custom_entrypoint=args.entrypoint)
     out_root = Path(args.out)
     out_root.mkdir(parents=True, exist_ok=True)
@@ -102,12 +121,14 @@ def cmd_run_suite(args: argparse.Namespace) -> None:
         telemetry = adapter.run(workspace_dir=ws, prompt_path=ws / "prompt.md")
         (ws / "agent_telemetry.json").write_text(json.dumps(telemetry, indent=2), encoding="utf-8")
         if args.agent != "copilot-ide":
-            rep = grade_workspace(task_dir=root / "tasks" / tid, workspace_dir=ws, execute_script=True)
+            rep = grade_workspace(task_dir=root / "tasks" / tid, workspace_dir=ws, execute_script=True,
+                                  rubric_version=args.rubric)
             reports.append(rep)
     if reports:
         summary = aggregate_leaderboard(reports)
+        summary["rubric_version"] = args.rubric
         write_suite_manifest(root, out_root, [m["task_id"] for m in metas],
-                             args.agent, args.entrypoint, args.agent_revision)
+                             args.agent, args.entrypoint, args.agent_revision, rubric_version=args.rubric)
         (out_root / "eval_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(json.dumps(summary, indent=2))
     else:
@@ -136,6 +157,8 @@ def main() -> None:
         "--execute-script", action="store_true",
         help="Replay a trusted Python or R script with fresh inputs and grade its new outputs.",
     )
+    p_grade.add_argument("--rubric", type=int, choices=(2, 3), default=2,
+                         help="Scoring contract. Version 3 is available for designated pilots.")
     p_grade.set_defaults(func=cmd_grade)
 
     p_run = sub.add_parser("run", help="Initialize workspace, run an AI Agent adapter, and grade outputs.")
@@ -143,6 +166,7 @@ def main() -> None:
     p_run.add_argument("--agent", required=True, choices=["claude-code", "kilocode", "copilot-ide", "custom-sdk"])
     p_run.add_argument("--out", required=True, help="Workspace output directory")
     p_run.add_argument("--entrypoint", default=None, help="Python hook 'module:func' when --agent custom-sdk")
+    p_run.add_argument("--rubric", type=int, choices=(2, 3), default=2)
     p_run.set_defaults(func=cmd_run)
 
     p_suite = sub.add_parser("run-suite", help="Batch-evaluate an AI Agent across a filtered suite and emit eval_summary.json.")
@@ -154,10 +178,15 @@ def main() -> None:
     p_suite.add_argument("--limit", type=int, default=None, help="Optional max tasks to run")
     p_suite.add_argument("--entrypoint", default=None, help="Python hook 'module:func' when --agent custom-sdk")
     p_suite.add_argument("--agent-revision", default=None, help="Agent or configuration identifier for paired comparisons")
+    p_suite.add_argument("--task", action="append", help="Select a task explicitly, across split labels. Repeat for more tasks.")
+    p_suite.add_argument("--rubric", type=int, choices=(2, 3), default=2)
     p_suite.set_defaults(func=cmd_run_suite)
 
     args = parser.parse_args()
-    args.func(args)
+    try:
+        args.func(args)
+    except ValueError as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":
