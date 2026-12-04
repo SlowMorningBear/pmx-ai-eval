@@ -95,6 +95,16 @@ predictions and residuals had discrepancies. See the
 [exploratory score evidence](v3_exploratory_results.json). Run the
 full calibration matrix before making a cross-agent ranking.
 
+### Frozen 24-case batch
+
+A subsequent matched batch used the `be65efd` snapshot. The medium and
+high configurations each submitted and replayed 24 cases with full scores.
+The low configuration submitted three cases. Its Tier A submission replayed
+at full score, while Tier B and C lacked the required tail-review field.
+The other 21 cases had no submission. These results show a completion and
+output-coverage gap. The completed items in this snapshot show a score ceiling.
+The [per-task batch record](v3_batch_calibration.json) preserves both outcomes.
+
 ## Modeled substudies
 
 Eighteen task bundles include a separately scoped model analysis, with its own

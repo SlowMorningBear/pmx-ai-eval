@@ -67,7 +67,10 @@ def _pbpk_test_reference(phys, doses, meals, times, parameters):
                 enzyme_change, hepatic_removal - biliary_removal, gut_loss, plasma, hepatic]
 
     stop = max(times)
-    events = sorted({0.0, stop, *(time for time, _ in doses if time <= stop), *(time for time in meals if time <= stop)})
+    # End each integration at a reporting time as well as at a source event.
+    # Dense interpolation across stiff transients can differ between SciPy builds.
+    events = sorted({0.0, stop, *times, *(time for time, _ in doses if time <= stop),
+                     *(time for time in meals if time <= stop)})
     for i, left in enumerate(events):
         state[3] += sum(amount for time, amount in doses if time == left)
         for _ in range(meals.count(left)):
@@ -81,12 +84,10 @@ def _pbpk_test_reference(phys, doses, meals, times, parameters):
         if i + 1 == len(events):
             break
         right = events[i + 1]
-        reports = [time for time in times if left < time < right]
-        result = solve_ivp(derivative, (left, right), state, t_eval=[*reports, right], method="DOP853",
-                           rtol=4e-9, atol=1e-11)
+        result = solve_ivp(derivative, (left, right), state, t_eval=[right], method="DOP853",
+                           rtol=2e-10, atol=1e-12)
         if not result.success:
             raise RuntimeError(result.message)
-        trajectories.update(zip(reports, result.y.T[:-1]))
         state = result.y[:, -1].copy()
     results = np.array([trajectories[time] for time in times])
     ledger = results[:, [3, 4, 6, 7]].sum(axis=1) + results[:, :3] @ [v_blood, v_liver, v_muscle]
