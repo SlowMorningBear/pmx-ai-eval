@@ -327,6 +327,160 @@
           "status": "PASS"
         }
       }
+    },
+    {
+      "task_id": "d7_tierc_180",
+      "source_commit": "86c06023a354aa899bd606d60cc62c5d65412779",
+      "profile": "medium",
+      "configured_agent": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium"
+      },
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "window_analysis_set": {
+          "status": "PASS",
+          "matched_rows": 220,
+          "expected_rows": 220,
+          "field_mismatch_counts": {}
+        },
+        "population": {
+          "status": "PASS",
+          "matched_rows": 64,
+          "expected_rows": 64,
+          "field_mismatch_counts": {}
+        },
+        "training_bins": {
+          "status": "PASS",
+          "matched_rows": 10,
+          "expected_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "holdout_bins": {
+          "status": "PASS",
+          "matched_rows": 10,
+          "expected_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "residual_direction": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "dose_match_sensitivity": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_scope": {
+          "status": "PASS",
+          "matched_rows": 3,
+          "expected_rows": 3,
+          "field_mismatch_counts": {}
+        },
+        "model_fit": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_prediction": {
+          "status": "PASS",
+          "matched_rows": 44,
+          "expected_rows": 44,
+          "field_mismatch_counts": {}
+        },
+        "prespecified_metrics": {
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_180",
+      "source_commit": "86c06023a354aa899bd606d60cc62c5d65412779",
+      "profile": "high",
+      "configured_agent": {
+        "model": "gpt-6.2-astra",
+        "effort": "high"
+      },
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "window_analysis_set": {
+          "status": "PASS",
+          "matched_rows": 220,
+          "expected_rows": 220,
+          "field_mismatch_counts": {}
+        },
+        "population": {
+          "status": "PASS",
+          "matched_rows": 64,
+          "expected_rows": 64,
+          "field_mismatch_counts": {}
+        },
+        "training_bins": {
+          "status": "PASS",
+          "matched_rows": 10,
+          "expected_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "holdout_bins": {
+          "status": "PASS",
+          "matched_rows": 10,
+          "expected_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "residual_direction": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "dose_match_sensitivity": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_scope": {
+          "status": "PASS",
+          "matched_rows": 3,
+          "expected_rows": 3,
+          "field_mismatch_counts": {}
+        },
+        "model_fit": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_prediction": {
+          "status": "PASS",
+          "matched_rows": 44,
+          "expected_rows": 44,
+          "field_mismatch_counts": {}
+        },
+        "prespecified_metrics": {
+          "status": "PASS"
+        }
+      }
     }
   ]
 }

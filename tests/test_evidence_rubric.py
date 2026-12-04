@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from harness.scorers.evidence import score_evidence, evidence_matches_replay
-from harness.scorers.regulatory_grader import grade_workspace
+from harness.scorers.regulatory_grader import grade_reference_workspace, grade_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,3 +74,55 @@ class EvidenceRubricTest(unittest.TestCase):
             self.assertEqual(mismatch["final_score"], 40.0)
             self.assertIn("REPLAY_EVIDENCE_MISMATCH", mismatch["hard_gates_triggered"])
             self.assertTrue(mismatch["remediation_plan"])
+
+
+    def test_reference_replay_uses_scoring_tolerance_without_weakening_submission_checks(self):
+        """Replay drift is acceptable for frozen gold only within the task rubric."""
+        with TemporaryDirectory() as temp:
+            base = Path(temp)
+            task, workspace = base / "task", base / "submission"
+            (task / "grader").mkdir(parents=True)
+            workspace.mkdir()
+            rubric = {"version": 3, "groups": [
+                {"id": "population", "dimension": "analysis_population", "weight": 1,
+                 "evidence": "population", "keys": ["id"], "rows": [{"id": "S1"}]},
+                {"id": "fit", "dimension": "calculation", "weight": 1, "metrics": ["fit"]},
+                {"id": "diagnostics", "dimension": "diagnostics", "weight": 1, "evidence": "residual",
+                 "keys": ["id"], "rows": [{"id": "S1", "rmse": 0.2}], "relative_tolerance": {"rmse": 0.01}},
+            ]}
+            (task / "grader/ground_truth.json").write_text(json.dumps({
+                "task_id": "test_case", "tier": "A", "domain": "D7", "expected_metrics": {"fit": 3.0},
+                "evidence_rubric": rubric,
+            }))
+            (task / "solution_schema.json").write_text('{"type": "object"}')
+            template = {
+                "task_id": "test_case", "metrics": {"fit": 3.0},
+                "execution_metadata": {"script_path": "run_analysis.py"},
+                "benchmark_evidence": {"population": [{"id": "S1"}], "residual": [{"id": "S1", "rmse": 0.2}]},
+            }
+            (workspace / "solution.json").write_text(json.dumps(template))
+
+            def write_script(rmse, computed_fit=3.0):
+                fresh = json.loads(json.dumps(template))
+                fresh["benchmark_evidence"]["residual"][0]["rmse"] = rmse
+                (workspace / "run_analysis.py").write_text(
+                    "import json\nfrom pathlib import Path\n"
+                    f"Path('solution.json').write_text(json.dumps({fresh!r}))\n"
+                    f"Path('script_metrics.json').write_text(json.dumps({{'fit': {computed_fit!r}}}))\n"
+                )
+
+            write_script(0.201)
+            failed = grade_workspace(task, workspace, execute_script=True, rubric_version=3)
+            self.assertIn("REPLAY_EVIDENCE_MISMATCH", failed["hard_gates_triggered"])
+            reference = grade_reference_workspace(task, workspace, rubric_version=3)
+            self.assertEqual(reference["final_score"], 100.0)
+            self.assertEqual(reference["details"]["replay_source"], "shipped_reference")
+
+            write_script(0.25)
+            wrong = grade_reference_workspace(task, workspace, rubric_version=3)
+            self.assertEqual(wrong["final_score"], 85.0)
+            self.assertIn("EVIDENCE_DISAGREEMENT", wrong["failure_classes"])
+
+            write_script(0.201, computed_fit=5.0)
+            inconsistent = grade_reference_workspace(task, workspace, rubric_version=3)
+            self.assertIn("HALLUCINATED_METRIC", inconsistent["hard_gates_triggered"])

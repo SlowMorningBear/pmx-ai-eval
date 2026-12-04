@@ -11,7 +11,7 @@ import shutil
 import sys
 from tempfile import TemporaryDirectory
 
-from harness.scorers.regulatory_grader import grade_workspace
+from harness.scorers.regulatory_grader import grade_reference_workspace
 
 
 def replay_reference(task: Path) -> dict:
@@ -23,7 +23,7 @@ def replay_reference(task: Path) -> dict:
         workspace = Path(staging)
         shutil.copy2(gold / "solution.json", workspace)
         shutil.copy2(gold / "run_analysis.py", workspace)
-        return grade_workspace(task, workspace, execute_script=True, rubric_version=version)
+        return grade_reference_workspace(task, workspace, rubric_version=version)
 
 
 def _check_task(task: Path, require_rubric_3: bool = False) -> dict:

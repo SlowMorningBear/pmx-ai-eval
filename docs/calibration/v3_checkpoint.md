@@ -114,9 +114,11 @@ The QSP challenge `d3_tiera_070` scored 61.99, 100, and 100 for the low,
 medium, and high configurations. The low configuration missed the observed
 exposure calculation and could not complete the QSP fit. On the PopPK
 challenge `d2_tierc_052`, the medium and high configurations both scored 100,
-including the two clock scenarios and their holdout outputs. These exploratory
-cases show a low-to-higher capability difference and a ceiling between the
-two higher configurations. Record the task snapshot when interpreting the
+including the two clock scenarios and their holdout outputs. Both configurations
+also scored 100 on the PBPK challenge `d7_tierc_180`. They completed the
+supported calibration and prediction and identified the missing meal time
+for the other scenario. These exploratory cases show a low-to-higher
+capability difference and a ceiling between the two higher configurations. Record the task snapshot when interpreting the
 [per-case evidence](v3_model_agent_runs.json).
 
 ## Modeled substudies
@@ -148,6 +150,8 @@ case contracts.
 
 - `python -m unittest discover -s tests -v` checks clinical endpoints, schemas, and model methods.
 - The full reference check requires rubric 3 clean replay for every task, including all model evidence.
+  It compares fresh reference answers with the frozen rubric and its task tolerances.
+  Agent grading additionally checks submitted claims against the fresh replay.
 - The regular CI check runs the union of the 24-case calibration matrix and the 18 modeled tasks.
 - The historical `synthetic_factory.build_release` reconstructs the v2 study data. Use `synthetic_factory.rubric_release` to stage clinical contract migrations or modeled substudies from a corpus checkout. Each staging build recomputes its references from the public inputs and tests them before installation.
 
