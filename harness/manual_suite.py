@@ -17,7 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _task_ids(payload):
-    names = payload["task_ids"]
+    names = payload.get("task_ids")
+    if names is None and isinstance(payload.get("tasks"), list):
+        names = [entry["task_id"] for entry in payload["tasks"]]
     if (not isinstance(names, list) or not names
             or any(not isinstance(name, str) or not re.fullmatch(r"[a-z0-9_]+", name) for name in names)
             or len(set(names)) != len(names)):
@@ -28,7 +30,7 @@ def _task_ids(payload):
 def prepare(repo, out, selection, agent, revision):
     plan = json.loads(selection.read_text(encoding="utf-8"))
     names = _task_ids(plan)
-    rubric = plan.get("rubric_version", 2)
+    rubric = plan.get("rubric_version", 3 if "tasks" in plan else 2)
     if rubric not in (2, 3):
         raise ValueError("Choose rubric_version 2 or 3 in the selection.")
     for name in names:
@@ -68,7 +70,8 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     plan = actions.add_parser("prepare", help="Export public cases and write the run manifest.")
     plan.add_argument("--out", type=Path, required=True)
-    plan.add_argument("--selection", type=Path, required=True)
+    plan.add_argument("--selection", type=Path, required=True,
+                      help="Task-selection JSON or catalog.json for the entire corpus.")
     plan.add_argument("--agent", required=True)
     plan.add_argument("--revision", required=True)
     run = actions.add_parser("grade", help="Replay submissions and generate comparable reports.")

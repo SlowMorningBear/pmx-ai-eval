@@ -70,6 +70,9 @@ python -m harness.manual_suite prepare --selection docs/calibration/v3_calibrati
 python -m harness.manual_suite grade --out ./results/devin-flash --execute-script
 ```
 
+Use `--selection catalog.json` with a fresh output directory for the full
+200-task batch. Report each configuration against the manifest for that run.
+
 The results directory contains `run_manifest.json`, per-task
 `diagnostics.json` files, and `eval_summary.json`. The batch grader checks
 the checkout fingerprint before replay. Keep one results directory per
@@ -104,6 +107,17 @@ at full score, while Tier B and C lacked the required tail-review field.
 The other 21 cases had no submission. These results show a completion and
 output-coverage gap. The completed items in this snapshot show a score ceiling.
 The [per-task batch record](v3_batch_calibration.json) preserves both outcomes.
+
+### Modeled task checks
+
+The QSP challenge `d3_tiera_070` scored 61.99, 100, and 100 for the low,
+medium, and high configurations. The low configuration missed the observed
+exposure calculation and could not complete the QSP fit. On the PopPK
+challenge `d2_tierc_052`, the medium and high configurations both scored 100,
+including the two clock scenarios and their holdout outputs. These exploratory
+cases show a low-to-higher capability difference and a ceiling between the
+two higher configurations. Record the task snapshot when interpreting the
+[per-case evidence](v3_model_agent_runs.json).
 
 ## Modeled substudies
 

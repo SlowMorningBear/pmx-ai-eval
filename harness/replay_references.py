@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
+import os
 from pathlib import Path
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 
 from harness.scorers.regulatory_grader import grade_workspace
@@ -37,6 +39,26 @@ def _check_task(task: Path, require_rubric_3: bool = False) -> dict:
         and not report["failure_classes"]
     )
     return {"task_id": task.name, "passed": passed, "report": report}
+
+
+def _report_failure(result):
+    report = result.get("report", {})
+    details = report.get("details", {})
+    reasons = [result.get("error"), details.get("error"), details.get("script_stderr")]
+    reasons.extend(report.get("hard_gates_triggered", []))
+    reasons.extend(
+        name for name, check in details.get("evidence_checks", {}).items() if check["status"] != "PASS"
+    )
+    task_id = result["task_id"]
+    summary = "; ".join(str(reason) for reason in reasons if reason)
+    message = f"{task_id}: score={report.get('final_score')}, rubric={report.get('rubric_version')}"
+    if summary:
+        message += f" ({summary})"
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::error title=Reference replay failed::{escaped}", file=sys.stderr)
+    else:
+        print(message, file=sys.stderr)
 
 
 def main():
@@ -80,6 +102,9 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"Replayed and passed {payload['passed']}/{len(results)} references. Report: {args.out}")
+    for item in results:
+        if not item["passed"]:
+            _report_failure(item)
     return int(bool(failures))
 
 
