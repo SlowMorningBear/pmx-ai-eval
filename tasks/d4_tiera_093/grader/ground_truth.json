@@ -28,5 +28,45 @@
   "expected_sample_actions": [],
   "planted_defects": [],
   "retained_pk_issues": [],
-  "requires_assumption_disclosure": false
+  "requires_assumption_disclosure": false,
+  "evidence_rubric": {
+    "version": 3,
+    "groups": [
+      {
+        "id": "window_analysis_set",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "window_analysis_set",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "window_exposure_diagnostic",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "window_exposure_diagnostic",
+        "keys": [
+          "diagnostic"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "cmax_with_window_ng_ml": 0.01,
+          "cmax_without_window_ng_ml": 0.01
+        }
+      },
+      {
+        "id": "prespecified_metrics",
+        "dimension": "calculation",
+        "weight": 2,
+        "metrics": [
+          "mild_to_normal_auc_window_per_mg_ratio",
+          "moderate_to_normal_auc_window_per_mg_ratio",
+          "severe_to_normal_auc_window_per_mg_ratio",
+          "dose_decision"
+        ]
+      }
+    ]
+  }
 }

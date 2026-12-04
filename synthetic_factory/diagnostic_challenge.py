@@ -164,13 +164,14 @@ def _d7_fit(specification, training, dose, lloq, mechanism):
     return min((fit for fit in fits if fit.success), key=lambda fit: fit.cost, default=None)
 
 
-def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
+def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str, *, include_evidence: bool = False) -> dict:
     """Fit and assess the public D7 median-profile challenge.
 
     Input must be normalized and contain ``USUBJID``, ``PERIOD``, ``TIME``,
     ``NOMTIME``, ``EVID``, ``DV``, ``BLOQ``, ``WT``, and ``AMT``. The caller
     retains unresolved suspect observations and documents independently
     substantiated corrections or exclusions before calling this function.
+    Optional evidence exposes the actual split and bins from the same fit.
     """
     plan = diagnostic_challenge_plan(mechanism)
     columns = {"USUBJID", "PERIOD", "TIME", "NOMTIME", "EVID", "DV", "BLOQ", "WT", "AMT"}
@@ -215,6 +216,17 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
         "candidate_parameters": None,
         "flip_flop_equivalence": None,
     }
+    if include_evidence:
+        result["_pk_evidence"] = {
+            "population": [
+                {"usubjid": subject, "split": "HOLDOUT" if subject in holdout_members else "TRAIN"}
+                for subject in sorted(subjects)
+            ],
+            "training_bins": _d7_bin_evidence(training),
+            "holdout_bins": _d7_bin_evidence(holdout),
+        }
+        for row in result["_pk_evidence"]["holdout_bins"]:
+            row.update(starter_log_residual=None, candidate_log_residual=None, refitted_baseline_log_residual=None)
     if len(subjects) < plan["minimum_subjects"] or training["blq_fraction"].lt(.5).sum() < 3 or holdout.empty:
         return result
 
@@ -227,6 +239,10 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
     candidate_error = _d7_log_residuals(fit.x, holdout, dose, lloq, mechanism)
     starter_error = _d7_log_residuals(np.log(_D7_STARTER), holdout, dose, lloq, "starter")
     baseline_error = _d7_log_residuals(baseline.x, holdout, dose, lloq, "starter")
+    if include_evidence:
+        for row, rs, rc, rb in zip(result["_pk_evidence"]["holdout_bins"], starter_error, candidate_error, baseline_error):
+            row.update(starter_log_residual=float(rs), candidate_log_residual=float(rc),
+                       refitted_baseline_log_residual=float(rb))
     candidate_rmse = float(np.sqrt(np.mean(candidate_error**2)))
     starter_rmse = float(np.sqrt(np.mean(starter_error**2)))
     quantified = holdout["blq_fraction"].lt(.5).to_numpy()
@@ -264,3 +280,12 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
         },
     )
     return result
+
+
+def _d7_bin_evidence(trajectory):
+    return [
+        {"nominal_time_h": float(row.nominal_time_h), "recorded_time_h": float(row.time),
+         "n_observations": int(row.n), "censored": bool(row.blq_fraction >= .5),
+         "quantified_median_ng_ml": float(row.concentration) if row.blq_fraction < .5 else None}
+        for row in trajectory.itertuples(index=False)
+    ]

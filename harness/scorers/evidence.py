@@ -23,9 +23,9 @@ def _key(row, fields):
     return values if all(type(value) in (str, int, float) for value in values) else None
 
 
-def _matches(actual, expected, tolerance):
+def _matches(actual, expected, relative, absolute):
     if type(expected) in (int, float) and type(actual) in (int, float):
-        return isclose(actual, expected, rel_tol=0, abs_tol=abs(expected) * tolerance)
+        return isclose(actual, expected, rel_tol=0, abs_tol=abs(expected) * relative + absolute)
     return type(actual) is type(expected) and actual == expected
 
 
@@ -46,7 +46,8 @@ def _score_rows(group, submitted):
     matches = 0
     examples = []
     fields = Counter()
-    tolerances = group.get("relative_tolerance", {})
+    relative = group.get("relative_tolerance", {})
+    absolute = group.get("absolute_tolerance", {})
     for key in sorted(targets, key=str):
         actual = unique.get(key)
         if actual is None:
@@ -55,7 +56,7 @@ def _score_rows(group, submitted):
             continue
         reference = targets[key]
         failures = [field for field, value in reference.items()
-                    if field not in actual or not _matches(actual[field], value, tolerances.get(field, 0.))]
+                    if field not in actual or not _matches(actual[field], value, relative.get(field, 0.), absolute.get(field, 0.))]
         fields.update(failures)
         if failures:
             if len(examples) < 5:
@@ -155,7 +156,9 @@ def evidence_matches_replay(rubric, submitted, replayed):
             return False
         comparison = {**group, "rows": after, "exact": True,
                       "relative_tolerance": {name: min(0.0001, tolerance) for name, tolerance
-                                             in group.get("relative_tolerance", {}).items()}}
+                                             in group.get("relative_tolerance", {}).items()},
+                      "absolute_tolerance": {name: min(0.000001, tolerance) for name, tolerance
+                                             in group.get("absolute_tolerance", {}).items()}}
         try:
             fraction, _ = _score_rows(comparison, before)
         except ValueError:

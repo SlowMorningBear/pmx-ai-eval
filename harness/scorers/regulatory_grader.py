@@ -160,7 +160,7 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         raise ValueError("Choose rubric 2 or 3.")
     if rubric_version == 3:
         if "evidence_rubric" not in gt:
-            raise ValueError(f"{gt['task_id']} does not have a rubric 3 pilot contract.")
+            raise ValueError(f"{gt['task_id']} does not have a rubric 3 contract.")
         if not execute_script:
             raise ValueError("Rubric 3 requires clean replay (--execute-script).")
 
@@ -420,6 +420,12 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
     scores = legacy_scores
     if rubric_version == 3:
         rubric = gt["evidence_rubric"]
+        if any(group.get("reference_rows") for group in rubric["groups"]):
+            reference = _read_json_object(task_dir / "grader/gold_solution/solution.json")["benchmark_evidence"]
+            rubric = {**rubric, "groups": [
+                ({**group, "rows": reference[group["evidence"]]} if group.get("reference_rows") else group)
+                for group in rubric["groups"]
+            ]}
         scores, groups = score_evidence(rubric, solution.get("benchmark_evidence"),
                                         metric_checks, execute_script, d3_score)
         if not evidence_matches_replay(rubric, submitted.get("benchmark_evidence"),

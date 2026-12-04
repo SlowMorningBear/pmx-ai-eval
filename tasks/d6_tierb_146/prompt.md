@@ -7,3 +7,7 @@ This is the synthetic agent benchmark task `d6_tierb_146`.
 Summarize first-dose exposure, second-cycle predose, and treatment-emergent ADA counts. Evaluate what the available endpoints support.
 
 Use the exported study records, protocol, and prespecified analysis plan. Produce an executable analysis and `solution.json` with `metrics` containing `gmean_cmax_ng_ml`, `gmean_auc_window_h_ng_ml`, `gmean_cycle2_predose_ng_ml`, `n_observed_postbaseline_ada_subjects`, `n_exploratory_postbaseline_ada_subjects`, `rp2d_status`. Your main script must create both `solution.json` and `script_metrics.json` on a clean run. The latter must contain the same flat metric keys and values as the solution's `metrics`. Record sample actions and population accounting under the provided schema. Keep unresolved data in the observed analysis and disclose assumptions.
+
+## Rubric 3 evidence
+
+Write `benchmark_evidence` in solution.json. Derive its tables using the definitions, keys and units in docs/evaluation_contract.json. See solution_schema.json for field types and nulls. Apply each analysis population to the corresponding output.

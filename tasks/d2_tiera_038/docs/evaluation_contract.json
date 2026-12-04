@@ -1,0 +1,77 @@
+{
+  "difficulty": "standard",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "covariate_screen_fit": {
+      "keys": [
+        "model"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Emit one row with `model` equal to `LOG_AUC_PER_MG`, the number of screen subjects, and the rank of the design matrix with its intercept (zero for an empty matrix). Report Pearson correlation of the two log covariates when at least two subjects and both covariate variances are positive. Use the prespecified OLS fit for both coefficients and the root mean squared log residual over the fitted subjects. Use null for undefined correlation and for coefficients and RMSE when the fit is ineligible.",
+      "properties": {
+        "model": {
+          "const": "LOG_AUC_PER_MG"
+        },
+        "subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "design_rank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "log_weight_crcl_correlation": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "weight_coefficient": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "crcl_coefficient": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "residual_log_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "log_weight_crcl_correlation": 0.002,
+        "weight_coefficient": 0.002,
+        "crcl_coefficient": 0.002,
+        "residual_log_rmse": 0.002
+      }
+    }
+  }
+}

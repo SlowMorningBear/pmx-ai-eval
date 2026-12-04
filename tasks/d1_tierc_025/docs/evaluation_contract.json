@@ -1,0 +1,206 @@
+{
+  "difficulty": "challenge",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "population": {
+      "keys": [
+        "usubjid",
+        "period"
+      ],
+      "dimension": "analysis_population",
+      "instructions": "One row per assigned period-1 subject. Primary means non-exploratory with a retained profile and a positive administered dose. Indicate separately whether each exposure enters the primary summary. Cmax and both observed AUC endpoints require positive values.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "in_primary_population": {
+          "type": "boolean"
+        },
+        "cmax_eligible": {
+          "type": "boolean"
+        },
+        "auclast_eligible": {
+          "type": "boolean"
+        },
+        "auc_window_eligible": {
+          "type": "boolean"
+        },
+        "aucinf_reliable": {
+          "type": "boolean"
+        }
+      },
+      "relative_tolerance": {}
+    },
+    "subject_exposure": {
+      "keys": [
+        "usubjid",
+        "period"
+      ],
+      "dimension": "calculation",
+      "instructions": "One row per assigned period-1 subject. Report the four profile exposures before applying primary-population restrictions. Use null where an exposure is undefined.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "cmax_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auclast_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auc_window_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "aucinf_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "cmax_ng_ml": 0.0001,
+        "auclast_h_ng_ml": 0.0001,
+        "auc_window_h_ng_ml": 0.0001,
+        "aucinf_h_ng_ml": 0.0001
+      }
+    },
+    "terminal_diagnostics": {
+      "keys": [
+        "usubjid",
+        "period"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "One row per assigned period-1 subject. Report observed Tmax, the last time used for AUClast, and the number of selected terminal points (at most three). Report the log-linear R\u00b2 for three terminal points with nonconstant concentrations, including failed fits. Report positive lambda-z and the fraction extrapolated only after the slope and R\u00b2 checks pass and AUClast is defined, including fractions above 0.20. Use null for undefined quantities.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "tmax_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "last_auc_time_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "n_terminal_points": {
+          "type": "integer"
+        },
+        "terminal_r_squared": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lambda_z_per_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "extrapolated_fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "tmax_h": 0.0001,
+        "last_auc_time_h": 0.0001,
+        "terminal_r_squared": 0.0001,
+        "lambda_z_per_h": 0.0001,
+        "extrapolated_fraction": 0.0001
+      },
+      "absolute_tolerance": {
+        "terminal_r_squared": 1e-08
+      }
+    },
+    "dose_match_sensitivity": {
+      "dimension": "diagnostics",
+      "instructions": "In the non-exploratory period-1 population, summarize all profiles with positive administered dose and positive fixed-window AUC by assigned treatment. Within each treatment, summarize the observed AUC per administered mg and the same summary restricted to actual amount equal to prescribed amount. Use geometric means and report the dose-matched divided by observed ratio. Where the restricted set is empty, return null for its mean and the ratio. This compares observed analysis populations and describes sensitivity to dose restriction.",
+      "keys": [
+        "assigned_treatment"
+      ],
+      "properties": {
+        "assigned_treatment": {
+          "type": "string"
+        },
+        "n_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_dose_matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_matched_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_match_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "observed_gmean_auc_per_mg": 0.01,
+        "dose_matched_gmean_auc_per_mg": 0.01,
+        "dose_match_ratio": 0.01
+      }
+    }
+  }
+}

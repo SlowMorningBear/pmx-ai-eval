@@ -413,6 +413,101 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "properties": {
+        "window_analysis_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "assigned_cohort": {
+                "type": "string"
+              },
+              "eligible_cmax": {
+                "type": "boolean"
+              },
+              "eligible_window_auc": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "assigned_cohort",
+              "eligible_cmax",
+              "eligible_window_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "scenario_dose_support": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dose_level": {
+                "type": "number"
+              },
+              "dose_basis": {
+                "enum": [
+                  "mg",
+                  "mg/kg"
+                ]
+              },
+              "assigned_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing_window_auc_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dose_deviation_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "eligible_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_attainers": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "evidence_source": {
+                "enum": [
+                  "DIRECT_DOSE_COHORT",
+                  "UNSUPPORTED_DOSE"
+                ]
+              },
+              "meets_attainment_criterion": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "dose_level",
+              "dose_basis",
+              "assigned_subjects",
+              "missing_window_auc_subjects",
+              "dose_deviation_subjects",
+              "eligible_subjects",
+              "observed_attainers",
+              "evidence_source",
+              "meets_attainment_criterion"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "window_analysis_set",
+        "scenario_dose_support"
+      ],
+      "additionalProperties": false
     }
   }
 }

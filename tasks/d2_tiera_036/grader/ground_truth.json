@@ -28,5 +28,62 @@
   "expected_sample_actions": [],
   "planted_defects": [],
   "retained_pk_issues": [],
-  "requires_assumption_disclosure": false
+  "requires_assumption_disclosure": false,
+  "evidence_rubric": {
+    "version": 3,
+    "groups": [
+      {
+        "id": "window_analysis_set",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "window_analysis_set",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "covariate_screen_fit",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "covariate_screen_fit",
+        "keys": [
+          "model"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "log_weight_crcl_correlation": 0.002,
+          "weight_coefficient": 0.002,
+          "crcl_coefficient": 0.002,
+          "residual_log_rmse": 0.002
+        }
+      },
+      {
+        "id": "dose_match_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "dose_match_sensitivity",
+        "keys": [
+          "assigned_treatment"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "observed_gmean_auc_per_mg": 0.01,
+          "dose_matched_gmean_auc_per_mg": 0.01,
+          "dose_match_ratio": 0.01
+        }
+      },
+      {
+        "id": "prespecified_metrics",
+        "dimension": "calculation",
+        "weight": 2,
+        "metrics": [
+          "n_evaluable_window_auc",
+          "gmean_auc_window_per_mg",
+          "log_crcl_exposure_association_adjusted_for_log_wt",
+          "model_scope"
+        ]
+      }
+    ]
+  }
 }

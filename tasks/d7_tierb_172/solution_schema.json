@@ -330,6 +330,185 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "properties": {
+        "window_analysis_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "assigned_cohort": {
+                "type": "string"
+              },
+              "eligible_cmax": {
+                "type": "boolean"
+              },
+              "eligible_window_auc": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "assigned_cohort",
+              "eligible_cmax",
+              "eligible_window_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "split": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "usubjid",
+              "split"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "training_bins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nominal_time_h": {
+                "type": "number"
+              },
+              "recorded_time_h": {
+                "type": "number"
+              },
+              "n_observations": {
+                "type": "integer"
+              },
+              "censored": {
+                "type": "boolean"
+              },
+              "quantified_median_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "nominal_time_h",
+              "recorded_time_h",
+              "n_observations",
+              "censored",
+              "quantified_median_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "holdout_bins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nominal_time_h": {
+                "type": "number"
+              },
+              "recorded_time_h": {
+                "type": "number"
+              },
+              "n_observations": {
+                "type": "integer"
+              },
+              "censored": {
+                "type": "boolean"
+              },
+              "quantified_median_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "starter_log_residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "candidate_log_residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "refitted_baseline_log_residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "nominal_time_h",
+              "recorded_time_h",
+              "n_observations",
+              "censored",
+              "quantified_median_ng_ml",
+              "starter_log_residual",
+              "candidate_log_residual",
+              "refitted_baseline_log_residual"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "residual_direction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "diagnostic": {
+                "type": "string"
+              },
+              "n_quantified_scored": {
+                "type": "integer"
+              },
+              "n_negative": {
+                "type": "integer"
+              },
+              "n_positive": {
+                "type": "integer"
+              },
+              "direction": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "diagnostic",
+              "n_quantified_scored",
+              "n_negative",
+              "n_positive",
+              "direction"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "window_analysis_set",
+        "population",
+        "training_bins",
+        "holdout_bins",
+        "residual_direction"
+      ],
+      "additionalProperties": false
     }
   }
 }

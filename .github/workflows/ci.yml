@@ -20,11 +20,11 @@ jobs:
         run: pip install -e .
       - name: Run full 200-project regulatory & harness audit suite
         run: python3 -m unittest discover -s tests -v
-      - name: Replay the rubric 3 reference pilots
+      - name: Replay the 24 calibration references
         env:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
-        run: python -m harness.replay_references --pilots-only --out "${{ runner.temp }}/reference-pilots.json" --jobs 2
+        run: python -m harness.replay_references --selection docs/calibration/v3_calibration_matrix.json --out "${{ runner.temp }}/reference-pilots.json" --jobs 2
       - name: Replay all 200 release references
         if: github.event_name == 'workflow_dispatch'
         env:

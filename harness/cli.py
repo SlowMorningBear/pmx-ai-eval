@@ -18,7 +18,8 @@ def _repo_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
-def _iter_task_metas(repo_root: Path, domains: List[str] | None = None, tiers: List[str] | None = None, split: str | None = None):
+def _iter_task_metas(repo_root: Path, domains: List[str] | None = None, tiers: List[str] | None = None, split: str | None = None,
+                     difficulty: str | None = None):
     tasks_dir = repo_root / "tasks"
     for tdir in sorted(tasks_dir.iterdir()):
         meta_path = tdir / "task.yaml"
@@ -31,18 +32,20 @@ def _iter_task_metas(repo_root: Path, domains: List[str] | None = None, tiers: L
             continue
         if split and meta.get("split") != split:
             continue
+        if difficulty and meta.get("design_difficulty") != difficulty:
+            continue
         yield meta
 
 
 def cmd_list(args: argparse.Namespace) -> None:
     domains = args.domain.split(",") if args.domain else None
     tiers = args.tier.split(",") if args.tier else None
-    print(f"{'TASK_ID':<22} {'DOMAIN':<7} {'TIER':<8} {'SPLIT':<16} {'RISK':<7} TITLE")
+    print(f"{'TASK_ID':<22} {'DOMAIN':<7} {'TIER':<8} {'SPLIT':<16} {'DIFFICULTY':<13} TITLE")
     print("-" * 104)
     count = 0
-    for meta in _iter_task_metas(_repo_root(), domains=domains, tiers=tiers, split=args.split):
-        risk = meta.get("regulatory_metadata", {}).get("model_risk", "-")
-        print(f"{meta['task_id']:<22} {meta['domain']:<7} {meta['tier']:<8} {meta.get('split','-'):<16} {risk:<7} {meta['title']}")
+    for meta in _iter_task_metas(_repo_root(), domains=domains, tiers=tiers, split=args.split, difficulty=args.difficulty):
+        difficulty = meta.get("design_difficulty", "-")
+        print(f"{meta['task_id']:<22} {meta['domain']:<7} {meta['tier']:<8} {meta.get('split','-'):<16} {difficulty:<13} {meta['title']}")
         count += 1
     print(f"\nTotal matching tasks: {count}")
 
@@ -94,14 +97,14 @@ def _check_rubric(root, task_ids, version):
         for task_id in task_ids:
             truth = root / "tasks" / task_id / "grader/ground_truth.json"
             if not truth.is_file() or "evidence_rubric" not in json.loads(truth.read_text(encoding="utf-8")):
-                raise ValueError(f"{task_id} does not have a rubric 3 pilot contract.")
+                raise ValueError(f"{task_id} does not have a rubric 3 contract.")
 
 
 def cmd_run_suite(args: argparse.Namespace) -> None:
     root = _repo_root()
     domains = args.domain.split(",") if args.domain else None
     tiers = args.tier.split(",") if args.tier else None
-    metas = list(_iter_task_metas(root, domains=domains, tiers=tiers, split=None if args.task else args.split))
+    metas = list(_iter_task_metas(root, domains=domains, tiers=tiers, split=None if args.task else args.split, difficulty=args.difficulty))
     if args.task:
         selection = set(args.task)
         metas = [meta for meta in metas if meta["task_id"] in selection]
@@ -143,6 +146,7 @@ def main() -> None:
     p_list.add_argument("--domain", default=None, help="Comma-separated domains (e.g. D1,D2)")
     p_list.add_argument("--tier", default=None, help="Comma-separated tiers (e.g. Classic,A,B,C)")
     p_list.add_argument("--split", default=None, choices=["dev", "heldout_rolling"])
+    p_list.add_argument("--difficulty", choices=("foundational", "standard", "advanced", "challenge"))
     p_list.set_defaults(func=cmd_list)
 
     p_init = sub.add_parser("init-workspace", help="Export an isolated workspace for IDE or manual agent runs.")
@@ -158,7 +162,7 @@ def main() -> None:
         help="Replay a trusted Python or R script with fresh inputs and grade its new outputs.",
     )
     p_grade.add_argument("--rubric", type=int, choices=(2, 3), default=2,
-                         help="Scoring contract. Version 3 is available for designated pilots.")
+                         help="Scoring contract. Version 3 requires replay.")
     p_grade.set_defaults(func=cmd_grade)
 
     p_run = sub.add_parser("run", help="Initialize workspace, run an AI Agent adapter, and grade outputs.")
@@ -179,6 +183,7 @@ def main() -> None:
     p_suite.add_argument("--entrypoint", default=None, help="Python hook 'module:func' when --agent custom-sdk")
     p_suite.add_argument("--agent-revision", default=None, help="Agent or configuration identifier for paired comparisons")
     p_suite.add_argument("--task", action="append", help="Select a task explicitly, across split labels. Repeat for more tasks.")
+    p_suite.add_argument("--difficulty", choices=("foundational", "standard", "advanced", "challenge"))
     p_suite.add_argument("--rubric", type=int, choices=(2, 3), default=2)
     p_suite.set_defaults(func=cmd_run_suite)
 

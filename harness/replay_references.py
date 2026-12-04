@@ -44,12 +44,20 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--task", action="append", help="Replay this task. Repeat to select multiple tasks.")
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--selection", type=Path, help="Read task_ids from a selection JSON.")
     parser.add_argument("--pilots-only", action="store_true", help="Replay tasks with a rubric 3 contract.")
     args = parser.parse_args()
     root = args.repo_root
     catalog = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
     all_ids = {task["task_id"] for task in catalog["tasks"]}
-    task_ids = set(args.task) if args.task else all_ids
+    if args.task and args.selection:
+        parser.error("Use --task or --selection.")
+    requested = args.task
+    if args.selection:
+        requested = json.loads(args.selection.read_text(encoding="utf-8"))["task_ids"]
+        if not isinstance(requested, list) or not requested or any(not isinstance(name, str) for name in requested):
+            parser.error("Selection must contain a nonempty task_ids list.")
+    task_ids = set(requested) if requested else all_ids
     unknown = task_ids - all_ids
     if unknown or args.jobs < 1:
         parser.error(f"Invalid selection or jobs. Unknown task IDs: {', '.join(sorted(unknown))}")

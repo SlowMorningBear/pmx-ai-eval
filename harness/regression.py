@@ -29,6 +29,9 @@ def suite_fingerprint(repo_root, task_ids):
         task = repo_root / "tasks" / name
         sources.extend(task / filename for filename in ("prompt.md", "task.yaml", "solution_schema.json",
                                                         "grader/ground_truth.json"))
+        truth = json.loads((task / "grader/ground_truth.json").read_text(encoding="utf-8"))
+        if any(group.get("reference_rows") for group in truth.get("evidence_rubric", {}).get("groups", [])):
+            sources.append(task / "grader/gold_solution/solution.json")
         for folder in ("data", "docs", "starter_model"):
             sources.extend(path for path in (task / folder).rglob("*") if path.is_file())
     digest = hashlib.sha256()

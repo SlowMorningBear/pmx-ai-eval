@@ -262,6 +262,189 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "properties": {
+        "window_analysis_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "assigned_cohort": {
+                "type": "string"
+              },
+              "eligible_cmax": {
+                "type": "boolean"
+              },
+              "eligible_window_auc": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "assigned_cohort",
+              "eligible_cmax",
+              "eligible_window_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "in_primary_population": {
+                "type": "boolean"
+              },
+              "cmax_eligible": {
+                "type": "boolean"
+              },
+              "auclast_eligible": {
+                "type": "boolean"
+              },
+              "auc_window_eligible": {
+                "type": "boolean"
+              },
+              "aucinf_reliable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "in_primary_population",
+              "cmax_eligible",
+              "auclast_eligible",
+              "auc_window_eligible",
+              "aucinf_reliable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "subject_exposure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "cmax_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc_window_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "aucinf_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "cmax_ng_ml",
+              "auclast_h_ng_ml",
+              "auc_window_h_ng_ml",
+              "aucinf_h_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "terminal_diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "tmax_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "last_auc_time_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "n_terminal_points": {
+                "type": "integer"
+              },
+              "terminal_r_squared": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lambda_z_per_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "extrapolated_fraction": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "tmax_h",
+              "last_auc_time_h",
+              "n_terminal_points",
+              "terminal_r_squared",
+              "lambda_z_per_h",
+              "extrapolated_fraction"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "window_analysis_set",
+        "population",
+        "subject_exposure",
+        "terminal_diagnostics"
+      ],
+      "additionalProperties": false
     }
   }
 }
