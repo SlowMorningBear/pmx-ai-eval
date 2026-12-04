@@ -1,0 +1,244 @@
+{
+  "task_id": "d3_tierb_076",
+  "tier": "B",
+  "family": "QSP",
+  "model_id": "signaling_feedback",
+  "title": "Delayed negative feedback in a fictional signaling pathway",
+  "time_unit": "h",
+  "equations": [
+    "U is the upstream biomarker, D is the downstream biomarker, and F is a latent feedback state.",
+    "I = Imax*C/(EC50+C). All three states start at 1. The states stay continuous at exposure changes.",
+    "dU/dt = k_up*((1+gain)*(1-I)/(1+gain*F) - U)",
+    "dD/dt = k_down*(U-D)",
+    "dF/dt = k_feedback*(U-F)"
+  ],
+  "fixed_parameters": {
+    "Imax": 0.86,
+    "EC50": 0.72,
+    "gain": 3.8
+  },
+  "parameter_names": [
+    "k_up",
+    "k_down",
+    "k_feedback"
+  ],
+  "parameter_units": {
+    "k_up": "1/h",
+    "k_down": "1/h",
+    "k_feedback": "1/h"
+  },
+  "initial": [
+    0.24,
+    0.15
+  ],
+  "lower": [
+    0.055,
+    0.03
+  ],
+  "upper": [
+    0.82,
+    0.7
+  ],
+  "profile_grid": [
+    0.025,
+    0.038,
+    0.052,
+    0.071,
+    0.088,
+    0.1,
+    0.11,
+    0.122,
+    0.135,
+    0.152,
+    0.175,
+    0.215,
+    0.285,
+    0.38,
+    0.5
+  ],
+  "calibration_endpoints": [
+    "upstream_ratio",
+    "downstream_ratio"
+  ],
+  "prediction_endpoints": [
+    "upstream_ratio",
+    "downstream_ratio"
+  ],
+  "calibration_schedules": [
+    "LOW_PULSE",
+    "HIGH_PULSE"
+  ],
+  "prediction_targets": [
+    {
+      "schedule_id": "HIGH_PULSE",
+      "time": 28.0
+    },
+    {
+      "schedule_id": "HIGH_PULSE",
+      "time": 36.0
+    },
+    {
+      "schedule_id": "HIGH_PULSE",
+      "time": 48.0
+    },
+    {
+      "schedule_id": "SPLIT_PULSE",
+      "time": 0.0
+    },
+    {
+      "schedule_id": "SPLIT_PULSE",
+      "time": 4.0
+    },
+    {
+      "schedule_id": "SPLIT_PULSE",
+      "time": 8.0
+    },
+    {
+      "schedule_id": "SPLIT_PULSE",
+      "time": 12.0
+    },
+    {
+      "schedule_id": "SPLIT_PULSE",
+      "time": 18.0
+    },
+    {
+      "schedule_id": "SPLIT_PULSE",
+      "time": 24.0
+    },
+    {
+      "schedule_id": "SPLIT_PULSE",
+      "time": 36.0
+    },
+    {
+      "schedule_id": "SPLIT_PULSE",
+      "time": 48.0
+    }
+  ],
+  "interpretation": "The measured endpoints are ratios to their respective baselines. The latent feedback rate is conditional on the stated mechanism and fixed constants. The task concerns fictional pathway predictions in the supplied exposure schedules.",
+  "context": "FICTIONAL_SIGNALING_BIOMARKER_TURNOVER",
+  "goal": "Calibrate the fictional model, check profile support, and predict both held-out times and a separate exposure schedule.",
+  "instructions": [
+    "Use the fixed parameters and equations in the plan, along with the synthetic exposure schedule ledger. C is the sum of unitless levels active at a given time, with each window active from its start inclusive to its end exclusive. C is zero outside the scheduled windows. Time starts at zero for each independent trajectory.",
+    "Use rows from the calibration ledger on the listed calibration schedules and endpoints, excluding prediction targets. Include QUANTIFIED and BELOW_LIMIT rows and omit NOT_COLLECTED rows. Require at least two distinct positive quantified times for each calibration endpoint across the calibration schedules.",
+    "Assume independent normal observation errors with the source measurement_sd. Minimize the sum of squared standardized residuals on quantified rows plus -2*log(Phi((assay_limit-prediction)/measurement_sd)) on each below-limit row. Phi is the standard normal cumulative distribution function. Omit the constant terms that do not depend on the model.",
+    "At each ascending value of profile_grid, hold the last named parameter fixed and fit the first two parameters in the listed lower and upper bounds. The initial values apply to those first two parameters. Choose the minimum objective on the grid, breaking an exact tie by the smaller grid value. Retain all fitted grid points within 3.84 objective units of the best fit, including equality.",
+    "Report one model_scope row using the specified model_id and context. Use PROFILE_TOUCHES_GRID_BOUND when the retained set includes the first or last grid point and PROFILE_INTERIOR_ON_GRID otherwise. Use INSUFFICIENT_CALIBRATION when the quantified time requirement fails, or FIT_FAILED if any grid fit fails to converge.",
+    "Report model_fit rows keyed by each parameter name and by objective_deviance, supported_grid_points, quantified_rows, and censored_rows. Use estimate for the best grid fit and support_min and support_max for the range over retained conditional fits. Leave the support fields null for the four objective and count rows.",
+    "Report model_prediction at each prediction_targets schedule and time for all prediction_endpoints. Use estimate for the best fit and support_min and support_max for the pointwise range over retained conditional fits. Prediction targets include late times and a schedule excluded from calibration.",
+    "The support ranges describe conditional fits and their mean trajectories on the finite candidate grid, with fixed model constants. The profile assessment describes what this grid can resolve in the supplied study.",
+    "If the calibration is insufficient or a fit fails, retain the quantified and censored counts. Report null for all other estimates and both support fields."
+  ],
+  "source_files": [
+    "qsp_schedule.csv",
+    "qsp_calibration.csv"
+  ],
+  "profile_delta": 3.84,
+  "model_sections": {
+    "model_scope": {
+      "keys": [
+        "model_id"
+      ],
+      "properties": {
+        "model_id": {
+          "const": "signaling_feedback"
+        },
+        "context": {
+          "const": "FICTIONAL_SIGNALING_BIOMARKER_TURNOVER"
+        },
+        "profile_assessment": {
+          "enum": [
+            "PROFILE_INTERIOR_ON_GRID",
+            "PROFILE_TOUCHES_GRID_BOUND",
+            "INSUFFICIENT_CALIBRATION",
+            "FIT_FAILED"
+          ]
+        }
+      }
+    },
+    "model_fit": {
+      "keys": [
+        "statistic"
+      ],
+      "properties": {
+        "statistic": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "support_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "support_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "estimate": 0.005,
+        "support_min": 0.005,
+        "support_max": 0.005
+      },
+      "relative_tolerance": {
+        "estimate": 0.01,
+        "support_min": 0.01,
+        "support_max": 0.01
+      }
+    },
+    "model_prediction": {
+      "keys": [
+        "schedule_id",
+        "time",
+        "endpoint"
+      ],
+      "properties": {
+        "schedule_id": {
+          "type": "string"
+        },
+        "time": {
+          "type": "number"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "support_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "support_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "estimate": 0.002,
+        "support_min": 0.002,
+        "support_max": 0.002
+      },
+      "relative_tolerance": {
+        "estimate": 0.01,
+        "support_min": 0.01,
+        "support_max": 0.01
+      }
+    }
+  },
+  "model_kind": "qsp"
+}

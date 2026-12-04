@@ -390,12 +390,108 @@
             ],
             "additionalProperties": false
           }
+        },
+        "model_scope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "type": "string"
+              },
+              "item": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "count": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scenario",
+              "item",
+              "code",
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_fit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "type": "string"
+              },
+              "term": {
+                "type": "string"
+              },
+              "estimate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "standard_error": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scenario",
+              "term",
+              "estimate",
+              "standard_error"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_prediction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "type": "string"
+              },
+              "stratum": {
+                "type": "string"
+              },
+              "metric": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scenario",
+              "stratum",
+              "metric",
+              "value"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "covariate_screen_fit",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "model_scope",
+        "model_fit",
+        "model_prediction"
       ],
       "additionalProperties": false
     }

@@ -193,6 +193,232 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "model_scope": {
+      "keys": [
+        "scenario_id"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "FIT_COMPLETE",
+            "FIT_CONDITIONAL",
+            "FIT_UNSUPPORTED",
+            "PREDICTION_SUPPORTED",
+            "PREDICTION_CONDITIONAL",
+            "PREDICTION_UNSUPPORTED"
+          ]
+        },
+        "source_issue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_limit": {
+          "enum": [
+            "PRODUCT_ONLY_IDENTIFIED",
+            "FIXED_SOURCE_PHYSIOLOGY",
+            "CONDITIONAL_PHYSIOLOGY_ENSEMBLE",
+            "RECYCLING_SUPPRESSION_COUNTERFACTUAL"
+          ]
+        }
+      },
+      "relative_tolerance": {},
+      "absolute_tolerance": {},
+      "dimension": "analysis_population",
+      "weight": 3,
+      "instructions": "Produce model_scope for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_fit": {
+      "keys": [
+        "analysis_id"
+      ],
+      "properties": {
+        "analysis_id": {
+          "type": "string"
+        },
+        "total_hepatic_cl_l_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "biliary_fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "first_meal_recycling_product": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "calibration_rows": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_training_mass_residual_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "total_hepatic_cl_l_h": 0.025,
+        "biliary_fraction": 0.025,
+        "first_meal_recycling_product": 0.025,
+        "log_rmse": 0.025,
+        "max_training_mass_residual_mg": 0.025
+      },
+      "absolute_tolerance": {
+        "calibration_rows": 0,
+        "max_training_mass_residual_mg": 0.0002,
+        "log_rmse": 0.0015
+      },
+      "dimension": "calculation",
+      "weight": 3,
+      "instructions": "Produce model_fit for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_prediction": {
+      "keys": [
+        "scenario_id",
+        "time_h"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "time_h": {
+          "type": "number"
+        },
+        "gut_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "blood_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "liver_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "muscle_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "metabolized_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fecal_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_to_date_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mass_residual_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "plasma_mg_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hepatic_tissue_mg_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "plasma_auc_mg_h_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hepatic_auc_mg_h_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bile_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "gut_mg": 0.035,
+        "blood_mg": 0.035,
+        "liver_mg": 0.035,
+        "muscle_mg": 0.035,
+        "metabolized_mg": 0.035,
+        "fecal_mg": 0.035,
+        "dose_to_date_mg": 0.035,
+        "mass_residual_mg": 0.035,
+        "plasma_mg_l": 0.035,
+        "hepatic_tissue_mg_l": 0.035,
+        "plasma_auc_mg_h_l": 0.035,
+        "hepatic_auc_mg_h_l": 0.035,
+        "bile_mg": 0.035
+      },
+      "absolute_tolerance": {
+        "gut_mg": 0.002,
+        "blood_mg": 0.002,
+        "liver_mg": 0.002,
+        "muscle_mg": 0.002,
+        "metabolized_mg": 0.002,
+        "fecal_mg": 0.002,
+        "dose_to_date_mg": 0.002,
+        "mass_residual_mg": 0.0002,
+        "plasma_mg_l": 0.002,
+        "hepatic_tissue_mg_l": 0.002,
+        "plasma_auc_mg_h_l": 0.002,
+        "hepatic_auc_mg_h_l": 0.002,
+        "bile_mg": 0.002
+      },
+      "dimension": "diagnostics",
+      "weight": 3,
+      "instructions": "Produce model_prediction for the separately scoped model substudy, as specified in model_plan.json."
     }
-  }
+  },
+  "modeled_substudy": "pbpk_enterohepatic_recirculation"
 }

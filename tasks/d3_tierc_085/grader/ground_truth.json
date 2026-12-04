@@ -1054,6 +1054,58 @@
         }
       },
       {
+        "id": "model_scope",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "model_scope",
+        "keys": [
+          "model_id"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "model_fit",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "model_fit",
+        "keys": [
+          "statistic"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "estimate": 0.01,
+          "support_min": 0.01,
+          "support_max": 0.01
+        },
+        "absolute_tolerance": {
+          "estimate": 0.005,
+          "support_min": 0.005,
+          "support_max": 0.005
+        }
+      },
+      {
+        "id": "model_prediction",
+        "dimension": "diagnostics",
+        "weight": 3,
+        "evidence": "model_prediction",
+        "keys": [
+          "schedule_id",
+          "time",
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "estimate": 0.01,
+          "support_min": 0.01,
+          "support_max": 0.01
+        },
+        "absolute_tolerance": {
+          "estimate": 0.002,
+          "support_min": 0.002,
+          "support_max": 0.002
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

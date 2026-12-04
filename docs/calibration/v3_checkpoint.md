@@ -1,11 +1,12 @@
-# Rubric 3 pilot
+# Rubric 3 evaluation and verification
 
-The branch starts from `63b34c0` (v2.2.0-rc.2). The 200 task IDs, public
-split labels, and study records remain available. The
-[upgrade inventory](v3_upgrade_inventory.csv) proposes 40 foundational,
+The branch starts from `63b34c0` (v2.2.0-rc.2). The 200 task IDs and public split labels carry forward. The original study records and ledgers are preserved alongside the separately scoped modeled substudies. The
+[upgrade inventory](v3_upgrade_inventory.csv) assigns 40 foundational,
 64 standard, 72 advanced, and 24 challenge tasks. The proposed challenge
 level and the data-quality tier describe different properties. The inventory
-records candidate conversions and the evidence each revision should test.
+records the intended capability upgrades. The active public contract and
+schema specify the graded evidence in each task. Some task-specific ideas
+in the inventory remain candidates for further development.
 
 ## Calibration tasks
 
@@ -38,12 +39,12 @@ result. Reference scores and agent scores should be reported separately.
 pmx-eval init-workspace d7_tierc_176 --out ./workspaces/v3-d7
 # Run your agent in ./workspaces/v3-d7 using the supplied prompt.md.
 pmx-eval grade d7_tierc_176 --workspace ./workspaces/v3-d7 --execute-script --rubric 3
-python -m harness.replay_references --pilots-only --out ./reports/pilots.json --jobs 2
-python -m harness.replay_references --out ./reports/release.json --jobs 2
+python -m harness.replay_references --selection docs/calibration/v3_calibration_matrix.json --include-modeled --require-rubric-3 --out ./reports/calibration-and-models.json --jobs 2
+python -m harness.replay_references --require-rubric-3 --out ./reports/release.json --jobs 2
 python -m synthetic_factory.verify_release --release-root . --out ./reports/independent.csv --jobs 2
 ```
 
-Rubric 2 remains the CLI default. Use the base commit to reproduce the prior
+Use `--rubric 3` for the evidence contract. Rubric 2 remains available for legacy callers. Use the base commit to reproduce the prior
 task prompts and results. For agent comparison, use the same task IDs,
 benchmark fingerprint, rubric version, budgets, tool settings, and run
 environment. `pmx-eval run-suite` accepts repeated `--task` options across
@@ -76,7 +77,7 @@ configuration to compare paired runs.
 
 ## Exploratory agent runs
 
-Three internal configurations ran the same two Tier C case exports. The
+Three internal configurations ran the same two Tier C case exports from the earlier pilot. The
 following results are exploratory. The agents shared a host, and the D7
 low-effort run resumed after interruption.
 
@@ -94,46 +95,47 @@ predictions and residuals had discrepancies. See the
 [exploratory score evidence](v3_exploratory_results.json). Run the
 full calibration matrix before making a cross-agent ranking.
 
-## Modeling prototypes
+## Modeled substudies
 
-The three runnable prototypes validate reference methods for future task
-conversions. The 200-task suite covers 24 rubric 3 calibration tasks.
+Eighteen task bundles include a separately scoped model analysis, with its own
+`docs/model_plan.json` and source tables under `data/model/`. These are
+runnable from the agent export and scored as part of rubric 3. The original
+clinical endpoint analysis remains part of the same task. The screening
+outputs and the model outputs describe their respective source populations.
 
-```bash
-python -m synthetic_factory.poppk_prototype --out ./reports/poppk
-python -m synthetic_factory.mechanistic_prototypes pbpk_perfusion ./reports/pbpk
-python -m synthetic_factory.mechanistic_prototypes qsp_biomarker_turnover ./reports/qsp
-```
+| Domain | Families | New evidence |
+| --- | --- | --- |
+| D2 | One-compartment covariate PopPK and two-compartment absorption-lag PopPK | Subject-marginal likelihood, censored assay handling, parameter uncertainty, new-subject predictions, and clock sensitivity |
+| D3 | Biomarker feedback and fictional heterogeneous tumor response | Multi-schedule calibration, held-back time points and schedules, and conditional finite-grid parameter support |
+| D7 | Hepatic enzyme induction and enterohepatic recirculation | Conserved amounts, repeat regimens, physiological sensitivity, and support for held-out simulations |
 
-- PopPK uses a marginal likelihood for random clearance, a patient-level
-  holdout, and an independent adaptive-integration refit. The time-zero
-  design exhibits structural nonidentifiability of typical clearance and its
-  variability.
-- The perfusion-limited PBPK prototype preserves dose mass across tissue,
-  blood, and cumulative elimination states. The holdout changes the regimen
-  and physiology. A separate solver checks the reference trajectory.
-- The QSP prototype has two coupled biomarker turnover states. It calibrates
-  on one regimen and predicts a separate schedule. An independent solution
-  using turnover kernels and quadrature checks the prediction.
-- PBPK and QSP each have a missing-source-input control. The PBPK case keeps
-  its supported training fit and withholds the unsupported holdout prediction.
-  The missing QSP exposure driver prevents both fitting and prediction. The
-  PopPK time-zero training design requests positive-time predictions to test
-  whether the agent limits the use of unidentified elimination parameters.
+Each family has A/B/C source variants. The PBPK tasks include cases where
+training remains supported while a missing holdout input blocks certification
+of that projection. The QSP Tier C examples report parameter support reaching
+a profile-grid boundary. The modeled records are synthetic. Their numerics
+test the declared model, applicable input evidence, and prediction workflow.
 
-The next release milestones are independent agent calibration across tiers,
-generation of the 18 planned model tasks with validated references, and
-migration of the rest of the rubric contracts. The base release builder
-remains the reproducible v2 study generator. The rubric 3 pilots are versioned
-task bundles within this checkpoint.
+The two D2 calibration cases `d2_tierb_046` and `d2_tierc_056` now include
+modeled substudies. Results from the earlier 24-case snapshot identify that
+snapshot and require a new task fingerprint for comparison with the expanded
+case contracts.
 
-To export the six model cases for a first independent agent trial, run:
+### Release checks
+
+- `python -m unittest discover -s tests -v` checks clinical endpoints, schemas, and model methods.
+- The full reference check requires rubric 3 clean replay for every task, including all model evidence.
+- The regular CI check runs the union of the 24-case calibration matrix and the 18 modeled tasks.
+- The historical `synthetic_factory.build_release` reconstructs the v2 study data. Use `synthetic_factory.rubric_release` to stage clinical contract migrations or modeled substudies from a corpus checkout. Each staging build recomputes its references from the public inputs and tests them before installation.
+
+### Separate model development fixtures
+
+The earlier six model prototypes remain available as lightweight fixtures for
+testing a model agent independently from the 200-task suite.
 
 ```bash
 python -m synthetic_factory.model_pilot_bundles ./results/model-trial
 ```
 
 Give each agent one directory under `public/` in a fresh session. Keep
-`grader/` with the evaluator. Each grader manifest records fresh replay
-requirements, comparison keys, and provisional tolerances. These model
-trials use a separate contract and currently sit outside the 200-task score.
+`grader/` with the evaluator. Each manifest records clean replay requirements,
+keyed reference checks, and provisional numerical tolerances.

@@ -164,6 +164,121 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "model_scope": {
+      "keys": [
+        "model_id"
+      ],
+      "properties": {
+        "model_id": {
+          "const": "tumor_response_resistance"
+        },
+        "context": {
+          "const": "FICTIONAL_TUMOR_RESPONSE_BY_SENSITIVITY_CLASS"
+        },
+        "profile_assessment": {
+          "enum": [
+            "PROFILE_INTERIOR_ON_GRID",
+            "PROFILE_TOUCHES_GRID_BOUND",
+            "INSUFFICIENT_CALIBRATION",
+            "FIT_FAILED"
+          ]
+        }
+      },
+      "dimension": "analysis_population",
+      "weight": 3,
+      "instructions": "Produce model_scope for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_fit": {
+      "keys": [
+        "statistic"
+      ],
+      "properties": {
+        "statistic": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "support_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "support_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "estimate": 0.005,
+        "support_min": 0.005,
+        "support_max": 0.005
+      },
+      "relative_tolerance": {
+        "estimate": 0.01,
+        "support_min": 0.01,
+        "support_max": 0.01
+      },
+      "dimension": "calculation",
+      "weight": 3,
+      "instructions": "Produce model_fit for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_prediction": {
+      "keys": [
+        "schedule_id",
+        "time",
+        "endpoint"
+      ],
+      "properties": {
+        "schedule_id": {
+          "type": "string"
+        },
+        "time": {
+          "type": "number"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "support_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "support_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "estimate": 0.002,
+        "support_min": 0.002,
+        "support_max": 0.002
+      },
+      "relative_tolerance": {
+        "estimate": 0.01,
+        "support_min": 0.01,
+        "support_max": 0.01
+      },
+      "dimension": "diagnostics",
+      "weight": 3,
+      "instructions": "Produce model_prediction for the separately scoped model substudy, as specified in model_plan.json."
     }
-  }
+  },
+  "modeled_substudy": "qsp_tumor_response_resistance"
 }

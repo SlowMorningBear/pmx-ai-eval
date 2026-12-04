@@ -741,6 +741,21 @@
         }
       },
       {
+        "id": "ada_followup_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "ada_followup_sensitivity",
+        "keys": [
+          "cohort"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "observed_positive_pct": 0.002,
+          "minimum_positive_pct": 0.002,
+          "maximum_positive_pct": 0.002
+        }
+      },
+      {
         "id": "dose_match_sensitivity",
         "dimension": "diagnostics",
         "weight": 1,

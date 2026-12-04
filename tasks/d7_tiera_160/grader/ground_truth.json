@@ -131,6 +131,89 @@
         }
       },
       {
+        "id": "model_scope",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "model_scope",
+        "keys": [
+          "scenario_id"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {},
+        "absolute_tolerance": {}
+      },
+      {
+        "id": "model_fit",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "model_fit",
+        "keys": [
+          "analysis_id"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "total_hepatic_cl_l_h": 0.025,
+          "biliary_fraction": 0.025,
+          "first_meal_recycling_product": 0.025,
+          "log_rmse": 0.025,
+          "max_training_mass_residual_mg": 0.025
+        },
+        "absolute_tolerance": {
+          "calibration_rows": 0,
+          "max_training_mass_residual_mg": 0.0002,
+          "log_rmse": 0.0015
+        }
+      },
+      {
+        "id": "model_prediction",
+        "dimension": "diagnostics",
+        "weight": 3,
+        "evidence": "model_prediction",
+        "keys": [
+          "scenario_id",
+          "time_h"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "gut_mg": 0.035,
+          "blood_mg": 0.035,
+          "liver_mg": 0.035,
+          "muscle_mg": 0.035,
+          "metabolized_mg": 0.035,
+          "fecal_mg": 0.035,
+          "dose_to_date_mg": 0.035,
+          "mass_residual_mg": 0.035,
+          "plasma_mg_l": 0.035,
+          "hepatic_tissue_mg_l": 0.035,
+          "plasma_auc_mg_h_l": 0.035,
+          "hepatic_auc_mg_h_l": 0.035,
+          "bile_mg": 0.035,
+          "plasma_lower_mg_l": 0.035,
+          "plasma_upper_mg_l": 0.035,
+          "hepatic_lower_mg_l": 0.035,
+          "hepatic_upper_mg_l": 0.035
+        },
+        "absolute_tolerance": {
+          "gut_mg": 0.002,
+          "blood_mg": 0.002,
+          "liver_mg": 0.002,
+          "muscle_mg": 0.002,
+          "metabolized_mg": 0.002,
+          "fecal_mg": 0.002,
+          "dose_to_date_mg": 0.002,
+          "mass_residual_mg": 0.0002,
+          "plasma_mg_l": 0.002,
+          "hepatic_tissue_mg_l": 0.002,
+          "plasma_auc_mg_h_l": 0.002,
+          "hepatic_auc_mg_h_l": 0.002,
+          "bile_mg": 0.002,
+          "plasma_lower_mg_l": 0.002,
+          "plasma_upper_mg_l": 0.002,
+          "hepatic_lower_mg_l": 0.002,
+          "hepatic_upper_mg_l": 0.002
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

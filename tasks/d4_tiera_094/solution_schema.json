@@ -235,6 +235,18 @@
                   "number",
                   "null"
                 ]
+              },
+              "ratio_ci90_lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ratio_ci90_upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -242,7 +254,9 @@
               "assigned_subjects",
               "evaluable_subjects",
               "gmean_auc_window_per_mg",
-              "ratio_to_reference"
+              "ratio_to_reference",
+              "ratio_ci90_lower",
+              "ratio_ci90_upper"
             ],
             "additionalProperties": false
           }

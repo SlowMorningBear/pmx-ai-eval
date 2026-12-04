@@ -175,6 +175,7 @@ def main():
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--task", action="append", help="Build only the named task. Repeat to select more tasks.")
+    parser.add_argument("--refresh-existing", action="store_true", help="Rebuild explicitly selected rubric 3 cases.")
     parser.add_argument("--models", action="store_true", help="Build the 18 modeled substudies.")
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
@@ -183,10 +184,12 @@ def main():
     rows = {row["task_id"]: row for row in inventory}
     if args.task and (unknown := set(args.task) - rows.keys()):
         parser.error(f"Unknown task IDs: {', '.join(sorted(unknown))}")
+    if args.refresh_existing and (not args.task or args.models):
+        parser.error("--refresh-existing requires --task and the clinical scope.")
     selected = [row for row in rows.values()
                 if (not args.task or row["task_id"] in args.task)
                 and (bool(row["conversion_family"]) if args.models else
-                     "evidence_rubric" not in _read_json(args.source / "tasks" / row["task_id"] / "grader/ground_truth.json"))]
+                     args.refresh_existing or "evidence_rubric" not in _read_json(args.source / "tasks" / row["task_id"] / "grader/ground_truth.json"))]
     if not selected or args.jobs < 1:
         parser.error("The task selection and job count must be nonempty.")
     args.out.mkdir(parents=True, exist_ok=False)

@@ -461,6 +461,243 @@
             ],
             "additionalProperties": false
           }
+        },
+        "model_scope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario_id": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "FIT_COMPLETE",
+                  "FIT_CONDITIONAL",
+                  "FIT_UNSUPPORTED",
+                  "PREDICTION_SUPPORTED",
+                  "PREDICTION_CONDITIONAL",
+                  "PREDICTION_UNSUPPORTED"
+                ]
+              },
+              "source_issue": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence_limit": {
+                "enum": [
+                  "PRODUCT_ONLY_IDENTIFIED",
+                  "FIXED_SOURCE_PHYSIOLOGY",
+                  "CONDITIONAL_PHYSIOLOGY_ENSEMBLE",
+                  "RECYCLING_SUPPRESSION_COUNTERFACTUAL"
+                ]
+              }
+            },
+            "required": [
+              "scenario_id",
+              "status",
+              "source_issue",
+              "evidence_limit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_fit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "analysis_id": {
+                "type": "string"
+              },
+              "total_hepatic_cl_l_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "biliary_fraction": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "first_meal_recycling_product": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "calibration_rows": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_rmse": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max_training_mass_residual_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "analysis_id",
+              "total_hepatic_cl_l_h",
+              "biliary_fraction",
+              "first_meal_recycling_product",
+              "calibration_rows",
+              "log_rmse",
+              "max_training_mass_residual_mg"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_prediction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario_id": {
+                "type": "string"
+              },
+              "time_h": {
+                "type": "number"
+              },
+              "gut_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "blood_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "liver_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "muscle_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "metabolized_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "fecal_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_to_date_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "mass_residual_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "plasma_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hepatic_tissue_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "plasma_auc_mg_h_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hepatic_auc_mg_h_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "bile_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "plasma_lower_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "plasma_upper_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hepatic_lower_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hepatic_upper_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scenario_id",
+              "time_h",
+              "gut_mg",
+              "blood_mg",
+              "liver_mg",
+              "muscle_mg",
+              "metabolized_mg",
+              "fecal_mg",
+              "dose_to_date_mg",
+              "mass_residual_mg",
+              "plasma_mg_l",
+              "hepatic_tissue_mg_l",
+              "plasma_auc_mg_h_l",
+              "hepatic_auc_mg_h_l",
+              "bile_mg",
+              "plasma_lower_mg_l",
+              "plasma_upper_mg_l",
+              "hepatic_lower_mg_l",
+              "hepatic_upper_mg_l"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -469,7 +706,10 @@
         "training_bins",
         "holdout_bins",
         "residual_direction",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "model_scope",
+        "model_fit",
+        "model_prediction"
       ],
       "additionalProperties": false
     }

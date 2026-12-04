@@ -115,6 +115,104 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "model_scope": {
+      "keys": [
+        "scenario",
+        "item"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "item": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "exact": true,
+      "dimension": "analysis_population",
+      "weight": 3,
+      "instructions": "Produce model_scope for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_fit": {
+      "keys": [
+        "scenario",
+        "term"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "term": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "standard_error": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "estimate": 0.035,
+        "standard_error": 0.08
+      },
+      "absolute_tolerance": {
+        "estimate": 0.001,
+        "standard_error": 0.001
+      },
+      "dimension": "calculation",
+      "weight": 3,
+      "instructions": "Produce model_fit for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_prediction": {
+      "keys": [
+        "scenario",
+        "stratum",
+        "metric"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "stratum": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "value": 0.035
+      },
+      "absolute_tolerance": {
+        "value": 0.002
+      },
+      "dimension": "diagnostics",
+      "weight": 3,
+      "instructions": "Produce model_prediction for the separately scoped model substudy, as specified in model_plan.json."
     }
-  }
+  },
+  "modeled_substudy": "poppk_2cpt_absorption_lag"
 }

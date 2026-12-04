@@ -2076,6 +2076,55 @@
         }
       },
       {
+        "id": "model_scope",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "model_scope",
+        "keys": [
+          "scenario",
+          "item"
+        ],
+        "reference_rows": true,
+        "exact": true
+      },
+      {
+        "id": "model_fit",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "model_fit",
+        "keys": [
+          "scenario",
+          "term"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "estimate": 0.035,
+          "standard_error": 0.08
+        },
+        "absolute_tolerance": {
+          "estimate": 0.001,
+          "standard_error": 0.001
+        }
+      },
+      {
+        "id": "model_prediction",
+        "dimension": "diagnostics",
+        "weight": 3,
+        "evidence": "model_prediction",
+        "keys": [
+          "scenario",
+          "stratum",
+          "metric"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "value": 0.035
+        },
+        "absolute_tolerance": {
+          "value": 0.002
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

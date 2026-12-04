@@ -10,4 +10,6 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 
 ## Rubric 3 evidence
 
-Add the `benchmark_evidence.exposure_screen_population` array to `solution.json`. Generate it from the same analysis as the reported metrics. Include one row with `usubjid` for each subject admitted to the first-period exposure screen. Apply the positive actual-dose, fixed-window AUC, weight, and renal-function requirements from the analysis plan.
+Write `benchmark_evidence` in solution.json. Derive its tables using the definitions, keys and units in docs/evaluation_contract.json. See solution_schema.json for field types and nulls. Apply each analysis population to the corresponding output.
+
+Complete the separately scoped model substudy in docs/model_plan.json with data/model/. Use the declared calibration and prediction partitions. Keep supported inference and identify which parameters or predictions the supplied evidence cannot support.

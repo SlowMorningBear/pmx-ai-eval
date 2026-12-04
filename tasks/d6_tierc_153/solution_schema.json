@@ -416,6 +416,67 @@
             "additionalProperties": false
           }
         },
+        "ada_followup_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cohort": {
+                "type": "string",
+                "minLength": 1
+              },
+              "assigned_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "with_reported_followup": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing_followup": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_positive": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_positive_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "minimum_positive_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "maximum_positive_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "interpretation": {
+                "const": "DESCRIPTIVE_BOUNDS_WITHOUT_CAUSAL_INFERENCE"
+              }
+            },
+            "required": [
+              "cohort",
+              "assigned_subjects",
+              "with_reported_followup",
+              "missing_followup",
+              "observed_positive",
+              "observed_positive_pct",
+              "minimum_positive_pct",
+              "maximum_positive_pct",
+              "interpretation"
+            ],
+            "additionalProperties": false
+          }
+        },
         "dose_match_sensitivity": {
           "type": "array",
           "items": {
@@ -467,6 +528,7 @@
         "window_analysis_set",
         "onco_cohort_exposure",
         "postbaseline_ada_subjects",
+        "ada_followup_sensitivity",
         "dose_match_sensitivity"
       ],
       "additionalProperties": false

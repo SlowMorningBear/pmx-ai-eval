@@ -2001,6 +2001,323 @@
         "change_from_baseline": -4.108000000000004,
         "extremum_minus_tmax_h": 2.0
       }
+    ],
+    "model_scope": [
+      {
+        "model_id": "tumor_response_resistance",
+        "context": "FICTIONAL_TUMOR_RESPONSE_BY_SENSITIVITY_CLASS",
+        "profile_assessment": "PROFILE_INTERIOR_ON_GRID"
+      }
+    ],
+    "model_fit": [
+      {
+        "statistic": "kill_max",
+        "estimate": 0.31227543040273453,
+        "support_min": 0.31227543040273453,
+        "support_max": 0.3265013883430396
+      },
+      {
+        "statistic": "k_biomarker",
+        "estimate": 0.1843383531468057,
+        "support_min": 0.17533518579810953,
+        "support_max": 0.1843383531468057
+      },
+      {
+        "statistic": "f_resistant",
+        "estimate": 0.12,
+        "support_min": 0.12,
+        "support_max": 0.15
+      },
+      {
+        "statistic": "objective_deviance",
+        "estimate": 53.449711184290855,
+        "support_min": null,
+        "support_max": null
+      },
+      {
+        "statistic": "supported_grid_points",
+        "estimate": 2,
+        "support_min": null,
+        "support_max": null
+      },
+      {
+        "statistic": "quantified_rows",
+        "estimate": 52,
+        "support_min": null,
+        "support_max": null
+      },
+      {
+        "statistic": "censored_rows",
+        "estimate": 0,
+        "support_min": null,
+        "support_max": null
+      }
+    ],
+    "model_prediction": [
+      {
+        "schedule_id": "SUSTAINED",
+        "time": 30.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 1.31951913864834,
+        "support_min": 1.31951913864834,
+        "support_max": 1.3216009055753506
+      },
+      {
+        "schedule_id": "SUSTAINED",
+        "time": 30.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 0.7750185562400843,
+        "support_min": 0.7381466295245765,
+        "support_max": 0.7750185562400843
+      },
+      {
+        "schedule_id": "SUSTAINED",
+        "time": 30.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.4197009221262006,
+        "support_min": 0.4197009221262006,
+        "support_max": 0.5132354519503424
+      },
+      {
+        "schedule_id": "SUSTAINED",
+        "time": 36.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 2.0069004843284217,
+        "support_min": 1.982662579994906,
+        "support_max": 2.0069004843284217
+      },
+      {
+        "schedule_id": "SUSTAINED",
+        "time": 36.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 1.2209937462350537,
+        "support_min": 1.1446758978930909,
+        "support_max": 1.2209937462350537
+      },
+      {
+        "schedule_id": "SUSTAINED",
+        "time": 36.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.382243394224248,
+        "support_min": 0.382243394224248,
+        "support_max": 0.47417967466479555
+      },
+      {
+        "schedule_id": "SUSTAINED",
+        "time": 42.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 2.883207309481526,
+        "support_min": 2.823187739437354,
+        "support_max": 2.883207309481526
+      },
+      {
+        "schedule_id": "SUSTAINED",
+        "time": 42.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 1.8537571901034302,
+        "support_min": 1.7226935270094796,
+        "support_max": 1.8537571901034302
+      },
+      {
+        "schedule_id": "SUSTAINED",
+        "time": 42.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.35133763226731296,
+        "support_min": 0.35133763226731296,
+        "support_max": 0.4408489609172138
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 0.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 1.0,
+        "support_min": 1.0,
+        "support_max": 1.0
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 0.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 1.0,
+        "support_min": 1.0,
+        "support_max": 1.0
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 0.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.12,
+        "support_min": 0.12,
+        "support_max": 0.15
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 4.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 0.7032860478527314,
+        "support_min": 0.6981689480874522,
+        "support_max": 0.7032860478527314
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 4.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 0.8971707928780609,
+        "support_min": 0.8965026712266514,
+        "support_max": 0.8971707928780609
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 4.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.19710200106918982,
+        "support_min": 0.19710200106918982,
+        "support_max": 0.2470298376276751
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 8.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 0.5289999429828234,
+        "support_min": 0.5289999429828234,
+        "support_max": 0.5297859964772328
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 8.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 0.7175775797984127,
+        "support_min": 0.7165248167089623,
+        "support_max": 0.7175775797984127
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 8.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.30553934626859447,
+        "support_min": 0.30553934626859447,
+        "support_max": 0.37780305728351077
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 14.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 0.760520784450794,
+        "support_min": 0.7567308183929471,
+        "support_max": 0.760520784450794
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 14.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 0.6672561737907259,
+        "support_min": 0.6537830783707201,
+        "support_max": 0.6672561737907259
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 14.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.30401498262706855,
+        "support_min": 0.30401498262706855,
+        "support_max": 0.37798356721719994
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 20.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 0.5671662024710638,
+        "support_min": 0.5671662024710638,
+        "support_max": 0.5891116651957463
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 20.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 0.5716556332267646,
+        "support_min": 0.5609146177243162,
+        "support_max": 0.5716556332267646
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 20.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.5120201405975211,
+        "support_min": 0.5120201405975211,
+        "support_max": 0.6051174581828533
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 28.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 0.8558096979051624,
+        "support_min": 0.8558096979051624,
+        "support_max": 0.887722310141041
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 28.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 0.5333611243360503,
+        "support_min": 0.5257954273233391,
+        "support_max": 0.5333611243360503
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 28.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.5387298622547456,
+        "support_min": 0.5387298622547456,
+        "support_max": 0.6344332163642205
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 36.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 1.5349059793360997,
+        "support_min": 1.5349059793360997,
+        "support_max": 1.5533635421579435
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 36.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 0.8777342660585923,
+        "support_min": 0.8398801866573137,
+        "support_max": 0.8777342660585923
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 36.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.48215992856296397,
+        "support_min": 0.48215992856296397,
+        "support_max": 0.5807154115266042
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 42.0,
+        "endpoint": "tumor_burden_ratio",
+        "estimate": 2.2696138446706837,
+        "support_min": 2.2622041597369558,
+        "support_max": 2.2696138446706837
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 42.0,
+        "endpoint": "response_biomarker_ratio",
+        "estimate": 1.3467276241353052,
+        "support_min": 1.26647210389891,
+        "support_max": 1.3467276241353052
+      },
+      {
+        "schedule_id": "ALTERNATE",
+        "time": 42.0,
+        "endpoint": "less_responsive_fraction",
+        "estimate": 0.445117637323263,
+        "support_min": 0.445117637323263,
+        "support_max": 0.5441046188119906
+      }
     ]
   }
 }

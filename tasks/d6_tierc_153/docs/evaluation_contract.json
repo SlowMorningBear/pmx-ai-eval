@@ -123,6 +123,61 @@
         "first_positive_nominal_h": 0.002
       }
     },
+    "ada_followup_sensitivity": {
+      "keys": [
+        "cohort"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "For each first-period ledger cohort, count distinct assigned subjects, then subjects with at least one retained EVID=0 record after period 1 with a reported binary ADA status. Count observed positives among those subjects. Give the observed percentage among subjects with follow-up, or null for zero follow-up. Give lower and upper percentages over all assigned subjects by treating people with no binary follow-up as all negative or all positive, respectively. This bounds the effect of entirely unobserved follow-up. Report DESCRIPTIVE_BOUNDS_WITHOUT_CAUSAL_INFERENCE.",
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_reported_followup": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_followup": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_positive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_positive_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "minimum_positive_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maximum_positive_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "interpretation": {
+          "const": "DESCRIPTIVE_BOUNDS_WITHOUT_CAUSAL_INFERENCE"
+        }
+      },
+      "relative_tolerance": {
+        "observed_positive_pct": 0.002,
+        "minimum_positive_pct": 0.002,
+        "maximum_positive_pct": 0.002
+      }
+    },
     "dose_match_sensitivity": {
       "dimension": "diagnostics",
       "instructions": "In the non-exploratory period-1 population, summarize all profiles with positive administered dose and positive fixed-window AUC by assigned treatment. Within each treatment, summarize the observed AUC per administered mg and the same summary restricted to actual amount equal to prescribed amount. Use geometric means and report the dose-matched divided by observed ratio. Where the restricted set is empty, return null for its mean and the ratio. This compares observed analysis populations and describes sensitivity to dose restriction.",

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy.stats import t as welch_t
 
 from synthetic_factory.reference_exposure import finite_ratio, gmean
 from synthetic_factory.trial_scenarios import D8_SCENARIOS
@@ -80,6 +81,20 @@ def _assigned_population(joined, assignment, source_columns):
     return subjects.merge(labels, on="USUBJID", how="left", validate="one_to_one")
 
 
+def _stratum_welch_interval(exposure, reference):
+    if min(len(exposure), len(reference)) < 2:
+        return None, None
+    a, b = np.log(exposure), np.log(reference)
+    change = float(a.mean() - b.mean())
+    va, vb = float(a.var(ddof=1) / len(a)), float(b.var(ddof=1) / len(b))
+    if va + vb == 0:
+        ratio = float(np.exp(change))
+        return ratio, ratio
+    df = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))
+    half = float(welch_t.ppf(.95, df) * np.sqrt(va + vb))
+    return float(np.exp(change - half)), float(np.exp(change + half))
+
+
 def _special_population(joined, first, assignment, plan):
     pediatric = plan["population"] == "pediatric"
     label = "PED_COHORT" if pediatric else "ORGAN_GROUP"
@@ -88,7 +103,8 @@ def _special_population(joined, first, assignment, plan):
     strata = sorted(set(subjects[label].dropna()) | {reference}) if pediatric else ["NORMAL", "MILD", "MODERATE", "SEVERE"]
     evaluable = first.loc[_positive(first["AUC_FIXED"])].copy()
     evaluable["AUC_PER_MG"] = evaluable["AUC_FIXED"] / evaluable["AMT"]
-    reference_mean = gmean(evaluable.loc[evaluable[label].eq(reference), "AUC_PER_MG"])
+    reference_values = evaluable.loc[evaluable[label].eq(reference), "AUC_PER_MG"]
+    reference_mean = gmean(reference_values)
     assigned_counts = subjects[label].value_counts()
     rows = []
     for stratum in strata:
@@ -99,6 +115,29 @@ def _special_population(joined, first, assignment, plan):
             "evaluable_subjects": len(exposure), "gmean_auc_window_per_mg": mean,
             "ratio_to_reference": finite_ratio(mean, reference_mean),
         })
+        if plan.get("task_id") == "d4_tiera_094":
+            lo, hi = _stratum_welch_interval(exposure, reference_values) if stratum != reference else (None, None)
+            rows[-1].update(ratio_ci90_lower=lo, ratio_ci90_upper=hi)
+    return rows
+
+
+def _ada_followup_sensitivity(joined, assignment):
+    ass = _first_period(assignment)
+    records = joined.loc[joined["PERIOD"].gt(1) & joined["EVID"].eq(0)
+                         & joined["SAMPLE_DISPOSITION"].eq("RETAIN") & joined["ADA_STATUS"].isin((0, 1))]
+    rows = []
+    for cohort, group in ass.groupby("ANALYSIS_COHORT", sort=True):
+        ids = set(group["USUBJID"])
+        review = records.loc[records["USUBJID"].isin(ids)]
+        observed = review["USUBJID"].nunique()
+        positive = review.loc[review["ADA_STATUS"].eq(1), "USUBJID"].nunique()
+        missing = len(ids) - observed
+        rows.append({"cohort": str(cohort), "assigned_subjects": len(ids), "with_reported_followup": int(observed),
+                     "missing_followup": int(missing), "observed_positive": int(positive),
+                     "observed_positive_pct": 100 * positive / observed if observed else None,
+                     "minimum_positive_pct": 100 * positive / len(ids),
+                     "maximum_positive_pct": 100 * (positive + missing) / len(ids),
+                     "interpretation": "DESCRIPTIVE_BOUNDS_WITHOUT_CAUSAL_INFERENCE"})
     return rows
 
 
@@ -199,7 +238,10 @@ def domain_evidence(joined, profiles, primary, assignment, diagnostics, plan):
     if domain == "D4":
         return {"special_population_exposure": _special_population(joined, first, assignment, plan)}
     if domain == "D6":
-        return _oncology(joined, profiles, assignment)
+        evidence = _oncology(joined, profiles, assignment)
+        if plan.get("task_id") == "d6_tierc_153":
+            evidence["ada_followup_sensitivity"] = _ada_followup_sensitivity(joined, assignment)
+        return evidence
     if domain == "D8":
         return _scenario_evidence(joined, first, assignment, diagnostics)
     return {}
@@ -251,7 +293,7 @@ def domain_evidence_contract(plan):
             if plan["population"] == "pediatric" else
             "Include `NORMAL`, `MILD`, `MODERATE` and `SEVERE` as `ORGAN_GROUP` strata with `NORMAL` as reference."
         )
-        return {"special_population_exposure": _table(
+        tables = {"special_population_exposure": _table(
             ["stratum"], "calculation",
             f"Emit one row per stratum. {groups} Count first-period non-exploratory assignments using the "
             "first delivered nonmissing stratum per subject. Count evaluable subjects with positive actual "
@@ -262,9 +304,23 @@ def domain_evidence_contract(plan):
              "gmean_auc_window_per_mg": nullable, "ratio_to_reference": nullable},
             ("gmean_auc_window_per_mg", "ratio_to_reference"),
         )}
+        if plan.get("task_id") == "d4_tiera_094":
+            table = tables["special_population_exposure"]
+            table["instructions"] += (
+                " For each nonreference stratum, report a 90% Welch t interval for the difference "
+                "of mean natural-log fixed-window AUC per actual mg, exponentiated to a ratio. "
+                "Use the unrounded log-scale means, sample variances, and Welch–Satterthwaite "
+                "degrees of freedom. Return null limits for the reference or a comparison with "
+                "fewer than two subjects in either stratum. If both sample variances are zero, "
+                "the two limits equal the exponentiated difference."
+            )
+            bounds = ("ratio_ci90_lower", "ratio_ci90_upper")
+            table["properties"].update(dict.fromkeys(bounds, nullable))
+            table["relative_tolerance"].update(dict.fromkeys(bounds, .002))
+        return tables
     if domain == "D6":
         means = ("gmean_auc_window_h_ng_ml", "gmean_cmax_ng_ml", "gmean_cycle2_predose_ng_ml")
-        return {
+        tables = {
             "onco_cohort_exposure": _table(
                 ["cohort", "assigned_treatment"], "calculation",
                 "Emit one row per first-period ledger cohort and assigned treatment, including exploratory "
@@ -290,6 +346,22 @@ def domain_evidence_contract(plan):
                 ("first_positive_recorded_h", "first_positive_nominal_h"),
             ),
         }
+        if plan.get("task_id") == "d6_tierc_153":
+            props = ("observed_positive_pct", "minimum_positive_pct", "maximum_positive_pct")
+            tables["ada_followup_sensitivity"] = _table(
+                ["cohort"], "diagnostics",
+                "For each first-period ledger cohort, count distinct assigned subjects, then subjects "
+                "with at least one retained EVID=0 record after period 1 with a reported binary ADA "
+                "status. Count observed positives among those subjects. Give the observed percentage "
+                "among subjects with follow-up, or null for zero follow-up. Give lower and upper "
+                "percentages over all assigned subjects by treating people with no binary follow-up "
+                "as all negative or all positive, respectively. This bounds the effect of entirely "
+                "unobserved follow-up. Report DESCRIPTIVE_BOUNDS_WITHOUT_CAUSAL_INFERENCE.",
+                {"cohort": text, "assigned_subjects": count, "with_reported_followup": count,
+                 "missing_followup": count, "observed_positive": count, **dict.fromkeys(props, nullable),
+                 "interpretation": {"const": "DESCRIPTIVE_BOUNDS_WITHOUT_CAUSAL_INFERENCE"}}, props,
+            )
+        return tables
     if domain == "D8":
         dose_identity = {"dose_level": numeric, "dose_basis": {"enum": ["mg", "mg/kg"]}}
         tables = {"scenario_dose_support": _table(

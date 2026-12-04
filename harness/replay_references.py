@@ -24,7 +24,7 @@ def replay_reference(task: Path) -> dict:
         return grade_workspace(task, workspace, execute_script=True, rubric_version=version)
 
 
-def _check_task(task: Path) -> dict:
+def _check_task(task: Path, require_rubric_3: bool = False) -> dict:
     try:
         report = replay_reference(task)
     except (OSError, ValueError, KeyError) as error:
@@ -32,6 +32,7 @@ def _check_task(task: Path) -> dict:
     passed = (
         report["details"].get("replay_status") == "completed"
         and report["final_score"] == 100
+        and (not require_rubric_3 or report.get("rubric_version") == 3)
         and not report["hard_gates_triggered"]
         and not report["failure_classes"]
     )
@@ -46,6 +47,8 @@ def main():
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--selection", type=Path, help="Read task_ids from a selection JSON.")
     parser.add_argument("--pilots-only", action="store_true", help="Replay tasks with a rubric 3 contract.")
+    parser.add_argument("--include-modeled", action="store_true", help="Include all modeled substudies from the catalog.")
+    parser.add_argument("--require-rubric-3", action="store_true", help="Fail if any reference uses legacy grading.")
     args = parser.parse_args()
     root = args.repo_root
     catalog = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
@@ -58,6 +61,8 @@ def main():
         if not isinstance(requested, list) or not requested or any(not isinstance(name, str) for name in requested):
             parser.error("Selection must contain a nonempty task_ids list.")
     task_ids = set(requested) if requested else all_ids
+    if args.include_modeled:
+        task_ids |= {task["task_id"] for task in catalog["tasks"] if task.get("modeled_substudy")}
     unknown = task_ids - all_ids
     if unknown or args.jobs < 1:
         parser.error(f"Invalid selection or jobs. Unknown task IDs: {', '.join(sorted(unknown))}")
@@ -68,7 +73,7 @@ def main():
     if not tasks:
         parser.error("No reference tasks matched the selection.")
     with ProcessPoolExecutor(max_workers=args.jobs) as executor:
-        results = list(executor.map(_check_task, tasks))
+        results = list(executor.map(_check_task, tasks, [args.require_rubric_3] * len(tasks)))
     failures = [item["task_id"] for item in results if not item["passed"]]
     payload = {"selected": len(results), "passed": len(results) - len(failures),
                "failures": failures, "results": results}

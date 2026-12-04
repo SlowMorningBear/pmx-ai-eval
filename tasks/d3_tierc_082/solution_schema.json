@@ -442,13 +442,124 @@
             ],
             "additionalProperties": false
           }
+        },
+        "model_scope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "model_id": {
+                "const": "signaling_feedback"
+              },
+              "context": {
+                "const": "FICTIONAL_SIGNALING_BIOMARKER_TURNOVER"
+              },
+              "profile_assessment": {
+                "enum": [
+                  "PROFILE_INTERIOR_ON_GRID",
+                  "PROFILE_TOUCHES_GRID_BOUND",
+                  "INSUFFICIENT_CALIBRATION",
+                  "FIT_FAILED"
+                ]
+              }
+            },
+            "required": [
+              "model_id",
+              "context",
+              "profile_assessment"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_fit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "statistic": {
+                "type": "string"
+              },
+              "estimate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "support_min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "support_max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "statistic",
+              "estimate",
+              "support_min",
+              "support_max"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_prediction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schedule_id": {
+                "type": "string"
+              },
+              "time": {
+                "type": "number"
+              },
+              "endpoint": {
+                "type": "string"
+              },
+              "estimate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "support_min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "support_max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "schedule_id",
+              "time",
+              "endpoint",
+              "estimate",
+              "support_min",
+              "support_max"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "pd_subject_pairs",
         "window_exposure_diagnostic",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "model_scope",
+        "model_fit",
+        "model_prediction"
       ],
       "additionalProperties": false
     }

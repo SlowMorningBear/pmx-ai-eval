@@ -3601,6 +3601,235 @@
         "change_from_baseline": -19.554999999999993,
         "extremum_minus_tmax_h": 2.0
       }
+    ],
+    "model_scope": [
+      {
+        "model_id": "signaling_feedback",
+        "context": "FICTIONAL_SIGNALING_BIOMARKER_TURNOVER",
+        "profile_assessment": "PROFILE_INTERIOR_ON_GRID"
+      }
+    ],
+    "model_fit": [
+      {
+        "statistic": "k_up",
+        "estimate": 0.3100572622315767,
+        "support_min": 0.3100572622315767,
+        "support_max": 0.31504158672747573
+      },
+      {
+        "statistic": "k_down",
+        "estimate": 0.14124680421964522,
+        "support_min": 0.1392100113629132,
+        "support_max": 0.14124680421964522
+      },
+      {
+        "statistic": "k_feedback",
+        "estimate": 0.122,
+        "support_min": 0.11,
+        "support_max": 0.122
+      },
+      {
+        "statistic": "objective_deviance",
+        "estimate": 54.36984582359591,
+        "support_min": null,
+        "support_max": null
+      },
+      {
+        "statistic": "supported_grid_points",
+        "estimate": 2,
+        "support_min": null,
+        "support_max": null
+      },
+      {
+        "statistic": "quantified_rows",
+        "estimate": 56,
+        "support_min": null,
+        "support_max": null
+      },
+      {
+        "statistic": "censored_rows",
+        "estimate": 0,
+        "support_min": null,
+        "support_max": null
+      }
+    ],
+    "model_prediction": [
+      {
+        "schedule_id": "HIGH_PULSE",
+        "time": 28.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 1.0137454076075523,
+        "support_min": 1.0137454076075523,
+        "support_max": 1.019324293018771
+      },
+      {
+        "schedule_id": "HIGH_PULSE",
+        "time": 28.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 1.0142631623314668,
+        "support_min": 1.0142631623314668,
+        "support_max": 1.0176425440119392
+      },
+      {
+        "schedule_id": "HIGH_PULSE",
+        "time": 36.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 0.9985779624282958,
+        "support_min": 0.9985779624282958,
+        "support_max": 0.9997300946225398
+      },
+      {
+        "schedule_id": "HIGH_PULSE",
+        "time": 36.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 1.0058010757520497,
+        "support_min": 1.0058010757520497,
+        "support_max": 1.0087940052466182
+      },
+      {
+        "schedule_id": "HIGH_PULSE",
+        "time": 48.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 0.9997756546147069,
+        "support_min": 0.9996674598131686,
+        "support_max": 0.9997756546147069
+      },
+      {
+        "schedule_id": "HIGH_PULSE",
+        "time": 48.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 1.0004735988569013,
+        "support_min": 1.0004735988569013,
+        "support_max": 1.0011189343990425
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 0.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 1.0,
+        "support_min": 1.0,
+        "support_max": 1.0
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 0.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 1.0,
+        "support_min": 1.0,
+        "support_max": 1.0
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 4.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 0.6040198409497712,
+        "support_min": 0.5998818180770129,
+        "support_max": 0.6040198409497712
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 4.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 0.8879102615492461,
+        "support_min": 0.8879102615492461,
+        "support_max": 0.8879370243332724
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 8.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 0.9664592073301727,
+        "support_min": 0.9631949168950206,
+        "support_max": 0.9664592073301727
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 8.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 0.8657948394702071,
+        "support_min": 0.8645171971818826,
+        "support_max": 0.8657948394702071
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 12.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 0.660466603798246,
+        "support_min": 0.6554662584860583,
+        "support_max": 0.660466603798246
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 12.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 0.8509682840710939,
+        "support_min": 0.8486850590815687,
+        "support_max": 0.8509682840710939
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 18.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 0.8671520475396535,
+        "support_min": 0.8634062617198207,
+        "support_max": 0.8671520475396535
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 18.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 0.7279306547641865,
+        "support_min": 0.7254110624758762,
+        "support_max": 0.7279306547641865
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 24.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 1.0978729679517878,
+        "support_min": 1.0978729679517878,
+        "support_max": 1.1014119674737841
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 24.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 0.9160308546986744,
+        "support_min": 0.9130863759494098,
+        "support_max": 0.9160308546986744
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 36.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 1.0057677206207016,
+        "support_min": 1.0057677206207016,
+        "support_max": 1.0090985307671458
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 36.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 1.0099113867320397,
+        "support_min": 1.0099113867320397,
+        "support_max": 1.0129755167875674
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 48.0,
+        "endpoint": "upstream_ratio",
+        "estimate": 0.9992747452157306,
+        "support_min": 0.9992747452157306,
+        "support_max": 0.9993488295964092
+      },
+      {
+        "schedule_id": "SPLIT_PULSE",
+        "time": 48.0,
+        "endpoint": "downstream_ratio",
+        "estimate": 1.0015205649986338,
+        "support_min": 1.0015205649986338,
+        "support_max": 1.002816941451566
+      }
     ]
   }
 }
