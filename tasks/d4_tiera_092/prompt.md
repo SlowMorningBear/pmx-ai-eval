@@ -11,3 +11,7 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 ## Rubric 3 evidence
 
 Add the `benchmark_evidence.stratified_exposure_population` array to `solution.json`. Generate it from the same analysis as the reported metrics. Include one row per subject with evaluable first-period fixed-window AUC normalized by actual dose. Use `usubjid` and `stratum`, with `ADULT` for the adult reference and `PEDIATRIC` for the pooled pediatric strata.
+
+## Analysis replay
+
+Set `execution_metadata.script_path` to the path relative to this workspace, for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.

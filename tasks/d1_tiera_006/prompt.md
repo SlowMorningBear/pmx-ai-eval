@@ -15,3 +15,7 @@ Generate `benchmark_evidence` in `solution.json` with the three arrays defined i
 - `terminal_diagnostics` gives the actual times and terminal fit results used to establish window coverage and AUCinf reliability.
 
 Use JSON `null` for unavailable numbers and keep sufficient numeric precision to reproduce the reported summaries.
+
+## Analysis replay
+
+Set `execution_metadata.script_path` to the path relative to this workspace, for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.

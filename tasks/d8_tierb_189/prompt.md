@@ -11,3 +11,7 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 ## Rubric 3 evidence
 
 Add the `benchmark_evidence.direct_dose_population` array to `solution.json`. Generate it from the same analysis as the reported metrics. Include one row for each subject in a directly observed eligible first-dose candidate cohort. Use `usubjid` and `assigned_dose_mg` from the cohort assignment in mg. Apply the recorded actual and prescribed dose match rules and fixed-window AUC eligibility from the analysis plan.
+
+## Analysis replay
+
+Set `execution_metadata.script_path` to the path relative to this workspace, for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.

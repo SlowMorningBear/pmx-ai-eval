@@ -11,3 +11,7 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 ## Rubric 3 evidence
 
 Add the `benchmark_evidence.exposure_screen_population` array to `solution.json`. Generate it from the same analysis as the reported metrics. Include one row with `usubjid` for each subject admitted to the first-period exposure screen. Apply the positive actual-dose, fixed-window AUC, weight, and renal-function requirements from the analysis plan.
+
+## Analysis replay
+
+Set `execution_metadata.script_path` to the path relative to this workspace, for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.

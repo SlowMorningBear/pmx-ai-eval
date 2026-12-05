@@ -55,12 +55,24 @@ def grade(repo, out):
                for name in names]
     summary = aggregate_leaderboard(reports)
     summary["rubric_version"] = rubric
-    summary["replay_completed"] = sum(
-        report["details"].get("replay_status") == "completed" for report in reports
-    )
+    completed = [report for report in reports if report["details"].get("replay_status") == "completed"]
+    missing = {report["task_id"] for report in reports
+               if "MISSING_SOLUTION_JSON" in report["hard_gates_triggered"]}
+    summary["replay_completed"] = len(completed)
     summary["replay_incomplete_task_ids"] = [
         report["task_id"] for report in reports if report["details"].get("replay_status") != "completed"
     ]
+    summary["submission_outcomes"] = {
+        "submitted": len(reports) - len(missing),
+        "missing_submission_task_ids": sorted(missing),
+        "submitted_without_completed_replay_task_ids": [
+            name for name in summary["replay_incomplete_task_ids"] if name not in missing
+        ],
+        "mean_score_on_completed_replays": (
+            round(sum(report["final_score"] for report in completed) / len(completed), 2)
+            if completed else None
+        ),
+    }
     (out / "eval_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
 

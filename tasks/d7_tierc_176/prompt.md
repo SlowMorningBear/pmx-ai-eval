@@ -15,3 +15,7 @@ Include a `benchmark_evidence` object in `solution.json` with these three arrays
 - `population` contains one row per subject eligible for structural modeling. Use `usubjid` and `split` (`TRAIN` or `HOLDOUT`). Apply the documented actual-dose and weight eligibility before assigning the split.
 - `holdout_bins` contains one row per holdout nominal bin for a completed fit. Use `nominal_time_h`, `recorded_time_h`, `n_observations`, `censored`, `quantified_median_ng_ml`, `candidate_log_residual`, and `refitted_baseline_log_residual`. Use null for the quantified median of a censored bin. Count admitted postdose rows before summarizing each bin.
 - `residual_direction` contains a row keyed by `diagnostic: QUANTIFIED_HOLDOUT_BINS`. Report `n_quantified` and `n_negative` for the candidate residuals on quantified bins. Set `direction` to `ALL_UNDERPREDICTED` if all are strictly negative, `ALL_OVERPREDICTED` if all are strictly positive, `OTHER` otherwise, or `NOT_EVALUABLE` if there are no quantified residuals. Report `model_use` as `CAUTION_SYSTEMATIC_BIAS` when all residuals have the same strict sign, `NO_UNIFORM_DIRECTION` otherwise, or `NOT_EVALUABLE` with no quantified residuals. Describe the implication in your conclusion.
+
+## Analysis replay
+
+Set `execution_metadata.script_path` to the path relative to this workspace, for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.

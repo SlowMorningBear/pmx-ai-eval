@@ -11,3 +11,7 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 ## Rubric 3 evidence
 
 Add the `benchmark_evidence.pd_population` array to `solution.json`. Generate it from the same analysis as the reported metrics. Include one row keyed by `usubjid` for each randomized first-period subject contributing to either PD summary. Set `paired_baseline_postdose` to true if the subject contributes to the PD change median and `paired_pk_tmax_postdose` to true if the subject contributes to the PD–PK time lag median.
+
+## Analysis replay
+
+Set `execution_metadata.script_path` to the path relative to this workspace, for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.

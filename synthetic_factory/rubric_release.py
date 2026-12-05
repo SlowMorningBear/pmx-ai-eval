@@ -121,7 +121,7 @@ def _build_one(job):
     _save_json(target / "solution_schema.json", schema)
 
     old_prompt = (task / "prompt.md").read_text()
-    for previous in ("\n\n## Rubric 3 evidence", "\n\nGenerate `benchmark_evidence`"):
+    for previous in ("\n\n## Rubric 3 evidence", "\n\nGenerate `benchmark_evidence`", "\n\n## Analysis replay"):
         old_prompt = old_prompt.split(previous, 1)[0]
     prompt = (
         old_prompt.rstrip() + "\n\n## Rubric 3 evidence\n\n"
@@ -135,6 +135,11 @@ def _build_one(job):
             "Use the declared calibration and prediction partitions. Keep supported inference and identify "
             "which parameters or predictions the supplied evidence cannot support.\n"
         )
+    prompt += (
+        "\n## Analysis replay\n\n"
+        "Set `execution_metadata.script_path` to the path relative to this workspace, "
+        "for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.\n"
+    )
     (target / "prompt.md").write_text(prompt, encoding="utf-8")
     (target / "grader/gold_solution/run_analysis.py").write_text(program, encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="pmx-rubric-release-") as name:

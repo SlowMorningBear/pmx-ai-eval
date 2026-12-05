@@ -11,3 +11,7 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 ## Rubric 3 evidence
 
 Add the `benchmark_evidence.observed_postbaseline_ada_population` array to `solution.json`. Generate it from the same analysis as the reported metrics. Include one row per subject with at least one retained `EVID=0` observation after period 1 with `ADA_STATUS=1`. Use `usubjid` and the ledger's `cohort` code, either `RANDOMIZED` or `EXPLORATORY_LEAD_IN`.
+
+## Analysis replay
+
+Set `execution_metadata.script_path` to the path relative to this workspace, for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.
