@@ -32,8 +32,8 @@ def _replay(public, files, script):
         return _read_json_object(solution)
 
 
-def grade_tables(public, input_files, submission, schema, groups, points):
-    """Use only the specified case inputs and the submitted script during replay."""
+def verified_submission(public, input_files, submission, schema, groups):
+    """Return the replayed output or a delivery or replay failure report."""
     validator = Draft202012Validator(schema)
     expected = {group["evidence"]: group["rows"] for group in groups}
     validator.validate(expected)
@@ -48,6 +48,14 @@ def grade_tables(public, input_files, submission, schema, groups, points):
             raise ValueError("The submitted tables and fresh replay disagree.")
     except (OSError, ValueError, ValidationError, subprocess.TimeoutExpired) as error:
         return {"score": None, "replay_status": stage + "_failed", "error": getattr(error, "message", str(error))}, None
+    return None, replay
+
+
+def grade_tables(public, input_files, submission, schema, groups, points):
+    """Use only the specified case inputs and the submitted script during replay."""
+    failure, replay = verified_submission(public, input_files, submission, schema, groups)
+    if failure is not None:
+        return failure, None
 
     detail = {}
     for group in groups:
