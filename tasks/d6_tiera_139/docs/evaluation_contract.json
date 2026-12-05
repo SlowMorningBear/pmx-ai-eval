@@ -1,0 +1,127 @@
+{
+  "difficulty": "standard",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "onco_cohort_exposure": {
+      "keys": [
+        "cohort",
+        "assigned_treatment"
+      ],
+      "dimension": "calculation",
+      "instructions": "Emit one row per first-period ledger cohort and assigned treatment, including exploratory groups when present. Count distinct assigned subjects, then report positive first-period AUC and Cmax profile counts and geometric means after sample exclusions and a positive administered dose. For cycle 2, use each group's retained positive quantified nominal-zero concentration records and report their count and geometric mean. Use null for an empty geometric mean.",
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_evaluable_auc": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_evaluable_cmax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_quantified_cycle2_predoses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gmean_auc_window_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gmean_cmax_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gmean_cycle2_predose_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "gmean_auc_window_h_ng_ml": 0.002,
+        "gmean_cmax_ng_ml": 0.002,
+        "gmean_cycle2_predose_ng_ml": 0.002
+      }
+    },
+    "postbaseline_ada_subjects": {
+      "keys": [
+        "usubjid",
+        "cohort"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Emit one row per subject and ledger cohort with a retained EVID=0 record after period 1 where ADA_STATUS is 1. Include randomized and exploratory lead-in subjects. Identify the first positive row ordered by period, recorded time, then CSV row. Give the period, both elapsed times, and the source row number counting the CSV header as row 1.",
+      "properties": {
+        "usubjid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cohort": {
+          "enum": [
+            "RANDOMIZED",
+            "EXPLORATORY_LEAD_IN"
+          ]
+        },
+        "first_positive_period": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "first_positive_recorded_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "first_positive_nominal_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "first_positive_source_row": {
+          "type": "integer",
+          "minimum": 2
+        }
+      },
+      "relative_tolerance": {
+        "first_positive_recorded_h": 0.002,
+        "first_positive_nominal_h": 0.002
+      }
+    }
+  }
+}

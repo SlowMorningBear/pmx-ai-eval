@@ -1,0 +1,218 @@
+{
+  "difficulty": "advanced",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "covariate_screen_fit": {
+      "keys": [
+        "model"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Emit one row with `model` equal to `LOG_AUC_PER_MG`, the number of screen subjects, and the rank of the design matrix with its intercept (zero for an empty matrix). Report Pearson correlation of the two log covariates when at least two subjects and both covariate variances are positive. Use the prespecified OLS fit for both coefficients and the root mean squared log residual over the fitted subjects. Use null for undefined correlation and for coefficients and RMSE when the fit is ineligible.",
+      "properties": {
+        "model": {
+          "const": "LOG_AUC_PER_MG"
+        },
+        "subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "design_rank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "log_weight_crcl_correlation": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "weight_coefficient": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "crcl_coefficient": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "residual_log_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "log_weight_crcl_correlation": 0.002,
+        "weight_coefficient": 0.002,
+        "crcl_coefficient": 0.002,
+        "residual_log_rmse": 0.002
+      }
+    },
+    "dose_match_sensitivity": {
+      "dimension": "diagnostics",
+      "instructions": "In the non-exploratory period-1 population, summarize all profiles with positive administered dose and positive fixed-window AUC by assigned treatment. Within each treatment, summarize the observed AUC per administered mg and the same summary restricted to actual amount equal to prescribed amount. Use geometric means and report the dose-matched divided by observed ratio. Where the restricted set is empty, return null for its mean and the ratio. This compares observed analysis populations and describes sensitivity to dose restriction.",
+      "keys": [
+        "assigned_treatment"
+      ],
+      "properties": {
+        "assigned_treatment": {
+          "type": "string"
+        },
+        "n_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_dose_matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_matched_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_match_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "observed_gmean_auc_per_mg": 0.01,
+        "dose_matched_gmean_auc_per_mg": 0.01,
+        "dose_match_ratio": 0.01
+      }
+    },
+    "model_scope": {
+      "keys": [
+        "scenario",
+        "item"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "item": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "exact": true,
+      "dimension": "analysis_population",
+      "weight": 3,
+      "instructions": "Produce model_scope for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_fit": {
+      "keys": [
+        "scenario",
+        "term"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "term": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "standard_error": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "estimate": 0.035,
+        "standard_error": 0.08
+      },
+      "absolute_tolerance": {
+        "estimate": 0.001,
+        "standard_error": 0.001
+      },
+      "dimension": "calculation",
+      "weight": 3,
+      "instructions": "Produce model_fit for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_prediction": {
+      "keys": [
+        "scenario",
+        "stratum",
+        "metric"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "stratum": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "value": 0.035
+      },
+      "absolute_tolerance": {
+        "value": 0.002
+      },
+      "dimension": "diagnostics",
+      "weight": 3,
+      "instructions": "Produce model_prediction for the separately scoped model substudy, as specified in model_plan.json."
+    }
+  },
+  "modeled_substudy": "poppk_2cpt_absorption_lag"
+}

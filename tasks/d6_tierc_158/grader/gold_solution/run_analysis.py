@@ -925,18 +925,24 @@ def calculate_metrics(joined, profiles, primary, plan):
             joined["PERIOD"].gt(1) & joined["EVID"].eq(0)
             & joined["SAMPLE_DISPOSITION"].eq("RETAIN") & joined["ADA_STATUS"].eq(1)
         ]
+        positive_subjects = ada.loc[
+            ada["ANALYSIS_COHORT"].isin(["RANDOMIZED", "EXPLORATORY_LEAD_IN"]),
+            ["USUBJID", "ANALYSIS_COHORT"],
+        ].drop_duplicates().sort_values("USUBJID")
+        population = [
+            {"usubjid": str(row.USUBJID), "cohort": row.ANALYSIS_COHORT}
+            for row in positive_subjects.itertuples(index=False)
+        ]
         return {
             "gmean_cmax_ng_ml": gmean(first["CMAX"]),
             "gmean_auc_window_h_ng_ml": gmean(first["AUC_FIXED"]),
             "gmean_cycle2_predose_ng_ml": gmean(trough["DV"]),
-            "n_observed_postbaseline_ada_subjects": int(ada.loc[
-                ada["ANALYSIS_COHORT"].eq("RANDOMIZED"), "USUBJID"
-            ].nunique()),
-            "n_exploratory_postbaseline_ada_subjects": int(ada.loc[
-                ada["ANALYSIS_COHORT"].eq("EXPLORATORY_LEAD_IN"), "USUBJID"
-            ].nunique()),
+            "n_observed_postbaseline_ada_subjects": int(positive_subjects["ANALYSIS_COHORT"].eq("RANDOMIZED").sum()),
+            "n_exploratory_postbaseline_ada_subjects": int(
+                positive_subjects["ANALYSIS_COHORT"].eq("EXPLORATORY_LEAD_IN").sum()
+            ),
             "rp2d_status": "NO_COMPARATIVE_BENEFIT_RISK_ENDPOINTS",
-        }, {}
+        }, {"population": population}
     if domain == "D7":
         analysis = joined.loc[joined["SAMPLE_DISPOSITION"].eq("RETAIN")].copy()
         analysis["AMT"] = np.where(analysis["EVID"].eq(1), analysis["ADMINISTERED_DOSE_MG"], 0)
@@ -990,6 +996,7 @@ def evaluate_release_task(workspace, write_outputs=False):
         "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
         "execution_metadata": {"script_path": "run_analysis.py", "seed": plan["seed"], "software_stack": "Python, NumPy, pandas and SciPy"},
     }
+    solution["benchmark_evidence"] = {"observed_postbaseline_ada_population": diagnostics.pop("population")}
     if plan["tier"] in {"B", "C"}:
         # The unresolved screen and sensitivity both use the adjudicated
         # observation set. Known ineligible specimens stay in the source file.

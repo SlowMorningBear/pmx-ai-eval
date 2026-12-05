@@ -817,15 +817,25 @@ def _finite_metric(value):
         return None
     return round(float(value), 6)
 
-def _crossover_summary(profiles, plan):
+def _eligible_crossover_periods(profiles, plan):
     randomized = profiles.loc[profiles["COHORT"].eq("RANDOMIZED")]
+    roles = {plan["reference_treatment"]: "R", plan["test_treatment"]: "T"}
+    planned_role = np.where(
+        randomized["PERIOD"].eq(1), randomized["SEQUENCE"].str[0], randomized["SEQUENCE"].str[1],
+    )
     eligible = randomized.loc[
         randomized["AMT"].eq(randomized["PRESCRIBED_DOSE_MG"])
         & randomized["AUC_FIXED"].gt(0) & randomized["AUCLAST"].gt(0)
         & randomized["CMAX"].gt(0) & randomized["PREDOSE"].notna()
+        & randomized["SEQUENCE"].isin(("RT", "TR"))
+        & randomized["TRT"].map(roles).eq(planned_role)
     ]
     if plan["dose_comparison"] == "BE":
         eligible = eligible.loc[eligible["PREDOSE"].le(.05 * eligible["CMAX"])]
+    return eligible
+
+def _crossover_summary(profiles, plan):
+    eligible = _eligible_crossover_periods(profiles, plan)
     eligible = eligible.loc[eligible.groupby("USUBJID")["PERIOD"].transform("nunique").eq(2)]
     roles = {plan["reference_treatment"]: "R", plan["test_treatment"]: "T"}
     entries = [
@@ -968,6 +978,43 @@ def calculate_metrics(joined, profiles, primary, plan):
         return metrics, {"exposure_scenario": scenario}
     raise ValueError(f"Unknown task domain {domain}")
 
+def _crossover_evidence(assignment, profiles, plan, diagnostics):
+    periods = set(profiles[["USUBJID", "PERIOD"]].itertuples(index=False, name=None))
+    eligible = _eligible_crossover_periods(profiles, plan)
+    eligible_periods = set(eligible[["USUBJID", "PERIOD"]].itertuples(index=False, name=None))
+    population = []
+    for row in assignment.sort_values(["USUBJID", "PERIOD"]).drop_duplicates("USUBJID").itertuples(index=False):
+        first, second = (row.USUBJID, 1), (row.USUBJID, 2)
+        population.append({
+            "usubjid": row.USUBJID,
+            "cohort": row.ANALYSIS_COHORT, "sequence": row.SEQUENCE,
+            "period_1_has_profile": first in periods, "period_2_has_profile": second in periods,
+            "period_1_eligible": first in eligible_periods, "period_2_eligible": second in eligible_periods,
+            "included_in_primary_pairs": first in eligible_periods and second in eligible_periods,
+        })
+    subject_exposure = []
+    source_fields = {
+        "prescribed_dose_mg": "PRESCRIBED_DOSE_MG", "administered_dose_mg": "AMT",
+        "predose_ng_ml": "PREDOSE", "cmax_ng_ml": "CMAX",
+        "auclast_h_ng_ml": "AUCLAST", "auc_window_h_ng_ml": "AUC_FIXED",
+    }
+    for row in profiles.sort_values(["USUBJID", "PERIOD"]).to_dict("records"):
+        values = {field: float(row[source]) if np.isfinite(row[source]) else None
+                  for field, source in source_fields.items()}
+        subject_exposure.append({
+            "usubjid": row["USUBJID"], "period": int(row["PERIOD"]), "assigned_treatment": row["TRT"], **values,
+        })
+    results = diagnostics.get("crossover", {})
+    n_rt = sum(row["sequence"] == "RT" and row["included_in_primary_pairs"] for row in population)
+    n_tr = sum(row["sequence"] == "TR" and row["included_in_primary_pairs"] for row in population)
+    model_fields = ("gmr", "ci90_lower", "ci90_upper", "period2_vs_period1_ratio", "within_subject_cv")
+    crossover_model = [
+        {"endpoint": endpoint, "n_rt": n_rt, "n_tr": n_tr, "residual_df": results.get("residual_df"),
+         **{field: results.get(name, {}).get(field) for field in model_fields}}
+        for name, endpoint in (("auc", "AUCLAST"), ("cmax", "CMAX"))
+    ]
+    return {"population": population, "subject_exposure": subject_exposure, "crossover_model": crossover_model}
+
 def evaluate_release_task(workspace, write_outputs=False):
     workspace = Path(workspace)
     plan = json.loads((workspace / "docs" / "analysis_plan.json").read_text())
@@ -989,6 +1036,7 @@ def evaluate_release_task(workspace, write_outputs=False):
                                       "and the documented sample adjudications. Unresolved records were retained."],
         "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
         "execution_metadata": {"script_path": "run_analysis.py", "seed": plan["seed"], "software_stack": "Python, NumPy, pandas and SciPy"},
+        "benchmark_evidence": _crossover_evidence(assignment, profiles, plan, diagnostics),
     }
     if plan["tier"] in {"B", "C"}:
         # The unresolved screen and sensitivity both use the adjudicated

@@ -7,3 +7,11 @@ This is the synthetic agent benchmark task `d4_tierc_107`.
 Compare dose-normalized observed exposure across the declared organ or age strata. Assess whether a clinical decision target is supported.
 
 Use the exported study records, protocol, and prespecified analysis plan. Produce an executable analysis and `solution.json` with `metrics` containing `n_adult_evaluable`, `n_pediatric_evaluable`, `pediatric_to_adult_auc_window_per_mg_ratio`, `dose_decision`. Your main script must create both `solution.json` and `script_metrics.json` on a clean run. The latter must contain the same flat metric keys and values as the solution's `metrics`. Record sample actions and population accounting under the provided schema. Keep unresolved data in the observed analysis and disclose assumptions.
+
+## Rubric 3 evidence
+
+Add the `benchmark_evidence.stratified_exposure_population` array to `solution.json`. Generate it from the same analysis as the reported metrics. Include one row per subject with evaluable first-period fixed-window AUC normalized by actual dose. Use `usubjid` and `stratum`, with `ADULT` for the adult reference and `PEDIATRIC` for the pooled pediatric strata.
+
+## Analysis replay
+
+Set `execution_metadata.script_path` to the path relative to this workspace, for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.

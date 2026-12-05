@@ -1465,5 +1465,79 @@
       "observed_tail_auc_gmean_h_ng_ml": 17755971.9336,
       "capped_tail_auc_gmean_h_ng_ml": 16071322.8365
     }
+  },
+  "evidence_rubric": {
+    "version": 3,
+    "groups": [
+      {
+        "id": "window_analysis_set",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "window_analysis_set",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "onco_cohort_exposure",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "onco_cohort_exposure",
+        "keys": [
+          "cohort",
+          "assigned_treatment"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "gmean_auc_window_h_ng_ml": 0.002,
+          "gmean_cmax_ng_ml": 0.002,
+          "gmean_cycle2_predose_ng_ml": 0.002
+        }
+      },
+      {
+        "id": "postbaseline_ada_subjects",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "postbaseline_ada_subjects",
+        "keys": [
+          "usubjid",
+          "cohort"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "first_positive_recorded_h": 0.002,
+          "first_positive_nominal_h": 0.002
+        }
+      },
+      {
+        "id": "dose_match_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "dose_match_sensitivity",
+        "keys": [
+          "assigned_treatment"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "observed_gmean_auc_per_mg": 0.01,
+          "dose_matched_gmean_auc_per_mg": 0.01,
+          "dose_match_ratio": 0.01
+        }
+      },
+      {
+        "id": "prespecified_metrics",
+        "dimension": "calculation",
+        "weight": 2,
+        "metrics": [
+          "gmean_cmax_ng_ml",
+          "gmean_auc_window_h_ng_ml",
+          "gmean_cycle2_predose_ng_ml",
+          "n_observed_postbaseline_ada_subjects",
+          "n_exploratory_postbaseline_ada_subjects",
+          "rp2d_status"
+        ]
+      }
+    ]
   }
 }

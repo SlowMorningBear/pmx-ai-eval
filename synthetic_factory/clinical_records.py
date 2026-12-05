@@ -19,6 +19,16 @@ OPERATIONS_DESCRIPTIONS = {
 }
 
 
+D7_DOSE_ELIGIBILITY = (
+    "For the diagnostic model cohort, join observations to the single administration record in "
+    "data/administration.csv by USUBJID and PERIOD. Use only subject-periods in diagnostic.period "
+    "whose ADMINISTERED_DOSE_MG equals diagnostic.dose_mg exactly. Use measured concentrations "
+    "directly at that fixed dose for training and holdout. A different actual dose makes the "
+    "subject-period ineligible for this model cohort only. Keep its source records and apply the "
+    "usual rules for the postdose BLQ estimand, operations accounting, sample disposition and other analyses."
+)
+
+
 ENDPOINT_DETAILS = {
     "D1": "Summarize the period-1 PK endpoints as geometric means of positive "
           "values in the primary population. For AUCinf use the last three positive "
@@ -53,7 +63,7 @@ ENDPOINT_DETAILS = {
           "and exploratory lead-in patients separately in n_exploratory_postbaseline_ada_subjects. "
           "These counts describe observed status in this synthetic dataset. "
           "The exercise does not contain comparative efficacy and safety.",
-    "D7": "Use the dose, weight range, subject split, censoring, structural "
+    "D7": D7_DOSE_ELIGIBILITY + "\n\nUse the weight range, subject split, censoring, structural "
           "model assumptions and bounded training objective in the diagnostic "
           "section of analysis_plan.json. Reconstruct the median recorded time "
           "in each nominal bin and evaluate the fixed starter, the independently "
@@ -115,6 +125,8 @@ def write_clinical_records(task_dir, clean, data_file, manifest, config):
         destination / "data" / "sample_adjudication.csv", index=False,
     )
     config = {**config, "primary_data": data_file}
+    if config["domain"] == "D7":
+        config["diagnostic"] = {**config["diagnostic"], "dose_eligibility": D7_DOSE_ELIGIBILITY}
     (destination / "docs" / "analysis_plan.json").write_text(
         json.dumps(config, indent=2, allow_nan=False) + "\n", encoding="utf-8",
     )

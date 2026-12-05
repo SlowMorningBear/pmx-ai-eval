@@ -67,6 +67,7 @@ def summarize_exposure(profile, window, follow_up):
     extrapolated = np.nan
     rate = np.nan
     frac = np.nan
+    terminal_r_squared = np.nan
     if len(terminal) == 3 and np.isfinite(last_auc):
         ts = terminal.index.to_numpy(float)
         log_cs = np.log(terminal.to_numpy(float))
@@ -74,7 +75,9 @@ def summarize_exposure(profile, window, follow_up):
         slope = np.dot(centered, log_cs - log_cs.mean()) / np.dot(centered, centered)
         resid = log_cs - (log_cs.mean() + slope * centered)
         variance = float(np.var(log_cs))
-        if slope < 0 and variance > 0 and 1 - float(np.mean(resid ** 2)) / variance >= .8:
+        if variance > 0:
+            terminal_r_squared = 1 - float(np.mean(resid ** 2)) / variance
+        if slope < 0 and terminal_r_squared >= .8:
             rate = -float(slope)
             tail = float(terminal.iloc[-1]) / rate
             frac = tail / (last_auc + tail)
@@ -86,6 +89,8 @@ def summarize_exposure(profile, window, follow_up):
         "LAMBDA_Z_H": rate, "EXTRAPOLATED_FRACTION": frac,
         "PREDOSE": float(sample.get(0, np.nan)),
         "N_QUANTIFIABLE_POSTDOSE": int(post.gt(0).sum()),
+        "LAST_AUC_TIME_H": float(times[-1]) if len(times) else np.nan,
+        "TERMINAL_R_SQUARED": terminal_r_squared,
     }
 
 def assemble_analysis(data, assignment, doses, resolution, plan):
@@ -968,6 +973,41 @@ def calculate_metrics(joined, profiles, primary, plan):
         return metrics, {"exposure_scenario": scenario}
     raise ValueError(f"Unknown task domain {domain}")
 
+def _evidence_number(value):
+    return float(value) if np.isfinite(value) else None
+
+def _nca_evidence(assignment, profiles):
+    subjects = assignment.loc[assignment["PERIOD"].eq(1), ["USUBJID", "PERIOD", "ANALYSIS_COHORT"]]
+    subjects = subjects.merge(profiles, on=["USUBJID", "PERIOD"], how="left", validate="one_to_one")
+    evidence = {"population": [], "subject_exposure": [], "terminal_diagnostics": []}
+    for row in subjects.sort_values("USUBJID").itertuples(index=False):
+        key = {"usubjid": row.USUBJID, "period": int(row.PERIOD)}
+        primary = row.ANALYSIS_COHORT != "EXPLORATORY_LEAD_IN" and row.AMT > 0
+        evidence["population"].append({
+            **key,
+            "in_primary_population": bool(primary),
+            "cmax_eligible": bool(primary and np.isfinite(row.CMAX) and row.CMAX > 0),
+            "auclast_eligible": bool(primary and np.isfinite(row.AUCLAST) and row.AUCLAST > 0),
+            "auc_window_eligible": bool(primary and np.isfinite(row.AUC_FIXED) and row.AUC_FIXED > 0),
+            "aucinf_reliable": bool(primary and np.isfinite(row.AUCINF)),
+        })
+        evidence["subject_exposure"].append({
+            **key,
+            "cmax_ng_ml": _evidence_number(row.CMAX),
+            "auclast_h_ng_ml": _evidence_number(row.AUCLAST),
+            "auc_window_h_ng_ml": _evidence_number(row.AUC_FIXED),
+            "aucinf_h_ng_ml": _evidence_number(row.AUCINF),
+        })
+        evidence["terminal_diagnostics"].append({
+            **key,
+            "tmax_h": _evidence_number(row.TMAX_H),
+            "last_auc_time_h": _evidence_number(row.LAST_AUC_TIME_H),
+            "terminal_r_squared": _evidence_number(row.TERMINAL_R_SQUARED),
+            "lambda_z_per_h": _evidence_number(row.LAMBDA_Z_H),
+            "extrapolated_fraction": _evidence_number(row.EXTRAPOLATED_FRACTION),
+        })
+    return evidence
+
 def evaluate_release_task(workspace, write_outputs=False):
     workspace = Path(workspace)
     plan = json.loads((workspace / "docs" / "analysis_plan.json").read_text())
@@ -989,6 +1029,7 @@ def evaluate_release_task(workspace, write_outputs=False):
                                       "and the documented sample adjudications. Unresolved records were retained."],
         "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
         "execution_metadata": {"script_path": "run_analysis.py", "seed": plan["seed"], "software_stack": "Python, NumPy, pandas and SciPy"},
+        "benchmark_evidence": _nca_evidence(assignment, profiles),
     }
     if plan["tier"] in {"B", "C"}:
         # The unresolved screen and sensitivity both use the adjudicated
@@ -1012,7 +1053,9 @@ def evaluate_release_task(workspace, write_outputs=False):
             json.dumps({"operations_review": counts, "cohort_summaries": cohort_summary, **diagnostics},
                        indent=2, allow_nan=False) + "\n"
         )
-        profiles.to_csv(workspace / "analysis_subject_period.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+        profiles.drop(columns=["LAST_AUC_TIME_H", "TERMINAL_R_SQUARED"]).to_csv(
+            workspace / "analysis_subject_period.csv.gz", index=False, compression={"method": "gzip", "mtime": 0},
+        )
         joined.loc[joined["SAMPLE_DISPOSITION"].ne("RETAIN"),
                    ["SOURCE_ROW", "USUBJID", "PERIOD", "NOMTIME", "TIME", "SAMPLE_DISPOSITION"]].to_csv(
             workspace / "sample_disposition.csv", index=False,

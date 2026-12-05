@@ -246,6 +246,121 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "population",
+        "holdout_bins",
+        "residual_direction"
+      ],
+      "properties": {
+        "population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "usubjid",
+              "split"
+            ],
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "split": {
+                "enum": [
+                  "TRAIN",
+                  "HOLDOUT"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "holdout_bins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nominal_time_h",
+              "recorded_time_h",
+              "n_observations",
+              "censored",
+              "quantified_median_ng_ml",
+              "candidate_log_residual",
+              "refitted_baseline_log_residual"
+            ],
+            "properties": {
+              "nominal_time_h": {
+                "type": "number"
+              },
+              "recorded_time_h": {
+                "type": "number"
+              },
+              "n_observations": {
+                "type": "integer"
+              },
+              "censored": {
+                "type": "boolean"
+              },
+              "quantified_median_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "candidate_log_residual": {
+                "type": "number"
+              },
+              "refitted_baseline_log_residual": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "residual_direction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "diagnostic",
+              "n_quantified",
+              "n_negative",
+              "direction",
+              "model_use"
+            ],
+            "properties": {
+              "diagnostic": {
+                "const": "QUANTIFIED_HOLDOUT_BINS"
+              },
+              "n_quantified": {
+                "type": "integer"
+              },
+              "n_negative": {
+                "type": "integer"
+              },
+              "direction": {
+                "enum": [
+                  "ALL_UNDERPREDICTED",
+                  "ALL_OVERPREDICTED",
+                  "OTHER",
+                  "NOT_EVALUABLE"
+                ]
+              },
+              "model_use": {
+                "enum": [
+                  "CAUTION_SYSTEMATIC_BIAS",
+                  "NO_UNIFORM_DIRECTION",
+                  "NOT_EVALUABLE"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
     }
   }
 }

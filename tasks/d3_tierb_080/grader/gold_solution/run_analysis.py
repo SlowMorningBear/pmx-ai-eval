@@ -890,12 +890,19 @@ def calculate_metrics(joined, profiles, primary, plan):
         change = selected["PD_BIOMARKER"] - baseline
         tmax = first.set_index("USUBJID")["TMAX_H"]
         lag = selected["TIME"] - tmax
+        paired_change = set(change.dropna().index)
+        paired_lag = set(lag.dropna().index)
+        population = [
+            {"usubjid": str(subject), "paired_baseline_postdose": subject in paired_change,
+             "paired_pk_tmax_postdose": subject in paired_lag}
+            for subject in sorted(paired_change | paired_lag)
+        ]
         return {
             "n_paired_baseline_and_postdose": int(change.notna().sum()),
             "median_change_from_pd_baseline": _finite_metric(change.median()),
             "median_pd_extremum_minus_pk_tmax_h": _finite_metric(lag.median()),
             "gmean_auc_window_per_mg": gmean(first["AUC_PER_MG"]),
-        }, {}
+        }, {"population": population}
     if domain == "D4":
         if plan["population"] == "pediatric":
             adult = first.loc[first["PED_COHORT"].eq("ADULT_REF"), "AUC_PER_MG"]
@@ -990,6 +997,7 @@ def evaluate_release_task(workspace, write_outputs=False):
         "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
         "execution_metadata": {"script_path": "run_analysis.py", "seed": plan["seed"], "software_stack": "Python, NumPy, pandas and SciPy"},
     }
+    solution["benchmark_evidence"] = {"pd_population": diagnostics.pop("population")}
     if plan["tier"] in {"B", "C"}:
         # The unresolved screen and sensitivity both use the adjudicated
         # observation set. Known ineligible specimens stay in the source file.

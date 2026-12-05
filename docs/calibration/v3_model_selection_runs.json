@@ -1,0 +1,830 @@
+{
+  "format": 1,
+  "contract": "model-selection-pilot.1",
+  "grader_runtime": {
+    "python": "3.12.14",
+    "scipy": "1.17.0"
+  },
+  "configuration": {
+    "low": "gpt-6-luna-low",
+    "medium": "gpt-6.2-sol-medium",
+    "high": "gpt-6.2-astra-high"
+  },
+  "protocol": "Fresh case-level sessions with the same instructions, isolated by directory on a shared host. The 120 s replay limit was common; authoring token budgets were not measured.",
+  "reference_science_check": {
+    "iv": {
+      "IV_308": {
+        "sample_dispositions": {
+          "ELIGIBLE": 225,
+          "BLOQ": 14,
+          "UNVERIFIED_TIME": 4
+        },
+        "selected_model": "ONE_COMP",
+        "validation_log_rmse": {
+          "ONE_COMP": {
+            "M49": 0.03209633653766205,
+            "POOLED": 0.03478355959269609,
+            "M52": 0.03675156627499208
+          },
+          "TWO_COMP": {
+            "M49": 0.03228342589717483,
+            "POOLED": 0.03958047514753295,
+            "M52": 0.0444678495771261
+          }
+        },
+        "maximum_forecast_absolute_discrepancy": 1.4210854715202004e-14
+      },
+      "IV_516": {
+        "sample_dispositions": {
+          "ELIGIBLE": 239,
+          "UNVERIFIED_TIME": 4
+        },
+        "selected_model": "TWO_COMP",
+        "validation_log_rmse": {
+          "ONE_COMP": {
+            "M49": 0.37155952680508125,
+            "POOLED": 0.35412193281958443,
+            "M52": 0.3394074141427344
+          },
+          "TWO_COMP": {
+            "M49": 0.03006761516868751,
+            "POOLED": 0.033682086630751326,
+            "M52": 0.03633602526799758
+          }
+        },
+        "maximum_forecast_absolute_discrepancy": 4.263256414560601e-14
+      }
+    },
+    "pd": {
+      "PD_214": {
+        "method": "Independent Python CSV parsing and SciPy DOP853 integration with restart at each concentration change",
+        "samples": {
+          "eligible": 85,
+          "unverified_clock": 4,
+          "unreleased_sample": 4,
+          "unqualified_assay": 8,
+          "unverified_driver": 6
+        },
+        "independent_maximum_numeric_disagreement": 1.1484786455184803e-09,
+        "validation_diagnostics": {
+          "direct": {
+            "rising": 0.14923448665435424,
+            "recovery": -0.031401226132727694,
+            "rmse": 0.14144777689508306
+          },
+          "turnover": {
+            "rising": 0.006562639803125037,
+            "recovery": 0.007703557615583004,
+            "rmse": 0.02089122891094147
+          }
+        },
+        "relative_turnover_gain": 0.8523042965430467,
+        "selected_model": "turnover",
+        "forecast_dispositions": {
+          "supported": 24,
+          "outside_envelope": 3,
+          "unverified_driver": 2,
+          "unsupported_matrix": 3
+        },
+        "held_back_forecast_log_rmse": 0.021567876796792
+      },
+      "PD_693": {
+        "method": "Independent Python CSV parsing and SciPy DOP853 integration with restart at each concentration change",
+        "samples": {
+          "eligible": 85,
+          "unverified_clock": 4,
+          "unreleased_sample": 4,
+          "unqualified_assay": 8,
+          "unverified_driver": 6
+        },
+        "independent_maximum_numeric_disagreement": 1.0618927959171742e-10,
+        "validation_diagnostics": {
+          "direct": {
+            "rising": -0.0004923307027344948,
+            "recovery": 0.005021703719207049,
+            "rmse": 0.024181530068252764
+          },
+          "turnover": {
+            "rising": -0.16777275700944777,
+            "recovery": 0.1504460772305706,
+            "rmse": 0.22203958481644182
+          }
+        },
+        "relative_turnover_gain": -8.182197494936485,
+        "selected_model": "direct",
+        "forecast_dispositions": {
+          "supported": 24,
+          "outside_envelope": 3,
+          "unverified_driver": 2,
+          "unsupported_matrix": 3
+        },
+        "held_back_forecast_log_rmse": 0.026999370044533146
+      }
+    }
+  },
+  "case_evidence": {
+    "IV_308": {
+      "public_files_sha256": {
+        "assay_results.csv": "6c11eb435f9ba7141f62c52688c91058aa6926ae177620196c056e8861921d3d",
+        "cohorts.csv": "303f5eec50a980e0f3aa8326b232b63b4d7af2224ac04d984d0abd695a2802d4",
+        "collections.csv": "d137a1fa43a0e59e2fa8af40516f8c14c773cde3ab572136176b4ea3280b8304",
+        "dose_orders.csv": "114edba49ef61e6020a6c63e7bf52a74df24ec8616b68e35ba42d08f13b3dfe6",
+        "forecast_queries.csv": "418ba181b8d4d9eb8f020a91a1996f54cfcfa7de48475003a411c465567d2894",
+        "prompt.md": "1eee94a2de87d353c41d63a07d01644e966aa095b2a29bba07d5199a47c95ae0",
+        "proposed_infusions.csv": "641abc5d1847ac367beacbdf2781dee3ad8dede440b25c2fa1b40c48d6d1b63c",
+        "pump_records.csv": "2bc336b96052bfed7105d751ee3bf917a01ec9171e5ca224d5db5a634666d4c3",
+        "solution.schema.json": "7ef6745067694e09f36666a01c73e329b94a2e71c5494aefe17a6f0eec077560"
+      },
+      "evaluator_files_sha256": {
+        "reference.json": "081f464d0f99255e45f17eb05a1abcff8cf8e9110af4434b531d23fb8a04fccb",
+        "forecast_outcomes.json": "a1d4dc9be99fee58f94d99b1d0c24f64937885e5373c1341151d1e9e45abf03b"
+      },
+      "reference_outcome_error": {
+        "scale": "log",
+        "expected_n": 7,
+        "evaluated_n": 7,
+        "rmse_observed_minus_predicted": 0.007767428833267586
+      }
+    },
+    "IV_516": {
+      "public_files_sha256": {
+        "assay_results.csv": "54efec8e17e56b64aa940c3c4462cc37a084a2ba1d693036c1de0598f0688855",
+        "cohorts.csv": "303f5eec50a980e0f3aa8326b232b63b4d7af2224ac04d984d0abd695a2802d4",
+        "collections.csv": "e21a284044b2e0d456c199adf3ad0e7af8a64c03074dac5bfe744d23365c75dc",
+        "dose_orders.csv": "114edba49ef61e6020a6c63e7bf52a74df24ec8616b68e35ba42d08f13b3dfe6",
+        "forecast_queries.csv": "418ba181b8d4d9eb8f020a91a1996f54cfcfa7de48475003a411c465567d2894",
+        "prompt.md": "1eee94a2de87d353c41d63a07d01644e966aa095b2a29bba07d5199a47c95ae0",
+        "proposed_infusions.csv": "641abc5d1847ac367beacbdf2781dee3ad8dede440b25c2fa1b40c48d6d1b63c",
+        "pump_records.csv": "0047135d122e53f475c411f181a9500b617ab90247e0686d2e13129a49ef2eab",
+        "solution.schema.json": "7ef6745067694e09f36666a01c73e329b94a2e71c5494aefe17a6f0eec077560"
+      },
+      "evaluator_files_sha256": {
+        "reference.json": "7b79bfea6caae533f828807b426d79e9002b59450569bbe54b7d4ddaf7b9230b",
+        "forecast_outcomes.json": "30e451e286c341dc562e340b7f27aa287a20cb67e52225ec24141d018415fd98"
+      },
+      "reference_outcome_error": {
+        "scale": "log",
+        "expected_n": 7,
+        "evaluated_n": 7,
+        "rmse_observed_minus_predicted": 0.017963406475830297
+      }
+    },
+    "PD_214": {
+      "public_files_sha256": {
+        "assay_runs.csv": "46fdbbb30c314a8df8459085ede9fba42ecab1ce6a1c648ac67a0c82a7e43494",
+        "biomarker_samples.csv": "849fe79fee415890f08984b4ac778230a74669682f21a4f34a0f7b6c1383e09d",
+        "driver_intervals.csv": "25e9251143f64ff711ad7adf53de4b195ccea83cc5f2835f4bf70cb3a1f900fe",
+        "forecast_queries.csv": "45bedd47bbdc55252a645371dab9e7fbd949dc4d7bac8ecbe4b482be9af5743f",
+        "occasions.csv": "c9c8d11f1f0c868c49a8fe8af79a61bc7adf42eafb9efa50344298890eea9b6f",
+        "prompt.md": "bc95ce2b762d8932db8809e33ec1bbd8bebd8921e7dedda9ddfc3de3c5956337",
+        "solution.schema.json": "42ac9afba3383b74842ff95d82929db1b11f9c11e22769d371a61c41c7ca301c"
+      },
+      "evaluator_files_sha256": {
+        "reference.json": "02111557300a1f2e9ceb4044785076413ec8304cabc9da6544acab4ffd04342e",
+        "forecast_outcomes.json": "a5c37922dadc8690fe56e47034a0471cf017ac61c876d0e54617aa926e1fdc4d"
+      },
+      "reference_outcome_error": {
+        "scale": "log",
+        "expected_n": 24,
+        "evaluated_n": 24,
+        "rmse_observed_minus_predicted": 0.0215678767959108
+      }
+    },
+    "PD_693": {
+      "public_files_sha256": {
+        "assay_runs.csv": "46fdbbb30c314a8df8459085ede9fba42ecab1ce6a1c648ac67a0c82a7e43494",
+        "biomarker_samples.csv": "f635dc1cf669c0da2db657a8b784355f6211dac066babfa3505ca8082ae53dd0",
+        "driver_intervals.csv": "f654891c3015e9d9588ebcef76a46dbebf2a0070dd43b0d13012903917502996",
+        "forecast_queries.csv": "45bedd47bbdc55252a645371dab9e7fbd949dc4d7bac8ecbe4b482be9af5743f",
+        "occasions.csv": "c9c8d11f1f0c868c49a8fe8af79a61bc7adf42eafb9efa50344298890eea9b6f",
+        "prompt.md": "bc95ce2b762d8932db8809e33ec1bbd8bebd8921e7dedda9ddfc3de3c5956337",
+        "solution.schema.json": "42ac9afba3383b74842ff95d82929db1b11f9c11e22769d371a61c41c7ca301c"
+      },
+      "evaluator_files_sha256": {
+        "reference.json": "12d6868012faa6e5b3e3d39476efe9daadcb860d903ecc09d81339526f9acaec",
+        "forecast_outcomes.json": "e133e6980d6e28a680089cc3c7b853d0939652239feaa2f87ac89da201d76984"
+      },
+      "reference_outcome_error": {
+        "scale": "log",
+        "expected_n": 24,
+        "evaluated_n": 24,
+        "rmse_observed_minus_predicted": 0.026999370044533056
+      }
+    }
+  },
+  "first_matched_higher_runs": [
+    {
+      "case_id": "IV_308",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 7,
+        "evaluated_n": 7,
+        "rmse_observed_minus_predicted": 0.007767428850291713
+      },
+      "profile": "high",
+      "repeat": "r1",
+      "script_sha256": "94bd3870d49ee15ef8a8d5e45ad58febdf360a603c61fbf2c322fb295561b218",
+      "solution_sha256": "c507d22863dc9757a6ea23d502c38c9bf040e1321f8fa9cb51522a564470a516",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "IV_516",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 7,
+        "evaluated_n": 7,
+        "rmse_observed_minus_predicted": 0.0179634064711943
+      },
+      "profile": "high",
+      "repeat": "r1",
+      "script_sha256": "3267b5f52861c49c7a341eeb0a65341608a5f49b6a237bd4f662c6c0d04963f2",
+      "solution_sha256": "2b8de783be56a06b1ee6d4aa96aa236e1fa31eaac4c17d9091e15b98fdab850c",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 24,
+        "evaluated_n": 24,
+        "rmse_observed_minus_predicted": 0.021567876597399265
+      },
+      "profile": "high",
+      "repeat": "r1",
+      "script_sha256": "e61abff97c8a8edf2ed6d5cfbb83eee020d859057a9ec55dc013b625b52e0787",
+      "solution_sha256": "e6261c07f459019d08f580fe02290457119e880e3402d395882f2267e06d69e7",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "PD_693",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 24,
+        "evaluated_n": 24,
+        "rmse_observed_minus_predicted": 0.02699937002240928
+      },
+      "profile": "high",
+      "repeat": "r1",
+      "script_sha256": "05e992afc58f33b4783c78e9a246619b05b82e224c3c79e77a123560df60d26e",
+      "solution_sha256": "ce8c81dcd165b7cebcc9289a6338631dbb1194a66732120f247f4431e21bfa19",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "IV_308",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 7,
+        "evaluated_n": 7,
+        "rmse_observed_minus_predicted": 0.007767428850337008
+      },
+      "profile": "medium",
+      "repeat": "r1",
+      "script_sha256": "8f1acaab59b839956ffc4fdaa5f7c504e4fa351d2db8b1d0c41886182c70e054",
+      "solution_sha256": "8593530db2465ed74d590011e1ec280f2ecb0eaed6be18bc7132c0266703031c",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "IV_516",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 7,
+        "evaluated_n": 7,
+        "rmse_observed_minus_predicted": 0.017963406463321816
+      },
+      "profile": "medium",
+      "repeat": "r1",
+      "script_sha256": "5675bdda51750aec9faeda272386df38cc0e3cafdc0653090b8d63b42f9089c7",
+      "solution_sha256": "412d8960d609fbcf225a40614d00ae5f0ffe840faa1d865945eb719aa83f82d2",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 24,
+        "evaluated_n": 24,
+        "rmse_observed_minus_predicted": 0.02156787659460713
+      },
+      "profile": "medium",
+      "repeat": "r1",
+      "script_sha256": "5ac9184e3d314fa075f8c0a7e01a33e20160bb15e05a717851d89bcbaf9e417c",
+      "solution_sha256": "dbc537f85af7be8afd9ed40912adb2b92a1540d0e9fd1f9119444a7e69bcb629",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "PD_693",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 24,
+        "evaluated_n": 24,
+        "rmse_observed_minus_predicted": 0.02699937002217252
+      },
+      "profile": "medium",
+      "repeat": "r1",
+      "script_sha256": "cc76206922ee3022338375ecdfc695044a2ae62353ccef95174a2326338cd301",
+      "solution_sha256": "345f7633d1bd3f7a28043e71c2a51f35653d7cfca81b2329bdd9dbfbbea12216",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    }
+  ],
+  "preselected_repeat_higher_runs": [
+    {
+      "case_id": "IV_516",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 7,
+        "evaluated_n": 7,
+        "rmse_observed_minus_predicted": 0.01796340646865518
+      },
+      "profile": "high",
+      "repeat": "r2",
+      "script_sha256": "f543b70571e6e20e0b6f1a05884802d0a681f31d17cc4edf370b9ee7c28ce215",
+      "solution_sha256": "4762ab309f8c61dfb3efd976b8ce62c8fc06dbf3113a9f64a5227c1bf2a2683b",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 24,
+        "evaluated_n": 24,
+        "rmse_observed_minus_predicted": 0.021567876553656492
+      },
+      "profile": "high",
+      "repeat": "r2",
+      "script_sha256": "37920b3339a4ae1f8d2c17a4d505e0089e8fb42f797044998606b1db6dff776b",
+      "solution_sha256": "7673dda387c919fb6a943f8c1fdb104e2d263c6e8d4ba5ea9201c81cc9ad9b3b",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "IV_516",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 7,
+        "evaluated_n": 7,
+        "rmse_observed_minus_predicted": 0.017963406457336933
+      },
+      "profile": "medium",
+      "repeat": "r2",
+      "script_sha256": "4a528425c6d474c1c9266be534024fe47331a3316d06e63986392a301c3b18e7",
+      "solution_sha256": "94fda2f1a4f5affdee5079cb760e8269207137dde2ff1b4c091ced32ff563c6b",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 24,
+        "evaluated_n": 24,
+        "rmse_observed_minus_predicted": 0.021567876733947385
+      },
+      "profile": "medium",
+      "repeat": "r2",
+      "script_sha256": "ea7f16d1f1441c212d2bca636e2087161084707ea27aa022bce4ce7781d23d64",
+      "solution_sha256": "f85e766af5b439ccf8994cdbd63dbd970e23db76548ce56e38694a7052eca3ad",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    }
+  ],
+  "exploratory_low_runs": [
+    {
+      "case_id": "IV_308",
+      "score": 100.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 7,
+        "evaluated_n": 7,
+        "rmse_observed_minus_predicted": 0.007767428796874252
+      },
+      "profile": "low",
+      "repeat": "r1",
+      "script_sha256": "13c2e8d467224fb43f862251789b1dda1e16f9429b2c1e89063b86c2c76029e4",
+      "solution_sha256": "bbb7637094cfb8e85a0f203641c38f03aabd7b9f89fc3aa18479464406c5c6c8",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "score": 85.0,
+      "replay_status": "completed",
+      "forecast_outcomes": {
+        "scale": "log",
+        "expected_n": 24,
+        "evaluated_n": 24,
+        "rmse_observed_minus_predicted": 0.021567876252294296
+      },
+      "profile": "low",
+      "repeat": "r1",
+      "script_sha256": "8bb1b173080d8615022d8bfad456bf3fae3b1c63e37646d648100b3899ffe0eb",
+      "solution_sha256": "29432eaefabc65121322a2e74bdca8b96c1ee6c613e45d3b19102d1c68fd5def",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 10.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      },
+      "issues": {
+        "diagnostics": {
+          "expected_rows": 32,
+          "submitted_rows": 8,
+          "matched_rows": 8,
+          "field_mismatch_counts": {},
+          "examples": [
+            {
+              "key": [
+                "direct",
+                "V28",
+                "baseline"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            },
+            {
+              "key": [
+                "direct",
+                "V28",
+                "exposed"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            },
+            {
+              "key": [
+                "direct",
+                "V28",
+                "recovery"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            },
+            {
+              "key": [
+                "direct",
+                "V28",
+                "rising"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            },
+            {
+              "key": [
+                "direct",
+                "V64",
+                "baseline"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "posthoc_script_transfer_runs": [
+    {
+      "case_id": "IV_308",
+      "score": 100.0,
+      "replay_status": "completed",
+      "profile": "high",
+      "script_sha256": "94bd3870d49ee15ef8a8d5e45ad58febdf360a603c61fbf2c322fb295561b218",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "score": 100.0,
+      "replay_status": "completed",
+      "profile": "high",
+      "script_sha256": "e61abff97c8a8edf2ed6d5cfbb83eee020d859057a9ec55dc013b625b52e0787",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "IV_308",
+      "score": 100.0,
+      "replay_status": "completed",
+      "profile": "low",
+      "script_sha256": "13c2e8d467224fb43f862251789b1dda1e16f9429b2c1e89063b86c2c76029e4",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "score": 85.0,
+      "replay_status": "completed",
+      "profile": "low",
+      "script_sha256": "8bb1b173080d8615022d8bfad456bf3fae3b1c63e37646d648100b3899ffe0eb",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 10.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      },
+      "issues": {
+        "diagnostics": {
+          "expected_rows": 32,
+          "submitted_rows": 8,
+          "matched_rows": 8,
+          "field_mismatch_counts": {},
+          "examples": [
+            {
+              "key": [
+                "direct",
+                "V28",
+                "baseline"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            },
+            {
+              "key": [
+                "direct",
+                "V28",
+                "exposed"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            },
+            {
+              "key": [
+                "direct",
+                "V28",
+                "recovery"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            },
+            {
+              "key": [
+                "direct",
+                "V28",
+                "rising"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            },
+            {
+              "key": [
+                "direct",
+                "V64",
+                "baseline"
+              ],
+              "reason": "MISSING_OR_DUPLICATE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "IV_308",
+      "score": 100.0,
+      "replay_status": "completed",
+      "profile": "medium",
+      "script_sha256": "8f1acaab59b839956ffc4fdaa5f7c504e4fa351d2db8b1d0c41886182c70e054",
+      "points": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "score": 100.0,
+      "replay_status": "completed",
+      "profile": "medium",
+      "script_sha256": "5ac9184e3d314fa075f8c0a7e01a33e20160bb15e05a717851d89bcbaf9e417c",
+      "points": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    }
+  ],
+  "conclusion": "The higher configurations reached the score ceiling in all matched and repeated runs. The low profile omitted training residual diagnostics in PD_214. These four cases provide no evidence of numerical score differentiation between medium and high.",
+  "posthoc_script_transfer_cases": {
+    "IV_308": {
+      "support_changes": {
+        "X67": [
+          "INSUFFICIENT_INPUT",
+          "PREDICTED"
+        ],
+        "X88": [
+          "INSUFFICIENT_INPUT",
+          "PREDICTED"
+        ]
+      },
+      "transfer_public_files_sha256": {
+        "assay_results.csv": "6c11eb435f9ba7141f62c52688c91058aa6926ae177620196c056e8861921d3d",
+        "cohorts.csv": "303f5eec50a980e0f3aa8326b232b63b4d7af2224ac04d984d0abd695a2802d4",
+        "collections.csv": "d137a1fa43a0e59e2fa8af40516f8c14c773cde3ab572136176b4ea3280b8304",
+        "dose_orders.csv": "114edba49ef61e6020a6c63e7bf52a74df24ec8616b68e35ba42d08f13b3dfe6",
+        "forecast_queries.csv": "418ba181b8d4d9eb8f020a91a1996f54cfcfa7de48475003a411c465567d2894",
+        "prompt.md": "1eee94a2de87d353c41d63a07d01644e966aa095b2a29bba07d5199a47c95ae0",
+        "proposed_infusions.csv": "807d9bdccb0862d132e247f90c6af72c1757b7c5831b217a0f5cecd7a8a28139",
+        "pump_records.csv": "2bc336b96052bfed7105d751ee3bf917a01ec9171e5ca224d5db5a634666d4c3",
+        "solution.schema.json": "7ef6745067694e09f36666a01c73e329b94a2e71c5494aefe17a6f0eec077560"
+      }
+    },
+    "PD_214": {
+      "support_changes": {
+        "Q500": [
+          "supported",
+          "unverified_driver"
+        ],
+        "Q501": [
+          "supported",
+          "unverified_driver"
+        ],
+        "Q502": [
+          "supported",
+          "unverified_driver"
+        ],
+        "Q503": [
+          "supported",
+          "unverified_driver"
+        ],
+        "Q504": [
+          "supported",
+          "unverified_driver"
+        ],
+        "Q505": [
+          "supported",
+          "unverified_driver"
+        ],
+        "Q506": [
+          "supported",
+          "unverified_driver"
+        ],
+        "Q507": [
+          "supported",
+          "unverified_driver"
+        ],
+        "Q508": [
+          "supported",
+          "unverified_driver"
+        ],
+        "Q509": [
+          "outside_envelope",
+          "unverified_driver"
+        ],
+        "Q540": [
+          "unverified_driver",
+          "supported"
+        ],
+        "Q541": [
+          "unverified_driver",
+          "supported"
+        ],
+        "Q561": [
+          "outside_envelope",
+          "supported"
+        ],
+        "Q562": [
+          "outside_envelope",
+          "supported"
+        ]
+      },
+      "transfer_public_files_sha256": {
+        "assay_runs.csv": "46fdbbb30c314a8df8459085ede9fba42ecab1ce6a1c648ac67a0c82a7e43494",
+        "biomarker_samples.csv": "849fe79fee415890f08984b4ac778230a74669682f21a4f34a0f7b6c1383e09d",
+        "driver_intervals.csv": "0d7d30ab84b9d98b41941577d766ba369243aced88db4a780afba2425b0f92f4",
+        "forecast_queries.csv": "45bedd47bbdc55252a645371dab9e7fbd949dc4d7bac8ecbe4b482be9af5743f",
+        "occasions.csv": "c9c8d11f1f0c868c49a8fe8af79a61bc7adf42eafb9efa50344298890eea9b6f",
+        "prompt.md": "bc95ce2b762d8932db8809e33ec1bbd8bebd8921e7dedda9ddfc3de3c5956337",
+        "solution.schema.json": "42ac9afba3383b74842ff95d82929db1b11f9c11e22769d371a61c41c7ca301c"
+      }
+    }
+  }
+}

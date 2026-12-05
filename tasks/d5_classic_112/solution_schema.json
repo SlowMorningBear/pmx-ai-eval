@@ -212,6 +212,225 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "properties": {
+        "window_analysis_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "assigned_cohort": {
+                "type": "string"
+              },
+              "eligible_cmax": {
+                "type": "boolean"
+              },
+              "eligible_window_auc": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "assigned_cohort",
+              "eligible_cmax",
+              "eligible_window_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "cohort": {
+                "type": "string"
+              },
+              "sequence": {
+                "type": "string"
+              },
+              "period_1_has_profile": {
+                "type": "boolean"
+              },
+              "period_2_has_profile": {
+                "type": "boolean"
+              },
+              "period_1_eligible": {
+                "type": "boolean"
+              },
+              "period_2_eligible": {
+                "type": "boolean"
+              },
+              "included_in_primary_pairs": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "cohort",
+              "sequence",
+              "period_1_has_profile",
+              "period_2_has_profile",
+              "period_1_eligible",
+              "period_2_eligible",
+              "included_in_primary_pairs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "subject_exposure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "assigned_treatment": {
+                "type": "string"
+              },
+              "treatment_role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "prescribed_dose_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "administered_dose_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "predose_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cmax_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc_window_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "assigned_treatment",
+              "treatment_role",
+              "prescribed_dose_mg",
+              "administered_dose_mg",
+              "predose_ng_ml",
+              "cmax_ng_ml",
+              "auclast_h_ng_ml",
+              "auc_window_h_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "crossover_model": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string"
+              },
+              "n_rt": {
+                "type": "integer"
+              },
+              "n_tr": {
+                "type": "integer"
+              },
+              "residual_df": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "gmr": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci90_lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci90_upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "period2_vs_period1_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "within_subject_cv": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "endpoint",
+              "n_rt",
+              "n_tr",
+              "residual_df",
+              "gmr",
+              "ci90_lower",
+              "ci90_upper",
+              "period2_vs_period1_ratio",
+              "within_subject_cv"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "window_analysis_set",
+        "population",
+        "subject_exposure",
+        "crossover_model"
+      ],
+      "additionalProperties": false
     }
   }
 }

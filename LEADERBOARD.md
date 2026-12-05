@@ -4,6 +4,13 @@ Results are stratified by **Data Realism Tier (Classic / Tier A / Tier B / Tier 
 
 > **Submission Requirement:** Submit via Pull Request using `.github/PULL_REQUEST_TEMPLATE.md` with reproducible `eval_summary.json`, agent version, underlying model ID, and average cost per task.
 
+## Rubric 3 calibration
+
+Use the same task and scorer fingerprint for every comparison. Report data
+quality tier, design difficulty, model and tool configuration, and task
+completion alongside scores. See the [calibration notes](docs/calibration/v3_checkpoint.md)
+for observed exploratory performance and the fixed task selection.
+
 ## Version 2.1
 
 No external agent runs are recorded for this task snapshot. See
@@ -20,7 +27,7 @@ These results reproduce the original v2.0 artifact.
 | — | **Reference Gold Solutions** | *Standalone Verified Scripts* | **100.0** | **100.0%** (98.1–100.0%) | 100.0 | 100.0 | 100.0 | 100.0 | **0.0%** | — | Built-in CI (`test_10`) |
 | — | *Pending First Public Agent Runs* | *Claude Code / Copilot / Kilo Code* | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Open PR |
 
-## Scoring Formula & Hard-Fail Gates
+## Archived v2.0 scoring formula and gates
 
 ```text
 Total Score = [0.20*D1(Execution) + 0.35*D2(Parameter Accuracy) + 0.30*D3(Data QC & Method) + 0.15*D4(Compliance)] * Gate_Cap

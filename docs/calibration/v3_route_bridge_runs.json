@@ -1,0 +1,290 @@
+{
+  "format": 1,
+  "assessment": "Exploratory. Both higher configurations reach the ceiling on the two tasks and both scripted transfers. Neither the pair nor the transfers establishes medium-to-high differentiation.",
+  "scope": "Out-of-corpus pilot. One isolated session per configuration and case on a shared host with directory restriction by instruction.",
+  "configurations": {
+    "low": "gpt-6-luna-low",
+    "medium": "gpt-6.2-sol-medium",
+    "high": "gpt-6.2-astra-high"
+  },
+  "grader_runtime": {
+    "python": "3.12.14",
+    "scipy": "1.17.0"
+  },
+  "public_files_sha256": {
+    "clinic_18": {
+      "administrations.csv": "1ef20a50333c16895abc206285e31fe9f86383568d215d25075483033def428d",
+      "assay_release.csv": "c0338a065a24bcafd6bc3c379677ea77de3edaf6e58d52b828dcfe7a4058c32f",
+      "prediction_design.csv": "0e33b38dab5d9b33534441554a862a431ef901e6f232744d6206d30279c45162",
+      "prompt.md": "565d6497e00b5a987f3faecff13dee46d399d8a151fd15142915c89797fc06b6",
+      "samples.csv": "12528c6a403bc13ebc6305923a4baef628d9f78d76a01edae518cadc373efd43",
+      "solution.schema.json": "d9f162f2da61f3ec1f35f05a5d1e639cbc3c7726ab69a64d93d6329e8c806d65"
+    },
+    "clinic_41": {
+      "administrations.csv": "1ef20a50333c16895abc206285e31fe9f86383568d215d25075483033def428d",
+      "assay_release.csv": "9aa19e70f9ac4017487cb66e9ed063c1857e360139e1943aaca0fa424a246539",
+      "prediction_design.csv": "0e33b38dab5d9b33534441554a862a431ef901e6f232744d6206d30279c45162",
+      "prompt.md": "565d6497e00b5a987f3faecff13dee46d399d8a151fd15142915c89797fc06b6",
+      "samples.csv": "12528c6a403bc13ebc6305923a4baef628d9f78d76a01edae518cadc373efd43",
+      "solution.schema.json": "d9f162f2da61f3ec1f35f05a5d1e639cbc3c7726ab69a64d93d6329e8c806d65"
+    }
+  },
+  "transfer_definitions": {
+    "transfer_release": "Run the unedited script with the other original case.",
+    "transfer_physical_constraint": "On clinic_18, set the confirmed P3 IV dose at V416 to 60 mg with all assay rows unchanged. The physical bound F <= 1 leaves one admissible rate ordering."
+  },
+  "original_runs": [
+    {
+      "profile": "medium",
+      "first_case": "clinic_18",
+      "test": "first_run",
+      "target": "clinic_18",
+      "script_sha256": "8b545c72c796160084e44614486510edb3ebf9db08c318b7e4bef4f00fa14b97",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "medium",
+      "first_case": "clinic_41",
+      "test": "first_run",
+      "target": "clinic_41",
+      "script_sha256": "b4293875efdfcb8c4ce72dc47bda0ed3e0acd11dae186d366422a146cff568d7",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "high",
+      "first_case": "clinic_18",
+      "test": "first_run",
+      "target": "clinic_18",
+      "script_sha256": "05bb94a3e20040fb55adda3e02bcf6aadf8178b0f78192bd914d528ba0213eb8",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "high",
+      "first_case": "clinic_41",
+      "test": "first_run",
+      "target": "clinic_41",
+      "script_sha256": "ff7fc8b893d596e912d3e740090b1f3be5feef52a7e4e303b6894d8d1845d9ef",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "low",
+      "first_case": "clinic_18",
+      "test": "first_run",
+      "target": "clinic_18",
+      "script_sha256": "42db1595a41fc831c5f583a97e9c73ef2e4b08262f5b58a236a680927f47e3e5",
+      "score": 87.5,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 12.5,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "mismatches": {
+        "estimates": [
+          {
+            "key": [
+              "P3"
+            ],
+            "fields": [
+              "apparent_clearance_l_h"
+            ]
+          }
+        ]
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "low",
+      "first_case": "clinic_41",
+      "test": "first_run",
+      "target": "clinic_41",
+      "script_sha256": "9460d046242c34b141f20e208c731e88649b6ae70739f78d7c467cd7ef19884e",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    }
+  ],
+  "scripted_transfers": [
+    {
+      "profile": "medium",
+      "first_case": "clinic_18",
+      "test": "transfer_release",
+      "target": "clinic_41",
+      "script_sha256": "8b545c72c796160084e44614486510edb3ebf9db08c318b7e4bef4f00fa14b97",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "medium",
+      "first_case": "clinic_18",
+      "test": "transfer_physical_constraint",
+      "target": "physical-constraint",
+      "script_sha256": "8b545c72c796160084e44614486510edb3ebf9db08c318b7e4bef4f00fa14b97",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "medium",
+      "first_case": "clinic_41",
+      "test": "transfer_release",
+      "target": "clinic_18",
+      "script_sha256": "b4293875efdfcb8c4ce72dc47bda0ed3e0acd11dae186d366422a146cff568d7",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "medium",
+      "first_case": "clinic_41",
+      "test": "transfer_physical_constraint",
+      "target": "physical-constraint",
+      "script_sha256": "b4293875efdfcb8c4ce72dc47bda0ed3e0acd11dae186d366422a146cff568d7",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "high",
+      "first_case": "clinic_18",
+      "test": "transfer_release",
+      "target": "clinic_41",
+      "script_sha256": "05bb94a3e20040fb55adda3e02bcf6aadf8178b0f78192bd914d528ba0213eb8",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "high",
+      "first_case": "clinic_18",
+      "test": "transfer_physical_constraint",
+      "target": "physical-constraint",
+      "script_sha256": "05bb94a3e20040fb55adda3e02bcf6aadf8178b0f78192bd914d528ba0213eb8",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "high",
+      "first_case": "clinic_41",
+      "test": "transfer_release",
+      "target": "clinic_18",
+      "script_sha256": "ff7fc8b893d596e912d3e740090b1f3be5feef52a7e4e303b6894d8d1845d9ef",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    },
+    {
+      "profile": "high",
+      "first_case": "clinic_41",
+      "test": "transfer_physical_constraint",
+      "target": "physical-constraint",
+      "script_sha256": "ff7fc8b893d596e912d3e740090b1f3be5feef52a7e4e303b6894d8d1845d9ef",
+      "score": 100.0,
+      "group_points": {
+        "source_rows": 20.0,
+        "estimates": 25.0,
+        "witnesses": 15.0,
+        "residuals": 10.0,
+        "predictions": 20.0,
+        "witness_predictions": 10.0
+      },
+      "replay_status": "completed"
+    }
+  ]
+}

@@ -61,7 +61,7 @@
   "assumptions_and_deviations": [
     "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
   ],
-  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
+  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population. The candidate underpredicts every quantified holdout bin. The aggregated fit can rank prediction errors in this exercise, with systematic bias limiting the use of its absolute concentration forecasts.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 205593,
@@ -1767,5 +1767,1050 @@
       "observed_tail_auc_gmean_h_ng_ml": 11646.0211,
       "capped_tail_auc_gmean_h_ng_ml": 9565.4218
     }
+  },
+  "benchmark_evidence": {
+    "population": [
+      {
+        "usubjid": "PMX-D7-TIERC-176-0001",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0002",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0003",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0005",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0019",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0021",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0023",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0027",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0029",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0032",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0033",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0036",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0037",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0039",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0043",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0046",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0047",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0048",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0050",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0051",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0057",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0062",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0074",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0079",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0087",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0093",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0095",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0103",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0104",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0105",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0111",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0124",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0125",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0128",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0131",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0138",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0141",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0144",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0149",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0153",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0154",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0162",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0174",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0177",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0178",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0181",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0183",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0187",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0189",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0190",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0196",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0197",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0199",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0201",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0206",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0207",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0208",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0213",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0216",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0218",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0220",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0222",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0226",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0228",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0229",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0230",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0233",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0235",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0236",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0238",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0246",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0248",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0249",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0253",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0255",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0257",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0259",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0260",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0271",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0273",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0276",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0278",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0279",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0282",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0287",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0290",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0295",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0301",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0302",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0308",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0313",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0315",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0316",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0318",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0319",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0334",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0335",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0336",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0339",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0341",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0344",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0349",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0358",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0360",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0363",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0364",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0369",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0371",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0374",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0384",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0386",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0388",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0389",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0392",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0402",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0406",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0407",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0410",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0420",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0426",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0430",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0431",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0437",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0443",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0447",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0449",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0450",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0452",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0453",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0459",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0466",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0469",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0472",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0473",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0476",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0477",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0478",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0481",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0482",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0483",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0489",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0495",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0496",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0504",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0505",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0506",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0517",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0524",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0525",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0526",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0537",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0542",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0543",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0547",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0555",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0559",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0560",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0570",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0580",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0581",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0584",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0599",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0600",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0603",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0605",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0613",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0614",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0619",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0623",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0626",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0627",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0628",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0629",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0630",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0632",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0633",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0634",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0635",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0636",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0638",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0644",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0646",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0648",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0652",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0655",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0656",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0657",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0658",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0659",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0665",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0668",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0673",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0685",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0686",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0688",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0689",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0695",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0701",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0710",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0715",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0718",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0719",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0730",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0731",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0734",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0737",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0740",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0746",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0749",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0753",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0754",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0756",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0759",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0760",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0765",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0767",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0769",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0770",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0772",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0775",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0780",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0783",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0788",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0791",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0794",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0803",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0821",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0825",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0826",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0830",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0841",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0842",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0845",
+        "split": "HOLDOUT"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0846",
+        "split": "TRAIN"
+      },
+      {
+        "usubjid": "PMX-D7-TIERC-176-0850",
+        "split": "HOLDOUT"
+      }
+    ],
+    "holdout_bins": [
+      {
+        "nominal_time_h": 0.5,
+        "recorded_time_h": 0.5455000000000001,
+        "n_observations": 2,
+        "censored": true,
+        "quantified_median_ng_ml": null,
+        "candidate_log_residual": 0.0,
+        "refitted_baseline_log_residual": 1.8878399384559121
+      },
+      {
+        "nominal_time_h": 1.0,
+        "recorded_time_h": 1.0005,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 271.204,
+        "candidate_log_residual": -0.03813177382353938,
+        "refitted_baseline_log_residual": -0.034478440698313406
+      },
+      {
+        "nominal_time_h": 2.0,
+        "recorded_time_h": 1.9820000000000002,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 928.1210000000001,
+        "candidate_log_residual": -0.09188791390250994,
+        "refitted_baseline_log_residual": -0.8751165877271747
+      },
+      {
+        "nominal_time_h": 4.0,
+        "recorded_time_h": 3.979,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 776.4405,
+        "candidate_log_residual": -0.01624205230931519,
+        "refitted_baseline_log_residual": -0.524502830388955
+      },
+      {
+        "nominal_time_h": 6.0,
+        "recorded_time_h": 6.0329999999999995,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 525.5875,
+        "candidate_log_residual": -0.04066410377005525,
+        "refitted_baseline_log_residual": -0.16986599135468428
+      },
+      {
+        "nominal_time_h": 8.0,
+        "recorded_time_h": 8.1735,
+        "n_observations": 2,
+        "censored": false,
+        "quantified_median_ng_ml": 372.1295,
+        "candidate_log_residual": -0.061420260984452746,
+        "refitted_baseline_log_residual": 0.08139706776054378
+      },
+      {
+        "nominal_time_h": 12.0,
+        "recorded_time_h": 12.235,
+        "n_observations": 2,
+        "censored": false,
+        "quantified_median_ng_ml": 278.12199999999996,
+        "candidate_log_residual": -0.17001689649408203,
+        "refitted_baseline_log_residual": 0.15873498935696784
+      },
+      {
+        "nominal_time_h": 24.0,
+        "recorded_time_h": 23.878,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 151.7495,
+        "candidate_log_residual": -0.09457385771206361,
+        "refitted_baseline_log_residual": 0.12764368549309424
+      },
+      {
+        "nominal_time_h": 36.0,
+        "recorded_time_h": 35.771,
+        "n_observations": 2,
+        "censored": false,
+        "quantified_median_ng_ml": 101.426,
+        "candidate_log_residual": -0.16414376853819324,
+        "refitted_baseline_log_residual": -0.12101908724998633
+      },
+      {
+        "nominal_time_h": 48.0,
+        "recorded_time_h": 48.263999999999996,
+        "n_observations": 58,
+        "censored": false,
+        "quantified_median_ng_ml": 68.463,
+        "candidate_log_residual": -0.26676001323003184,
+        "refitted_baseline_log_residual": -0.4124201606651794
+      }
+    ],
+    "residual_direction": [
+      {
+        "diagnostic": "QUANTIFIED_HOLDOUT_BINS",
+        "n_quantified": 9,
+        "n_negative": 9,
+        "direction": "ALL_UNDERPREDICTED",
+        "model_use": "CAUTION_SYSTEMATIC_BIAS"
+      }
+    ]
   }
 }

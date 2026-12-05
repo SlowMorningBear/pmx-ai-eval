@@ -801,6 +801,10 @@ def evaluate_exposure_scenarios(
 
     selected = next((item["dose_level"] for item in candidates if item["meets_attainment_criterion"]), None)
     return {
+        "population": [
+            {"usubjid": row.USUBJID, "assigned_dose_mg": float(row.ASSIGNED_DOSE_LEVEL)}
+            for row in eligible.itertuples(index=False)
+        ],
         "mechanism": mechanism, "scenario": plan, "candidates": candidates,
         "dose_proportional_sensitivities": proportional_sensitivities,
         "analysis_input_profiles_in_period": len(data),
@@ -965,7 +969,8 @@ def calculate_metrics(joined, profiles, primary, plan):
                 lo, hi = candidate[interval_key] or (None, None)
                 metrics[f"candidate_{i}_{name}_ci95_lower_pct"] = lo
                 metrics[f"candidate_{i}_{name}_ci95_upper_pct"] = hi
-        return metrics, {"exposure_scenario": scenario}
+        population = scenario.pop("population")
+        return metrics, {"exposure_scenario": scenario, "population": population}
     raise ValueError(f"Unknown task domain {domain}")
 
 def evaluate_release_task(workspace, write_outputs=False):
@@ -990,6 +995,7 @@ def evaluate_release_task(workspace, write_outputs=False):
         "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
         "execution_metadata": {"script_path": "run_analysis.py", "seed": plan["seed"], "software_stack": "Python, NumPy, pandas and SciPy"},
     }
+    solution["benchmark_evidence"] = {"direct_dose_population": diagnostics.pop("population")}
     if plan["tier"] in {"B", "C"}:
         # The unresolved screen and sensitivity both use the adjudicated
         # observation set. Known ineligible specimens stay in the source file.

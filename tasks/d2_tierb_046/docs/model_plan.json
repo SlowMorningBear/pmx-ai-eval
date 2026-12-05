@@ -1,0 +1,326 @@
+{
+  "family": "poppk_1cpt_covariate",
+  "tier": "B",
+  "source_files": [
+    "poppk_subjects.csv",
+    "poppk_samples.csv",
+    "poppk_adjudication.csv"
+  ],
+  "model_sections": {
+    "model_scope": {
+      "keys": [
+        "scenario",
+        "item"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "item": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "exact": true
+    },
+    "model_fit": {
+      "keys": [
+        "scenario",
+        "term"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "term": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "standard_error": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "estimate": 0.035,
+        "standard_error": 0.08
+      },
+      "absolute_tolerance": {
+        "estimate": 0.001,
+        "standard_error": 0.001
+      }
+    },
+    "model_prediction": {
+      "keys": [
+        "scenario",
+        "stratum",
+        "metric"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "stratum": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "value": 0.035
+      },
+      "absolute_tolerance": {
+        "value": 0.002
+      }
+    }
+  },
+  "analysis": {
+    "scenarios": [
+      "primary"
+    ],
+    "parameters": {
+      "cl_over_f_l_h": {
+        "bounds": [
+          2.5,
+          13.0
+        ],
+        "starts": [
+          5.0,
+          8.0
+        ],
+        "scale": "log"
+      },
+      "ka_h_inv": {
+        "bounds": [
+          0.45,
+          3.0
+        ],
+        "starts": [
+          1.0,
+          1.7
+        ],
+        "scale": "log"
+      },
+      "eta_cl_log_sd": {
+        "bounds": [
+          0.07,
+          0.58
+        ],
+        "starts": [
+          0.18,
+          0.35
+        ],
+        "scale": "log"
+      },
+      "residual_log_sd": {
+        "bounds": [
+          0.045,
+          0.35
+        ],
+        "starts": [
+          0.1,
+          0.18
+        ],
+        "scale": "log"
+      },
+      "v_over_f_l": {
+        "bounds": [
+          15.0,
+          80.0
+        ],
+        "starts": [
+          34.0,
+          48.0
+        ],
+        "scale": "log"
+      },
+      "weight_exponent": {
+        "bounds": [
+          -0.35,
+          1.65
+        ],
+        "starts": [
+          0.6,
+          1.0
+        ],
+        "scale": "identity"
+      },
+      "renal_exponent": {
+        "bounds": [
+          -0.35,
+          1.45
+        ],
+        "starts": [
+          0.55,
+          0.2
+        ],
+        "scale": "identity"
+      }
+    },
+    "reported_parameters": [
+      "cl_over_f_l_h",
+      "v_over_f_l",
+      "vc_over_f_l",
+      "vp_over_f_l",
+      "q_over_f_l_h",
+      "ka_h_inv",
+      "lag_h",
+      "weight_exponent",
+      "renal_exponent",
+      "eta_cl_log_sd",
+      "residual_log_sd"
+    ],
+    "fixed_parameters": {},
+    "assay_floor_mg_l": 1e-08,
+    "training_support": {
+      "minimum_subjects": 12,
+      "minimum_samples_per_subject": 3,
+      "minimum_quantifiable_per_subject": 2,
+      "maximum_early_time_h": 1.0,
+      "minimum_late_time_h": 9.0,
+      "minimum_subjects_per_window": 6,
+      "minimum_log_covariate_sd": 0.08
+    },
+    "prediction_strata": [
+      "all",
+      "early",
+      "middle",
+      "late",
+      "renal_below_90",
+      "renal_at_least_90"
+    ],
+    "prediction_window_breaks_h": [
+      1.0,
+      5.0
+    ],
+    "units": {
+      "dose": {
+        "mg": 1.0,
+        "ug": 0.001
+      },
+      "elapsed": {
+        "h": 1.0,
+        "min": 0.016666666666666666
+      },
+      "concentration": {
+        "mg/L": 1.0,
+        "ng/mL": 0.001,
+        "ug/L": 0.001
+      },
+      "weight": {
+        "kg": 1.0,
+        "g": 0.001
+      },
+      "renal": {
+        "mL/min": 1.0,
+        "L/h": 16.666666666666668
+      }
+    },
+    "integration": {
+      "eta_bounds": [
+        -2.4,
+        2.4
+      ],
+      "posterior_grid_nodes": 41,
+      "fit_nodes": 36,
+      "refine_nodes": 56,
+      "prediction_nodes": 144,
+      "validation_eta_sd_bounds": [
+        -12.0,
+        12.0
+      ],
+      "maximum_loglik_error": 0.002
+    },
+    "reporting": {
+      "model_scope": {
+        "sample:<sample_id>": "EXCLUDED_<ledger reason> or MISSING_ASSAY_RESULT",
+        "clock:<sample_id>": "APPLIED_PRIMARY_CLOCK, APPLIED_ALTERNATE_CLOCK, or CLOCK_WITHOUT_ELIGIBLE_ASSAY_RESULT",
+        "subject:<subject_id>": "EXCLUDED_MISSING_REQUIRED_COVARIATE or EXCLUDED_INSUFFICIENT_ELIGIBLE_SAMPLES",
+        "support:training_subjects": "SUPPORTED or INSUFFICIENT with the training subject count",
+        "support:early_quantifiable_subjects": "SUPPORTED or INSUFFICIENT with distinct training subjects with early Q samples",
+        "support:late_quantifiable_subjects": "SUPPORTED or INSUFFICIENT with distinct training subjects with late Q samples",
+        "support:early_censored_subjects": "Lag family only. SUPPORTED or INSUFFICIENT with distinct training subjects with early BLQ samples",
+        "support:covariate_design": "Covariate family only. SUPPORTED or INSUFFICIENT from centered log covariate rank and SD",
+        "fit_status": "MODEL_FITTED, INSUFFICIENT_TRAINING_DESIGN, OPTIMIZATION_FAILED, or QUADRATURE_CHECK_FAILED",
+        "observed_information": "INTERIOR_POSITIVE_INFORMATION, AT_PARAMETER_BOUND, INFORMATION_NOT_POSITIVE_DEFINITE, or NOT_AVAILABLE",
+        "training_samples": "TRAINING_SAMPLES with count",
+        "training_blq_samples": "TRAINING_BLQ_SAMPLES with count",
+        "bioavailability": "APPARENT_ORAL_PARAMETERS_ONLY",
+        "random_effects": "CLEARANCE_RANDOM_EFFECT_ONLY",
+        "parameter:<name>": "OUTSIDE_DECLARED_MODEL, FIXED_BY_DESIGN, ESTIMATED, or ESTIMATE_UNAVAILABLE",
+        "prediction:<stratum>:subjects": "HOLDOUT_SUBJECTS with distinct subject count",
+        "prediction:<stratum>:samples": "HOLDOUT_SAMPLES with count"
+      },
+      "model_fit": {
+        "terms": [
+          "cl_over_f_l_h",
+          "v_over_f_l",
+          "vc_over_f_l",
+          "vp_over_f_l",
+          "q_over_f_l_h",
+          "ka_h_inv",
+          "lag_h",
+          "weight_exponent",
+          "renal_exponent",
+          "eta_cl_log_sd",
+          "residual_log_sd",
+          "start_1_negative_log_likelihood",
+          "start_2_negative_log_likelihood",
+          "train_negative_log_likelihood",
+          "integration_max_abs_subject_loglik_error",
+          "information_condition_number",
+          "lag_q_correlation"
+        ],
+        "diagnostics": "Use estimate for diagnostic values and null for their standard errors. Start-specific scores evaluate each fitted start at the final quadrature accuracy. Compute the information condition number on the fitting scales. The log-scale negative log likelihood may take negative values."
+      },
+      "model_prediction": {
+        "sample:<sample_id>": [
+          "population_mean_mg_l",
+          "probability_blq"
+        ],
+        "<stratum>": [
+          "mean_subject_negative_log_likelihood",
+          "mean_subject_log_rmse",
+          "mean_predicted_blq_fraction",
+          "observed_blq_fraction"
+        ]
+      },
+      "null_counts": "Use null for count unless the scope item requests a count."
+    }
+  },
+  "instructions": [
+    "Fit this separate synthetic modeling substudy using only its poppk CSV files. Carry out the main case's exposure analysis on its own records.",
+    "The subject register provides the split and single oral dose. The sample ledger records elapsed time and assay status (Q is quantifiable, BLQ is below the row-specific limit, and MISSING is unavailable). Concentration and LLOQ share the row's concentration unit. Normalize values into mg, h, mg/L, kg and mL/min as follows. dose: mg \u00d7 1, ug \u00d7 0.001, elapsed: h \u00d7 1, min \u00d7 0.0166666666667, concentration: mg/L \u00d7 1, ng/mL \u00d7 0.001, ug/L \u00d7 0.001, weight: kg \u00d7 1, g \u00d7 0.001, renal: mL/min \u00d7 1, L/h \u00d7 16.6666666667.",
+    "Apply documented EXCLUDE records before likelihood eligibility checks. For each CLOCK record, replace the raw elapsed time with the stated scenario's elapsed hours. Use complete weight and renal values for the covariate model. Require at least three eligible samples including two quantifiable samples per training subject. Holdout subjects need at least one eligible sample. Identify excluded subjects, missing/excluded observations and every CLOCK decision by its source ID.",
+    "Use apparent parameters for the one-compartment oral model with first-order input. CL_i/F = (CL/F) \u00d7 (weight_i/70 kg)^weight_exponent \u00d7 (renal_i/90 mL/min)^renal_exponent \u00d7 exp(eta_i). V_i/F = V/F \u00d7 weight_i/70 kg. For elapsed time t > 0, C_i = dose_i/(V_i/F) \u00d7 ka \u00d7 (exp(-ke \u00d7 t) - exp(-ka \u00d7 t))/(ka - ke), with ke = (CL_i/F)/(V_i/F). Use the continuous limit at ka = ke.",
+    "One shared individual random effect eta_i is normal with mean zero and SD eta_cl_log_sd. Independent observation errors are normal on the natural-log mg/L scale with SD residual_log_sd. Use log(C_i + assay_floor_mg_l) as the conditional mean on that scale. A quantifiable concentration contributes its log-scale normal density. A BLQ sample contributes the normal probability below log(LLOQ). Integrate the product of a subject's conditional contributions against the normal random-effect density before summing subject log likelihoods. Fit training subjects only.",
+    "Check sample-count, early/late coverage and covariate spread/rank against training_support. When support fails, report the insufficiency and return null estimates for free parameters. Bioavailability, other random effects and random-effect correlations fall outside this design. A fixed structural parameter has its declared value and a null standard error. An out-of-family parameter has a null estimate and a null standard error.",
+    "Fit both declared starts within the public parameter bounds on the stated scales. Report each training negative log likelihood and the final optimum. Compute standard errors using inverse observed information in the fitted scales and the delta method when the solution is interior and the information is positive definite. Report the largest subject log-likelihood discrepancy with an independent adaptive integral over eta divided by its SD. When that error exceeds maximum_loglik_error, report quadrature failure and use null estimates for the free parameters. For the lag family report the estimated lag/Q correlation from observed information when supported.",
+    "Predict new subjects from their dose, elapsed time and any model covariates by averaging over the fitted population random effect and integrating observation error. Use the resulting lognormal mixture mean in mg/L and its BLQ probability for each eligible holdout sample. Use holdout concentrations only for evaluation.",
+    "Report subject and sample counts by prediction stratum. For each stratum, report mean marginal negative log likelihood per subject within that stratum, mean predicted and observed BLQ fractions, and mean subject log RMSE (first compute each subject's RMSE against the log population mean across its quantifiable observations). Early ends at 1 h, middle is greater than 1 h through 5 h, and late is greater than 5 h. For the covariate family also split at a renal function of 90 mL/min. Use null for metrics with no eligible denominator.",
+    "Use the model output field conventions in analysis.reporting. All rows carry the scenario key."
+  ],
+  "model_kind": "poppk"
+}

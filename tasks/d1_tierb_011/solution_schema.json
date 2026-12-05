@@ -262,6 +262,163 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "required": [
+        "population",
+        "subject_exposure",
+        "terminal_diagnostics"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "usubjid",
+              "period",
+              "in_primary_population",
+              "cmax_eligible",
+              "auclast_eligible",
+              "auc_window_eligible",
+              "aucinf_reliable"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "usubjid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "period": {
+                "const": 1,
+                "type": "integer"
+              },
+              "in_primary_population": {
+                "type": "boolean"
+              },
+              "cmax_eligible": {
+                "type": "boolean"
+              },
+              "auclast_eligible": {
+                "type": "boolean"
+              },
+              "auc_window_eligible": {
+                "type": "boolean"
+              },
+              "aucinf_reliable": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "subject_exposure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "usubjid",
+              "period",
+              "cmax_ng_ml",
+              "auclast_h_ng_ml",
+              "auc_window_h_ng_ml",
+              "aucinf_h_ng_ml"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "usubjid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "period": {
+                "const": 1,
+                "type": "integer"
+              },
+              "cmax_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc_window_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "aucinf_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "terminal_diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "usubjid",
+              "period",
+              "tmax_h",
+              "last_auc_time_h",
+              "terminal_r_squared",
+              "lambda_z_per_h",
+              "extrapolated_fraction"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "usubjid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "period": {
+                "const": 1,
+                "type": "integer"
+              },
+              "tmax_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "last_auc_time_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "terminal_r_squared": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lambda_z_per_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "extrapolated_fraction": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
