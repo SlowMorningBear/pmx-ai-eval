@@ -110,6 +110,39 @@ The other 21 cases had no submission. These results show a completion and
 output-coverage gap. The completed items in this snapshot show a score ceiling.
 The [per-task batch record](v3_batch_calibration.json) preserves both outcomes.
 
+### Low-configuration supplement
+
+Four smaller domain sessions submitted all 23 cases without a successful
+low-configuration replay in the original batch. This supplement used the
+same frozen study inputs and rubric. Its first grading attempts yielded 10
+completed replays, with a median score of 76.25 and a range of 49.38 to
+100. Six submissions used absolute script paths in the JSON metadata. Five
+scripts tried to use the original batch directory. Two replays reached the
+120-second limit.
+
+Both timed-out D6 submissions completed when replayed one at a time under
+the same limit. In a separate control, correcting just the metadata path
+allowed all six D7 and D8 submissions to replay, with scores between
+63.96 and 85.00. Confining batch input and output to the current case also
+allowed both D1 and all three D2 submissions to replay. The three D2
+controls required serial evaluation to finish within the replay limit.
+The evaluator made these narrow corrections on copies. All 23 now have
+replay results across the original and control attempts. Two control runs
+still had submitted claims that disagreed with their replayed calculations.
+The [supplementary record](v3_low_supplement.json) preserves the first
+grading attempts and control results.
+
+The D5 case `d5_tierc_131` illustrates a scientific error in a submission
+that replayed. The script used nominal time and included 23 pairs. For
+subject `PMX-D5-TIERC-131-0003`, the nominal 24 h sample in period 2 was
+collected at 22.970 h. Subsequent samples were BLQ. The protocol uses recorded
+time and requires quantified coverage through 24 h, so this pair is
+ineligible and the reference includes 22 pairs.
+
+The supplement measures performance under four smaller sessions. Treat the
+original 24-case scores and the evaluator-assisted controls as distinct
+experiments when comparing configurations.
+
 ### Modeled task checks
 
 The QSP challenge `d3_tiera_070` scored 61.99, 100, and 100 for the low,

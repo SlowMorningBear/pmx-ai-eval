@@ -57,7 +57,9 @@ Data quality remains a separate attribute. Eighteen tasks also include a
 separately scoped, graded model substudy. The model substudies cover six
 families across PopPK, PBPK, and QSP, with an A, B, and C variant per family.
 See the [rubric 3 calibration and release notes](docs/calibration/v3_checkpoint.md)
-for the evaluation workflow and reference verification.
+for the evaluation workflow, reference verification, and current agent results.
+The internal trials show an observed score ceiling between the medium and
+high configurations.
 
 ## Contributing and licenses
 
