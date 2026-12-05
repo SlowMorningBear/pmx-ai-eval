@@ -166,6 +166,17 @@ both scored 100 on the two original cases. Their scripts also passed both
 input transfers. These two cases are outside the 200-task catalog and retain
 a ceiling between the two higher configurations.
 
+### Combined fit, diagnostic and prediction pilot
+
+Four [model selection studies](model_selection_pilot.md) join record
+reconciliation, competing clinical IV or biomarker models, diagnostic
+residual tables, and predictions for a new regimen. Independent
+recalculations supported the four references. Each higher configuration
+scored 100 on all four studies and both preselected fresh repeats. The low
+configuration scored 100 on one studied case and 85 on the other because it
+omitted training diagnostics. The pilot sits outside the catalog and the
+medium-to-high ceiling remains.
+
 ## Modeled substudies
 
 Eighteen task bundles include a separately scoped model analysis, with its own
