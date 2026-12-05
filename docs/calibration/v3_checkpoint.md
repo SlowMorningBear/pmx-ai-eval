@@ -76,7 +76,9 @@ Use `--selection catalog.json` with a fresh output directory for the full
 The results directory contains `run_manifest.json`, per-task
 `diagnostics.json` files, and `eval_summary.json`. The batch grader checks
 the checkout fingerprint before replay. Keep one results directory per
-configuration to compare paired runs.
+configuration to compare paired runs. The summary counts missing submissions
+and submissions that could not replay. It also reports the mean score among
+completed replays alongside the mean over all assigned cases.
 
 ## Exploratory agent runs
 
@@ -120,6 +122,16 @@ supported calibration and prediction and identified the missing meal time
 for the other scenario. These exploratory cases show a low-to-higher
 capability difference and a ceiling between the two higher configurations. Record the task snapshot when interpreting the
 [per-case evidence](v3_model_agent_runs.json).
+
+### Oral and IV identifiability pilot
+
+The [oral and IV evidence challenge](route_bridge_pilot.md) tests which
+PK parameters and dose-time predictions survive alternative explanations
+of the same observed data. The low configuration missed an estimable
+apparent clearance in the sparse case. The medium and high configurations
+both scored 100 on the two original cases. Their scripts also passed both
+input transfers. These two cases are outside the 200-task catalog and retain
+a ceiling between the two higher configurations.
 
 ## Modeled substudies
 
