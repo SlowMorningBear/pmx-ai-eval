@@ -6,17 +6,12 @@ import argparse
 import json
 import math
 from pathlib import Path
-import shutil
-import subprocess
-import sys
-from tempfile import TemporaryDirectory
 
-from jsonschema import Draft202012Validator, ValidationError
 import numpy as np
 import pandas as pd
 from scipy.optimize import least_squares
 
-from harness.scorers.evidence import _score_rows, evidence_matches_replay
+from harness.pilot_replay import grade_tables
 from harness.scorers.regulatory_grader import _read_json_object
 from synthetic_factory.route_bridge_pilot import PARAMETERS, POINTS, ROW_KEYS
 
@@ -147,47 +142,12 @@ def _groups(expected):
         }
 
 
-def _replay(public, script):
-    with TemporaryDirectory(prefix="pmx-route-bridge-") as directory:
-        replay = Path(directory)
-        for filename in PUBLIC_FILES:
-            shutil.copy2(public / filename, replay / filename)
-        shutil.copy2(script, replay / "analysis.py")
-        process = subprocess.run([sys.executable, "analysis.py"], cwd=replay, capture_output=True,
-                                 text=True, errors="replace", timeout=120, check=False)
-        if process.returncode:
-            raise ValueError(f"Replay exited with {process.returncode}: {process.stderr[-1000:]}")
-        solution = replay / "solution.json"
-        if solution.is_symlink():
-            raise ValueError("Replay must write the solution file directly.")
-        return _read_json_object(solution)
-
-
 def grade(public, submission):
     """Score a reviewed submission. Replay uses a fresh directory on the evaluator host."""
-    schema = Draft202012Validator(_read_json_object(public / "solution.schema.json"))
-    expected = reference(public)
-    schema.validate(expected)
-    groups = list(_groups(expected))
-    stage = "submission"
-    try:
-        saved = _read_json_object(submission / "solution.json")
-        schema.validate(saved)
-        stage = "replay"
-        replay = _replay(public, submission / "analysis.py")
-        schema.validate(replay)
-        if not evidence_matches_replay({"groups": groups}, saved, replay):
-            raise ValueError("The submitted tables and fresh replay disagree.")
-    except (OSError, ValueError, ValidationError, subprocess.TimeoutExpired) as error:
-        return {"score": None, "replay_status": stage + "_failed", "error": getattr(error, "message", str(error))}
-
-    detail = {}
-    for group in groups:
-        name = group["id"]
-        fraction, diagnostic = _score_rows(group, replay[name])
-        detail[name] = {"points": fraction * POINTS[name], "available": POINTS[name], **diagnostic}
-    return {"score": round(sum(group["points"] for group in detail.values()), 4),
-            "replay_status": "completed", "groups": detail}
+    schema = _read_json_object(public / "solution.schema.json")
+    groups = list(_groups(reference(public)))
+    report, _ = grade_tables(public, PUBLIC_FILES, submission, schema, groups, POINTS)
+    return report
 
 
 def main():
