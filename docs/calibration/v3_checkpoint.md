@@ -177,6 +177,18 @@ configuration scored 100 on one studied case and 85 on the other because it
 omitted training diagnostics. The pilot sits outside the catalog and the
 medium-to-high ceiling remains.
 
+### Open-method clinical interaction dossier
+
+The [interaction dossier](interaction_dossier.md) leaves the model and
+uncertainty method to the candidate. It evaluates source decisions,
+observationally equivalent explanations, and intervals on independent
+new-participant outcomes. An alternate NCA and mixed-effects implementation
+passed the same rubric. The lower configuration missed predictions
+enabled by a qualified bridge and made unstable predictions in a second
+study. Each higher configuration scored 100 in both studies and the
+designated repeat. Paired continuous forecast loss also gave no consistent
+ordering. The dossier remains outside the 200-task catalog.
+
 ## Modeled substudies
 
 Eighteen task bundles include a separately scoped model analysis, with its own

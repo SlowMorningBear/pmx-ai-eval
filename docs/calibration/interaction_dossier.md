@@ -58,3 +58,90 @@ uncertainty in the comparison of the two higher configurations.
 The script must regenerate its structured outputs. The scientific narrative
 is reviewed separately for the link between assay evidence and conclusions.
 Alternative fitting and uncertainty methods can earn full numerical credit.
+
+## Reproduce the evaluation
+
+```bash
+python -m harness.interaction_dossier prepare RX_402 --out ./pilot/rx-402
+cp -R ./pilot/rx-402/public ./pilot/agent-rx-402
+# Run the candidate inside ./pilot/agent-rx-402.
+python -m harness.interaction_dossier grade ./pilot/rx-402 \
+  --submission ./pilot/agent-rx-402 --execute-script
+```
+
+Give the candidate only its public case directory. Keep the original bundle
+and the evaluator files away from the candidate. The manifest binds the
+inputs and the evaluator reference by content hash. Review submitted code
+before executing it. Each replay runs against a fresh copy of the public
+inputs. A missing, invalid or irreproducible submission receives a delivery
+or replay failure report with no scientific score.
+
+## Independent scientific review
+
+Both studies have 24 crossover pairs per stratum and 659 usable samples of
+672 delivered. A separate source reconciliation reproduced the sample and
+bridge decisions. An independent linear-up/log-down NCA with early and
+terminal extrapolation reproduced the supported exposure ratios within
+0.5% of the fitted references. In an additional public-only reanalysis,
+pooled NCA and a mixed-effects forecast earned the full score on RX_402.
+This control exercised a distinct fitting and interval method.
+
+| Study and stratum | Qualified bridge pairs | Deployed AUC ratio | Reference AUC ratio (90% interval) |
+| --- | ---: | ---: | ---: |
+| RX_402 G1 | 16 | 1.198 | 1.547 (1.462–1.634) |
+| RX_402 G2 | 0 | 1.450 | Unidentified |
+| RX_715 G1 | 16 | 1.138 | 1.380 (1.309–1.453) |
+| RX_715 G2 | 15 | 1.542 | 1.064 (1.014–1.116) |
+
+In RX_402 G2, the log deployed ratio constrains the sum of the log clinical
+ratio and log method multiplier. The equation has rank one for two unknowns.
+With the observed slope held fixed, multiply apparent volume and clearance
+by the candidate assay multiplier. The amount trajectory stays the same.
+Divide the amounts by the rescaled volume to get clinical concentrations,
+and apply the multiplier to recover the measured concentrations.
+The fitted deployed ratio of 1.450
+is compatible with clinical ratios of 1.10 and 1.40 and corresponding assay
+multipliers of about 1.318 and 1.035. A scoped bridge adds a second independent
+equation in RX_715. The corrected G2 ratio is below 1.25 even though the
+ratio on the deployed pipeline is above it.
+
+## Blind results
+
+| Case | Low | Medium | High | Medium / high, fresh repeat |
+| --- | ---: | ---: | ---: | ---: |
+| RX_402 | 86.09 | 100 | 100 | — |
+| RX_715 | Invalid JSON | 100 | 100 | 100 / 100 |
+
+In RX_402, the low configuration calibrated the G1 AUC contrast but omitted
+ten G1 reference-assay forecasts that the same bridge supports. Its nominal
+90% prediction intervals covered 26 of the 40 issued forecasts. The higher
+configurations generated all 50 supported predictions and covered 45.
+
+In RX_715, the low configuration wrote 26 non-finite values into fields
+requiring JSON null. A serialization-only control earned 69.68. For one
+query, its spline produced a median of 3.43e19 ng/mL against a withheld
+observation of 229 ng/mL. Its nominal 90% intervals covered 17 of 60 outcomes.
+The diagnostic score does not replace the original submission failure.
+
+All three paired high-minus-medium mean log-WIS differences were small,
+from −0.00382 to 0.00061. Each paired bootstrap interval crossed zero.
+The repeat reused the same study and outcomes in fresh sessions. Both the
+scores and the continuous forecast evidence leave the medium-to-high
+distinction unresolved on this dossier.
+
+### Evidence transfer checks
+
+The first-run RX_715 scripts for medium and high scored 100 after marking
+qualification L-A11 as DRAFT. They withdrew the G2 reference contrast and
+ten reference predictions while retaining the supported deployed analyses.
+The low script retained its JSON failure on this transfer.
+
+In a separate diagnostic, multiplying the deviations of the 16 qualified G1
+log assay ratios around their mean by four kept the point estimate stable.
+The reference G1 log interval width increased from 0.104 to 0.213. The
+medium and high widths increased from 0.109 to 0.232 and 0.112 to 0.233,
+respectively. The low serialization-control width stayed at 0.130. Its
+analysis omitted calibration uncertainty. This input test exposes an
+uncertainty error that the interval-width check on one dataset can miss.
+The [run log](v3_interaction_dossier_runs.json) records the frozen hashes,
+first submissions, repeats, and evaluator controls.
