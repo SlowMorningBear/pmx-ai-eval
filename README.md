@@ -13,8 +13,6 @@ The benchmark includes 200 synthetic tasks across eight domains, from noncompart
 Requires Python 3.10 or later. Install from the checkout and export the case to a fresh workspace.
 
 ```bash
-git clone https://github.com/SlowMorningBear/pmx-ai-eval.git
-cd pmx-ai-eval
 python -m pip install -e .
 pmx-eval init-workspace d1_tierc_019 --out ./workspaces/d1_example
 ```
@@ -27,13 +25,73 @@ pmx-eval grade d1_tierc_019 --workspace ./workspaces/d1_example --execute-script
 
 The grader runs the submitted analysis in a fresh copy of the task inputs and scores the newly written outputs. It supports a self-contained Python or R script. Use a separate runtime with restricted filesystem and network access to evaluate code from an untrusted agent. For headless CLI agents, custom SDKs, batch runs, and Docker setup, see the [integration guide](docs/AGENT_INTEGRATION_GUIDE.md). To find other cases, run `pmx-eval list --domain D1,D6 --tier C --difficulty challenge`.
 
-## Run all 200 tasks
+## Run a batch
 
-Point your coordinating agent to [RUN_BENCHMARK.md](RUN_BENCHMARK.md).
-The guide starts a complete rubric 3 evaluation with Pi and a configured
-local model, or exports the same tasks for another CLI. The Pi runner uses
-one fresh session per task and saves progress, results and per-task logs
-in the directory you choose.
+You can try 10 random tasks before committing to a long local run, choose
+a fixed distribution of 80 tasks, or run all 200. Give your coordinating
+agent [RUN_BENCHMARK.md](RUN_BENCHMARK.md) and tell it which selection to use.
+The commands below also run directly from the repository root. For Pi and
+a local model, create the Python environment and set your registered
+provider, model ID, and revision label.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+export PMX_PI_PROVIDER='pmx-local'
+export PMX_PI_MODEL='your-exact-local-model-id'
+export PMX_PI_REVISION='model tag, quantization, and backend version'
+```
+
+See the [Pi setup](RUN_BENCHMARK.md#pi-setup-on-macos-or-linux) if Pi or
+your local model provider still needs configuring.
+
+### 10 random tasks
+
+```bash
+.venv/bin/python -m harness.selection --random 10 --seed 42 --out selections/random10.json
+.venv/bin/python -m harness.pi_suite run --selection selections/random10.json \
+  --thinking low --out "$HOME/pmx-runs/pi-random10" --execute-script
+```
+
+The seed reproducibly selects 10 distinct tasks from this catalog. Add
+`--where 'tier=C,design_difficulty=challenge'` to draw from a narrower pool.
+Use a fresh selection filename when changing the sampling settings.
+
+### 80 tasks with a chosen difficulty distribution
+
+```bash
+.venv/bin/python -m harness.selection --seed 42 --out selections/difficulty80.json \
+  --quota design_difficulty=foundational:8 --quota design_difficulty=standard:24 \
+  --quota design_difficulty=advanced:32 --quota design_difficulty=challenge:16
+.venv/bin/python -m harness.pi_suite run --selection selections/difficulty80.json \
+  --thinking low --out "$HOME/pmx-runs/pi-difficulty80" --execute-script
+```
+
+Quotas can use `domain`, `tier`, `design_difficulty`, or `split`. Combine
+fields with commas, such as `--quota 'domain=D5,tier=C:4'`. Choose groups that
+share no eligible tasks. Each quota must fit its group. To name the cases
+yourself, repeat `--task TASK_ID` when creating the selection.
+
+### All 200 tasks
+
+```bash
+.venv/bin/python -m harness.pi_suite run --thinking low \
+  --out "$HOME/pmx-runs/pi-full" --execute-script
+```
+
+Each task runs in a fresh Pi session. The output directory holds
+`results.csv`, `eval_summary.json`, and `pi_logs/`. Use `status --out PATH`
+with `harness.pi_suite` to check progress. To resume, repeat the launch
+command with the same model settings, output directory, and selection file.
+Add `--max-new-tasks 10` to pause after 10 additional attempts within that
+run. The `--execute-script` flag authorizes replay of the generated
+analysis scripts. See [replay and isolation](RUN_BENCHMARK.md#smoke-pause-resume-and-grade)
+for how to review submissions before running them.
+
+When comparing two agents, reuse the same selection and benchmark commit
+with separate output directories. A sample score describes those selected
+tasks. Other CLIs can use the same selection through
+[the external harness workflow](RUN_BENCHMARK.md#other-headless-harnesses).
 
 ## What the benchmark tests
 

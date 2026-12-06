@@ -71,6 +71,22 @@ print(json.dumps(dict(type='message_end', message=message)))
             self.assertEqual(rows[1]["agent_status"], "no_model_response")
             self.assertEqual(rows[1]["hard_gates"], "MISSING_SOLUTION_JSON")
 
+            selection = root / "custom.json"
+            selected = {"task_ids": ["d5_tierc_131", "d1_tiera_006"]}
+            selection.write_text(json.dumps(selected), encoding="utf-8")
+            custom_out = root / "custom"
+            custom_config = {**config, "smoke": False}
+            partial = run(ROOT, custom_out, custom_config, max_new=1, selection=selection)
+            self.assertEqual((partial["assigned"], partial["pending"]), (2, 1))
+            self.assertEqual((custom_out / "selection.json").read_bytes(), selection.read_bytes())
+            revised = root / "revised.json"
+            revised.write_text(json.dumps({"task_ids": ["d1_tiera_006"]}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "run settings changed"):
+                run(ROOT, custom_out, custom_config, selection=revised)
+            resumed = run(ROOT, custom_out, custom_config, selection=custom_out / "selection.json")
+            self.assertEqual(resumed["pending"], 0)
+            self.assertFalse((custom_out / "d7_tierc_176").exists())
+
     def test_counts_only_authoritative_assistant_usage_events(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "events.jsonl"

@@ -1,7 +1,7 @@
-# Run the full PMx benchmark
+# Run the PMx benchmark
 
 Use this file as the starting instruction for the coordinating agent. The
-full run assigns all 200 catalog tasks under rubric 3. Each task gets a fresh
+user can choose a sample or all 200 catalog tasks under rubric 3. Each task gets a fresh
 session with its own public files. The coordinator launches sessions and
 reports progress. The individual sessions do the scientific work.
 
@@ -11,9 +11,9 @@ reports progress. The individual sessions do the scientific work.
    model identity. For Pi, read `PMX_PI_PROVIDER`, `PMX_PI_MODEL` and
    `PMX_PI_REVISION` from the environment or use the values the user supplied.
    If the exact local model is unclear, resolve it with the user. Do not
-   substitute a different model or provider. Use the full catalog unless the
-   user asks for a smoke run.
-2. Follow the Pi commands below for Pi. Start the full run once and use its
+   substitute a different model or provider. Use the selection the user
+   requested. If the user gave no selection, use the full catalog.
+2. Follow the Pi commands below for Pi. Start the selected run once and use its
    absolute output path in every status and resume command. The runner launches
    the child sessions. Keep benchmark references and earlier scores out of the
    child sessions. For a different CLI, follow the external harness procedure
@@ -102,6 +102,12 @@ omit that flag to collect all submissions first, then review and grade them.
 .venv/bin/python -m harness.pi_suite run --out "$PMX_RUN" --execute-script
 ```
 
+For a sample, create the requested list with the
+[README batch examples](README.md#run-a-batch) or reuse the user's selection
+JSON. Use a run directory for that sample. Add `--selection /absolute/path/to/selection.json`
+to the launch, background launch, and resume commands. If you ask a
+coordinating agent to launch it, pass the same path with your instructions.
+
 If your coordinating agent's shell has a short tool timeout, start one
 background process. Its log path is adjacent to the run directory.
 
@@ -164,6 +170,7 @@ starts when all assigned attempts have been recorded.
 | File under `$PMX_RUN` | Contains |
 | --- | --- |
 | `run_manifest.json` | Task list, benchmark fingerprint, commit when available, rubric and Pi configuration |
+| `selection.json` | Pinned sampling instructions and selected tasks when using `--selection` |
 | `eval_summary.json` | Aggregate scores by domain, tier and design difficulty, plus submission, replay and reported token counts |
 | `results.csv` | One row per task with tier, difficulty, runtime, reported token use, replay, score and hard gates |
 | `pi_logs/<task_id>/` | Attempt status, native Pi JSON events and stderr |
@@ -190,3 +197,5 @@ configuration. The exported case directories are the output locations.
 # Run the target CLI on the prompt.md in each exported case.
 .venv/bin/python -m harness.manual_suite grade --out "$PMX_RUN" --execute-script
 ```
+
+For a sample, replace `catalog.json` with the selection JSON from the README.

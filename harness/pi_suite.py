@@ -209,15 +209,24 @@ def _config(args):
             "task_prompt": PROMPT}
 
 
-def _initialize(repo, out, config):
+def _initialize(repo, out, config, selection_bytes):
     with TemporaryDirectory(prefix=".pmx-pi-preparing-", dir=out.parent) as directory:
         staging = Path(directory)
         selection = repo / "catalog.json"
         if config["smoke"]:
             selection = staging / "selection.json"
             _write(selection, {"task_ids": list(SMOKE), "rubric_version": 3})
+        if selection_bytes is not None:
+            selection = staging / "selection.json"
+            payload = json.loads(selection_bytes)
+            if not isinstance(payload, dict) or payload.get("rubric_version", 3) != 3:
+                raise ValueError("Pi requires a rubric 3 selection.")
+            payload["rubric_version"] = 3
+            _write(selection, payload)
         prepared = staging / "run"
         manifest = manual_suite.prepare(repo, prepared, selection, "pi", config["revision"])
+        if selection_bytes is not None:
+            (prepared / "selection.json").write_bytes(selection_bytes)
         manifest["pi"] = config
         if shutil.which("git"):
             commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True,
@@ -229,9 +238,14 @@ def _initialize(repo, out, config):
     return manifest
 
 
-def run(repo, out, config, max_new=None):
+def run(repo, out, config, max_new=None, *, selection=None):
+    selection_bytes = None if selection is None else selection.expanduser().read_bytes()
+    if selection_bytes is not None:
+        if config["smoke"]:
+            raise ValueError("Choose either a custom selection or the smoke run.")
+        config = {**config, "selection_sha256": sha256(selection_bytes).hexdigest()}
     if not out.exists():
-        manifest = _initialize(repo, out, config)
+        manifest = _initialize(repo, out, config, selection_bytes)
     else:
         manifest = _read(out / MANIFEST)
         if manifest.get("pi") != config or manifest.get("rubric_version") != 3:
@@ -342,7 +356,9 @@ def main():
     author.add_argument("--thinking", default="low",
                         choices=("off", "minimal", "low", "medium", "high", "xhigh", "max"))
     author.add_argument("--timeout", type=_positive, default=300, help="Authoring seconds per task")
-    author.add_argument("--smoke", action="store_true", help="Use the separate three-case smoke selection")
+    selection_mode = author.add_mutually_exclusive_group()
+    selection_mode.add_argument("--smoke", action="store_true", help="Use the separate three-case smoke selection")
+    selection_mode.add_argument("--selection", type=Path, help="Assign only tasks from a rubric 3 selection JSON")
     author.add_argument("--max-new-tasks", type=_positive, help="Pause after this many new tasks")
     author.add_argument("--execute-script", action="store_true", help="Grade after the selected tasks all finish")
     score.add_argument("--execute-script", action="store_true", required=True, help="Replay reviewed submissions")
@@ -357,7 +373,7 @@ def main():
                 if args.command == "grade":
                     result = grade(ROOT, out)
                 else:
-                    result = run(ROOT, out, _config(args), args.max_new_tasks)
+                    result = run(ROOT, out, _config(args), args.max_new_tasks, selection=args.selection)
                     if args.execute_script and result["pending"] == 0:
                         result = grade(ROOT, out)
     except KeyboardInterrupt:
