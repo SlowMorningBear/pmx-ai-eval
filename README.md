@@ -27,6 +27,14 @@ pmx-eval grade d1_tierc_019 --workspace ./workspaces/d1_example --execute-script
 
 The grader runs the submitted analysis in a fresh copy of the task inputs and scores the newly written outputs. It supports a self-contained Python or R script. Use a separate runtime with restricted filesystem and network access to evaluate code from an untrusted agent. For headless CLI agents, custom SDKs, batch runs, and Docker setup, see the [integration guide](docs/AGENT_INTEGRATION_GUIDE.md). To find other cases, run `pmx-eval list --domain D1,D6 --tier C --difficulty challenge`.
 
+## Run all 200 tasks
+
+Point your coordinating agent to [RUN_BENCHMARK.md](RUN_BENCHMARK.md).
+The guide starts a complete rubric 3 evaluation with Pi and a configured
+local model, or exports the same tasks for another CLI. The Pi runner uses
+one fresh session per task and saves progress, results and per-task logs
+in the directory you choose.
+
 ## What the benchmark tests
 
 | Domain | Analysis |

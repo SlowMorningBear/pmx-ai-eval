@@ -45,14 +45,18 @@ def prepare(repo, out, selection, agent, revision):
     return write_suite_manifest(repo, out, names, agent, revision=revision, rubric_version=rubric)
 
 
-def grade(repo, out):
+def grade(repo, out, *, on_report=None):
     manifest = json.loads((out / MANIFEST).read_text(encoding="utf-8"))
     names = _task_ids(manifest)
     if manifest.get("format") != 1 or manifest["benchmark_sha256"] != suite_fingerprint(repo, names):
         raise ValueError("The benchmark has changed. Use the snapshot that exported these workspaces.")
     rubric = manifest.get("rubric_version", 2)
-    reports = [grade_workspace(repo / "tasks" / name, out / name, execute_script=True, rubric_version=rubric)
-               for name in names]
+    reports = []
+    for name in names:
+        report = grade_workspace(repo / "tasks" / name, out / name, execute_script=True, rubric_version=rubric)
+        reports.append(report)
+        if on_report is not None:
+            on_report(len(reports), len(names), report)
     summary = aggregate_leaderboard(reports)
     summary["rubric_version"] = rubric
     completed = [report for report in reports if report["details"].get("replay_status") == "completed"]

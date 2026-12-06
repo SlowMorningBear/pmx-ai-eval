@@ -14,6 +14,10 @@ The workspace export excludes `grader/` and its reference solutions. For a fair
 benchmark, run the agent from the isolated workspace and limit its access to
 the checkout, internet, and other copies of the public answers.
 
+Use [RUN_BENCHMARK.md](../RUN_BENCHMARK.md) to delegate a full catalog run to a
+coordinating agent. For Pi with a local model, it includes the resumable runner,
+the configuration to record and the paths to the results.
+
 ## 2. Four Supported Integration Modes
 
 ### Mode A — Claude Code (Headless CLI)
