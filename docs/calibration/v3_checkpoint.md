@@ -189,6 +189,18 @@ study. Each higher configuration scored 100 in both studies and the
 designated repeat. Paired continuous forecast loss also gave no consistent
 ordering. The dossier remains outside the 200-task catalog.
 
+### Controlled source changes
+
+The [transfer evaluator](pilot_transfer.md) packages a frozen baseline and
+revised input bundle. It replays the same submission on both and checks
+forecast scope, calibration uncertainty and incomplete crossover evidence.
+Both medium scripts and one high script stopped when a whole interaction
+profile became unusable. The other high script replayed and earned 100 on
+the numerical rubric, and a clinical code audit found that it used 24
+instead of 20 in the paired standard-error denominator. An independent
+NCA and mixed-effects analysis handled the missing period records and
+passed. Transfer evidence complements the original case scores.
+
 ## Modeled substudies
 
 Eighteen task bundles include a separately scoped model analysis, with its own

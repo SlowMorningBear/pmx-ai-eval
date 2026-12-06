@@ -29,7 +29,7 @@ class PilotTransferTests(unittest.TestCase):
         before, after = [reference(path, label) for label in ("baseline", "variant")]
         old = {item["sample_id"]: item["disposition"] for item in before["expected"]["samples"]}
         changed = [r for r in after["expected"]["samples"] if old[r["sample_id"]] != r["disposition"]]
-        self.assertGreaterEqual(len(changed), 24)
+        self.assertEqual(len(changed), 28)
         self.assertTrue(all(row["disposition"] == "QC_FAIL" for row in changed))
         self.assertEqual(before["forecast_truth"], after["forecast_truth"])
         self.assertEqual(len(after["forecast_truth"]), 60)
