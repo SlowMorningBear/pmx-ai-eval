@@ -14,7 +14,7 @@ from harness.scorers.evidence import _score_rows, evidence_matches_replay
 from harness.scorers.regulatory_grader import _read_json_object
 
 
-def _replay(public, files, script):
+def replay_analysis(public, files, script):
     with TemporaryDirectory(prefix="pmx-pilot-replay-") as directory:
         workspace = Path(directory)
         for filename in files:
@@ -42,7 +42,7 @@ def verified_submission(public, input_files, submission, schema, groups):
         saved = _read_json_object(submission / "solution.json")
         validator.validate(saved)
         stage = "replay"
-        replay = _replay(public, input_files, submission / "analysis.py")
+        replay = replay_analysis(public, input_files, submission / "analysis.py")
         validator.validate(replay)
         if not evidence_matches_replay({"groups": groups}, saved, replay):
             raise ValueError("The submitted tables and fresh replay disagree.")
@@ -57,6 +57,10 @@ def grade_tables(public, input_files, submission, schema, groups, points):
     if failure is not None:
         return failure, None
 
+    return score_tables(replay, groups, points), replay
+
+
+def score_tables(replay, groups, points):
     detail = {}
     for group in groups:
         name = group["id"]
@@ -66,4 +70,4 @@ def grade_tables(public, input_files, submission, schema, groups, points):
         "score": round(sum(group["points"] for group in detail.values()), 4),
         "replay_status": "completed",
         "groups": detail,
-    }, replay
+    }

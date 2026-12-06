@@ -137,8 +137,8 @@ def _forecast_errors(replay, outcomes):
             "rmse_observed_minus_predicted": math.hypot(*errors) / math.sqrt(len(errors)) if errors else None}
 
 
-def grade(bundle, submission):
-    """Reject changed inputs or reference files before scoring a reviewed script."""
+def load_bundle(bundle):
+    """Check the frozen contents and load the evidence contract."""
     public, evaluator = bundle / "public", bundle / "evaluator"
     manifest = _read_json_object(evaluator / "manifest.json")
     if manifest["format"] != 1 or _public_hashes(public) != manifest["public_files_sha256"]:
@@ -149,6 +149,13 @@ def grade(bundle, submission):
     groups = [{"id": name, "evidence": name, "rows": expected[name], **group}
               for name, group in manifest["contract"].items()]
     schema = _read_json_object(public / SCHEMA)
+    return manifest, schema, groups
+
+
+def grade(bundle, submission):
+    """Reject changed inputs or reference files before scoring a reviewed script."""
+    public, evaluator = bundle / "public", bundle / "evaluator"
+    manifest, schema, groups = load_bundle(bundle)
     report, replay = grade_tables(public, manifest["public_files_sha256"], submission, schema,
                                   groups, manifest["points"])
     result = {"case_id": manifest["case_id"], **report}

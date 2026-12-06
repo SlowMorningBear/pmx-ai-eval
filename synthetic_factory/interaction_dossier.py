@@ -483,8 +483,10 @@ def _profile_fits(profile_data):
         elapsed, concentration_per_mg = np.array(observations).T
         design = np.column_stack([np.ones(len(elapsed)), -elapsed])
         logged = np.log(concentration_per_mg)
-        parameters = np.linalg.lstsq(design, logged, rcond=None)[0]
+        parameters, _, rank, _ = np.linalg.lstsq(design, logged, rcond=None)
         intercept, elimination = parameters
+        if rank != 2 or elimination <= 0:
+            continue
         residuals = logged - design @ parameters
         fits[key] = (float(intercept), float(np.log(elimination)), float(residuals @ residuals), len(elapsed) - 2)
     return fits
@@ -538,8 +540,10 @@ def _evaluate_contrasts(config, participants, fits, calibration, calibration_dra
         for participant_id, participant in participants.items():
             if participant["stratum"] != stratum:
                 continue
-            control = fits[participant_id, "CONTROL"]
-            interaction = fits[participant_id, "INTERACTION"]
+            control = fits.get((participant_id, "CONTROL"))
+            interaction = fits.get((participant_id, "INTERACTION"))
+            if control is None or interaction is None:
+                continue
             paired.append((interaction[0] - interaction[1]) - (control[0] - control[1]))
         deployed_log_ratio = float(np.mean(paired))
         deployed_draws = _mean_bootstrap(paired, rng)

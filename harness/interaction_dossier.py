@@ -224,7 +224,7 @@ def prepare(case_id, bundle):
     return manifest
 
 
-def grade(bundle, submission):
+def load_bundle(bundle):
     public, evaluator = bundle / "public", bundle / "evaluator"
     manifest = _read_json_object(evaluator / "manifest.json")
     if manifest["format"] != VERSION or manifest["public_files_sha256"] != _public_hashes(public):
@@ -232,8 +232,14 @@ def grade(bundle, submission):
     if _hash(evaluator / "reference.json") != manifest["reference_sha256"]:
         raise ValueError("The interaction dossier reference has changed.")
     evidence = _read_json_object(evaluator / "reference.json")
+    return manifest, _read_json_object(public / SCHEMA), evidence
+
+
+def grade(bundle, submission):
+    manifest, schema, evidence = load_bundle(bundle)
+    public = bundle / "public"
     failure, replay = verified_submission(public, manifest["public_files_sha256"], submission,
-                                          _read_json_object(public / SCHEMA), list(_groups(evidence["expected"])))
+                                          schema, list(_groups(evidence["expected"])))
     if failure is not None:
         return {"case_id": manifest["case_id"], **failure}
     return {"case_id": manifest["case_id"], "replay_status": "completed", **score_solution(replay, evidence)}
