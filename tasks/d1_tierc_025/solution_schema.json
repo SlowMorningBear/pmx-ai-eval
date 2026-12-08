@@ -482,6 +482,223 @@
             ],
             "additionalProperties": false
           }
+        },
+        "nca_clock_provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "source_row": {
+                "type": "integer"
+              },
+              "nominal_h": {
+                "type": "number"
+              },
+              "recorded_h": {
+                "type": "number"
+              },
+              "nominal_order_h": {
+                "type": "number"
+              },
+              "clock_donor_source_row": {
+                "type": "integer"
+              },
+              "disposition": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "source_row",
+              "nominal_h",
+              "recorded_h",
+              "nominal_order_h",
+              "clock_donor_source_row",
+              "disposition"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nca_chronology_estimates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "clock": {
+                "type": "string"
+              },
+              "peak_status": {
+                "type": "string"
+              },
+              "early_peak_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "early_peak_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "trough_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "trough_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "late_peak_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "late_peak_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rebound_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc4_to_12_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc_window_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "clock",
+              "peak_status",
+              "early_peak_h",
+              "early_peak_ng_ml",
+              "trough_h",
+              "trough_ng_ml",
+              "late_peak_h",
+              "late_peak_ng_ml",
+              "rebound_ratio",
+              "auc4_to_12_h_ng_ml",
+              "auc_window_h_ng_ml",
+              "auclast_h_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nca_chronology_bounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "peak_status_changes": {
+                "type": "boolean"
+              },
+              "n_auc4_to_12_scenarios": {
+                "type": "integer"
+              },
+              "auc4_to_12_lower_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc4_to_12_upper_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "n_auc_window_scenarios": {
+                "type": "integer"
+              },
+              "auc_window_lower_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc_window_upper_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "n_auclast_scenarios": {
+                "type": "integer"
+              },
+              "auclast_lower_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_upper_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "peak_status_changes",
+              "n_auc4_to_12_scenarios",
+              "auc4_to_12_lower_h_ng_ml",
+              "auc4_to_12_upper_h_ng_ml",
+              "n_auc_window_scenarios",
+              "auc_window_lower_h_ng_ml",
+              "auc_window_upper_h_ng_ml",
+              "n_auclast_scenarios",
+              "auclast_lower_h_ng_ml",
+              "auclast_upper_h_ng_ml"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -489,7 +706,10 @@
         "population",
         "subject_exposure",
         "terminal_diagnostics",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "nca_clock_provenance",
+        "nca_chronology_estimates",
+        "nca_chronology_bounds"
       ],
       "additionalProperties": false
     }

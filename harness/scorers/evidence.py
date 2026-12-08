@@ -139,6 +139,8 @@ def score_evidence(rubric, evidence, metric_checks, replayed, qc_points):
 
 def evidence_matches_replay(rubric, submitted, replayed):
     """Check the scored rows independent of row order or insignificant FP drift."""
+    submitted = {} if submitted is None else submitted
+    replayed = {} if replayed is None else replayed
     if submitted == replayed:
         return True
     if not isinstance(submitted, dict) or not isinstance(replayed, dict):

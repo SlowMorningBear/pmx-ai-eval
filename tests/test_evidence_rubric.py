@@ -37,6 +37,28 @@ class EvidenceRubricTest(unittest.TestCase):
         self.assertEqual(wrong["analysis_population"], 0)
         self.assertEqual(groups["predictions"]["status"], "POPULATION_DEPENDENCY_FAILED")
 
+    def test_partial_evidence_replays_and_keeps_independent_credit(self):
+        task = ROOT / "tasks/d1_classic_001"
+        gold = task / "grader/gold_solution"
+        partial = json.loads((gold / "solution.json").read_text(encoding="utf-8"))
+        partial["benchmark_evidence"].pop("window_exposure_diagnostic")
+        with TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            (workspace / "solution.json").write_text(json.dumps(partial), encoding="utf-8")
+            program = (gold / "run_analysis.py").read_text(encoding="utf-8")
+            program += (
+                "\nartifact = Path('solution.json')\n"
+                "submission = json.loads(artifact.read_text())\n"
+                "del submission['benchmark_evidence']['window_exposure_diagnostic']\n"
+                "artifact.write_text(json.dumps(submission))\n"
+            )
+            (workspace / "run_analysis.py").write_text(program, encoding="utf-8")
+            report = grade_workspace(task, workspace, execute_script=True, rubric_version=3)
+            self.assertEqual(report["hard_gates_triggered"], [])
+            self.assertEqual(report["details"]["replay_status"], "completed")
+            self.assertEqual(report["details"]["evidence_checks"]["window_exposure_diagnostic"]["status"], "MISSING")
+            self.assertEqual(report["final_score"], 85.)
+
     def test_duplicate_and_invalid_rows_are_detected(self):
         checks = {"fit": PASS, "prediction": PASS, "limits": PASS}
         supplied = {"population": self.population + [{"id": "S1"}, {"id": True}, []]}

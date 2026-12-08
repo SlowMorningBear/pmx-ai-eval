@@ -1340,6 +1340,72 @@
         "period2_vs_period1_ratio": 0.9896831564213014,
         "within_subject_cv": 0.05887162121592175
       }
+    ],
+    "crossover_sequence_summary": [
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "AUCLAST",
+        "sequence": "RT",
+        "n_randomized": 16,
+        "n_finite_pairs": 16,
+        "mean_log_test_reference": -0.2738325415957862,
+        "centered_sum_squares": 0.12248017032478499
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "AUCLAST",
+        "sequence": "TR",
+        "n_randomized": 16,
+        "n_finite_pairs": 16,
+        "mean_log_test_reference": -0.31269378096113243,
+        "centered_sum_squares": 0.24836249783069764
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "CMAX",
+        "sequence": "RT",
+        "n_randomized": 16,
+        "n_finite_pairs": 16,
+        "mean_log_test_reference": -0.315320695668152,
+        "centered_sum_squares": 0.09874120266985281
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "CMAX",
+        "sequence": "TR",
+        "n_randomized": 16,
+        "n_finite_pairs": 16,
+        "mean_log_test_reference": -0.29457983347334066,
+        "centered_sum_squares": 0.10885132771885088
+      }
+    ],
+    "crossover_interval_audit": [
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "AUCLAST",
+        "n_finite_pairs": 32,
+        "residual_df": 30,
+        "pooled_log_contrast_variance": 0.01236142227184942,
+        "log_treatment_effect": -0.2932631612784593,
+        "log_treatment_se": 0.01965437472918674,
+        "gmr": 0.7458258423871066,
+        "ci90_lower": 0.7213565353405625,
+        "ci90_upper": 0.7711251786328114,
+        "decision": "BE_CRITERIA_NOT_ESTABLISHED"
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "CMAX",
+        "n_finite_pairs": 32,
+        "residual_df": 30,
+        "pooled_log_contrast_variance": 0.006919751012956789,
+        "log_treatment_effect": -0.30495026457074637,
+        "log_treatment_se": 0.01470517661080273,
+        "gmr": 0.73716003645076,
+        "ci90_lower": 0.7189893125746609,
+        "ci90_upper": 0.7557899816259896,
+        "decision": "BE_CRITERIA_NOT_ESTABLISHED"
+      }
     ]
   }
 }

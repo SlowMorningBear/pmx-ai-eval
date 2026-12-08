@@ -1687,6 +1687,68 @@
         }
       },
       {
+        "id": "actual_dose_covariate_support",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "actual_dose_covariate_support",
+        "keys": [
+          "actual_dose_mg"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "weight_kg_min": 0.002,
+          "weight_kg_max": 0.002,
+          "crcl_ml_min_min": 0.002,
+          "crcl_ml_min_max": 0.002
+        },
+        "absolute_tolerance": {
+          "weight_kg_min": 1e-08,
+          "weight_kg_max": 1e-08,
+          "crcl_ml_min_min": 1e-08,
+          "crcl_ml_min_max": 1e-08
+        }
+      },
+      {
+        "id": "covariate_dose_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "covariate_dose_sensitivity",
+        "keys": [
+          "scenario"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "log_weight_coefficient": 0.002,
+          "log_crcl_coefficient": 0.002
+        },
+        "absolute_tolerance": {
+          "log_weight_coefficient": 1e-08,
+          "log_crcl_coefficient": 1e-08
+        }
+      },
+      {
+        "id": "covariate_dose_sensitivity_range",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "covariate_dose_sensitivity_range",
+        "keys": [
+          "scope"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "log_weight_coefficient_min": 0.002,
+          "log_weight_coefficient_max": 0.002,
+          "log_crcl_coefficient_min": 0.002,
+          "log_crcl_coefficient_max": 0.002
+        },
+        "absolute_tolerance": {
+          "log_weight_coefficient_min": 1e-08,
+          "log_weight_coefficient_max": 1e-08,
+          "log_crcl_coefficient_min": 1e-08,
+          "log_crcl_coefficient_max": 1e-08
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

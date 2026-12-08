@@ -356,6 +356,84 @@
         }
       },
       {
+        "id": "nca_clock_provenance",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "nca_clock_provenance",
+        "keys": [
+          "usubjid",
+          "period",
+          "source_row"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "nominal_h": 0.0001,
+          "recorded_h": 0.0001,
+          "nominal_order_h": 0.0001
+        },
+        "absolute_tolerance": {
+          "nominal_h": 1e-06,
+          "recorded_h": 1e-06,
+          "nominal_order_h": 1e-06
+        }
+      },
+      {
+        "id": "nca_terminal_window_estimates",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "nca_terminal_window_estimates",
+        "keys": [
+          "usubjid",
+          "period",
+          "clock",
+          "window_points"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "tmax_h": 0.0001,
+          "auclast_h_ng_ml": 0.0001,
+          "terminal_start_h": 0.0001,
+          "terminal_end_h": 0.0001,
+          "last_concentration_ng_ml": 0.0001,
+          "slope_log_conc_per_h": 0.0001,
+          "r_squared": 0.0001,
+          "apparent_half_life_h": 0.0001,
+          "extrapolated_fraction": 0.0001,
+          "aucinf_h_ng_ml": 0.0001
+        },
+        "absolute_tolerance": {
+          "tmax_h": 1e-06,
+          "auclast_h_ng_ml": 1e-06,
+          "terminal_start_h": 1e-06,
+          "terminal_end_h": 1e-06,
+          "last_concentration_ng_ml": 1e-06,
+          "slope_log_conc_per_h": 1e-06,
+          "r_squared": 1e-06,
+          "apparent_half_life_h": 1e-06,
+          "extrapolated_fraction": 1e-06,
+          "aucinf_h_ng_ml": 1e-06
+        }
+      },
+      {
+        "id": "nca_terminal_window_bounds",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "nca_terminal_window_bounds",
+        "keys": [
+          "usubjid",
+          "period"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "aucinf_lower_h_ng_ml": 0.0001,
+          "aucinf_upper_h_ng_ml": 0.0001
+        },
+        "absolute_tolerance": {
+          "aucinf_lower_h_ng_ml": 1e-06,
+          "aucinf_upper_h_ng_ml": 1e-06
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

@@ -115,6 +115,70 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "covariate_stratum_sensitivity": {
+      "keys": [
+        "stratum",
+        "scenario"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Use non-exploratory period-1 profiles with a positive administered dose. The evaluable screen also requires positive finite fixed-window AUC, weight and CrCl. Use ordinary least squares with an intercept, ln(WT/70) and ln(CRCL/90). Report the subject count, design rank including the intercept (zero when empty), and both covariate coefficients. Use null coefficients unless the status is ESTIMABLE. Use ln(fixed-window AUC/actual mg) as the response. Include POOLED and all eight crossed strata defined by CrCl bands below 30, 30 to below 60, 60 to below 90, and at least 90 mL/min, and WT bands below 70 and at least 70 kg. Emit ALL for every evaluable profile in a group and PRESCRIBED_MATCH using only profiles with actual dose equal to prescribed dose. Use INSUFFICIENT_SUBJECTS for fewer than 10 subjects, RANK_DEFICIENT for rank below the number of design columns, and ESTIMABLE otherwise. Interpret estimates within the observed 24-hour sustained-release exposure window. Separation of absorption and elimination or a prediction beyond the supported strata requires additional evidence.",
+      "properties": {
+        "stratum": {
+          "enum": [
+            "POOLED",
+            "CRCL_LT30_WT_LT70",
+            "CRCL_LT30_WT_GE70",
+            "CRCL_30_TO_LT60_WT_LT70",
+            "CRCL_30_TO_LT60_WT_GE70",
+            "CRCL_60_TO_LT90_WT_LT70",
+            "CRCL_60_TO_LT90_WT_GE70",
+            "CRCL_GE90_WT_LT70",
+            "CRCL_GE90_WT_GE70"
+          ]
+        },
+        "scenario": {
+          "enum": [
+            "ALL",
+            "PRESCRIBED_MATCH"
+          ]
+        },
+        "subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "design_rank": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "log_weight_coefficient": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_crcl_coefficient": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "INSUFFICIENT_SUBJECTS",
+            "RANK_DEFICIENT",
+            "ESTIMABLE"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "log_weight_coefficient": 0.002,
+        "log_crcl_coefficient": 0.002
+      },
+      "absolute_tolerance": {
+        "log_weight_coefficient": 1e-08,
+        "log_crcl_coefficient": 1e-08
+      }
     }
   }
 }

@@ -853,6 +853,154 @@
         "lambda_z_per_h": 0.03635958922878234,
         "extrapolated_fraction": 0.04884482951281164
       }
+    ],
+    "nca_clock_provenance": [
+      {
+        "usubjid": "PMX-D1-TIERC-025-0010",
+        "period": 1,
+        "source_row": 148,
+        "nominal_h": 48.0,
+        "recorded_h": 68.892,
+        "nominal_order_h": 45.494,
+        "clock_donor_source_row": 149,
+        "disposition": "RETAIN_UNRESOLVED"
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-025-0010",
+        "period": 1,
+        "source_row": 149,
+        "nominal_h": 72.0,
+        "recorded_h": 45.494,
+        "nominal_order_h": 68.892,
+        "clock_donor_source_row": 148,
+        "disposition": "RETAIN_UNRESOLVED"
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-025-0013",
+        "period": 1,
+        "source_row": 186,
+        "nominal_h": 2.0,
+        "recorded_h": 5.65,
+        "nominal_order_h": 3.045,
+        "clock_donor_source_row": 187,
+        "disposition": "RETAIN_UNRESOLVED"
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-025-0013",
+        "period": 1,
+        "source_row": 187,
+        "nominal_h": 3.0,
+        "recorded_h": 3.045,
+        "nominal_order_h": 4.068,
+        "clock_donor_source_row": 188,
+        "disposition": "RETAIN_UNRESOLVED"
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-025-0013",
+        "period": 1,
+        "source_row": 188,
+        "nominal_h": 4.0,
+        "recorded_h": 4.068,
+        "nominal_order_h": 5.65,
+        "clock_donor_source_row": 186,
+        "disposition": "RETAIN_UNRESOLVED"
+      }
+    ],
+    "nca_chronology_estimates": [
+      {
+        "usubjid": "PMX-D1-TIERC-025-0010",
+        "period": 1,
+        "clock": "RECORDED",
+        "peak_status": "BRACKETED_SECOND_PEAK",
+        "early_peak_h": 0.473,
+        "early_peak_ng_ml": 854.359,
+        "trough_h": 4.106,
+        "trough_ng_ml": 409.489,
+        "late_peak_h": 5.731,
+        "late_peak_ng_ml": 630.002,
+        "rebound_ratio": 1.5385077499029278,
+        "auc4_to_12_h_ng_ml": 3583.561889032999,
+        "auc_window_h_ng_ml": 7841.184958318616,
+        "auclast_h_ng_ml": 9808.009321914222
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-025-0010",
+        "period": 1,
+        "clock": "NOMINAL_ORDER",
+        "peak_status": "BRACKETED_SECOND_PEAK",
+        "early_peak_h": 0.473,
+        "early_peak_ng_ml": 854.359,
+        "trough_h": 4.106,
+        "trough_ng_ml": 409.489,
+        "late_peak_h": 5.731,
+        "late_peak_ng_ml": 630.002,
+        "rebound_ratio": 1.5385077499029278,
+        "auc4_to_12_h_ng_ml": 3583.561889032999,
+        "auc_window_h_ng_ml": 7860.1414619791385,
+        "auclast_h_ng_ml": 10221.84664504293
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-025-0013",
+        "period": 1,
+        "clock": "RECORDED",
+        "peak_status": "BRACKETED_SECOND_PEAK",
+        "early_peak_h": 1.559,
+        "early_peak_ng_ml": 822.461,
+        "trough_h": 5.65,
+        "trough_ng_ml": 492.561,
+        "late_peak_h": 6.054,
+        "late_peak_ng_ml": 731.235,
+        "rebound_ratio": 1.4845572426562397,
+        "auc4_to_12_h_ng_ml": 4386.853907684245,
+        "auc_window_h_ng_ml": 12657.544573878558,
+        "auclast_h_ng_ml": 21863.582854409393
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-025-0013",
+        "period": 1,
+        "clock": "NOMINAL_ORDER",
+        "peak_status": "BRACKETED_SECOND_PEAK",
+        "early_peak_h": 1.559,
+        "early_peak_ng_ml": 822.461,
+        "trough_h": 3.045,
+        "trough_ng_ml": 492.561,
+        "late_peak_h": 4.068,
+        "late_peak_ng_ml": 795.086,
+        "rebound_ratio": 1.614187887388567,
+        "auc4_to_12_h_ng_ml": 4628.893375341975,
+        "auc_window_h_ng_ml": 12642.359873777265,
+        "auclast_h_ng_ml": 21848.3981543081
+      }
+    ],
+    "nca_chronology_bounds": [
+      {
+        "usubjid": "PMX-D1-TIERC-025-0010",
+        "period": 1,
+        "peak_status_changes": false,
+        "n_auc4_to_12_scenarios": 2,
+        "auc4_to_12_lower_h_ng_ml": 3583.561889032999,
+        "auc4_to_12_upper_h_ng_ml": 3583.561889032999,
+        "n_auc_window_scenarios": 2,
+        "auc_window_lower_h_ng_ml": 7841.184958318616,
+        "auc_window_upper_h_ng_ml": 7860.1414619791385,
+        "n_auclast_scenarios": 2,
+        "auclast_lower_h_ng_ml": 9808.009321914222,
+        "auclast_upper_h_ng_ml": 10221.84664504293
+      },
+      {
+        "usubjid": "PMX-D1-TIERC-025-0013",
+        "period": 1,
+        "peak_status_changes": false,
+        "n_auc4_to_12_scenarios": 2,
+        "auc4_to_12_lower_h_ng_ml": 4386.853907684245,
+        "auc4_to_12_upper_h_ng_ml": 4628.893375341975,
+        "n_auc_window_scenarios": 2,
+        "auc_window_lower_h_ng_ml": 12642.359873777265,
+        "auc_window_upper_h_ng_ml": 12657.544573878558,
+        "n_auclast_scenarios": 2,
+        "auclast_lower_h_ng_ml": 21848.3981543081,
+        "auclast_upper_h_ng_ml": 21863.582854409393
+      }
     ]
   },
   "pk_tail_review": {

@@ -220,6 +220,133 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "ada_landmark_subjects": {
+      "keys": [
+        "usubjid",
+        "landmark"
+      ],
+      "dimension": "analysis_population",
+      "instructions": "For every subject in the period-1 assignment ledger, report two rows using their period-1 cohort and assigned treatment. Use a baseline of period 1 NOMTIME=0. For SECOND_CYCLE use period 2, and for FINAL_SCHEDULED_CYCLE use the highest period anywhere in assignment.csv. At each landmark use the exact nominal time equal to exposure_window_h in analysis_plan.json. Use retained EVID=0 rows and ADA_STATUS of 0 or 1, independently of the concentration and dose. For each visit report MISSING for no retained binary status, DISCORDANT when both binary values occur at the same visit, or the unanimous NEGATIVE or POSITIVE. Use no carry-forward or visit substitutions.",
+      "properties": {
+        "usubjid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "landmark": {
+          "enum": [
+            "SECOND_CYCLE",
+            "FINAL_SCHEDULED_CYCLE"
+          ]
+        },
+        "landmark_period": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baseline_status": {
+          "enum": [
+            "NEGATIVE",
+            "POSITIVE",
+            "MISSING",
+            "DISCORDANT"
+          ]
+        },
+        "landmark_status": {
+          "enum": [
+            "NEGATIVE",
+            "POSITIVE",
+            "MISSING",
+            "DISCORDANT"
+          ]
+        }
+      },
+      "relative_tolerance": {}
+    },
+    "ada_landmark_sensitivity": {
+      "keys": [
+        "cohort",
+        "assigned_treatment",
+        "landmark"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "For each period-1 ledger cohort and assigned treatment, and for each landmark, count all assigned subjects and those with NEGATIVE baseline. Among the latter count binary follow-up (NEGATIVE or POSITIVE), observed positives, MISSING follow-up and DISCORDANT follow-up. Divide positives by binary follow-up for the observed rate. Divide positives by all baseline negatives for the lower rate, and positives plus MISSING and DISCORDANT by all baseline negatives for the upper rate. Report percentages and use null for a zero denominator. These are descriptive landmark positivity bounds in those with documented negative baseline.",
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "landmark": {
+          "enum": [
+            "SECOND_CYCLE",
+            "FINAL_SCHEDULED_CYCLE"
+          ]
+        },
+        "n_assigned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative_with_binary_followup": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative_observed_positive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative_followup_missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative_followup_discordant": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_positive_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "lower_positive_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "upper_positive_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "relative_tolerance": {
+        "observed_positive_pct": 0.002,
+        "lower_positive_pct": 0.002,
+        "upper_positive_pct": 0.002
+      }
     }
   }
 }

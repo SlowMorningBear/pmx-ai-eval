@@ -41,1058 +41,111 @@
     "version": 3,
     "groups": [
       {
+        "id": "window_analysis_set",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "window_analysis_set",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
         "id": "population",
         "dimension": "analysis_population",
+        "weight": 3,
         "evidence": "population",
         "keys": [
           "usubjid"
         ],
-        "rows": [
-          {
-            "usubjid": "PMX-D5-TIERA-115-0001",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0002",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0003",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0004",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0005",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0006",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0007",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0008",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0009",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0010",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0011",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0012",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0013",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0014",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0015",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0016",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0017",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0018",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0019",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0020",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0021",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0022",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0023",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0024",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0025",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0026",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0027",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0028",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0029",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0030",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0031",
-            "cohort": "RANDOMIZED",
-            "sequence": "TR",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0032",
-            "cohort": "RANDOMIZED",
-            "sequence": "RT",
-            "period_1_has_profile": true,
-            "period_2_has_profile": true,
-            "period_1_eligible": true,
-            "period_2_eligible": true,
-            "included_in_primary_pairs": true
-          }
-        ],
-        "relative_tolerance": {},
-        "weight": 3
+        "reference_rows": true,
+        "relative_tolerance": {}
       },
       {
         "id": "subject_exposure",
         "dimension": "calculation",
+        "weight": 3,
         "evidence": "subject_exposure",
         "keys": [
           "usubjid",
           "period"
         ],
-        "rows": [
-          {
-            "usubjid": "PMX-D5-TIERA-115-0001",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1881.265,
-            "auclast_h_ng_ml": 15854.348392502754,
-            "auc_window_h_ng_ml": 11995.928128957925
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0001",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1933.762,
-            "auclast_h_ng_ml": 12832.620825248718,
-            "auc_window_h_ng_ml": 10060.116356279828
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0002",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1968.893,
-            "auclast_h_ng_ml": 17857.458770383397,
-            "auc_window_h_ng_ml": 13497.479918554463
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0002",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2154.064,
-            "auclast_h_ng_ml": 23901.628642887557,
-            "auc_window_h_ng_ml": 17920.017435237532
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0003",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 3008.051,
-            "auclast_h_ng_ml": 21817.57960929727,
-            "auc_window_h_ng_ml": 17074.540874484766
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0003",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2108.766,
-            "auclast_h_ng_ml": 14372.2984600462,
-            "auc_window_h_ng_ml": 11834.085117813062
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0004",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1490.611,
-            "auclast_h_ng_ml": 9830.928697775542,
-            "auc_window_h_ng_ml": 7894.937070895398
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0004",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1583.735,
-            "auclast_h_ng_ml": 11645.369596357374,
-            "auc_window_h_ng_ml": 9149.025654541987
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0005",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1700.721,
-            "auclast_h_ng_ml": 15667.690580185199,
-            "auc_window_h_ng_ml": 11979.361482460748
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0005",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1499.785,
-            "auclast_h_ng_ml": 11535.248179442246,
-            "auc_window_h_ng_ml": 8835.53210581785
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0006",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1838.423,
-            "auclast_h_ng_ml": 11054.174258009207,
-            "auc_window_h_ng_ml": 9431.696856004037
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0006",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2229.975,
-            "auclast_h_ng_ml": 16312.76813725114,
-            "auc_window_h_ng_ml": 12736.510039097007
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0007",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2374.286,
-            "auclast_h_ng_ml": 21274.29521539217,
-            "auc_window_h_ng_ml": 15697.079832534246
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0007",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2282.263,
-            "auclast_h_ng_ml": 23573.434399091166,
-            "auc_window_h_ng_ml": 17396.435086163056
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0008",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 3202.63,
-            "auclast_h_ng_ml": 21214.411377876713,
-            "auc_window_h_ng_ml": 17119.45205815708
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0008",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 3408.84,
-            "auclast_h_ng_ml": 28794.147264746167,
-            "auc_window_h_ng_ml": 21870.2010922355
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0009",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1760.613,
-            "auclast_h_ng_ml": 12875.572726646658,
-            "auc_window_h_ng_ml": 9721.273846375494
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0009",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1762.564,
-            "auclast_h_ng_ml": 15510.115161994456,
-            "auc_window_h_ng_ml": 11431.934972894553
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0010",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 3683.309,
-            "auclast_h_ng_ml": 23286.81210797566,
-            "auc_window_h_ng_ml": 18297.364641832093
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0010",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2638.412,
-            "auclast_h_ng_ml": 17274.78637214777,
-            "auc_window_h_ng_ml": 14014.543221024993
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0011",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1552.741,
-            "auclast_h_ng_ml": 9802.832024522355,
-            "auc_window_h_ng_ml": 8105.603336915491
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0011",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1508.954,
-            "auclast_h_ng_ml": 7915.330469333936,
-            "auc_window_h_ng_ml": 6860.96145095947
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0012",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1947.084,
-            "auclast_h_ng_ml": 14900.184762387578,
-            "auc_window_h_ng_ml": 11555.726842712767
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0012",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1769.903,
-            "auclast_h_ng_ml": 11948.278974614643,
-            "auc_window_h_ng_ml": 9530.349703561007
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0013",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1197.788,
-            "auclast_h_ng_ml": 9601.27351494236,
-            "auc_window_h_ng_ml": 7351.551190048265
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0013",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1554.646,
-            "auclast_h_ng_ml": 13119.243659708973,
-            "auc_window_h_ng_ml": 9836.576137244558
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0014",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1874.205,
-            "auclast_h_ng_ml": 15075.545149089385,
-            "auc_window_h_ng_ml": 11572.564134114808
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0014",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1956.244,
-            "auclast_h_ng_ml": 17403.79812756089,
-            "auc_window_h_ng_ml": 12954.848265359897
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0015",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2236.533,
-            "auclast_h_ng_ml": 17701.012645406532,
-            "auc_window_h_ng_ml": 13519.85008935681
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0015",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2242.999,
-            "auclast_h_ng_ml": 13536.332891484362,
-            "auc_window_h_ng_ml": 11122.973057491263
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0016",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1782.984,
-            "auclast_h_ng_ml": 13798.959109565389,
-            "auc_window_h_ng_ml": 11189.291390636736
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0016",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2325.068,
-            "auclast_h_ng_ml": 16810.492367694937,
-            "auc_window_h_ng_ml": 12911.490582313281
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0017",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1980.419,
-            "auclast_h_ng_ml": 8339.54228172942,
-            "auc_window_h_ng_ml": 7458.841495659223
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0017",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1569.006,
-            "auclast_h_ng_ml": 5750.250861873645,
-            "auc_window_h_ng_ml": 5464.997138489739
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0018",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2070.382,
-            "auclast_h_ng_ml": 14938.115530086736,
-            "auc_window_h_ng_ml": 12001.154352498736
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0018",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2436.133,
-            "auclast_h_ng_ml": 11989.79816078381,
-            "auc_window_h_ng_ml": 9849.367559485725
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0019",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2150.009,
-            "auclast_h_ng_ml": 14282.408441730582,
-            "auc_window_h_ng_ml": 11212.512808459953
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0019",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2416.866,
-            "auclast_h_ng_ml": 21732.754594352846,
-            "auc_window_h_ng_ml": 16083.552470228287
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0020",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2960.941,
-            "auclast_h_ng_ml": 15747.656582362957,
-            "auc_window_h_ng_ml": 13618.862032253468
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0020",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 3460.778,
-            "auclast_h_ng_ml": 23813.292898020314,
-            "auc_window_h_ng_ml": 18659.48138904103
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0021",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1803.965,
-            "auclast_h_ng_ml": 15104.751719951626,
-            "auc_window_h_ng_ml": 11490.676562657132
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0021",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1752.188,
-            "auclast_h_ng_ml": 10680.97667487791,
-            "auc_window_h_ng_ml": 8879.339666785172
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0022",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2129.614,
-            "auclast_h_ng_ml": 18628.016980417364,
-            "auc_window_h_ng_ml": 14018.455303310388
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0022",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1940.811,
-            "auclast_h_ng_ml": 15631.063725697657,
-            "auc_window_h_ng_ml": 12125.806706135061
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0023",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2466.708,
-            "auclast_h_ng_ml": 19700.620237905037,
-            "auc_window_h_ng_ml": 15069.429397990876
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0023",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1992.324,
-            "auclast_h_ng_ml": 14187.657680306322,
-            "auc_window_h_ng_ml": 11014.847368955012
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0024",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2573.199,
-            "auclast_h_ng_ml": 16273.56281447007,
-            "auc_window_h_ng_ml": 13320.002784766571
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0024",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2953.791,
-            "auclast_h_ng_ml": 22155.30708274317,
-            "auc_window_h_ng_ml": 17034.66842589922
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0025",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 3297.98,
-            "auclast_h_ng_ml": 25960.008386792928,
-            "auc_window_h_ng_ml": 20312.86997476579
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0025",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 3054.438,
-            "auclast_h_ng_ml": 21135.133126500994,
-            "auc_window_h_ng_ml": 17060.67958889184
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0026",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2346.505,
-            "auclast_h_ng_ml": 10529.73421065733,
-            "auc_window_h_ng_ml": 9244.954771075407
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0026",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2546.438,
-            "auclast_h_ng_ml": 14683.929903990273,
-            "auc_window_h_ng_ml": 11932.828828629898
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0027",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1677.786,
-            "auclast_h_ng_ml": 11762.69261450148,
-            "auc_window_h_ng_ml": 9268.671845460742
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0027",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2026.201,
-            "auclast_h_ng_ml": 16961.214698962078,
-            "auc_window_h_ng_ml": 13075.1882012938
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0028",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 3103.057,
-            "auclast_h_ng_ml": 18366.53123472535,
-            "auc_window_h_ng_ml": 14695.700605509666
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0028",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 3005.02,
-            "auclast_h_ng_ml": 21985.153240742235,
-            "auc_window_h_ng_ml": 16848.010252052325
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0029",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2460.064,
-            "auclast_h_ng_ml": 17104.47699039789,
-            "auc_window_h_ng_ml": 13853.656841254153
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0029",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2287.805,
-            "auclast_h_ng_ml": 12619.166530923147,
-            "auc_window_h_ng_ml": 10671.01030519713
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0030",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2294.592,
-            "auclast_h_ng_ml": 14657.34654246607,
-            "auc_window_h_ng_ml": 11685.342675250213
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0030",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2175.273,
-            "auclast_h_ng_ml": 11343.624797064187,
-            "auc_window_h_ng_ml": 9429.69562867441
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0031",
-            "period": 1,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1933.73,
-            "auclast_h_ng_ml": 11889.587872669426,
-            "auc_window_h_ng_ml": 9741.034442208911
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0031",
-            "period": 2,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 1786.534,
-            "auclast_h_ng_ml": 9300.926441358646,
-            "auc_window_h_ng_ml": 7994.403160729218
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0032",
-            "period": 1,
-            "assigned_treatment": "VICTIM_ALONE",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2226.48,
-            "auclast_h_ng_ml": 14678.03370825538,
-            "auc_window_h_ng_ml": 11501.499141573287
-          },
-          {
-            "usubjid": "PMX-D5-TIERA-115-0032",
-            "period": 2,
-            "assigned_treatment": "VICTIM_WITH_INHIBITOR",
-            "prescribed_dose_mg": 100.0,
-            "administered_dose_mg": 100.0,
-            "predose_ng_ml": 0.0,
-            "cmax_ng_ml": 2197.72,
-            "auclast_h_ng_ml": 18855.525880379533,
-            "auc_window_h_ng_ml": 14143.749475117993
-          }
-        ],
+        "reference_rows": true,
         "relative_tolerance": {
+          "prescribed_dose_mg": 0.0001,
+          "administered_dose_mg": 0.0001,
           "predose_ng_ml": 0.0001,
           "cmax_ng_ml": 0.0001,
           "auclast_h_ng_ml": 0.0001,
           "auc_window_h_ng_ml": 0.0001
+        }
+      },
+      {
+        "id": "crossover_model",
+        "dimension": "diagnostics",
+        "weight": 3,
+        "evidence": "crossover_model",
+        "keys": [
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "gmr": 0.0001,
+          "ci90_lower": 0.0001,
+          "ci90_upper": 0.0001,
+          "period2_vs_period1_ratio": 0.0001,
+          "within_subject_cv": 0.0001
         },
-        "weight": 3
+        "absolute_tolerance": {
+          "within_subject_cv": 1e-08
+        }
+      },
+      {
+        "id": "crossover_sequence_summary",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "crossover_sequence_summary",
+        "keys": [
+          "scenario",
+          "endpoint",
+          "sequence"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "mean_log_test_reference": 0.001,
+          "centered_sum_squares": 0.001
+        },
+        "absolute_tolerance": {
+          "mean_log_test_reference": 1e-08,
+          "centered_sum_squares": 1e-08
+        }
+      },
+      {
+        "id": "crossover_interval_audit",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "crossover_interval_audit",
+        "keys": [
+          "scenario",
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "pooled_log_contrast_variance": 0.001,
+          "log_treatment_effect": 0.001,
+          "log_treatment_se": 0.001,
+          "gmr": 0.001,
+          "ci90_lower": 0.001,
+          "ci90_upper": 0.001
+        },
+        "absolute_tolerance": {
+          "pooled_log_contrast_variance": 1e-08,
+          "log_treatment_effect": 1e-08,
+          "log_treatment_se": 1e-08,
+          "gmr": 1e-08,
+          "ci90_lower": 1e-08,
+          "ci90_upper": 1e-08
+        }
       },
       {
         "id": "primary_endpoint_summaries",
@@ -1108,46 +161,6 @@
         ],
         "depends_on": "population",
         "weight": 1
-      },
-      {
-        "id": "crossover_model",
-        "dimension": "diagnostics",
-        "evidence": "crossover_model",
-        "keys": [
-          "endpoint"
-        ],
-        "rows": [
-          {
-            "endpoint": "AUCLAST",
-            "n_rt": 16,
-            "n_tr": 16,
-            "residual_df": 30,
-            "gmr": 1.314815074114385,
-            "ci90_lower": 1.281473605917575,
-            "ci90_upper": 1.349024022918197,
-            "period2_vs_period1_ratio": 0.9993192109683859,
-            "within_subject_cv": 0.060589165454240916
-          },
-          {
-            "endpoint": "CMAX",
-            "n_rt": 16,
-            "n_tr": 16,
-            "residual_df": 30,
-            "gmr": 1.104089174594355,
-            "ci90_lower": 1.0664203780183459,
-            "ci90_upper": 1.1430885329870106,
-            "period2_vs_period1_ratio": 0.9992855084192089,
-            "within_subject_cv": 0.08194682018460049
-          }
-        ],
-        "relative_tolerance": {
-          "gmr": 0.0001,
-          "ci90_lower": 0.0001,
-          "ci90_upper": 0.0001,
-          "period2_vs_period1_ratio": 0.0001,
-          "within_subject_cv": 0.0001
-        },
-        "weight": 3
       },
       {
         "id": "design_decision",

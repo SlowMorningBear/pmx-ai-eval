@@ -390,12 +390,178 @@
             ],
             "additionalProperties": false
           }
+        },
+        "actual_dose_covariate_support": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "actual_dose_mg": {
+                "type": "number"
+              },
+              "positive_dose_profiles": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "evaluable_profiles": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "weight_kg_min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "weight_kg_max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "crcl_ml_min_min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "crcl_ml_min_max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "actual_dose_mg",
+              "positive_dose_profiles",
+              "evaluable_profiles",
+              "weight_kg_min",
+              "weight_kg_max",
+              "crcl_ml_min_min",
+              "crcl_ml_min_max"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "covariate_dose_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "enum": [
+                  "ALL_DOSE_NORMALIZED",
+                  "MATCHED_DOSE_NORMALIZED",
+                  "LOG_DOSE",
+                  "DOSE_INDICATORS",
+                  "OVERLAP_DOSE_INDICATORS"
+                ]
+              },
+              "actual_dose_levels": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "design_rank": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "log_weight_coefficient": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_crcl_coefficient": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "NO_COVARIATE_OVERLAP",
+                  "INCOMPLETE_DOSE_OVERLAP",
+                  "FEWER_THAN_TWO_ACTUAL_DOSES",
+                  "INSUFFICIENT_PER_DOSE_SUPPORT",
+                  "INSUFFICIENT_SUBJECTS",
+                  "RANK_DEFICIENT",
+                  "ESTIMABLE"
+                ]
+              }
+            },
+            "required": [
+              "scenario",
+              "actual_dose_levels",
+              "subjects",
+              "design_rank",
+              "log_weight_coefficient",
+              "log_crcl_coefficient",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "covariate_dose_sensitivity_range": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "const": "ESTIMABLE_SCENARIOS"
+              },
+              "estimable_scenarios": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "log_weight_coefficient_min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_weight_coefficient_max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_crcl_coefficient_min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_crcl_coefficient_max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scope",
+              "estimable_scenarios",
+              "log_weight_coefficient_min",
+              "log_weight_coefficient_max",
+              "log_crcl_coefficient_min",
+              "log_crcl_coefficient_max"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "covariate_screen_fit",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "actual_dose_covariate_support",
+        "covariate_dose_sensitivity",
+        "covariate_dose_sensitivity_range"
       ],
       "additionalProperties": false
     }

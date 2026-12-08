@@ -281,11 +281,156 @@
             ],
             "additionalProperties": false
           }
+        },
+        "crossover_sequence_summary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "enum": [
+                  "OBSERVED"
+                ]
+              },
+              "endpoint": {
+                "enum": [
+                  "AUCLAST",
+                  "CMAX"
+                ]
+              },
+              "sequence": {
+                "enum": [
+                  "RT",
+                  "TR"
+                ]
+              },
+              "n_randomized": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_finite_pairs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mean_log_test_reference": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "centered_sum_squares": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scenario",
+              "endpoint",
+              "sequence",
+              "n_randomized",
+              "n_finite_pairs",
+              "mean_log_test_reference",
+              "centered_sum_squares"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "crossover_interval_audit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "enum": [
+                  "OBSERVED"
+                ]
+              },
+              "endpoint": {
+                "enum": [
+                  "AUCLAST",
+                  "CMAX"
+                ]
+              },
+              "n_finite_pairs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "residual_df": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "pooled_log_contrast_variance": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_treatment_effect": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_treatment_se": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "gmr": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci90_lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci90_upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "decision": {
+                "enum": [
+                  "EXPOSURE_RATIOS_ONLY",
+                  "MEETS_PRESPECIFIED_BE_CRITERIA",
+                  "BE_CRITERIA_NOT_ESTABLISHED",
+                  "INSUFFICIENT_PAIRED_EVIDENCE"
+                ]
+              }
+            },
+            "required": [
+              "scenario",
+              "endpoint",
+              "n_finite_pairs",
+              "residual_df",
+              "pooled_log_contrast_variance",
+              "log_treatment_effect",
+              "log_treatment_se",
+              "gmr",
+              "ci90_lower",
+              "ci90_upper",
+              "decision"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
-        "window_exposure_diagnostic"
+        "window_exposure_diagnostic",
+        "crossover_sequence_summary",
+        "crossover_interval_audit"
       ],
       "additionalProperties": false
     }

@@ -547,12 +547,145 @@
             ],
             "additionalProperties": false
           }
+        },
+        "attainment_joint_bounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dose_level": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "dose_basis": {
+                "enum": [
+                  "mg",
+                  "mg/kg"
+                ]
+              },
+              "dose_matched_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing_auc_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "direct_support": {
+                "enum": [
+                  "NO_ASSIGNED_COHORT",
+                  "NO_EVALUABLE_DIRECT_COHORT",
+                  "DIRECT_DOSE_COHORT"
+                ]
+              },
+              "pessimistic_attainment_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "optimistic_attainment_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "pessimistic_exact_lower_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "optimistic_exact_lower_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "dose_level",
+              "dose_basis",
+              "dose_matched_subjects",
+              "missing_auc_subjects",
+              "direct_support",
+              "pessimistic_attainment_pct",
+              "optimistic_attainment_pct",
+              "pessimistic_exact_lower_pct",
+              "optimistic_exact_lower_pct"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "attainment_decision_stability": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assessment": {
+                "const": "JOINT_TARGET_AND_MISSINGNESS"
+              },
+              "dose_basis": {
+                "enum": [
+                  "mg",
+                  "mg/kg"
+                ]
+              },
+              "primary_selected_dose": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "pessimistic_selected_dose": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "optimistic_selected_dose": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "decision_stability": {
+                "enum": [
+                  "STABLE_SUPPORTED_DOSE",
+                  "STABLE_NO_SUPPORTED_DOSE",
+                  "SENSITIVE_TO_ASSUMPTIONS"
+                ]
+              }
+            },
+            "required": [
+              "assessment",
+              "dose_basis",
+              "primary_selected_dose",
+              "pessimistic_selected_dose",
+              "optimistic_selected_dose",
+              "decision_stability"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "scenario_dose_support",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "attainment_joint_bounds",
+        "attainment_decision_stability"
       ],
       "additionalProperties": false
     }

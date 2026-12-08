@@ -358,13 +358,135 @@
             ],
             "additionalProperties": false
           }
+        },
+        "pd_timing_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cohort": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rule": {
+                "enum": [
+                  "RECORDED_EARLIEST",
+                  "RECORDED_LATEST",
+                  "NOMINAL_EARLIEST",
+                  "COMMON_VISITS"
+                ]
+              },
+              "assigned_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "paired_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pd_tie_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pk_tie_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "median_nadir_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "median_peak_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "median_lag_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "cohort",
+              "rule",
+              "assigned_subjects",
+              "paired_subjects",
+              "pd_tie_subjects",
+              "pk_tie_subjects",
+              "median_nadir_h",
+              "median_peak_h",
+              "median_lag_h"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "pd_sampled_neighbor_brackets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cohort": {
+                "type": "string",
+                "minLength": 1
+              },
+              "paired_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bracketed_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "edge_censored_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "median_lag_lower_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "median_lag_upper_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ordering": {
+                "enum": [
+                  "INSUFFICIENT_BRACKETS",
+                  "ORDER_POSITIVE",
+                  "ORDER_NEGATIVE",
+                  "ORDER_UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "cohort",
+              "paired_subjects",
+              "bracketed_subjects",
+              "edge_censored_subjects",
+              "median_lag_lower_h",
+              "median_lag_upper_h",
+              "ordering"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "pd_subject_pairs",
         "window_exposure_diagnostic",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "pd_timing_sensitivity",
+        "pd_sampled_neighbor_brackets"
       ],
       "additionalProperties": false
     }

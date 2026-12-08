@@ -522,6 +522,147 @@
             ],
             "additionalProperties": false
           }
+        },
+        "ada_landmark_subjects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cohort": {
+                "type": "string",
+                "minLength": 1
+              },
+              "assigned_treatment": {
+                "type": "string",
+                "minLength": 1
+              },
+              "landmark": {
+                "enum": [
+                  "SECOND_CYCLE",
+                  "FINAL_SCHEDULED_CYCLE"
+                ]
+              },
+              "landmark_period": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "baseline_status": {
+                "enum": [
+                  "NEGATIVE",
+                  "POSITIVE",
+                  "MISSING",
+                  "DISCORDANT"
+                ]
+              },
+              "landmark_status": {
+                "enum": [
+                  "NEGATIVE",
+                  "POSITIVE",
+                  "MISSING",
+                  "DISCORDANT"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "cohort",
+              "assigned_treatment",
+              "landmark",
+              "landmark_period",
+              "baseline_status",
+              "landmark_status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "ada_landmark_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cohort": {
+                "type": "string",
+                "minLength": 1
+              },
+              "assigned_treatment": {
+                "type": "string",
+                "minLength": 1
+              },
+              "landmark": {
+                "enum": [
+                  "SECOND_CYCLE",
+                  "FINAL_SCHEDULED_CYCLE"
+                ]
+              },
+              "n_assigned": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_baseline_negative": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_baseline_negative_with_binary_followup": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_baseline_negative_observed_positive": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_baseline_negative_followup_missing": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_baseline_negative_followup_discordant": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_positive_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "lower_positive_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "upper_positive_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "cohort",
+              "assigned_treatment",
+              "landmark",
+              "n_assigned",
+              "n_baseline_negative",
+              "n_baseline_negative_with_binary_followup",
+              "n_baseline_negative_observed_positive",
+              "n_baseline_negative_followup_missing",
+              "n_baseline_negative_followup_discordant",
+              "observed_positive_pct",
+              "lower_positive_pct",
+              "upper_positive_pct"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -529,7 +670,9 @@
         "onco_cohort_exposure",
         "postbaseline_ada_subjects",
         "ada_followup_sensitivity",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "ada_landmark_subjects",
+        "ada_landmark_sensitivity"
       ],
       "additionalProperties": false
     }

@@ -172,6 +172,10 @@ def _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, *,
             raise ValueError(f"{gt['task_id']} does not have a rubric 3 contract.")
         if not execute_script:
             raise ValueError("Rubric 3 requires clean replay (--execute-script).")
+        # The published schema lists all tables for a complete solution.
+        # Score absent tables as missing evidence after clean replay, and
+        # keep the published shape checks for any table actually supplied.
+        schema.get("properties", {}).get("benchmark_evidence", {}).pop("required", None)
 
     sol_path = workspace_dir / "solution.json"
     failure_classes: List[str] = []

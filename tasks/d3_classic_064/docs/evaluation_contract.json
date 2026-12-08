@@ -164,6 +164,125 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "pd_timing_sensitivity": {
+      "keys": [
+        "cohort",
+        "rule"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Use randomized period-1 assignments and report results for POOLED and every assigned treatment. Count assigned subjects from the ledger. Within the positive actual dose population use retained EVID=0 observations with positive finite recorded time and positive finite time on the analysis clock. For each subject and clock time use the minimum finite PD value and the mean positive quantified PK concentration (BLOQ=0). Determine the observed PD nadir and PK peak separately. Count within-subject ties over distinct times of either extremum among subjects with both. RECORDED_EARLIEST and RECORDED_LATEST use recorded time and select the earliest and latest times of tied extrema, respectively. NOMINAL_EARLIEST uses nominal time and selects the earliest ties. COMMON_VISITS uses that nominal rule with observations restricted to scheduled nominal times 1, 2, 4, 6, 24 and 48 h. For each rule report the number with both observed extrema and the medians of their nadir time, peak time and within-subject nadir minus peak. Use null medians for fewer than 10 pairs.",
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "enum": [
+            "RECORDED_EARLIEST",
+            "RECORDED_LATEST",
+            "NOMINAL_EARLIEST",
+            "COMMON_VISITS"
+          ]
+        },
+        "assigned_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paired_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pd_tie_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pk_tie_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "median_nadir_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_peak_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_lag_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "median_nadir_h": 0.002,
+        "median_peak_h": 0.002,
+        "median_lag_h": 0.002
+      },
+      "absolute_tolerance": {
+        "median_nadir_h": 1e-08,
+        "median_peak_h": 1e-08,
+        "median_lag_h": 1e-08
+      }
+    },
+    "pd_sampled_neighbor_brackets": {
+      "keys": [
+        "cohort"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Use RECORDED_EARLIEST pairs for POOLED and each assigned treatment. For each observed extremum take the closest earlier and later eligible times strictly outside its full tied span on its own analyte's recorded-time grid. Count a pair as bracketed if both extrema have two such neighbors. Count other pairs as edge censored. Subtract the upper PK time from the lower PD time for the lag lower endpoint and subtract the lower PK time from the upper PD time for the upper endpoint. Give the median of each endpoint over bracketed pairs. Use null endpoints and INSUFFICIENT_BRACKETS for fewer than 10 bracketed pairs. Otherwise label ORDER_POSITIVE if the median lower endpoint is above zero, ORDER_NEGATIVE if the median upper endpoint is below zero, and ORDER_UNRESOLVED otherwise. Interpret the brackets as sensitivity to neighboring sampled times among bracketed pairs. Identification of an underlying kinetic delay or continuous-time peak requires additional sampling or a justified model.",
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paired_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bracketed_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "edge_censored_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "median_lag_lower_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_lag_upper_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ordering": {
+          "enum": [
+            "INSUFFICIENT_BRACKETS",
+            "ORDER_POSITIVE",
+            "ORDER_NEGATIVE",
+            "ORDER_UNRESOLVED"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "median_lag_lower_h": 0.002,
+        "median_lag_upper_h": 0.002
+      },
+      "absolute_tolerance": {
+        "median_lag_lower_h": 1e-08,
+        "median_lag_upper_h": 1e-08
+      }
     }
   }
 }

@@ -5182,6 +5182,170 @@
         "crcl_coefficient": -0.41560799740904053,
         "residual_log_rmse": 0.541481926605226
       }
+    ],
+    "covariate_stratum_sensitivity": [
+      {
+        "stratum": "POOLED",
+        "scenario": "ALL",
+        "subjects": 838,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -0.9229914183203964,
+        "log_crcl_coefficient": -0.41560799740904053
+      },
+      {
+        "stratum": "POOLED",
+        "scenario": "PRESCRIBED_MATCH",
+        "subjects": 834,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -0.924986269513637,
+        "log_crcl_coefficient": -0.4138475185448344
+      },
+      {
+        "stratum": "CRCL_LT30_WT_LT70",
+        "scenario": "ALL",
+        "subjects": 1,
+        "design_rank": 1,
+        "status": "INSUFFICIENT_SUBJECTS",
+        "log_weight_coefficient": null,
+        "log_crcl_coefficient": null
+      },
+      {
+        "stratum": "CRCL_LT30_WT_LT70",
+        "scenario": "PRESCRIBED_MATCH",
+        "subjects": 1,
+        "design_rank": 1,
+        "status": "INSUFFICIENT_SUBJECTS",
+        "log_weight_coefficient": null,
+        "log_crcl_coefficient": null
+      },
+      {
+        "stratum": "CRCL_LT30_WT_GE70",
+        "scenario": "ALL",
+        "subjects": 9,
+        "design_rank": 3,
+        "status": "INSUFFICIENT_SUBJECTS",
+        "log_weight_coefficient": null,
+        "log_crcl_coefficient": null
+      },
+      {
+        "stratum": "CRCL_LT30_WT_GE70",
+        "scenario": "PRESCRIBED_MATCH",
+        "subjects": 9,
+        "design_rank": 3,
+        "status": "INSUFFICIENT_SUBJECTS",
+        "log_weight_coefficient": null,
+        "log_crcl_coefficient": null
+      },
+      {
+        "stratum": "CRCL_30_TO_LT60_WT_LT70",
+        "scenario": "ALL",
+        "subjects": 19,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -1.5923236655449102,
+        "log_crcl_coefficient": 1.233330139757191
+      },
+      {
+        "stratum": "CRCL_30_TO_LT60_WT_LT70",
+        "scenario": "PRESCRIBED_MATCH",
+        "subjects": 19,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -1.5923236655449102,
+        "log_crcl_coefficient": 1.233330139757191
+      },
+      {
+        "stratum": "CRCL_30_TO_LT60_WT_GE70",
+        "scenario": "ALL",
+        "subjects": 94,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -0.8131226680378936,
+        "log_crcl_coefficient": -0.32117558951318836
+      },
+      {
+        "stratum": "CRCL_30_TO_LT60_WT_GE70",
+        "scenario": "PRESCRIBED_MATCH",
+        "subjects": 92,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -0.8490222025061914,
+        "log_crcl_coefficient": -0.36771424987147994
+      },
+      {
+        "stratum": "CRCL_60_TO_LT90_WT_LT70",
+        "scenario": "ALL",
+        "subjects": 64,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": 0.22366311704538983,
+        "log_crcl_coefficient": -0.8542388550334409
+      },
+      {
+        "stratum": "CRCL_60_TO_LT90_WT_LT70",
+        "scenario": "PRESCRIBED_MATCH",
+        "subjects": 63,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": 0.23976507491273608,
+        "log_crcl_coefficient": -0.8465772255029507
+      },
+      {
+        "stratum": "CRCL_60_TO_LT90_WT_GE70",
+        "scenario": "ALL",
+        "subjects": 319,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -0.8944988155164697,
+        "log_crcl_coefficient": -0.48938724493924307
+      },
+      {
+        "stratum": "CRCL_60_TO_LT90_WT_GE70",
+        "scenario": "PRESCRIBED_MATCH",
+        "subjects": 319,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -0.8944988155164697,
+        "log_crcl_coefficient": -0.48938724493924307
+      },
+      {
+        "stratum": "CRCL_GE90_WT_LT70",
+        "scenario": "ALL",
+        "subjects": 52,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": 0.2129791686633043,
+        "log_crcl_coefficient": -0.33141769523009
+      },
+      {
+        "stratum": "CRCL_GE90_WT_LT70",
+        "scenario": "PRESCRIBED_MATCH",
+        "subjects": 52,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": 0.2129791686633043,
+        "log_crcl_coefficient": -0.33141769523009
+      },
+      {
+        "stratum": "CRCL_GE90_WT_GE70",
+        "scenario": "ALL",
+        "subjects": 280,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -1.1885251622381456,
+        "log_crcl_coefficient": -0.3101868135428127
+      },
+      {
+        "stratum": "CRCL_GE90_WT_GE70",
+        "scenario": "PRESCRIBED_MATCH",
+        "subjects": 279,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -1.1862256572904637,
+        "log_crcl_coefficient": -0.3078997370902046
+      }
     ]
   },
   "pk_tail_review": {

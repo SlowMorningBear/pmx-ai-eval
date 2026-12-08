@@ -21,7 +21,9 @@ from synthetic_factory.expanded_workflow import expanded_sections
 
 COMMON_MODULES = [
     "reference_exposure", "tail_review", "clinical_crossover", "diagnostic_challenge",
-    "trial_scenarios", "reference_workflow", "domain_evidence", "pk_domain_evidence", "expanded_workflow",
+    "trial_scenarios", "reference_workflow", "domain_evidence", "pk_domain_evidence",
+    "nca_sensitivity", "clinical_support", "crossover_robustness", "decision_sensitivity", "ada_landmarks",
+    "d7_support", "expanded_workflow",
 ]
 MODEL_DIMENSIONS = {
     "model_scope": ("analysis_population", 3),
@@ -87,17 +89,27 @@ def _evidence_schema(sections):
     return {"type": "object", "properties": tables, "required": list(tables), "additionalProperties": False}
 
 
-def _rubric(sections, metrics):
+def _rubric(sections, metrics, previous=None):
+    prior_groups = (previous or {}).get("groups", [])
+    by_id = {group["id"]: group for group in prior_groups}
     groups = []
     for name, section in sections.items():
-        group = {"id": name, "dimension": section["dimension"], "weight": section.get("weight", 1),
+        prior = by_id.get(name, {})
+        group = {"id": name, "dimension": section["dimension"], "weight": section.get("weight", prior.get("weight", 1)),
                  "evidence": name, "keys": section["keys"], "reference_rows": True}
-        for qualifier in ("relative_tolerance", "absolute_tolerance", "exact", "required_metrics"):
+        for qualifier in ("relative_tolerance", "absolute_tolerance", "exact", "required_metrics", "depends_on"):
             if qualifier in section:
                 group[qualifier] = section[qualifier]
+            elif qualifier in prior:
+                group[qualifier] = prior[qualifier]
         groups.append(group)
-    groups.append({"id": "prespecified_metrics", "dimension": "calculation", "weight": 2,
-                   "metrics": list(metrics)})
+    metric_groups = [group for group in prior_groups if "metrics" in group and group["id"] != "prespecified_metrics"]
+    groups.extend(metric_groups)
+    covered = {name for group in metric_groups for name in group["metrics"]}
+    remaining = [name for name in metrics if name not in covered]
+    if remaining:
+        groups.append({"id": "prespecified_metrics", "dimension": "calculation", "weight": 2,
+                       "metrics": remaining})
     return {"version": 3, "groups": groups}
 
 
@@ -157,7 +169,7 @@ def _build_one(job):
         if result["benchmark_evidence"].keys() != sections.keys():
             raise ValueError(f"{task_id} evidence fields differ from the public plan.")
         _save_json(target / solution_path, result)
-    truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"])
+    truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"], truth.get("evidence_rubric"))
     _save_json(target / "grader/ground_truth.json", truth)
     report = replay_reference(target)
     if report["final_score"] != 100 or report["failure_classes"] or report["hard_gates_triggered"]:

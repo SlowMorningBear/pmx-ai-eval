@@ -545,6 +545,134 @@
             ],
             "additionalProperties": false
           }
+        },
+        "km_support": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "enum": [
+                  "HALF_NOMINAL_KM",
+                  "NOMINAL_KM",
+                  "DOUBLE_NOMINAL_KM"
+                ]
+              },
+              "km_mg_l": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "fit_status": {
+                "enum": [
+                  "AGGREGATE_FIT_COMPLETE",
+                  "INSUFFICIENT_DATA",
+                  "OPTIMIZER_DID_NOT_COMPLETE"
+                ]
+              },
+              "clearance_l_h": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "central_volume_l": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "ka_h_inv": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "vmax_mg_h": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "training_soft_l1_loss": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "training_loss_delta_from_best": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "holdout_log_rmse": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "holdout_quantified_log_rmse": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "scenario",
+              "km_mg_l",
+              "fit_status",
+              "clearance_l_h",
+              "central_volume_l",
+              "ka_h_inv",
+              "vmax_mg_h",
+              "training_soft_l1_loss",
+              "training_loss_delta_from_best",
+              "holdout_log_rmse",
+              "holdout_quantified_log_rmse"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "km_support_summary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "audit": {
+                "const": "SINGLE_DOSE_FIXED_KM"
+              },
+              "near_best_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 3
+              },
+              "near_best_vmax_fold_range": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            },
+            "required": [
+              "audit",
+              "near_best_count",
+              "near_best_vmax_fold_range"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -553,7 +681,9 @@
         "training_bins",
         "holdout_bins",
         "residual_direction",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "km_support",
+        "km_support_summary"
       ],
       "additionalProperties": false
     }

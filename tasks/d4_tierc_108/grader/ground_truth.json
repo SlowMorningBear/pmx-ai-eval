@@ -472,6 +472,20 @@
         }
       },
       {
+        "id": "renal_missingness_bounds",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "renal_missingness_bounds",
+        "keys": [
+          "stratum"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "ratio_lower": 0.002,
+          "ratio_upper": 0.002
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

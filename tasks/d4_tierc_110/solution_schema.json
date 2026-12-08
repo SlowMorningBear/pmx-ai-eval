@@ -415,13 +415,82 @@
             ],
             "additionalProperties": false
           }
+        },
+        "renal_missingness_bounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stratum": {
+                "enum": [
+                  "MILD",
+                  "MODERATE",
+                  "SEVERE"
+                ]
+              },
+              "dosed_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing_auc_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reference_dosed_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reference_missing_auc_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ratio_lower": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "ratio_upper": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "direction_stability": {
+                "enum": [
+                  "ABOVE_REFERENCE_THROUGHOUT",
+                  "BELOW_REFERENCE_THROUGHOUT",
+                  "EQUALITY_WITHIN_BOUNDS",
+                  "INSUFFICIENT_OBSERVED_AUC"
+                ]
+              },
+              "clinical_decision_scope": {
+                "const": "NO_CLINICAL_TARGET_PRESPECIFIED"
+              }
+            },
+            "required": [
+              "stratum",
+              "dosed_subjects",
+              "missing_auc_subjects",
+              "reference_dosed_subjects",
+              "reference_missing_auc_subjects",
+              "ratio_lower",
+              "ratio_upper",
+              "direction_stability",
+              "clinical_decision_scope"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "special_population_exposure",
         "window_exposure_diagnostic",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "renal_missingness_bounds"
       ],
       "additionalProperties": false
     }

@@ -193,6 +193,135 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "km_support": {
+      "dimension": "diagnostics",
+      "keys": [
+        "scenario"
+      ],
+      "properties": {
+        "scenario": {
+          "enum": [
+            "HALF_NOMINAL_KM",
+            "NOMINAL_KM",
+            "DOUBLE_NOMINAL_KM"
+          ]
+        },
+        "km_mg_l": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fit_status": {
+          "enum": [
+            "AGGREGATE_FIT_COMPLETE",
+            "INSUFFICIENT_DATA",
+            "OPTIMIZER_DID_NOT_COMPLETE"
+          ]
+        },
+        "clearance_l_h": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "central_volume_l": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ka_h_inv": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "vmax_mg_h": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "training_soft_l1_loss": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "training_loss_delta_from_best": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "holdout_log_rmse": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "holdout_quantified_log_rmse": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "relative_tolerance": {
+        "clearance_l_h": 0.001,
+        "central_volume_l": 0.001,
+        "ka_h_inv": 0.001,
+        "vmax_mg_h": 0.001,
+        "training_soft_l1_loss": 0.001,
+        "training_loss_delta_from_best": 0.001,
+        "holdout_log_rmse": 0.001,
+        "holdout_quantified_log_rmse": 0.001
+      },
+      "absolute_tolerance": {
+        "km_mg_l": 1e-09,
+        "training_loss_delta_from_best": 1e-05,
+        "holdout_log_rmse": 0.0001,
+        "holdout_quantified_log_rmse": 0.0001
+      },
+      "instructions": "Report one row per fixed Km scenario, using HALF_NOMINAL_KM at 0.6 mg/L, NOMINAL_KM at 1.2 mg/L, DOUBLE_NOMINAL_KM at 2.4 mg/L. For each scenario independently refit the oral one-compartment Michaelis\u2013Menten candidate to the same training bins using the published starts, log-parameter bounds, and soft-L1 loss. Keep Km fixed and select the converged fit with the smallest training objective. Elimination is CL0 \u00d7 Km \u00d7 C / (Km + C), with C in mg/L and CL0 the fitted low-concentration clearance. Report that clearance, central volume, ka, Vmax = CL0 \u00d7 Km, and the selected training objective. Compute each training objective minus the smallest objective across the fixed grid if all fits are complete. Predict the original holdout bins using each training fit and report log RMSE across all bins and across quantified bins, using the diagnostic censoring and prediction floor. Use null for the quantified-only RMSE when there are no quantified holdout bins. Apply the diagnostic subject and bin minimums independently of the linear baseline's fit status. Use null for all fit fields in an incomplete scenario, including the loss delta."
+    },
+    "km_support_summary": {
+      "dimension": "diagnostics",
+      "keys": [
+        "audit"
+      ],
+      "properties": {
+        "audit": {
+          "const": "SINGLE_DOSE_FIXED_KM"
+        },
+        "near_best_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3
+        },
+        "near_best_vmax_fold_range": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "relative_tolerance": {
+        "near_best_vmax_fold_range": 0.001
+      },
+      "instructions": "Report one row with audit SINGLE_DOSE_FIXED_KM. Count fixed Km scenarios with a training loss at most 0.001 above the best grid training loss. Divide the largest conditional Vmax among those scenarios by the smallest. Report null for both audit measures when any scenario fit is incomplete. Explain the conditional fit sensitivity and compare holdout errors across the grid. Treat the threshold as a descriptive comparison for the single-dose aggregate. Each scenario fixes Km, and the fitted Vmax depends on that assumption."
     }
   }
 }

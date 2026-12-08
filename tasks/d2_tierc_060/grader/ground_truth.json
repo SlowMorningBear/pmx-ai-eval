@@ -5821,6 +5821,25 @@
         }
       },
       {
+        "id": "covariate_stratum_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "covariate_stratum_sensitivity",
+        "keys": [
+          "stratum",
+          "scenario"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "log_weight_coefficient": 0.002,
+          "log_crcl_coefficient": 0.002
+        },
+        "absolute_tolerance": {
+          "log_weight_coefficient": 1e-08,
+          "log_crcl_coefficient": 1e-08
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

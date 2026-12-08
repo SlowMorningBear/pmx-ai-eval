@@ -33,7 +33,10 @@ each group's assessment, limited examples of row disagreements, and any
 population dependency. A failed dependency leaves that group's weight in the
 denominator and preserves credit for independent checks. Numeric tolerances
 and row keys are task-specific. Reordering keyed rows preserves the replay
-result. Reference scores and agent scores should be reported separately.
+result. A cleanly reproduced partial evidence submission receives credit for
+the groups it completes. Each omitted group receives zero credit. The schema
+describes the complete output and the grader validates the shape of each
+submitted table. Reference scores and agent scores should be reported separately.
 
 ```bash
 pmx-eval init-workspace d7_tierc_176 --out ./workspaces/v3-d7
@@ -201,6 +204,37 @@ instead of 20 in the paired standard-error denominator. An independent
 NCA and mixed-effects analysis handled the missing period records and
 passed. Transfer evidence complements the original case scores.
 
+## Scientific challenge revision
+
+The [36-task revision](v3_scientific_revision.json) adds graded evidence in
+all eight domains. It preserves the delivered clinical data, assignment
+and adjudication records, and prespecified primary metrics. The grading
+follows the public per-task plans. All 24 challenge tasks now include
+either a graded model substudy or a challenge-specific clinical audit.
+
+| Domain | Revised evidence | Result from the delivered data |
+| --- | --- | --- |
+| D1 | Clock-order alternative with sample-row trace. Alternative terminal fits in a sustained-release study. | `020` changes one secondary-peak classification and spans up to 986 h·ng/mL in AUC0–24. In `024`, 12 profiles qualify for extrapolation with the last three samples and 10 with the last four. |
+| D2 | Dose and covariate support for alternative exposure regressions. | `043` has one prescribed dose. Sparse actual-dose deviations do not support a separate dose slope. Neither weight cell with CrCl below 30 mL/min reaches 10 evaluable subjects in `060`. |
+| D3 | Clock, tied extrema, common visit schedule, and adjacent-sample timing brackets. | `064` has pooled median sampled lag of 7 h on the full visit grid and 5 h on the common grid. Nineteen of 120 profiles lack an interior bracket. |
+| D4 | Bounds on exposure ratios under explicit missing-AUC scenarios. | The mild-to-normal range in `110` crosses a ratio of 1, approximately 0.98–1.12. The task supplies no clinical target for a dose decision. |
+| D5 | Finite pairs by sequence, pooled residual variance, log standard errors, 90% intervals, and two challenge cases with alternative pair sets. | In `128`, 24 of 29 randomized subjects contribute observed pairs. The smallest sensitivity set has 22. In `132`, the corresponding counts are 23 of 29 and 20. Both are exposure-ratio studies. |
+| D6 | Subject-level baseline and exact-visit ADA status, with missingness bounds by cohort and assigned arm. | At the final visit in `154` randomized ARM_1, 22 of 230 baseline-negative subjects are observed positive and 18 lack a usable visit record. The bounds are 9.6–17.4%. |
+| D7 | Fixed-Km grid, multistart fit and held-out predictions. | `178` has similar training loss and holdout RMSE across the fixed grid, with conditional Vmax from 8.85 to 25.07 mg/h. The single-dose data support that sensitivity comparison. |
+| D8 | Joint missing-AUC and target scenarios, with explicit direct-dose support. | `199` selects 360 mg in the observed scenario and no dose in the pessimistic scenario. `200` keeps the unobserved 150 mg scenario's bounds null. |
+
+Individual crossover intervals were cross-checked with fixed-subject least
+squares, the D7 results with an independent ODE solve, and selected NCA
+calculations with the source rows and separate trapezoid and regression
+implementations. The scenario ranges express the declared synthetic exercise
+assumptions. They support descriptive inference about these inputs.
+
+The initial revision passed 200 clean reference replays and 116 unit
+and audit tests. Three fresh `gpt-6.2-sol` sessions with low, medium, and
+high reasoning effort each scored 100 across all five components on
+`d5_tierc_128`. They received the same exported inputs in separate
+workspaces. This one-task result leaves the configuration ranking open.
+
 ## Modeled substudies
 
 Eighteen task bundles include a separately scoped model analysis, with its own
@@ -232,7 +266,8 @@ case contracts.
 - The full reference check requires rubric 3 clean replay for every task, including all model evidence.
   It compares fresh reference answers with the frozen rubric and its task tolerances.
   Agent grading additionally checks submitted claims against the fresh replay.
-- The regular CI check runs the union of the 24-case calibration matrix and the 18 modeled tasks.
+- The regular CI check runs 73 references across the calibration matrix,
+  modeled tasks, and scientific challenge revision.
 - The historical `synthetic_factory.build_release` reconstructs the v2 study data. Use `synthetic_factory.rubric_release` to stage clinical contract migrations or modeled substudies from a corpus checkout. Each staging build recomputes its references from the public inputs and tests them before installation.
 
 ### Separate model development fixtures

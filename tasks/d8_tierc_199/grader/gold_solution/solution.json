@@ -4641,6 +4641,51 @@
         "evidence_source": "DIRECT_DOSE_COHORT",
         "meets_attainment_criterion": true
       }
+    ],
+    "attainment_joint_bounds": [
+      {
+        "dose_level": 160.0,
+        "dose_basis": "mg",
+        "dose_matched_subjects": 227,
+        "missing_auc_subjects": 4,
+        "direct_support": "DIRECT_DOSE_COHORT",
+        "pessimistic_attainment_pct": 14.977973568281937,
+        "optimistic_attainment_pct": 36.563876651982376,
+        "pessimistic_exact_lower_pct": 10.601058199746994,
+        "optimistic_exact_lower_pct": 30.29118303876387
+      },
+      {
+        "dose_level": 240.0,
+        "dose_basis": "mg",
+        "dose_matched_subjects": 232,
+        "missing_auc_subjects": 3,
+        "direct_support": "DIRECT_DOSE_COHORT",
+        "pessimistic_attainment_pct": 63.36206896551724,
+        "optimistic_attainment_pct": 85.77586206896552,
+        "pessimistic_exact_lower_pct": 56.80710714579287,
+        "optimistic_exact_lower_pct": 80.60780427815132
+      },
+      {
+        "dose_level": 360.0,
+        "dose_basis": "mg",
+        "dose_matched_subjects": 226,
+        "missing_auc_subjects": 3,
+        "direct_support": "DIRECT_DOSE_COHORT",
+        "pessimistic_attainment_pct": 93.80530973451327,
+        "optimistic_attainment_pct": 98.67256637168141,
+        "pessimistic_exact_lower_pct": 89.82470821544332,
+        "optimistic_exact_lower_pct": 96.16989925907144
+      }
+    ],
+    "attainment_decision_stability": [
+      {
+        "assessment": "JOINT_TARGET_AND_MISSINGNESS",
+        "dose_basis": "mg",
+        "primary_selected_dose": 360.0,
+        "pessimistic_selected_dose": null,
+        "optimistic_selected_dose": 360.0,
+        "decision_stability": "SENSITIVE_TO_ASSUMPTIONS"
+      }
     ]
   },
   "pk_tail_review": {

@@ -67,7 +67,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--task", action="append", help="Replay this task. Repeat to select multiple tasks.")
     parser.add_argument("--jobs", type=int, default=2)
-    parser.add_argument("--selection", type=Path, help="Read task_ids from a selection JSON.")
+    parser.add_argument("--selection", type=Path, action="append", help="Read task_ids from a selection JSON. Repeat to combine selections.")
     parser.add_argument("--pilots-only", action="store_true", help="Replay tasks with a rubric 3 contract.")
     parser.add_argument("--include-modeled", action="store_true", help="Include all modeled substudies from the catalog.")
     parser.add_argument("--require-rubric-3", action="store_true", help="Fail if any reference uses legacy grading.")
@@ -78,10 +78,11 @@ def main():
     if args.task and args.selection:
         parser.error("Use --task or --selection.")
     requested = args.task
-    if args.selection:
-        requested = json.loads(args.selection.read_text(encoding="utf-8"))["task_ids"]
-        if not isinstance(requested, list) or not requested or any(not isinstance(name, str) for name in requested):
+    for selection in args.selection or ():
+        names = json.loads(selection.read_text(encoding="utf-8")).get("task_ids")
+        if not isinstance(names, list) or not names or any(not isinstance(name, str) for name in names):
             parser.error("Selection must contain a nonempty task_ids list.")
+        requested = (requested or []) + names
     task_ids = set(requested) if requested else all_ids
     if args.include_modeled:
         task_ids |= {task["task_id"] for task in catalog["tasks"] if task.get("modeled_substudy")}

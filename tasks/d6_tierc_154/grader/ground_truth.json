@@ -3317,6 +3317,35 @@
         }
       },
       {
+        "id": "ada_landmark_subjects",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "ada_landmark_subjects",
+        "keys": [
+          "usubjid",
+          "landmark"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {}
+      },
+      {
+        "id": "ada_landmark_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "ada_landmark_sensitivity",
+        "keys": [
+          "cohort",
+          "assigned_treatment",
+          "landmark"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "observed_positive_pct": 0.002,
+          "lower_positive_pct": 0.002,
+          "upper_positive_pct": 0.002
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

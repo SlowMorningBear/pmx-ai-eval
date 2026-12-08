@@ -482,6 +482,199 @@
             ],
             "additionalProperties": false
           }
+        },
+        "nca_clock_provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "source_row": {
+                "type": "integer"
+              },
+              "nominal_h": {
+                "type": "number"
+              },
+              "recorded_h": {
+                "type": "number"
+              },
+              "nominal_order_h": {
+                "type": "number"
+              },
+              "clock_donor_source_row": {
+                "type": "integer"
+              },
+              "disposition": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "source_row",
+              "nominal_h",
+              "recorded_h",
+              "nominal_order_h",
+              "clock_donor_source_row",
+              "disposition"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nca_terminal_window_estimates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "clock": {
+                "type": "string"
+              },
+              "window_points": {
+                "type": "integer"
+              },
+              "n_points": {
+                "type": "integer"
+              },
+              "fit_status": {
+                "type": "string"
+              },
+              "tmax_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "terminal_start_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "terminal_end_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "last_concentration_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "slope_log_conc_per_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "r_squared": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "apparent_half_life_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "extrapolated_fraction": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "aucinf_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "clock",
+              "window_points",
+              "n_points",
+              "fit_status",
+              "tmax_h",
+              "auclast_h_ng_ml",
+              "terminal_start_h",
+              "terminal_end_h",
+              "last_concentration_ng_ml",
+              "slope_log_conc_per_h",
+              "r_squared",
+              "apparent_half_life_h",
+              "extrapolated_fraction",
+              "aucinf_h_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nca_terminal_window_bounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "recorded_three_reliable": {
+                "type": "boolean"
+              },
+              "n_eligibility_changes": {
+                "type": "integer"
+              },
+              "n_aucinf_scenarios": {
+                "type": "integer"
+              },
+              "aucinf_lower_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "aucinf_upper_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "recorded_three_reliable",
+              "n_eligibility_changes",
+              "n_aucinf_scenarios",
+              "aucinf_lower_h_ng_ml",
+              "aucinf_upper_h_ng_ml"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -489,7 +682,10 @@
         "population",
         "subject_exposure",
         "terminal_diagnostics",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "nca_clock_provenance",
+        "nca_terminal_window_estimates",
+        "nca_terminal_window_bounds"
       ],
       "additionalProperties": false
     }

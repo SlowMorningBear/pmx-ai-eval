@@ -569,6 +569,91 @@
         }
       },
       {
+        "id": "nca_clock_provenance",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "nca_clock_provenance",
+        "keys": [
+          "usubjid",
+          "period",
+          "source_row"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "nominal_h": 0.0001,
+          "recorded_h": 0.0001,
+          "nominal_order_h": 0.0001
+        },
+        "absolute_tolerance": {
+          "nominal_h": 1e-06,
+          "recorded_h": 1e-06,
+          "nominal_order_h": 1e-06
+        }
+      },
+      {
+        "id": "nca_chronology_estimates",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "nca_chronology_estimates",
+        "keys": [
+          "usubjid",
+          "period",
+          "clock"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "early_peak_h": 0.0001,
+          "early_peak_ng_ml": 0.0001,
+          "trough_h": 0.0001,
+          "trough_ng_ml": 0.0001,
+          "late_peak_h": 0.0001,
+          "late_peak_ng_ml": 0.0001,
+          "rebound_ratio": 0.0001,
+          "auc4_to_12_h_ng_ml": 0.0001,
+          "auc_window_h_ng_ml": 0.0001,
+          "auclast_h_ng_ml": 0.0001
+        },
+        "absolute_tolerance": {
+          "early_peak_h": 1e-06,
+          "early_peak_ng_ml": 1e-06,
+          "trough_h": 1e-06,
+          "trough_ng_ml": 1e-06,
+          "late_peak_h": 1e-06,
+          "late_peak_ng_ml": 1e-06,
+          "rebound_ratio": 1e-06,
+          "auc4_to_12_h_ng_ml": 1e-06,
+          "auc_window_h_ng_ml": 1e-06,
+          "auclast_h_ng_ml": 1e-06
+        }
+      },
+      {
+        "id": "nca_chronology_bounds",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "nca_chronology_bounds",
+        "keys": [
+          "usubjid",
+          "period"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "auc4_to_12_lower_h_ng_ml": 0.0001,
+          "auc4_to_12_upper_h_ng_ml": 0.0001,
+          "auc_window_lower_h_ng_ml": 0.0001,
+          "auc_window_upper_h_ng_ml": 0.0001,
+          "auclast_lower_h_ng_ml": 0.0001,
+          "auclast_upper_h_ng_ml": 0.0001
+        },
+        "absolute_tolerance": {
+          "auc4_to_12_lower_h_ng_ml": 1e-06,
+          "auc4_to_12_upper_h_ng_ml": 1e-06,
+          "auc_window_lower_h_ng_ml": 1e-06,
+          "auc_window_upper_h_ng_ml": 1e-06,
+          "auclast_lower_h_ng_ml": 1e-06,
+          "auclast_upper_h_ng_ml": 1e-06
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

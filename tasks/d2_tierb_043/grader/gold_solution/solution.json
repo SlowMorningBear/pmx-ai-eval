@@ -4549,6 +4549,92 @@
         "crcl_coefficient": -0.3926983522038523,
         "residual_log_rmse": 0.3078562622076075
       }
+    ],
+    "actual_dose_covariate_support": [
+      {
+        "actual_dose_mg": 50.0,
+        "positive_dose_profiles": 2,
+        "evaluable_profiles": 2,
+        "weight_kg_min": 42.0,
+        "weight_kg_max": 71.3,
+        "crcl_ml_min_min": 39.3,
+        "crcl_ml_min_max": 52.7
+      },
+      {
+        "actual_dose_mg": 80.0,
+        "positive_dose_profiles": 2,
+        "evaluable_profiles": 1,
+        "weight_kg_min": 77.2,
+        "weight_kg_max": 77.2,
+        "crcl_ml_min_min": 75.0,
+        "crcl_ml_min_max": 75.0
+      },
+      {
+        "actual_dose_mg": 100.0,
+        "positive_dose_profiles": 746,
+        "evaluable_profiles": 731,
+        "weight_kg_min": 42.0,
+        "weight_kg_max": 115.1,
+        "crcl_ml_min_min": 25.0,
+        "crcl_ml_min_max": 140.0
+      }
+    ],
+    "covariate_dose_sensitivity": [
+      {
+        "scenario": "ALL_DOSE_NORMALIZED",
+        "actual_dose_levels": 3,
+        "subjects": 734,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -1.174129877501938,
+        "log_crcl_coefficient": -0.3926983522038523
+      },
+      {
+        "scenario": "MATCHED_DOSE_NORMALIZED",
+        "actual_dose_levels": 1,
+        "subjects": 731,
+        "design_rank": 3,
+        "status": "ESTIMABLE",
+        "log_weight_coefficient": -1.1729845891749604,
+        "log_crcl_coefficient": -0.39413389628536966
+      },
+      {
+        "scenario": "LOG_DOSE",
+        "actual_dose_levels": 3,
+        "subjects": 734,
+        "design_rank": 4,
+        "status": "INSUFFICIENT_PER_DOSE_SUPPORT",
+        "log_weight_coefficient": null,
+        "log_crcl_coefficient": null
+      },
+      {
+        "scenario": "DOSE_INDICATORS",
+        "actual_dose_levels": 3,
+        "subjects": 734,
+        "design_rank": 5,
+        "status": "INSUFFICIENT_PER_DOSE_SUPPORT",
+        "log_weight_coefficient": null,
+        "log_crcl_coefficient": null
+      },
+      {
+        "scenario": "OVERLAP_DOSE_INDICATORS",
+        "actual_dose_levels": 0,
+        "subjects": 0,
+        "design_rank": 0,
+        "status": "NO_COVARIATE_OVERLAP",
+        "log_weight_coefficient": null,
+        "log_crcl_coefficient": null
+      }
+    ],
+    "covariate_dose_sensitivity_range": [
+      {
+        "scope": "ESTIMABLE_SCENARIOS",
+        "log_weight_coefficient_min": -1.174129877501938,
+        "log_weight_coefficient_max": -1.1729845891749604,
+        "log_crcl_coefficient_min": -0.39413389628536966,
+        "log_crcl_coefficient_max": -0.3926983522038523,
+        "estimable_scenarios": 2
+      }
     ]
   },
   "pk_tail_review": {

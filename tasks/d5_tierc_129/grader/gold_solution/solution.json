@@ -1339,6 +1339,72 @@
         "period2_vs_period1_ratio": 1.033462345461756,
         "within_subject_cv": 0.11308153321748089
       }
+    ],
+    "crossover_sequence_summary": [
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "AUCLAST",
+        "sequence": "RT",
+        "n_randomized": 15,
+        "n_finite_pairs": 12,
+        "mean_log_test_reference": -0.018513504126156228,
+        "centered_sum_squares": 0.7554897891001737
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "AUCLAST",
+        "sequence": "TR",
+        "n_randomized": 14,
+        "n_finite_pairs": 9,
+        "mean_log_test_reference": 0.06366655154582092,
+        "centered_sum_squares": 0.19798193123604066
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "CMAX",
+        "sequence": "RT",
+        "n_randomized": 15,
+        "n_finite_pairs": 12,
+        "mean_log_test_reference": 0.04687871144190566,
+        "centered_sum_squares": 0.35567221191114834
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "CMAX",
+        "sequence": "TR",
+        "n_randomized": 14,
+        "n_finite_pairs": 9,
+        "mean_log_test_reference": -0.018950619511460647,
+        "centered_sum_squares": 0.1271696318042031
+      }
+    ],
+    "crossover_interval_audit": [
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "AUCLAST",
+        "n_finite_pairs": 21,
+        "residual_df": 19,
+        "pooled_log_contrast_variance": 0.050182722122958656,
+        "log_treatment_effect": 0.022576523709832347,
+        "log_treatment_se": 0.04939066592967903,
+        "gmr": 1.0228333021685507,
+        "ci90_lower": 0.9391063970202649,
+        "ci90_upper": 1.1140249574963188,
+        "decision": "MEETS_PRESPECIFIED_BE_CRITERIA"
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "CMAX",
+        "n_finite_pairs": 21,
+        "residual_df": 19,
+        "pooled_log_contrast_variance": 0.025412728616597446,
+        "log_treatment_effect": 0.013964045965222507,
+        "log_treatment_se": 0.035147417748931875,
+        "gmr": 1.0140619986626829,
+        "ci90_lower": 0.9542682073134082,
+        "ci90_upper": 1.077602427966067,
+        "decision": "MEETS_PRESPECIFIED_BE_CRITERIA"
+      }
     ]
   },
   "pk_tail_review": {

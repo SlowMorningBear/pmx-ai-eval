@@ -334,6 +334,41 @@
         "gmean_auc_window_per_mg": 113.619909,
         "ratio_to_reference": 1.45055
       }
+    ],
+    "renal_missingness_bounds": [
+      {
+        "stratum": "MILD",
+        "dosed_subjects": 10,
+        "missing_auc_subjects": 0,
+        "reference_dosed_subjects": 10,
+        "reference_missing_auc_subjects": 1,
+        "ratio_lower": 0.9774278325969228,
+        "ratio_upper": 1.1227697434324024,
+        "direction_stability": "EQUALITY_WITHIN_BOUNDS",
+        "clinical_decision_scope": "NO_CLINICAL_TARGET_PRESPECIFIED"
+      },
+      {
+        "stratum": "MODERATE",
+        "dosed_subjects": 10,
+        "missing_auc_subjects": 0,
+        "reference_dosed_subjects": 10,
+        "reference_missing_auc_subjects": 1,
+        "ratio_lower": 1.2829229240525049,
+        "ratio_upper": 1.4736914524470985,
+        "direction_stability": "ABOVE_REFERENCE_THROUGHOUT",
+        "clinical_decision_scope": "NO_CLINICAL_TARGET_PRESPECIFIED"
+      },
+      {
+        "stratum": "SEVERE",
+        "dosed_subjects": 10,
+        "missing_auc_subjects": 2,
+        "reference_dosed_subjects": 10,
+        "reference_missing_auc_subjects": 1,
+        "ratio_lower": 1.1782130821584609,
+        "ratio_upper": 1.7858370875068559,
+        "direction_stability": "ABOVE_REFERENCE_THROUGHOUT",
+        "clinical_decision_scope": "NO_CLINICAL_TARGET_PRESPECIFIED"
+      }
     ]
   },
   "pk_tail_review": {

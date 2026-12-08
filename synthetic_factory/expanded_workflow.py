@@ -8,7 +8,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from synthetic_factory.ada_landmarks import ada_landmark_contract, ada_landmark_evidence
+from synthetic_factory.clinical_support import clinical_support_contract, clinical_support_evidence
+from synthetic_factory.crossover_robustness import crossover_robustness_contract, crossover_robustness_evidence
+from synthetic_factory.d7_support import d7_support_contract, d7_support_evidence
+from synthetic_factory.decision_sensitivity import decision_sensitivity_contract, decision_sensitivity_evidence
 from synthetic_factory.domain_evidence import domain_evidence, domain_evidence_contract
+from synthetic_factory.nca_sensitivity import nca_sensitivity_contract, nca_sensitivity_evidence
 from synthetic_factory.pk_domain_evidence import pk_evidence, pk_evidence_contract
 from synthetic_factory.reference_exposure import gmean
 from synthetic_factory.reference_workflow import evaluate_release_task
@@ -69,6 +75,9 @@ def expanded_sections(plan, difficulty):
             "relative_tolerance": {"observed_gmean_auc_per_mg": .01, "dose_matched_gmean_auc_per_mg": .01,
                                    "dose_match_ratio": .01},
         }
+    for extra_contract in (nca_sensitivity_contract, clinical_support_contract, crossover_robustness_contract,
+                           decision_sensitivity_contract, ada_landmark_contract, d7_support_contract):
+        sections.update(extra_contract(plan))
     return sections
 
 
@@ -116,6 +125,11 @@ def build_expanded_evidence(workspace, joined, profiles, primary, assignment, di
     if difficulty != "foundational":
         builder = pk_evidence if plan["domain"] in PK_DOMAINS else domain_evidence
         evidence.update(builder(joined, profiles, primary, assignment, diagnostics, plan))
+    for extra_builder in (nca_sensitivity_evidence, clinical_support_evidence, decision_sensitivity_evidence,
+                          d7_support_evidence):
+        evidence.update(extra_builder(joined, profiles, primary, assignment, diagnostics, plan))
+    evidence.update(crossover_robustness_evidence(primary, assignment, plan, joined=joined))
+    evidence.update(ada_landmark_evidence(joined, assignment, plan))
     if "modeled_substudy" in contract:
         model_plan = json.loads((workspace / "docs/model_plan.json").read_text(encoding="utf-8"))
         tables = {name: pd.read_csv(workspace / "data/model" / name, float_precision="round_trip")

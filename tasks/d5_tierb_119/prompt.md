@@ -8,13 +8,9 @@ Use complete eligible randomized pairs. Estimate period-adjusted test/reference 
 
 Use the exported study records, protocol, and prespecified analysis plan. Produce an executable analysis and `solution.json` with `metrics` containing `n_primary_pairs`, `auc_gmr`, `auc_ci90_lower`, `auc_ci90_upper`, `cmax_gmr`, `cmax_ci90_lower`, `cmax_ci90_upper`, `decision`. Your main script must create both `solution.json` and `script_metrics.json` on a clean run. The latter must contain the same flat metric keys and values as the solution's `metrics`. Record sample actions and population accounting under the provided schema. Keep unresolved data in the observed analysis and disclose assumptions.
 
-Generate `benchmark_evidence` in `solution.json` with the three arrays defined in the public schema and analysis plan.
+## Rubric 3 evidence
 
-- `population` gives both period eligibility flags and primary-pair membership for every assigned subject, keyed by `usubjid`.
-- `subject_exposure` gives dose and PK endpoint values for every retained period-1 and period-2 profile, keyed by `usubjid` and `period`.
-- `crossover_model` gives the period-adjusted estimate, 90% interval, sequence counts and fit diagnostics for each endpoint, keyed by `endpoint`.
-
-Use JSON `null` for unavailable numbers and keep sufficient numeric precision to reproduce the reported summaries.
+Write `benchmark_evidence` in solution.json. Derive its tables using the definitions, keys and units in docs/evaluation_contract.json. See solution_schema.json for field types and nulls. Apply each analysis population to the corresponding output.
 
 ## Analysis replay
 

@@ -92,6 +92,45 @@
         }
       },
       {
+        "id": "pd_timing_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "pd_timing_sensitivity",
+        "keys": [
+          "cohort",
+          "rule"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "median_nadir_h": 0.002,
+          "median_peak_h": 0.002,
+          "median_lag_h": 0.002
+        },
+        "absolute_tolerance": {
+          "median_nadir_h": 1e-08,
+          "median_peak_h": 1e-08,
+          "median_lag_h": 1e-08
+        }
+      },
+      {
+        "id": "pd_sampled_neighbor_brackets",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "pd_sampled_neighbor_brackets",
+        "keys": [
+          "cohort"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "median_lag_lower_h": 0.002,
+          "median_lag_upper_h": 0.002
+        },
+        "absolute_tolerance": {
+          "median_lag_lower_h": 1e-08,
+          "median_lag_upper_h": 1e-08
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

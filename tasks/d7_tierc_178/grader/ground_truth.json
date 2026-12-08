@@ -3652,6 +3652,45 @@
         }
       },
       {
+        "id": "km_support",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "km_support",
+        "keys": [
+          "scenario"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "clearance_l_h": 0.001,
+          "central_volume_l": 0.001,
+          "ka_h_inv": 0.001,
+          "vmax_mg_h": 0.001,
+          "training_soft_l1_loss": 0.001,
+          "training_loss_delta_from_best": 0.001,
+          "holdout_log_rmse": 0.001,
+          "holdout_quantified_log_rmse": 0.001
+        },
+        "absolute_tolerance": {
+          "km_mg_l": 1e-09,
+          "training_loss_delta_from_best": 1e-05,
+          "holdout_log_rmse": 0.0001,
+          "holdout_quantified_log_rmse": 0.0001
+        }
+      },
+      {
+        "id": "km_support_summary",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "km_support_summary",
+        "keys": [
+          "audit"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "near_best_vmax_fold_range": 0.001
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

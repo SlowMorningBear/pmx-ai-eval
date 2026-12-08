@@ -1322,6 +1322,72 @@
         "period2_vs_period1_ratio": 1.047339431284166,
         "within_subject_cv": 0.07128715589602179
       }
+    ],
+    "crossover_sequence_summary": [
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "AUCLAST",
+        "sequence": "RT",
+        "n_randomized": 14,
+        "n_finite_pairs": 12,
+        "mean_log_test_reference": 0.4598056407850966,
+        "centered_sum_squares": 0.3422020227924537
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "AUCLAST",
+        "sequence": "TR",
+        "n_randomized": 15,
+        "n_finite_pairs": 12,
+        "mean_log_test_reference": 0.46513752755037546,
+        "centered_sum_squares": 0.3515763908384355
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "CMAX",
+        "sequence": "RT",
+        "n_randomized": 14,
+        "n_finite_pairs": 12,
+        "mean_log_test_reference": 0.17884672008809047,
+        "centered_sum_squares": 0.11738115495857009
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "CMAX",
+        "sequence": "TR",
+        "n_randomized": 15,
+        "n_finite_pairs": 12,
+        "mean_log_test_reference": 0.08634057307301979,
+        "centered_sum_squares": 0.10565438449815297
+      }
+    ],
+    "crossover_interval_audit": [
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "AUCLAST",
+        "n_finite_pairs": 24,
+        "residual_df": 22,
+        "pooled_log_contrast_variance": 0.03153538243776769,
+        "log_treatment_effect": 0.46247158416773604,
+        "log_treatment_se": 0.03624878298978216,
+        "gmr": 1.5879939995036907,
+        "ci90_lower": 1.4921636643628144,
+        "ci90_upper": 1.6899787889799325,
+        "decision": "EXPOSURE_RATIOS_ONLY"
+      },
+      {
+        "scenario": "OBSERVED",
+        "endpoint": "CMAX",
+        "n_finite_pairs": 24,
+        "residual_df": 22,
+        "pooled_log_contrast_variance": 0.010137979066214685,
+        "log_treatment_effect": 0.1325936465805551,
+        "log_treatment_se": 0.020552756370511762,
+        "gmr": 1.1417859354313702,
+        "ci90_lower": 1.1021927410823156,
+        "ci90_upper": 1.1828014046515356,
+        "decision": "EXPOSURE_RATIOS_ONLY"
+      }
     ]
   },
   "pk_tail_review": {

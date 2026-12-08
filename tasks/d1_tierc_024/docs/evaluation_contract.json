@@ -201,6 +201,210 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "nca_clock_provenance": {
+      "keys": [
+        "usubjid",
+        "period",
+        "source_row"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "For period 1, use non-exploratory profiles with positive administered doses and at least one retained observation. Analyze two clock scenarios named RECORDED and NOMINAL_ORDER. RECORDED keeps the delivered times. For NOMINAL_ORDER, select retained quantifiable postdose rows with finite positive recorded times, nominal times and concentrations (BLOQ=0). Sort these rows by nominal time, then recorded time, then source row. Assign the selected rows the original set of recorded times, ranked by recorded time, then nominal time, then source row. Leave all other rows at their recorded times. The nominal order is a scenario assumption and the underlying times remain unresolved. Report each row whose elapsed time changes, its original recorded time, its nominal time, its assigned time, and the source row that supplied the assigned clock. Use CSV line positions (header is row 1) and disposition RETAIN_UNRESOLVED.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "source_row": {
+          "type": "integer"
+        },
+        "nominal_h": {
+          "type": "number"
+        },
+        "recorded_h": {
+          "type": "number"
+        },
+        "nominal_order_h": {
+          "type": "number"
+        },
+        "clock_donor_source_row": {
+          "type": "integer"
+        },
+        "disposition": {
+          "type": "string"
+        }
+      },
+      "relative_tolerance": {
+        "nominal_h": 0.0001,
+        "recorded_h": 0.0001,
+        "nominal_order_h": 0.0001
+      },
+      "absolute_tolerance": {
+        "nominal_h": 1e-06,
+        "recorded_h": 1e-06,
+        "nominal_order_h": 1e-06
+      }
+    },
+    "nca_terminal_window_estimates": {
+      "keys": [
+        "usubjid",
+        "period",
+        "clock",
+        "window_points"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "For period 1, use non-exploratory profiles with positive administered doses and at least one retained observation. Analyze two clock scenarios named RECORDED and NOMINAL_ORDER. RECORDED keeps the delivered times. For NOMINAL_ORDER, select retained quantifiable postdose rows with finite positive recorded times, nominal times and concentrations (BLOQ=0). Sort these rows by nominal time, then recorded time, then source row. Assign the selected rows the original set of recorded times, ranked by recorded time, then nominal time, then source row. Leave all other rows at their recorded times. The nominal order is a scenario assumption and the underlying times remain unresolved. Return one row per clock and requested window length (window_points 3 and 4). Compute observed Tmax and AUClast with the plan's NCA rules in each clock. Select the requested number of last positive observations strictly after that Tmax. Average retained quantified values at identical times before selecting positive observations. Give the actual number available up to the requested count, first and last selected time, and last concentration. Fit a line to the natural log concentration versus time. Report the log slope and R\u00b2 before applying any gates. In order, report INSUFFICIENT_POINTS when the requested count is unavailable, CONSTANT_CONCENTRATION when all fitted concentrations are equal (R\u00b2 undefined), NONDECLINING for a nonnegative slope, POOR_FIT for R\u00b2 below 0.80, and UNDEFINED_AUCLAST if AUClast is undefined or nonpositive. Report apparent half-life ln(2)/(-slope) after passing the slope and fit gates. After passing the AUClast gate compute the tail as last concentration/(-slope) and report its fraction of AUClast plus tail. Mark HIGH_EXTRAPOLATION when the fraction exceeds 0.20. Only RELIABLE scenarios report that sum as AUCinf. Use null for undefined values. The terminal half-life in an oral prolonged-release profile is an apparent rate that can reflect absorption.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "clock": {
+          "type": "string"
+        },
+        "window_points": {
+          "type": "integer"
+        },
+        "n_points": {
+          "type": "integer"
+        },
+        "fit_status": {
+          "type": "string"
+        },
+        "tmax_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auclast_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "terminal_start_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "terminal_end_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "last_concentration_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "slope_log_conc_per_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "r_squared": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "apparent_half_life_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "extrapolated_fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "aucinf_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "tmax_h": 0.0001,
+        "auclast_h_ng_ml": 0.0001,
+        "terminal_start_h": 0.0001,
+        "terminal_end_h": 0.0001,
+        "last_concentration_ng_ml": 0.0001,
+        "slope_log_conc_per_h": 0.0001,
+        "r_squared": 0.0001,
+        "apparent_half_life_h": 0.0001,
+        "extrapolated_fraction": 0.0001,
+        "aucinf_h_ng_ml": 0.0001
+      },
+      "absolute_tolerance": {
+        "tmax_h": 1e-06,
+        "auclast_h_ng_ml": 1e-06,
+        "terminal_start_h": 1e-06,
+        "terminal_end_h": 1e-06,
+        "last_concentration_ng_ml": 1e-06,
+        "slope_log_conc_per_h": 1e-06,
+        "r_squared": 1e-06,
+        "apparent_half_life_h": 1e-06,
+        "extrapolated_fraction": 1e-06,
+        "aucinf_h_ng_ml": 1e-06
+      }
+    },
+    "nca_terminal_window_bounds": {
+      "keys": [
+        "usubjid",
+        "period"
+      ],
+      "dimension": "calculation",
+      "instructions": "For period 1, use non-exploratory profiles with positive administered doses and at least one retained observation. Return one row per profile. Report the reliability flag in the RECORDED three-point scenario, how many of the four scenarios change eligibility relative to that flag, and the count, minimum and maximum of reliable scenario AUCinf values. Use null limits when none is reliable. These extrema describe the reliable specified scenarios and do not provide a population interval or an estimate for any ineligible scenario.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "recorded_three_reliable": {
+          "type": "boolean"
+        },
+        "n_eligibility_changes": {
+          "type": "integer"
+        },
+        "n_aucinf_scenarios": {
+          "type": "integer"
+        },
+        "aucinf_lower_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "aucinf_upper_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "aucinf_lower_h_ng_ml": 0.0001,
+        "aucinf_upper_h_ng_ml": 0.0001
+      },
+      "absolute_tolerance": {
+        "aucinf_lower_h_ng_ml": 1e-06,
+        "aucinf_upper_h_ng_ml": 1e-06
+      }
     }
   }
 }

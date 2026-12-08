@@ -112,6 +112,127 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "attainment_joint_bounds": {
+      "dimension": "diagnostics",
+      "keys": [
+        "dose_level"
+      ],
+      "weight": 2,
+      "instructions": "Emit one row per prespecified candidate in the scenario dose units. In the first-period non-exploratory assigned population, use the first delivered nonmissing assigned dose level per subject, or prescribed mg if the assigned-level column is absent. Count subjects with positive documented prescribed and administered mg that match within the plan tolerance. For mg studies require prescribed mg to also match the candidate within that tolerance. Within this set count absent, nonfinite or nonpositive fixed-window AUC as missing. If the assigned group is absent use NO_ASSIGNED_COHORT. For a group without any dose-matched evaluable fixed-window AUC or direct support under the primary rule, use NO_EVALUABLE_DIRECT_COHORT. Return null percentages in both cases. For a DIRECT_DOSE_COHORT, include all dose-matched subjects in both denominators. For the pessimistic scenario, count each observed AUC at or above 110% of the plan target as an attainer and assign every missing AUC to nonattainment. For the optimistic scenario, use 90% of the target and assign every missing AUC to attainment. Give both empirical attainment percentages and the lower endpoints of the two-sided exact Clopper\u2013Pearson intervals at the plan confidence level, in percent. These intervals are conditional on the hypothetical missing outcomes and target. Report the sensitivity alongside the primary observed decision.",
+      "properties": {
+        "dose_level": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dose_basis": {
+          "enum": [
+            "mg",
+            "mg/kg"
+          ]
+        },
+        "dose_matched_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_auc_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "direct_support": {
+          "enum": [
+            "NO_ASSIGNED_COHORT",
+            "NO_EVALUABLE_DIRECT_COHORT",
+            "DIRECT_DOSE_COHORT"
+          ]
+        },
+        "pessimistic_attainment_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "optimistic_attainment_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "pessimistic_exact_lower_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "optimistic_exact_lower_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "absolute_tolerance": {
+        "pessimistic_attainment_pct": 0.02,
+        "optimistic_attainment_pct": 0.02,
+        "pessimistic_exact_lower_pct": 0.02,
+        "optimistic_exact_lower_pct": 0.02
+      }
+    },
+    "attainment_decision_stability": {
+      "dimension": "diagnostics",
+      "keys": [
+        "assessment"
+      ],
+      "weight": 2,
+      "instructions": "Emit one JOINT_TARGET_AND_MISSINGNESS row in the scenario dose units. Report the primary selected dose and the dose selected in each sensitivity scenario. For each scenario select the lowest directly supported candidate whose unrounded exact lower endpoint meets or exceeds 100 times the plan minimum attainment. Use null where none qualify. If all three selected values are the same non-null dose, use STABLE_SUPPORTED_DOSE. If all are null, use STABLE_NO_SUPPORTED_DOSE. Otherwise use SENSITIVE_TO_ASSUMPTIONS. Stability describes the synthetic exercise under the specified assumptions.",
+      "properties": {
+        "assessment": {
+          "const": "JOINT_TARGET_AND_MISSINGNESS"
+        },
+        "dose_basis": {
+          "enum": [
+            "mg",
+            "mg/kg"
+          ]
+        },
+        "primary_selected_dose": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "pessimistic_selected_dose": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "optimistic_selected_dose": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "decision_stability": {
+          "enum": [
+            "STABLE_SUPPORTED_DOSE",
+            "STABLE_NO_SUPPORTED_DOSE",
+            "SENSITIVE_TO_ASSUMPTIONS"
+          ]
+        }
+      },
+      "exact": true
     }
   }
 }

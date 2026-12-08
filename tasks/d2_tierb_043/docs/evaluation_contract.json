@@ -115,6 +115,175 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "actual_dose_covariate_support": {
+      "keys": [
+        "actual_dose_mg"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Use non-exploratory period-1 profiles with a positive administered dose. The evaluable screen also requires positive finite fixed-window AUC, weight and CrCl. For each observed positive administered amount in mg, report the positive-dose profile count, the evaluable profile count and the weight and CrCl minima and maxima among evaluable profiles. Use null for all endpoints of empty strata. Interpret these amounts against the one prescribed 100 mg cohort and the administration ledger's documented modifications.",
+      "properties": {
+        "actual_dose_mg": {
+          "type": "number"
+        },
+        "positive_dose_profiles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evaluable_profiles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "weight_kg_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "weight_kg_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "crcl_ml_min_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "crcl_ml_min_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "weight_kg_min": 0.002,
+        "weight_kg_max": 0.002,
+        "crcl_ml_min_min": 0.002,
+        "crcl_ml_min_max": 0.002
+      },
+      "absolute_tolerance": {
+        "weight_kg_min": 1e-08,
+        "weight_kg_max": 1e-08,
+        "crcl_ml_min_min": 1e-08,
+        "crcl_ml_min_max": 1e-08
+      }
+    },
+    "covariate_dose_sensitivity": {
+      "keys": [
+        "scenario"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Use non-exploratory period-1 profiles with a positive administered dose. The evaluable screen also requires positive finite fixed-window AUC, weight and CrCl. Use ordinary least squares with an intercept, ln(WT/70) and ln(CRCL/90). Report the subject count, design rank including the intercept (zero when empty), and both covariate coefficients. Use null coefficients unless the status is ESTIMABLE. Emit one row per scenario and report the number of distinct actual amounts on that row. ALL_DOSE_NORMALIZED uses ln(fixed-window AUC/actual mg). MATCHED_DOSE_NORMALIZED uses the same response among profiles with actual amount equal to prescribed amount. LOG_DOSE uses ln(fixed-window AUC) and adds ln(actual mg/100). DOSE_INDICATORS uses ln(fixed-window AUC) and adds one indicator for each retained amount above the lowest retained amount. OVERLAP_DOSE_INDICATORS uses the indicator model after restricting WT and CrCl to the intersection of their inclusive per-amount ranges across all evaluable actual doses. For that scenario use NO_COVARIATE_OVERLAP if eligible profiles after restriction number zero, or INCOMPLETE_DOSE_OVERLAP if any evaluable actual amount disappears. Otherwise for the three models with explicit dose predictors, use FEWER_THAN_TWO_ACTUAL_DOSES when fewer than two amounts remain, or INSUFFICIENT_PER_DOSE_SUPPORT when any retained amount has fewer than 10 subjects. After applying those rules, use INSUFFICIENT_SUBJECTS for fewer than 10 subjects, RANK_DEFICIENT for rank below the number of design columns, and ESTIMABLE otherwise.",
+      "properties": {
+        "scenario": {
+          "enum": [
+            "ALL_DOSE_NORMALIZED",
+            "MATCHED_DOSE_NORMALIZED",
+            "LOG_DOSE",
+            "DOSE_INDICATORS",
+            "OVERLAP_DOSE_INDICATORS"
+          ]
+        },
+        "actual_dose_levels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "design_rank": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "log_weight_coefficient": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_crcl_coefficient": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "NO_COVARIATE_OVERLAP",
+            "INCOMPLETE_DOSE_OVERLAP",
+            "FEWER_THAN_TWO_ACTUAL_DOSES",
+            "INSUFFICIENT_PER_DOSE_SUPPORT",
+            "INSUFFICIENT_SUBJECTS",
+            "RANK_DEFICIENT",
+            "ESTIMABLE"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "log_weight_coefficient": 0.002,
+        "log_crcl_coefficient": 0.002
+      },
+      "absolute_tolerance": {
+        "log_weight_coefficient": 1e-08,
+        "log_crcl_coefficient": 1e-08
+      }
+    },
+    "covariate_dose_sensitivity_range": {
+      "keys": [
+        "scope"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Report one ESTIMABLE_SCENARIOS row with the number of estimable scenarios and the minimum and maximum for each coefficient across those scenarios. Use null endpoints if none are estimable. Interpret the range as sensitivity across supported descriptive models. Estimation of nonlinear dose dependence would require supported exposures across dose levels.",
+      "properties": {
+        "scope": {
+          "const": "ESTIMABLE_SCENARIOS"
+        },
+        "estimable_scenarios": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "log_weight_coefficient_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_weight_coefficient_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_crcl_coefficient_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_crcl_coefficient_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "log_weight_coefficient_min": 0.002,
+        "log_weight_coefficient_max": 0.002,
+        "log_crcl_coefficient_min": 0.002,
+        "log_crcl_coefficient_max": 0.002
+      },
+      "absolute_tolerance": {
+        "log_weight_coefficient_min": 1e-08,
+        "log_weight_coefficient_max": 1e-08,
+        "log_crcl_coefficient_min": 1e-08,
+        "log_crcl_coefficient_max": 1e-08
+      }
     }
   }
 }

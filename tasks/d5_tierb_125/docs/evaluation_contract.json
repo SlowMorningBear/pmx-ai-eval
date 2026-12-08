@@ -188,6 +188,154 @@
       "absolute_tolerance": {
         "within_subject_cv": 1e-08
       }
+    },
+    "crossover_sequence_summary": {
+      "dimension": "analysis_population",
+      "keys": [
+        "scenario",
+        "endpoint",
+        "sequence"
+      ],
+      "properties": {
+        "scenario": {
+          "enum": [
+            "OBSERVED"
+          ]
+        },
+        "endpoint": {
+          "enum": [
+            "AUCLAST",
+            "CMAX"
+          ]
+        },
+        "sequence": {
+          "enum": [
+            "RT",
+            "TR"
+          ]
+        },
+        "n_randomized": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_finite_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean_log_test_reference": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "centered_sum_squares": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "instructions": "Start with OBSERVED and the assigned RANDOMIZED population. Require periods 1 and 2 in the planned R/T order, actual positive dose equal to prescribed dose, finite predose, and positive finite fixed-window AUC, AUClast, and Cmax in both periods. For BE also require predose at or below 5% of same-period Cmax in both periods. Report one row per scenario, endpoint, and RT or TR sequence. Count randomized subjects in the sequence using the period-1 assignment ledger, including subjects missing either endpoint. Separately count complete finite pairs in the given scenario. Calculate each paired natural-log difference as log(test exposure) minus log(reference exposure), using AUClast for AUCLAST and Cmax for CMAX. Report its sequence mean and the sum of squared deviations from that mean, or null for both if there are no finite pairs. A sequence with a single finite pair has a centered sum of squares of zero.",
+      "relative_tolerance": {
+        "mean_log_test_reference": 0.001,
+        "centered_sum_squares": 0.001
+      },
+      "absolute_tolerance": {
+        "mean_log_test_reference": 1e-08,
+        "centered_sum_squares": 1e-08
+      }
+    },
+    "crossover_interval_audit": {
+      "dimension": "diagnostics",
+      "keys": [
+        "scenario",
+        "endpoint"
+      ],
+      "properties": {
+        "scenario": {
+          "enum": [
+            "OBSERVED"
+          ]
+        },
+        "endpoint": {
+          "enum": [
+            "AUCLAST",
+            "CMAX"
+          ]
+        },
+        "n_finite_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "residual_df": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pooled_log_contrast_variance": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_treatment_effect": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_treatment_se": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gmr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ci90_lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ci90_upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "EXPOSURE_RATIOS_ONLY",
+            "MEETS_PRESPECIFIED_BE_CRITERIA",
+            "BE_CRITERIA_NOT_ESTABLISHED",
+            "INSUFFICIENT_PAIRED_EVIDENCE"
+          ]
+        }
+      },
+      "instructions": "Start with OBSERVED and the assigned RANDOMIZED population. Require periods 1 and 2 in the planned R/T order, actual positive dose equal to prescribed dose, finite predose, and positive finite fixed-window AUC, AUClast, and Cmax in both periods. For BE also require predose at or below 5% of same-period Cmax in both periods. Report one row per scenario and endpoint. Require at least two complete finite pairs per sequence and at least twelve in total for BE. When support fails, report the complete finite pair count and INSUFFICIENT_PAIRED_EVIDENCE, with null for residual_df and all continuous fields. Otherwise use the finite pair counts n_RT and n_TR for residual degrees of freedom n_RT + n_TR - 2. Divide the sum of the two sequence centered sums of squares by these degrees of freedom to get the pooled log contrast variance. The log treatment effect is half the sum of the sequence means. Its standard error is sqrt(pooled variance \u00d7 (1/n_RT + 1/n_TR)) / 2. Form the two-sided 90% interval using the 95th percentile of Student's t and report the exponentiated estimate and limits. For BE, report MEETS_PRESPECIFIED_BE_CRITERIA only if both endpoint intervals lie within 0.80\u20131.25, or BE_CRITERIA_NOT_ESTABLISHED otherwise. For DDI report EXPOSURE_RATIOS_ONLY whenever estimable. Compare decisions across scenarios when alternatives are specified.",
+      "relative_tolerance": {
+        "pooled_log_contrast_variance": 0.001,
+        "log_treatment_effect": 0.001,
+        "log_treatment_se": 0.001,
+        "gmr": 0.001,
+        "ci90_lower": 0.001,
+        "ci90_upper": 0.001
+      },
+      "absolute_tolerance": {
+        "pooled_log_contrast_variance": 1e-08,
+        "log_treatment_effect": 1e-08,
+        "log_treatment_se": 1e-08,
+        "gmr": 1e-08,
+        "ci90_lower": 1e-08,
+        "ci90_upper": 1e-08
+      }
     }
   }
 }

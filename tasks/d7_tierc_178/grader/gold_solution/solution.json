@@ -4260,6 +4260,54 @@
         "n_positive": 0,
         "direction": "ALL_UNDERPREDICTED"
       }
+    ],
+    "km_support": [
+      {
+        "scenario": "HALF_NOMINAL_KM",
+        "km_mg_l": 0.6,
+        "fit_status": "AGGREGATE_FIT_COMPLETE",
+        "clearance_l_h": 14.754078920974068,
+        "central_volume_l": 96.13835606998582,
+        "ka_h_inv": 0.8335486382017337,
+        "vmax_mg_h": 8.852447352584441,
+        "training_soft_l1_loss": 0.10072137161489822,
+        "training_loss_delta_from_best": 0.0004133209581748537,
+        "holdout_log_rmse": 0.4926621398552313,
+        "holdout_quantified_log_rmse": 0.5193114929583158
+      },
+      {
+        "scenario": "NOMINAL_KM",
+        "km_mg_l": 1.2,
+        "fit_status": "AGGREGATE_FIT_COMPLETE",
+        "clearance_l_h": 11.955958283413478,
+        "central_volume_l": 89.66503095775909,
+        "ka_h_inv": 0.7548166716631928,
+        "vmax_mg_h": 14.347149940096173,
+        "training_soft_l1_loss": 0.10030805065672337,
+        "training_loss_delta_from_best": 0.0,
+        "holdout_log_rmse": 0.482590373030171,
+        "holdout_quantified_log_rmse": 0.5086949185485449
+      },
+      {
+        "scenario": "DOUBLE_NOMINAL_KM",
+        "km_mg_l": 2.4,
+        "fit_status": "AGGREGATE_FIT_COMPLETE",
+        "clearance_l_h": 10.445713798593797,
+        "central_volume_l": 84.74107026689036,
+        "ka_h_inv": 0.6964565047366454,
+        "vmax_mg_h": 25.069713116625113,
+        "training_soft_l1_loss": 0.10042259468918051,
+        "training_loss_delta_from_best": 0.00011454403245714229,
+        "holdout_log_rmse": 0.48001541506164014,
+        "holdout_quantified_log_rmse": 0.5059806745286256
+      }
+    ],
+    "km_support_summary": [
+      {
+        "audit": "SINGLE_DOSE_FIXED_KM",
+        "near_best_count": 3,
+        "near_best_vmax_fold_range": 2.8319528056053445
+      }
     ]
   },
   "pk_tail_review": {

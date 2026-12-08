@@ -3967,6 +3967,33 @@
         }
       },
       {
+        "id": "attainment_joint_bounds",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "attainment_joint_bounds",
+        "keys": [
+          "dose_level"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "pessimistic_attainment_pct": 0.02,
+          "optimistic_attainment_pct": 0.02,
+          "pessimistic_exact_lower_pct": 0.02,
+          "optimistic_exact_lower_pct": 0.02
+        }
+      },
+      {
+        "id": "attainment_decision_stability",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "attainment_decision_stability",
+        "keys": [
+          "assessment"
+        ],
+        "reference_rows": true,
+        "exact": true
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

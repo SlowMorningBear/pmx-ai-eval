@@ -183,6 +183,53 @@
         }
       },
       {
+        "id": "crossover_sequence_summary",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "crossover_sequence_summary",
+        "keys": [
+          "scenario",
+          "endpoint",
+          "sequence"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "mean_log_test_reference": 0.001,
+          "centered_sum_squares": 0.001
+        },
+        "absolute_tolerance": {
+          "mean_log_test_reference": 1e-08,
+          "centered_sum_squares": 1e-08
+        }
+      },
+      {
+        "id": "crossover_interval_audit",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "crossover_interval_audit",
+        "keys": [
+          "scenario",
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "pooled_log_contrast_variance": 0.001,
+          "log_treatment_effect": 0.001,
+          "log_treatment_se": 0.001,
+          "gmr": 0.001,
+          "ci90_lower": 0.001,
+          "ci90_upper": 0.001
+        },
+        "absolute_tolerance": {
+          "pooled_log_contrast_variance": 1e-08,
+          "log_treatment_effect": 1e-08,
+          "log_treatment_se": 1e-08,
+          "gmr": 1e-08,
+          "ci90_lower": 1e-08,
+          "ci90_upper": 1e-08
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

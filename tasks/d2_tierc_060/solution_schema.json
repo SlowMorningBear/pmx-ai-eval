@@ -390,12 +390,77 @@
             ],
             "additionalProperties": false
           }
+        },
+        "covariate_stratum_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stratum": {
+                "enum": [
+                  "POOLED",
+                  "CRCL_LT30_WT_LT70",
+                  "CRCL_LT30_WT_GE70",
+                  "CRCL_30_TO_LT60_WT_LT70",
+                  "CRCL_30_TO_LT60_WT_GE70",
+                  "CRCL_60_TO_LT90_WT_LT70",
+                  "CRCL_60_TO_LT90_WT_GE70",
+                  "CRCL_GE90_WT_LT70",
+                  "CRCL_GE90_WT_GE70"
+                ]
+              },
+              "scenario": {
+                "enum": [
+                  "ALL",
+                  "PRESCRIBED_MATCH"
+                ]
+              },
+              "subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "design_rank": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "log_weight_coefficient": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_crcl_coefficient": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "INSUFFICIENT_SUBJECTS",
+                  "RANK_DEFICIENT",
+                  "ESTIMABLE"
+                ]
+              }
+            },
+            "required": [
+              "stratum",
+              "scenario",
+              "subjects",
+              "design_rank",
+              "log_weight_coefficient",
+              "log_crcl_coefficient",
+              "status"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "covariate_screen_fit",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "covariate_stratum_sensitivity"
       ],
       "additionalProperties": false
     }

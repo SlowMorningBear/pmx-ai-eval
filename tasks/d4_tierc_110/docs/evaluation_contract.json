@@ -137,6 +137,68 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "renal_missingness_bounds": {
+      "dimension": "diagnostics",
+      "keys": [
+        "stratum"
+      ],
+      "weight": 2,
+      "instructions": "Emit one row for each of MILD, MODERATE and SEVERE versus NORMAL. Use first-period non-exploratory assigned subjects with documented positive actual dose and a delivered organ stratum. Use the first delivered nonmissing ORGAN_GROUP per subject. For each comparison report the dosed and missing fixed-window AUC counts for the stratum and NORMAL. Treat absent, nonfinite or nonpositive AUC as missing. For each stratum and NORMAL, compute the unrounded geometric mean of retained positive fixed-window AUC per actual mg among evaluable subjects. Assign all missing normalized AUCs either 1/2 times or 2 times their own stratum's observed geometric mean, then recompute the means across all dosed subjects in each group. Divide the low stratum mean by the high NORMAL mean for the lower ratio and the high stratum mean by the low NORMAL mean for the upper ratio. Report null bounds and INSUFFICIENT_OBSERVED_AUC when either group has no evaluable AUC. Otherwise use ABOVE_REFERENCE_THROUGHOUT for lower > 1, BELOW_REFERENCE_THROUGHOUT for upper < 1, and EQUALITY_WITHIN_BOUNDS otherwise. The bounds are conditional on the stated assumptions. The plan supplies a descriptive contrast, so use NO_CLINICAL_TARGET_PRESPECIFIED for the clinical decision scope regardless of the direction.",
+      "properties": {
+        "stratum": {
+          "enum": [
+            "MILD",
+            "MODERATE",
+            "SEVERE"
+          ]
+        },
+        "dosed_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_auc_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reference_dosed_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reference_missing_auc_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ratio_lower": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "ratio_upper": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "direction_stability": {
+          "enum": [
+            "ABOVE_REFERENCE_THROUGHOUT",
+            "BELOW_REFERENCE_THROUGHOUT",
+            "EQUALITY_WITHIN_BOUNDS",
+            "INSUFFICIENT_OBSERVED_AUC"
+          ]
+        },
+        "clinical_decision_scope": {
+          "const": "NO_CLINICAL_TARGET_PRESPECIFIED"
+        }
+      },
+      "relative_tolerance": {
+        "ratio_lower": 0.002,
+        "ratio_upper": 0.002
+      }
     }
   }
 }
