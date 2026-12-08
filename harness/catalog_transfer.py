@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 
 import pandas as pd
 
+from harness.model_transfers import MODELED_CHANGES, revise_model_sources, verify_model_revision
 from harness.regression import suite_fingerprint
 from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import (
@@ -22,6 +23,7 @@ from harness.scorers.regulatory_grader import (
 )
 from synthetic_factory.expanded_workflow import evaluate_expanded_task
 from synthetic_factory.reference_exposure import standardize_records
+from synthetic_factory.release_substudy import evaluate_modeled_task
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +31,7 @@ CHANGES = {
     "d5_tierc_128": {"confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
     "d5_tierc_132": {"confirmed_sample_loss": (1, 2), "reconciled_administered_dose": (3,)},
     "d7_tierc_178": {"heldout_assay_rescale": 1.25},
+    **MODELED_CHANGES,
 }
 MANIFEST = "transfer_manifest.json"
 GOLD = Path("grader/gold_solution")
@@ -173,13 +176,21 @@ def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
     holdout = variant == "heldout_assay_rescale"
-    original = evaluate_expanded_task(task) if holdout else _read_json_object(task / GOLD / "solution.json")
-    edit = (_apply_holdout_change(target, original["benchmark_evidence"], change) if holdout
-            else _apply_crossover_change(target, variant, change))
-    revised = evaluate_expanded_task(target)
+    modeled = task.name in MODELED_CHANGES
+    evaluate = evaluate_modeled_task if modeled else evaluate_expanded_task
+    original = evaluate(task) if modeled or holdout else _read_json_object(task / GOLD / "solution.json")
+    if modeled:
+        edit = revise_model_sources(target, variant, change)
+    elif holdout:
+        edit = _apply_holdout_change(target, original["benchmark_evidence"], change)
+    else:
+        edit = _apply_crossover_change(target, variant, change)
+    revised = evaluate(target)
     before, after = original["metrics"], revised["metrics"]
     initial, current = original["operations_review"], revised["operations_review"]
-    if holdout:
+    if modeled:
+        edit.update(verify_model_revision(original, revised, variant, edit["observation_rows_edited"]))
+    elif holdout:
         edit["quantified_bins_changed"] = _verify_holdout_change(original, revised, change)
     else:
         if (before["n_primary_pairs"] - after["n_primary_pairs"] != len(change)

@@ -27,6 +27,10 @@ produce each prediction. Each scored quantified holdout residual should fall
 by `ln(1.25)`, and the censored bin uses the original scoring rule. The
 evaluator verifies these analytical expectations while preparing the fixture.
 
+The [matched modeled cases](modeled_validation.md) extend the same workflow
+to a PopPK validation assay revision, lost QSP calibration evidence, and a
+newly supported PBPK prediction scenario.
+
 ## Running the check
 
 ```bash
