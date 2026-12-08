@@ -152,15 +152,20 @@ def _record_action_f1(expected, submitted):
 def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = False,
                     *, rubric_version: int = 2) -> Dict[str, Any]:
     """Grade a workspace, optionally replaying a trusted script before scoring."""
-    return _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, frozen_reference=False)
+    return _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version)
 
 
 def grade_reference_workspace(task_dir: Path, workspace_dir: Path, *, rubric_version: int) -> Dict[str, Any]:
     """Check a shipped reference script against the frozen task answer and rubric."""
-    return _grade_workspace(task_dir, workspace_dir, True, rubric_version, frozen_reference=True)
+    return _grade_workspace(task_dir, workspace_dir, True, rubric_version, replay_source="shipped_reference")
 
 
-def _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, *, frozen_reference):
+def grade_transferred_workspace(task_dir: Path, workspace_dir: Path) -> Dict[str, Any]:
+    """Score fresh outputs on revised inputs after a separate baseline submission check."""
+    return _grade_workspace(task_dir, workspace_dir, True, 3, replay_source="transferred_submission")
+
+
+def _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, *, replay_source=None):
     workspace_dir = workspace_dir.resolve()
     gt = json.loads((task_dir / "grader" / "ground_truth.json").read_text(encoding="utf-8"))
     schema = json.loads((task_dir / "solution_schema.json").read_text(encoding="utf-8"))
@@ -181,8 +186,8 @@ def _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, *,
     failure_classes: List[str] = []
     hard_gates: List[str] = []
     details: Dict[str, Any] = {"grading_mode": "replay" if execute_script else "static"}
-    if frozen_reference:
-        details["replay_source"] = "shipped_reference"
+    if replay_source is not None:
+        details["replay_source"] = replay_source
 
     def fail(gate, error):
         details["error"] = str(error)
@@ -416,7 +421,7 @@ def _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, *,
     mismatches = []
     if execute_script:
         claims_to_check = [("replay", pred_metrics)]
-        if not frozen_reference:
+        if replay_source is None:
             claims_to_check.append(("submitted", submitted["metrics"]))
         for label, claims in claims_to_check:
             mismatches.extend(
@@ -446,7 +451,7 @@ def _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, *,
             ]}
         scores, groups = score_evidence(rubric, solution.get("benchmark_evidence"),
                                         metric_checks, execute_script, d3_score)
-        if not frozen_reference and not evidence_matches_replay(
+        if replay_source is None and not evidence_matches_replay(
             rubric, submitted.get("benchmark_evidence"), solution.get("benchmark_evidence")
         ):
             hard_gates.append("REPLAY_EVIDENCE_MISMATCH")

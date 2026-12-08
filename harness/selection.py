@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-FIELDS = ("domain", "tier", "design_difficulty", "split")
+FIELDS = ("domain", "tier", "design_difficulty", "split", "model_family")
 
 
 def _filters(value):
@@ -24,7 +24,10 @@ def _filters(value):
 
 
 def select(catalog, *, seed, count=None, where=None, quotas=(), task_ids=()):
-    records = {row["task_id"]: row for row in catalog["tasks"] if row.get("evidence_rubric_version") == 3}
+    records = {
+        row["task_id"]: {**row, "model_family": (row.get("modeled_substudy") or "none").split("_", 1)[0]}
+        for row in catalog["tasks"] if row.get("evidence_rubric_version") == 3
+    }
 
     def pool(filters):
         for field, value in filters.items():

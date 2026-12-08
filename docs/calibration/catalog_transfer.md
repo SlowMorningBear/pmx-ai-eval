@@ -1,0 +1,74 @@
+# Replay a catalog script after a source correction
+
+The catalog transfer check replays one existing submission on its original
+task and its frozen revisions. It measures whether the script can reapply
+the public analysis plan when source evidence changes. Results accompany
+the original catalog score as a separate report.
+
+| Source change | `d5_tierc_128` complete pairs | `d5_tierc_132` complete pairs |
+| --- | ---: | ---: |
+| Original study | 24 | 23 |
+| Laboratory reconciliation confirms loss of usable observations from two test periods | 22 | 21 |
+| Administration reconciliation records a positive dose of 80% of the prescribed amount in one test period | 23 | 22 |
+
+The assignments remain fixed. Sample loss is recorded in
+`sample_adjudication.csv`, with all raw observations still delivered. The
+dose correction changes the administration ledger. Its PK samples remain
+available for analyses that allow a dose deviation. The crossover estimand
+requires matched administration and two eligible periods. Both updates
+therefore change the finite-pair denominator, and the analysis must
+recalculate the treatment estimate, log standard error and 90% interval.
+The DDI interpretation remains within the exposure-ratio scope.
+
+For `d7_tierc_178`, the revision multiplies quantified observations in the
+eligible holdout records by 1.25. This is a controlled check of separation
+between fitting and validation. The same training and fixed-Km fits should
+produce each prediction. Each scored quantified holdout residual should fall
+by `ln(1.25)`, and the censored bin uses the original scoring rule. The
+evaluator verifies these analytical expectations while preparing the fixture.
+
+## Running the check
+
+```bash
+python -m harness.catalog_transfer prepare --task d5_tierc_128 --out ./results/d5-transfer
+mkdir -p ./workspaces
+cp -R ./results/d5-transfer/baseline ./workspaces/d5-transfer-agent
+# Run the candidate in ./workspaces/d5-transfer-agent, following prompt.md.
+python -m harness.catalog_transfer grade --bundle ./results/d5-transfer \
+  --submission ./workspaces/d5-transfer-agent --out ./results/d5-transfer-report.json \
+  --execute-script
+```
+
+Substitute `d5_tierc_132` or `d7_tierc_178` to prepare either of the other
+supported cases. An existing submission for the same task and benchmark snapshot can replace
+`./workspaces/d5-transfer-agent`. Give the agent only the baseline task.
+Keep `evaluator/`, revised inputs and the transfer manifest with the grader.
+Use a restricted runtime to replay untrusted scripts. The grader verifies
+the original submission against fresh baseline outputs before applying the
+same script to each revision. Each replay starts with the corresponding
+input files and the declared script. The baseline gates must clear before
+the revised replays run. The report retains the frozen input and script
+fingerprints, gate results, five component scores, and detailed evidence
+checks. Baseline claim consistency and revised analytical accuracy are
+evaluated separately.
+
+## Verification
+
+Reference scripts scored 100 on both revisions of both tasks. A separate
+subject fixed-effect regression reproduced the log-scale standard errors,
+residual degrees of freedom and interval limits for both observed endpoints
+of the two `128` revisions. A control script used the randomized denominators
+after either revision. Its baseline scored 100, and both revised runs failed
+the interval audit while retaining credit for the exact pair counts.
+
+The D7 revision scaled 207 measurements from 39 held-out subjects. All nine
+quantified residual bins shifted as predicted. The candidate's reference
+holdout log RMSE rose from 0.4826 to 0.6188, with training loss 0.100308 in
+both runs. The revised reference scored 100.
+
+Fresh `gpt-6.2-sol` sessions solved `d5_tierc_128` and `d7_tierc_178` at low,
+medium and high reasoning effort, one session per configuration and case.
+All six baseline and nine revised replays scored 100. The observations
+verify the selected source-handling skills in these sessions and leave
+reasoning-effort differences unresolved. See the
+[fingerprints and per-run scores](v3_catalog_transfer_runs.json).

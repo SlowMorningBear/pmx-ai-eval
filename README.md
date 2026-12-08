@@ -67,10 +67,18 @@ Use a fresh selection filename when changing the sampling settings.
   --thinking low --out "$HOME/pmx-runs/pi-difficulty80" --execute-script
 ```
 
-Quotas can use `domain`, `tier`, `design_difficulty`, or `split`. Combine
-fields with commas, such as `--quota 'domain=D5,tier=C:4'`. Choose groups that
+Quotas can use `domain`, `tier`, `design_difficulty`, `split`, or
+`model_family`. Combine fields with commas, such as `--quota 'domain=D5,tier=C:4'`. Choose groups that
 share no eligible tasks. Each quota must fit its group. To name the cases
 yourself, repeat `--task TASK_ID` when creating the selection.
+
+For a short modeling run, select two cases each from PopPK, PBPK, and QSP.
+Use the same `--selection` flag in the Pi launch command with this file.
+
+```bash
+.venv/bin/python -m harness.selection --seed 42 --out selections/models6.json \
+  --quota model_family=poppk:2 --quota model_family=pbpk:2 --quota model_family=qsp:2
+```
 
 ### All 200 tasks
 
@@ -93,6 +101,10 @@ with separate output directories. A sample score describes those selected
 tasks. Other CLIs can use the same selection through
 [the external harness workflow](RUN_BENCHMARK.md#other-headless-harnesses).
 
+Reuse a crossover or structural PK submission to check whether its script
+recomputes results after changes to sample adjudication, administration,
+or validation concentrations. [Run the catalog transfer check](docs/calibration/catalog_transfer.md).
+
 ## What the benchmark tests
 
 | Domain | Analysis |
@@ -110,6 +122,7 @@ Task inputs include analysis plans, planned and actual dosing, cohort assignment
 
 ## Versions and reproducibility
 
+- **v3.0.0-rc.1** (package `3.0.0rc1`) couples clean replay with evidence-based grading and scoped model substudies. See the [rubric 3 calibration notes](docs/calibration/v3_checkpoint.md) for the current reference and agent results.
 - **v2.1** identifies the synthetic study data. The [verification table](docs/calibration/verification.csv) records independent endpoint checks by task. Report the benchmark commit alongside agent results.
 - **v2.2.0-rc.2** (package `2.2.0rc2`) revises the scoring and reference contract over the v2.1 study data. Use the [regression workflow](docs/AGENT_INTEGRATION_GUIDE.md#compare-agent-versions) to compare agents on matching task and grader fingerprints. The [external PK evidence](docs/calibration/external_v22/README.md) records endpoint eligibility and comparison scope. The [operational pilot](docs/calibration/operational_pilot.md) has its own three separately scored cases.
 

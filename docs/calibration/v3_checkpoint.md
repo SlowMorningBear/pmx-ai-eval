@@ -235,6 +235,15 @@ high reasoning effort each scored 100 across all five components on
 `d5_tierc_128`. They received the same exported inputs in separate
 workspaces. This one-task result leaves the configuration ranking open.
 
+The [catalog transfer check](catalog_transfer.md) adds four crossover
+source revisions and a structural PK holdout revision. It replays a single
+submission on the original and each revised input set. Every observed low,
+medium and high submission for `128` and `178` stayed at 100 through its
+revisions. The D5 audit detected a controlled reuse of randomized
+denominators. The D7 reference confirmed the expected holdout residual
+change under new validation concentrations. Wider matched runs and repeated
+sessions are needed to assess performance differences across configurations.
+
 ## Modeled substudies
 
 Eighteen task bundles include a separately scoped model analysis, with its own

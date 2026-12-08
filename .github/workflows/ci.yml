@@ -36,3 +36,8 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
         run: python -m harness.replay_references --require-rubric-3 --out "${{ runner.temp }}/reference-full.json" --jobs 2
+      - name: Verify the revised D7 holdout reference
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: python -m harness.catalog_transfer prepare --task d7_tierc_178 --out "${{ runner.temp }}/d7-transfer"

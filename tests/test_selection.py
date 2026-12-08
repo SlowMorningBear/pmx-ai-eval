@@ -25,6 +25,9 @@ class SelectionTests(unittest.TestCase):
         filtered = select(self.catalog, seed=42, count=3, where="domain=D5,tier=C")
         self.assertEqual(filtered["counts"]["domain"], {"D5": 3})
         self.assertEqual(filtered["counts"]["tier"], {"C": 3})
+        modeled = select(self.catalog, seed=42, quotas=["model_family=poppk:2", "model_family=pbpk:2",
+                                                       "model_family=qsp:2"])
+        self.assertEqual(modeled["counts"]["model_family"], {"pbpk": 2, "poppk": 2, "qsp": 2})
         with self.assertRaisesRegex(ValueError, "overlaps"):
             select(self.catalog, seed=42, quotas=["tier=C:3", "domain=D5,tier=C:2"])
         with self.assertRaisesRegex(ValueError, "available"):

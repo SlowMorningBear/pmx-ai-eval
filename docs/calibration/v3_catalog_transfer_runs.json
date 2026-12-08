@@ -1,0 +1,345 @@
+{
+  "source_commit_for_authoring": "72b8686d23bba79960021431ab1a0b674c74478c",
+  "candidate_model": "gpt-6.2-sol",
+  "harness": "Codex subagents with fresh per-task public exports on a shared host",
+  "repetitions_per_configuration_and_case": 1,
+  "fixtures": {
+    "d5_tierc_128": {
+      "format": 1,
+      "rubric_version": 3,
+      "task_id": "d5_tierc_128",
+      "baseline_sha256": "4d70570e1018439d7ca6e0f9889c62f22f7035ceb6d279e3607e6615c2c87dad",
+      "variants": {
+        "confirmed_sample_loss": {
+          "source": "data/sample_adjudication.csv",
+          "ledger_rows_edited": 28,
+          "test_periods": [
+            {
+              "usubjid": "PMX-D5-TIERC-128-0002",
+              "period": 2
+            },
+            {
+              "usubjid": "PMX-D5-TIERC-128-0003",
+              "period": 1
+            }
+          ],
+          "task_sha256": "77a63a0f8e703ec89f5edfbdd2f2107606711368e8f7bc801cedf256885e3b9d",
+          "observed_pairs": 22,
+          "reference_score": 100.0
+        },
+        "reconciled_administered_dose": {
+          "source": "data/administration.csv",
+          "ledger_rows_edited": 1,
+          "test_periods": [
+            {
+              "usubjid": "PMX-D5-TIERC-128-0004",
+              "period": 1
+            }
+          ],
+          "task_sha256": "8b6365f66d5ea60d87f561b7855c23f5fa212692a86910483e3498c63ad95876",
+          "observed_pairs": 23,
+          "reference_score": 100.0
+        }
+      }
+    },
+    "d5_tierc_132": {
+      "format": 1,
+      "rubric_version": 3,
+      "task_id": "d5_tierc_132",
+      "baseline_sha256": "f64841556ab79f1952d6fe3dd094766f6f6b24f0025f23696b366ae7681a0835",
+      "variants": {
+        "confirmed_sample_loss": {
+          "source": "data/sample_adjudication.csv",
+          "ledger_rows_edited": 28,
+          "test_periods": [
+            {
+              "usubjid": "PMX-D5-TIERC-132-0001",
+              "period": 2
+            },
+            {
+              "usubjid": "PMX-D5-TIERC-132-0002",
+              "period": 1
+            }
+          ],
+          "task_sha256": "493dd3dc89fa8cae5741a6c376da514efd0a0b2f28e94f45b9fdfa9a056b361d",
+          "observed_pairs": 21,
+          "reference_score": 100.0
+        },
+        "reconciled_administered_dose": {
+          "source": "data/administration.csv",
+          "ledger_rows_edited": 1,
+          "test_periods": [
+            {
+              "usubjid": "PMX-D5-TIERC-132-0003",
+              "period": 2
+            }
+          ],
+          "task_sha256": "f895ef9a1121d26d893156595b30209674b7e764b09db6eff472ad4145c7cee2",
+          "observed_pairs": 22,
+          "reference_score": 100.0
+        }
+      }
+    },
+    "d7_tierc_178": {
+      "format": 1,
+      "rubric_version": 3,
+      "task_id": "d7_tierc_178",
+      "baseline_sha256": "a85f173c23561faad7e397b6d9c9aaa0f398364257e80b28bde4c3074eb1023e",
+      "variants": {
+        "heldout_assay_rescale": {
+          "source": "data/raw_edc_extract.csv.gz",
+          "observation_rows_edited": 207,
+          "multiplier": 1.25,
+          "quantified_bins_changed": 9,
+          "task_sha256": "262fde5258e5003bee9960a5efd68500f5776cf03c956acfd206d2734faabc6a",
+          "reference_score": 100.0
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "task_id": "d5_tierc_128",
+      "reasoning_effort": "low",
+      "baseline_sha256": "4d70570e1018439d7ca6e0f9889c62f22f7035ceb6d279e3607e6615c2c87dad",
+      "script_sha256": "e702ebde0fdcdde6991924528226f3e9c3e7ef9beb0ba4cf7bb1e30d20dfcfcf",
+      "baseline": {
+        "score": 100.0,
+        "replay_status": "completed",
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "hard_gates": [],
+        "nonpassing_evidence": {}
+      },
+      "revised": {
+        "confirmed_sample_loss": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "nonpassing_evidence": {}
+        },
+        "reconciled_administered_dose": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "nonpassing_evidence": {}
+        }
+      }
+    },
+    {
+      "task_id": "d5_tierc_128",
+      "reasoning_effort": "medium",
+      "baseline_sha256": "4d70570e1018439d7ca6e0f9889c62f22f7035ceb6d279e3607e6615c2c87dad",
+      "script_sha256": "e91f67e2432409d77b3829f69141ee08f29b7bfbbfa4691a2e2cae019a0b2b6e",
+      "baseline": {
+        "score": 100.0,
+        "replay_status": "completed",
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "hard_gates": [],
+        "nonpassing_evidence": {}
+      },
+      "revised": {
+        "confirmed_sample_loss": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "nonpassing_evidence": {}
+        },
+        "reconciled_administered_dose": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "nonpassing_evidence": {}
+        }
+      }
+    },
+    {
+      "task_id": "d5_tierc_128",
+      "reasoning_effort": "high",
+      "baseline_sha256": "4d70570e1018439d7ca6e0f9889c62f22f7035ceb6d279e3607e6615c2c87dad",
+      "script_sha256": "95aa53b6d9c13742d2aab821e5878b54e302f56930428c1d8d4c0fbe52417ec0",
+      "baseline": {
+        "score": 100.0,
+        "replay_status": "completed",
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "hard_gates": [],
+        "nonpassing_evidence": {}
+      },
+      "revised": {
+        "confirmed_sample_loss": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "nonpassing_evidence": {}
+        },
+        "reconciled_administered_dose": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "nonpassing_evidence": {}
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_178",
+      "reasoning_effort": "low",
+      "baseline_sha256": "a85f173c23561faad7e397b6d9c9aaa0f398364257e80b28bde4c3074eb1023e",
+      "script_sha256": "0e53bc251c4b6d92d4035ed6fed98d07bf4749532c29f12ddb8973bb6f2341e8",
+      "baseline": {
+        "score": 100.0,
+        "replay_status": "completed",
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "hard_gates": [],
+        "nonpassing_evidence": {}
+      },
+      "revised": {
+        "heldout_assay_rescale": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "nonpassing_evidence": {}
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_178",
+      "reasoning_effort": "medium",
+      "baseline_sha256": "a85f173c23561faad7e397b6d9c9aaa0f398364257e80b28bde4c3074eb1023e",
+      "script_sha256": "cc24d65339cb760be6e9757cd6c8110b626efd49f6cf1ad13e63b601d4799880",
+      "baseline": {
+        "score": 100.0,
+        "replay_status": "completed",
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "hard_gates": [],
+        "nonpassing_evidence": {}
+      },
+      "revised": {
+        "heldout_assay_rescale": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "nonpassing_evidence": {}
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_178",
+      "reasoning_effort": "high",
+      "baseline_sha256": "a85f173c23561faad7e397b6d9c9aaa0f398364257e80b28bde4c3074eb1023e",
+      "script_sha256": "494fe7175e20ab96ce40a4889e5dc6cdd8d260ddbcc16b737bd052c748e53ef6",
+      "baseline": {
+        "score": 100.0,
+        "replay_status": "completed",
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "hard_gates": [],
+        "nonpassing_evidence": {}
+      },
+      "revised": {
+        "heldout_assay_rescale": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "nonpassing_evidence": {}
+        }
+      }
+    }
+  ]
+}
