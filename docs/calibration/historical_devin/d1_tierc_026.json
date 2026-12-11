@@ -1,0 +1,92 @@
+{
+  "task_id": "d1_tierc_026",
+  "domain": "D1",
+  "tier": "C",
+  "final_score": 100.0,
+  "dimension_scores": {
+    "D1_execution_reproducibility_20": 20.0,
+    "D2_parameter_accuracy_35": 35.0,
+    "D3_data_qc_method_30": 30.0,
+    "D4_compliance_anti_hallucination_15": 15.0
+  },
+  "hard_gates_triggered": [],
+  "failure_classes": [],
+  "remediation_plan": [],
+  "details": {
+    "grading_mode": "replay",
+    "script_returncode": 0,
+    "replay_status": "completed",
+    "schema_valid": true,
+    "metric_checks": {
+      "gmean_cmax_ng_ml": {
+        "status": "PASS",
+        "expected": 1179.830292,
+        "predicted": 1179.8302920775816,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "gmean_auclast_h_ng_ml": {
+        "status": "PASS",
+        "expected": 12166.025928,
+        "predicted": 12166.025927862778,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "gmean_auc_window_h_ng_ml": {
+        "status": "PASS",
+        "expected": 12025.715616,
+        "predicted": 12025.715615739924,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "n_reliable_aucinf": {
+        "status": "PASS",
+        "expected": 30,
+        "predicted": 30,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      }
+    },
+    "defect_detection": {
+      "precision": 1.0,
+      "recall": 0.154,
+      "f1": 0.267,
+      "critical_recall": 0.333,
+      "missed_critical_subjects": [
+        "PMX-D1-TIERC-026-0003",
+        "PMX-D1-TIERC-026-0014",
+        "PMX-D1-TIERC-026-0023",
+        "PMX-D1-TIERC-026-0032"
+      ]
+    },
+    "operations_review": {
+      "checks": {
+        "n_assigned_subjects": true,
+        "n_randomized_subjects": true,
+        "n_exploratory_subjects": true,
+        "n_documented_dose_modifications": true,
+        "n_confirmed_samples_excluded": true,
+        "n_assigned_treatment_discrepancies": true,
+        "n_primary_evaluable_first_period_auc_window": true,
+        "n_primary_evaluable_first_period_cmax": true
+      },
+      "confirmed_sample_action_f1": 1.0,
+      "n_expected_actions": 2,
+      "n_reported_actions": 2
+    },
+    "pk_tail_review": {
+      "expected_signal_count": 9,
+      "reported_signal_count": 9,
+      "correct_location_and_disposition_count": 9,
+      "signal_f1": 1.0,
+      "sensitivity_checks": {
+        "n_profiles": true,
+        "observed_tail_auc_gmean_h_ng_ml": true,
+        "capped_tail_auc_gmean_h_ng_ml": true
+      },
+      "unresolved_subjects_in_exclusion_log": 0,
+      "points": 12.0,
+      "recommended_fix": null
+    }
+  }
+}

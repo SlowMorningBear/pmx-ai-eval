@@ -78,3 +78,31 @@ gap between medium and high reflects its two count fields. The evidence
 supports a specific PBPK performance difference and leaves the overall
 configuration ordering open. Both the original and evaluator-controlled
 results are in the [per-run receipts](v3_modeled_validation_runs.json).
+
+## Final replay on the revised grader
+
+The [unchanged-submission receipt](v3_unchanged_submission_replays.json)
+records a second grading of the same nine submissions on their original
+case inputs. The authored scripts and execution metadata were preserved.
+The high PopPK score rose from 85 to 99.75 under the revised count-field
+rule. The other eight scores were unchanged. The medium PopPK and PBPK
+submissions still scored zero with their original helper declarations.
+Their evaluator-adjusted scores appear in the preceding table.
+
+The [shipped-reference receipt](v3_final_reference_replays.csv) covers
+every catalog task. All 200 references completed replay with rubric 3,
+scored 100, and triggered zero hard gates. The 18 rows flagged in
+`included_in_modeled_replay` also passed a separate modeled-only run.
+Each of those 18 reports matched its full-catalog counterpart exactly.
+The grader and task files correspond to commit `3cabeef`, also present
+in the documentation-only commit `b5d43e5`.
+
+To repeat the full reference check, run
+`python -m harness.replay_references --require-rubric-3 --out results/all-references.json`.
+For the modeled subset, add
+`--selection docs/calibration/v3_modeled_validation_selection.json --include-modeled`
+and choose a separate output file. This starts with the three matched cases
+and adds all remaining modeled tasks. A fresh 200-case replay at the plan checkpoint reproduced the original report byte for byte. The [complete reference diagnostics](v3_full_reference_report.json.gz) are distributed as gzip JSON. The uncompressed report SHA-256 was
+`9794e3c9ddef9cfa6148ab05020e1d6ef9ddfc189e4c114e5725dec9b28d302c`.
+The modeled-only report SHA-256 was
+`e8c7a0de4c7adaee4f3fe621f6c8923829a833e517c6258813634e653a2bcfa6`.

@@ -6,7 +6,13 @@ Give an agent a synthetic study, its protocol, and an output schema. Then score 
 
 The benchmark includes 200 synthetic tasks across eight domains, from noncompartmental PK analysis to crossover exposure comparisons and dose-attainment scenarios. Tier B and C cases include incomplete observations and operational discrepancies. Some anomalous records remain unresolved and must be retained in the primary analysis and assessed through a prespecified sensitivity analysis.
 
-[Browse tasks](catalog.json) · [Agent integration](docs/AGENT_INTEGRATION_GUIDE.md) · [Calibration and verification](docs/calibration/README.md) · [Leaderboard](LEADERBOARD.md)
+[Bank delivery and validation plan](docs/BANK_MASTER_PLAN.md) · [Browse tasks](catalog.json) · [Agent integration](docs/AGENT_INTEGRATION_GUIDE.md) · [Calibration and verification](docs/calibration/README.md) · [Leaderboard](LEADERBOARD.md)
+
+## Status of the task bank
+
+This research preview ships all 200 case bundles, including the inputs, study instructions, evaluator references and scoring contracts. Each task has a published content fingerprint. Run `python -m harness.bank_inventory` from the checkout to verify the files. [Task inventory](docs/calibration/bank_inventory.csv)
+
+The development plan identifies twelve clinical pharmacology and PMx jobs and the evidence needed to claim coverage of each. Current gaps include repeat-dose oral analyses, SC biologic exposure, pediatric bridging and prospective trial simulation. The planned 3 by 3 comparison of agent configurations across difficulty bands is pending. All 200 shipped references passed clean replay. [Master plan and phase checklist](docs/BANK_MASTER_PLAN.md) · [Case work order for developers and reviewers](docs/BANK_WORK_ORDER.md) · [Per-task reference results](docs/calibration/v3_final_reference_replays.csv) · [Historical design and white paper](docs/history/README.md)
 
 ## Run one task
 

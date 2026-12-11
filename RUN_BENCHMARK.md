@@ -182,7 +182,7 @@ replayed. Inspect both alongside counts. Pi token usage comes from final
 assistant messages. A blank value means no usable counter was reported.
 The totals exclude the coordinator and the separate preflight call.
 The public catalog has 200 cases, including its graded modeling substudies.
-Separate research pilots and transfer experiments have their own commands.
+Separate research pilots and transfer experiments have their own commands. The [bank master plan](docs/BANK_MASTER_PLAN.md#7-the-3-by-3-experiment-and-how-to-read-it) defines the full three-package experiment, denominators and evidence required for a bank-wide claim.
 
 ## Other headless harnesses
 

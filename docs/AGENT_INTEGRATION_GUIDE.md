@@ -24,22 +24,22 @@ the configuration to record and the paths to the results.
 Ensure `claude` CLI is installed and authenticated, then run:
 ```bash
 # Single task
-pmx-eval run --task d1_tierc_019 --agent claude-code --out ./eval_runs/claude_single
+pmx-eval run --task d1_tierc_019 --agent claude-code --out ./eval_runs/claude_single --rubric 3
 
 # Filtered batch suite (e.g., all Tier C Dev tasks in D1 & D2)
-pmx-eval run-suite --agent claude-code --domain D1,D2 --tier C --split dev --out ./eval_runs/claude_c
+pmx-eval run-suite --agent claude-code --domain D1,D2 --tier C --split dev --out ./eval_runs/claude_c --rubric 3
 ```
 
 ### Mode B — Kilo Code (CLI or VS Code IDE)
 - **Headless CLI**:
   ```bash
-  pmx-eval run-suite --agent kilocode --tier B,C --split dev --limit 10 --out ./eval_runs/kilo_cli
+  pmx-eval run-suite --agent kilocode --tier B,C --split dev --limit 10 --out ./eval_runs/kilo_cli --rubric 3
   ```
 - **Interactive VS Code Mode / MCP Debugging**:
   ```bash
   pmx-eval init-workspace d6_tierc_157 --out ./workspaces/kilo_d6
   # Open ./workspaces/kilo_d6 in VS Code, run Kilo Code, then grade:
-  pmx-eval grade d6_tierc_157 --workspace ./workspaces/kilo_d6 --execute-script
+  pmx-eval grade d6_tierc_157 --workspace ./workspaces/kilo_d6 --execute-script --rubric 3
   ```
 
 ### Mode C — GitHub Copilot / Cursor (IDE Workspace Export)
@@ -47,7 +47,7 @@ pmx-eval run-suite --agent claude-code --domain D1,D2 --tier C --split dev --out
 pmx-eval init-workspace d2_tierc_056 --out ./workspaces/copilot_d2
 # Open ./workspaces/copilot_d2 in VS Code with GitHub Copilot Agent Mode.
 # Prompt Copilot: "Follow prompt.md and produce run_analysis.py, script_metrics.json, and solution.json matching solution_schema.json."
-pmx-eval grade d2_tierc_056 --workspace ./workspaces/copilot_d2 --execute-script
+pmx-eval grade d2_tierc_056 --workspace ./workspaces/copilot_d2 --execute-script --rubric 3
 ```
 
 ### Mode D — Custom Internal Agents (LangGraph, CrewAI, ADK, Python SDK)
@@ -66,7 +66,7 @@ def solve(workspace_dir: Path, prompt_path: Path) -> dict:
 ```
 Then benchmark it across any slice of the 200-project catalog:
 ```bash
-pmx-eval run-suite --agent custom-sdk --entrypoint my_agent.runner:solve --tier A,B,C --split dev --out ./eval_runs/my_agent
+pmx-eval run-suite --agent custom-sdk --entrypoint my_agent.runner:solve --tier A,B,C --split dev --out ./eval_runs/my_agent --rubric 3
 ```
 
 ## Analysis replay
@@ -109,7 +109,13 @@ docker build -f docker/base-pmx.Dockerfile -t pmx-ai-eval-sandbox .
 docker run --rm -it -v "$(pwd):/repo" -w /repo pmx-ai-eval-sandbox bash
 ```
 
-## 4. Reading `diagnostics.json` & Hardening Your Agent
+## Reading rubric 3 diagnostics
+
+Read the replay status and hard gates first, then the five components. Execution contributes 15 points, data QC 25, analysis population 20, calculation 25 and diagnostics 15. Use the case-specific evidence groups and row-level discrepancies to locate the error. Inspect the evaluator reference after sealing the submission. [Calibration and worked examples](calibration/v3_checkpoint.md)
+
+The full-repository Docker mount above is for the evaluator or maintainers. For a candidate session, expose only the exported case directory.
+
+## Archived four-component diagnostics
 Every graded run writes `diagnostics.json` inside the workspace with:
 - **Dimension breakdown**: `D1` Execution (20), `D2` Parameter Accuracy (35), `D3` Data QC & Method (30), `D4` Compliance & Anti-Hallucination (15).
 - **Hard-fail gates triggered** (caps score at `<= 40.0`):

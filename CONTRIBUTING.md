@@ -1,23 +1,25 @@
 # Contributing to pmx-ai-eval
 
-Thank you for helping build an open, regulator-grade evaluation standard for Clinical Pharmacology AI Agents.
+The bank master plan describes the task families, intended uses and development priorities. [Bank master plan](docs/BANK_MASTER_PLAN.md)
 
-## Core Repository Policies
-1. **English-Only Policy**: All code, comments, datasets, specifications, prompts, review notes, issues, and PRs must be strictly in English (enforced automatically by `test_01_english_only_repo_policy`).
-2. **Zero Proprietary / Patient Data**: Never commit real clinical trial data or confidential sponsor files. Use only public open-source references or deterministic generators in `synthetic_factory/`.
-3. **GitHub File-Size Hygiene**: Datasets with `>= 10,000` rows must be gzip-compressed (`.csv.gz`) so every individual file stays strictly below 50 MB (enforced by `test_08`).
+## Repository policies
 
-## Submitting an Agent Result to `LEADERBOARD.md`
-1. Run `pmx-eval run-suite --agent <adapter> --split dev --out ./eval_runs/<your_agent>` (or held-out evaluation if submitting for official quarterly ranking).
-2. Open a Pull Request using `.github/PULL_REQUEST_TEMPLATE.md` including:
-   - Agent name, version/commit hash, adapter mode, and underlying LLM ID(s).
-   - Attached `eval_summary.json` (with 95% Wilson CIs and hard-cap trigger rate).
-   - Average wall-clock runtime and estimated API cost per task.
+- Write current benchmark assets, code, comments, issues and pull requests in English. The archived v2.0 white paper retains its original Chinese text. [Design archive](docs/history/README.md)
+- Use deterministic synthetic study data. Cite the source and license for any public reference material. Exclude patient records and confidential sponsor files.
+- Gzip CSV datasets with 10,000 or more rows and keep individual files below 50 MB.
 
-## Contributing a New Pharmacometrics Task
-1. Add your generator or task definition under `synthetic_factory/`.
-2. Ensure the task bundle includes `task.yaml`, `prompt.md`, `solution_schema.json`, `data/`, `docs/`, `grader/ground_truth.json`, `grader/regulatory_review_note.md`, and a live-verified `grader/gold_solution/run_analysis.py` scoring **100.0/100.0**.
-3. Run the full 10-test audit suite before opening your PR:
-   ```bash
-   python3 -m unittest discover -s tests -v
-   ```
+## Submitting an agent result
+
+1. Select the tasks and record the benchmark commit, rubric, agent revision, underlying model and tool configuration. The public catalog contains 125 `dev` tasks and 75 `heldout_rolling` tasks.
+2. Select rubric 3 explicitly for the current bank evidence contract. For example, run `pmx-eval run-suite --agent claude-code --split dev --rubric 3 --out ./eval_runs/claude-dev`. See the [run guide](RUN_BENCHMARK.md) for other selections.
+3. Use the pull request template to submit the execution summary, per-task diagnostics and selection with the result. Include assigned and completed counts, runtime and estimated cost per task. Identify missing measurements. [Leaderboard](LEADERBOARD.md)
+
+## Contributing a task
+
+1. Add the generator or task definition under `synthetic_factory/`. Follow the study contract and bundle conventions in the governance guide. [Contributor governance](docs/contributing_and_governance.md)
+2. Replay the reference solution under rubric 3 and check an incorrect submission against the intended scoring rule.
+3. Run the full audit suite before opening a pull request.
+
+```bash
+python3 -m unittest discover -s tests -v
+```

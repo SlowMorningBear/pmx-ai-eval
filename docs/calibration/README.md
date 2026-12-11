@@ -1,5 +1,7 @@
 # Public calibration and applicability
 
+The [bank master plan](../BANK_MASTER_PLAN.md) links the scope of each clinical job to its scientific acceptance criteria. The [task inventory](bank_inventory.csv) and [current reference replay receipt](v3_final_reference_replays.csv) identify the published 200-task baseline.
+
 The release uses broad comparisons by route, formulation, mechanism, dose
 basis, and sampling window. All subject records and study doses are synthetic.
 The purpose of these checks is to catch implausible scales and design or
