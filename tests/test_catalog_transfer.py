@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -62,12 +61,16 @@ class CatalogTransferTest(unittest.TestCase):
     def test_grade_reuses_the_script_and_catches_wrong_revised_denominators(self):
         submission = self.root / "submission"
         submission.mkdir()
-        shutil.copy2(self.task / GOLD / "solution.json", submission)
+        solution = json.loads((self.task / GOLD / "solution.json").read_text(encoding="utf-8"))
+        solution["execution_metadata"]["supporting_code"] = ["denominator.py"]
+        (submission / "solution.json").write_text(json.dumps(solution), encoding="utf-8")
+        (submission / "denominator.py").write_text("EXPECTED_PAIRS = 24\n", encoding="utf-8")
         source = (self.task / GOLD / "run_analysis.py").read_text(encoding="utf-8")
         mutation = """
+from denominator import EXPECTED_PAIRS
 artifact = Path('solution.json')
 answer = json.loads(artifact.read_text())
-if answer['metrics']['n_primary_pairs'] != 24:
+if answer['metrics']['n_primary_pairs'] != EXPECTED_PAIRS:
     evidence = answer['benchmark_evidence']
     for interval in evidence['crossover_interval_audit']:
         summaries = [row for row in evidence['crossover_sequence_summary']
@@ -85,6 +88,7 @@ if answer['metrics']['n_primary_pairs'] != 24:
         report = grade(ROOT, self.bundle, submission)
         self.assertEqual(report["baseline"]["final_score"], 100)
         self.assertEqual(report["status"], "COMPLETED")
+        self.assertEqual(set(report["supporting_code_sha256"]), {"denominator.py"})
         for revised in report["variants"].values():
             self.assertFalse(revised["hard_gates_triggered"])
             self.assertLess(revised["final_score"], 100)

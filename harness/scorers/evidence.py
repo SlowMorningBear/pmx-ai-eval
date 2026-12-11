@@ -48,6 +48,8 @@ def _score_rows(group, submitted):
     fields = Counter()
     relative = group.get("relative_tolerance", {})
     absolute = group.get("absolute_tolerance", {})
+    partial_nulls = set(group.get("allow_partial_for_null_fields", ()))
+    strict_disagreement = unique.keys() != targets.keys() or len(unique) != len(submitted)
     for key in sorted(targets, key=str):
         actual = unique.get(key)
         if actual is None:
@@ -59,13 +61,15 @@ def _score_rows(group, submitted):
                     if field not in actual or not _matches(actual[field], value, relative.get(field, 0.), absolute.get(field, 0.))]
         fields.update(failures)
         if failures:
+            strict_disagreement |= any(field not in partial_nulls or reference[field] is not None
+                                       for field in failures)
             if len(examples) < 5:
                 examples.append({"key": key, "fields": failures})
         else:
             matches += 1
     total = len(targets) + len(submitted)
     fraction = 2 * matches / total if total else 1.
-    return (float(fraction == 1.) if group.get("exact") else fraction), {
+    return (0. if group.get("exact") and strict_disagreement else fraction), {
         "status": "PASS" if fraction == 1. else "PARTIAL" if fraction else "FAIL",
         "expected_rows": len(targets),
         "submitted_rows": len(submitted),

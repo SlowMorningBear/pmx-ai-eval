@@ -97,7 +97,8 @@ def _rubric(sections, metrics, previous=None):
         prior = by_id.get(name, {})
         group = {"id": name, "dimension": section["dimension"], "weight": section.get("weight", prior.get("weight", 1)),
                  "evidence": name, "keys": section["keys"], "reference_rows": True}
-        for qualifier in ("relative_tolerance", "absolute_tolerance", "exact", "required_metrics", "depends_on"):
+        for qualifier in ("relative_tolerance", "absolute_tolerance", "exact", "allow_partial_for_null_fields",
+                          "required_metrics", "depends_on"):
             if qualifier in section:
                 group[qualifier] = section[qualifier]
             elif qualifier in prior:

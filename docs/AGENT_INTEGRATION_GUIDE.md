@@ -72,11 +72,14 @@ pmx-eval run-suite --agent custom-sdk --entrypoint my_agent.runner:solve --tier 
 ## Analysis replay
 
 `grade --execute-script`, `run`, and graded `run-suite` runs replay the
-declared self-contained `.py` or `.R` script using a fresh copy of the
-exported task inputs. The script must write a new `solution.json` and a
+declared `.py` or `.R` entry point using a fresh copy of the exported task
+inputs. The script must write a new `solution.json` and a
 `script_metrics.json` object next to the task data. Set
 `execution_metadata.script_path` in the solution to the workspace-relative
-script path, such as `run_analysis.py`. R runs require
+script path, such as `run_analysis.py`. For additional local Python or R
+files used by the entry point, set `execution_metadata.supporting_code`
+to a list such as `["model_fit.py", "scripts/nca.py"]`. Only the declared
+code and exported task inputs are available in the replay. R runs require
 `Rscript` and the packages used by the submission. Plain `grade` performs
 a static review. A replay directory separates files for reproducibility.
 Use OS-level isolation and least-privilege credentials for third-party scripts.

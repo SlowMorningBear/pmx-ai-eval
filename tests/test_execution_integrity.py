@@ -65,6 +65,31 @@ Path('script_metrics.json').write_text(json.dumps(solution['metrics']))
         self.assertEqual((self.workspace / "data" / "measurement.txt").read_text(), "99")
         self.assertEqual(json.loads((self.workspace / "solution.json").read_text()), self.solution)
 
+    def test_replay_copies_declared_code_and_requires_its_declaration(self):
+        helper = "scripts/estimand.py"
+        (self.workspace / helper).parent.mkdir()
+        self.write_script("def double(x): return 2 * x\n", helper)
+        program = self.valid_python().replace("2 * int(Path('data/measurement.txt').read_text())",
+                                              "double(int(Path('data/measurement.txt').read_text()))")
+        self.write_script("from scripts.estimand import double\n" + program)
+        without_declaration = grade_workspace(self.task, self.workspace, execute_script=True)
+        self.assertIn("ModuleNotFoundError", without_declaration["details"]["script_stderr"])
+        self.solution["execution_metadata"]["supporting_code"] = [helper]
+        self.write_submitted_outputs()
+        with_declaration = grade_workspace(self.task, self.workspace, execute_script=True)
+        self.assertEqual(with_declaration["final_score"], 100.)
+        self.assertEqual(with_declaration["details"]["supporting_code"], [helper])
+
+    def test_replay_rejects_code_lists_containing_inputs_or_duplicates(self):
+        self.write_script(self.valid_python())
+        for paths in (["data/measurement.txt"], ["./run.py"], "helper.py"):
+            with self.subTest(paths=paths):
+                self.solution["execution_metadata"]["supporting_code"] = paths
+                self.write_submitted_outputs()
+                report = grade_workspace(self.task, self.workspace, execute_script=True)
+                self.assertIn("ANALYSIS_REPLAY_FAILED", report["hard_gates_triggered"])
+                self.assertNotIn("script_returncode", report["details"])
+
     def test_noop_and_missing_or_invalid_fresh_artifacts_get_zero(self):
         for script in [
             "pass",

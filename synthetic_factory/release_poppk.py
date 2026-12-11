@@ -67,6 +67,7 @@ def _poppk_plan(family, tier):
             "keys": ["scenario", "item"],
             "properties": {"scenario": string, "item": string, "code": string, "count": {"type": ["integer", "null"]}},
             "exact": True,
+            "allow_partial_for_null_fields": ["count"],
         },
         "model_fit": {
             "keys": ["scenario", "term"],

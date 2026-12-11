@@ -148,6 +148,11 @@ experiments when comparing configurations.
 
 ### Modeled task checks
 
+The [matched model validation](modeled_validation.md) follows the same
+PopPK, QSP, and PBPK cases across three agent configurations. It includes
+a controlled source revision for each model and records delivery, replay,
+and model evidence separately.
+
 The QSP challenge `d3_tiera_070` scored 61.99, 100, and 100 for the low,
 medium, and high configurations. The low configuration missed the observed
 exposure calculation and could not complete the QSP fit. On the PopPK

@@ -58,15 +58,40 @@ def _declared_script(solution: dict, workspace_dir: Path) -> tuple[Path, Path]:
     relative = metadata.get("script_path") if isinstance(metadata, dict) else None
     if not isinstance(relative, str) or not relative:
         raise _ReplayError("Declare execution_metadata.script_path in solution.json.")
+    return _resolve_code_file(relative, workspace_dir)
+
+
+def _resolve_code_file(relative: str, workspace_dir: Path) -> tuple[Path, Path]:
     requested = Path(relative)
     if requested.is_absolute() or ".." in requested.parts or (
-        requested.parts and requested.parts[0] in TASK_PUBLIC_INPUTS
+        requested.parts and requested.parts[0] in (*TASK_PUBLIC_INPUTS, "grader")
     ):
-        raise _ReplayError("The script path must be relative to the workspace, outside task inputs.")
-    script = (workspace_dir / requested).resolve()
+        raise _ReplayError("Analysis file paths must be relative to the workspace and outside task inputs.")
+    try:
+        script = (workspace_dir / requested).resolve()
+    except (OSError, RuntimeError, ValueError) as error:
+        raise _ReplayError("Cannot resolve the declared analysis file.") from error
     if not script.is_relative_to(workspace_dir) or not script.is_file():
-        raise _ReplayError("The declared analysis script must be a file inside the workspace.")
+        raise _ReplayError(f"Declared analysis file {relative!r} must be a file inside the workspace.")
+    if script.relative_to(workspace_dir).parts[0] in (*TASK_PUBLIC_INPUTS, "grader"):
+        raise _ReplayError("Analysis files must be separate from the task inputs and grader.")
     return requested, script
+
+
+def _declared_analysis_files(solution: dict, workspace_dir: Path) -> dict[Path, Path]:
+    entry, script = _declared_script(solution, workspace_dir)
+    declared = solution["execution_metadata"].get("supporting_code", [])
+    if not isinstance(declared, list) or any(not isinstance(name, str) or not name for name in declared):
+        raise _ReplayError("execution_metadata.supporting_code must be a list of workspace-relative code paths.")
+    files = {entry: script}
+    for name in declared:
+        target, source = _resolve_code_file(name, workspace_dir)
+        if target.suffix.lower() not in (".py", ".r") or source.suffix.lower() not in (".py", ".r"):
+            raise _ReplayError("Replay supports .py and .R supporting code files.")
+        if target in files:
+            raise _ReplayError(f"Analysis file {name!r} is declared more than once.")
+        files[target] = source
+    return files
 
 
 def _replay_analysis(task_dir: Path, workspace_dir: Path, submitted: dict, details: dict) -> tuple[dict, dict]:
@@ -75,7 +100,8 @@ def _replay_analysis(task_dir: Path, workspace_dir: Path, submitted: dict, detai
     A temporary directory isolates the replay's files and working directory.
     It does not sandbox the interpreter or restrict its external access.
     """
-    requested, script = _declared_script(submitted, workspace_dir)
+    files = _declared_analysis_files(submitted, workspace_dir)
+    requested = next(iter(files))
     suffix = requested.suffix.lower()
     if suffix == ".py":
         command = [sys.executable]
@@ -91,8 +117,12 @@ def _replay_analysis(task_dir: Path, workspace_dir: Path, submitted: dict, detai
         replay_dir = Path(name)
         copy_public_inputs(task_dir, replay_dir)
         replay_script = replay_dir / requested
-        replay_script.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(script, replay_script)
+        for target, source in files.items():
+            destination = replay_dir / target
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, destination)
+        if len(files) > 1:
+            details["supporting_code"] = [path.as_posix() for path in files if path != requested]
         try:
             proc = subprocess.run(
                 [*command, str(replay_script)], cwd=replay_dir, capture_output=True, text=True,

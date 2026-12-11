@@ -19,7 +19,8 @@ from harness.model_transfers import MODELED_CHANGES, revise_model_sources, verif
 from harness.regression import suite_fingerprint
 from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import (
-    _ReplayError, _declared_script, _read_json_object, copy_public_inputs, grade_transferred_workspace, grade_workspace,
+    _ReplayError, _declared_analysis_files, _read_json_object, copy_public_inputs,
+    grade_transferred_workspace, grade_workspace,
 )
 from synthetic_factory.expanded_workflow import evaluate_expanded_task
 from synthetic_factory.reference_exposure import standardize_records
@@ -253,18 +254,27 @@ def grade(repo, bundle, submission):
     result = {"task_id": task_id, "baseline_sha256": manifest["baseline_sha256"], "variants": {}}
     with TemporaryDirectory(prefix="pmx-transfer-submission-") as directory:
         workspace = Path(directory)
+        declared_issue = None
         if (submission / "solution.json").is_file():
             shutil.copy2(submission / "solution.json", workspace)
             try:
                 payload = _read_json_object(workspace / "solution.json")
-                requested, script = _declared_script(payload, submission.resolve())
-            except (OSError, ValueError, _ReplayError):
-                requested = script = None
-            if script is not None:
-                (workspace / requested).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(script, workspace / requested)
-                result["script_sha256"] = sha256((workspace / requested).read_bytes()).hexdigest()
+                files = _declared_analysis_files(payload, submission.resolve())
+            except (OSError, ValueError, _ReplayError) as error:
+                declared_issue = str(error)
+            else:
+                hashes = {}
+                for target, source in files.items():
+                    destination = workspace / target
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(source, destination)
+                    hashes[target.as_posix()] = sha256(destination.read_bytes()).hexdigest()
+                result["script_sha256"] = hashes.pop(next(iter(hashes)))
+                if hashes:
+                    result["supporting_code_sha256"] = hashes
         baseline = grade_workspace(repo / "tasks" / task_id, workspace, execute_script=True, rubric_version=3)
+        if declared_issue is not None and "ANALYSIS_REPLAY_FAILED" in baseline["hard_gates_triggered"]:
+            baseline["details"]["error"] = declared_issue
         result["baseline"] = baseline
         if baseline["hard_gates_triggered"] or baseline["details"].get("replay_status") != "completed":
             return {**result, "status": "BASELINE_FAILED"}

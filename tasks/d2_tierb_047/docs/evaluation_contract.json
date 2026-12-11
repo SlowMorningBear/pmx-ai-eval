@@ -141,7 +141,10 @@
       "exact": true,
       "dimension": "analysis_population",
       "weight": 3,
-      "instructions": "Produce model_scope for the separately scoped model substudy, as specified in model_plan.json."
+      "instructions": "Produce model_scope for the separately scoped model substudy, as specified in model_plan.json.",
+      "allow_partial_for_null_fields": [
+        "count"
+      ]
     },
     "model_fit": {
       "keys": [

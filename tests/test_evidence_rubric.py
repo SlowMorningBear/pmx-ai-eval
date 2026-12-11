@@ -68,6 +68,20 @@ class EvidenceRubricTest(unittest.TestCase):
         self.assertEqual(groups["set"]["duplicate_rows"], 1)
         self.assertEqual(groups["set"]["extra_or_invalid_rows"], 2)
 
+    def test_optional_nulls_lose_row_credit_while_scope_and_denominators_stay_exact(self):
+        rows = [{"id": "S1", "code": "COUNTED", "count": 42},
+                {"id": "S2", "code": "SUPPORTED", "count": None}]
+        self.rubric["groups"][0].update(rows=rows, allow_partial_for_null_fields=["count"])
+        checks = {"fit": PASS, "prediction": PASS, "limits": PASS}
+        optional = {"population": [rows[0], {**rows[1], "count": 2}]}
+        _, groups = score_evidence(self.rubric, optional, checks, True, 30)
+        self.assertEqual(groups["set"]["credit"], .5)
+        self.assertFalse(evidence_matches_replay(self.rubric, optional, {"population": rows}))
+        for erroneous in ([{**rows[0], "count": 41}, rows[1]], [rows[0], {**rows[1], "code": "FAILED"}],
+                          [rows[0]], rows + [rows[1]]):
+            _, groups = score_evidence(self.rubric, {"population": erroneous}, checks, True, 30)
+            self.assertEqual(groups["set"]["credit"], 0.)
+
     def test_claims_match_by_key(self):
         original = {"population": self.population}
         reversed_rows = {"population": list(reversed(self.population))}

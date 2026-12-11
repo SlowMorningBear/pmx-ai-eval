@@ -28,8 +28,9 @@ LOGS = "pi_logs"
 SMOKE = ("d1_tiera_006", "d5_tierc_131", "d7_tierc_180")
 PROMPT = (
     "Read prompt.md and complete this one benchmark task in your current directory. "
-    "Use only its public inputs. Generate solution.json and script_metrics.json with a "
-    "self-contained analysis script. Follow the schema and use a workspace-relative script path."
+    "Use only its public inputs. Generate solution.json and script_metrics.json with an analysis script. "
+    "Use a workspace-relative execution_metadata.script_path. If the script needs local Python or R "
+    "helpers, list their workspace-relative paths under execution_metadata.supporting_code."
 )
 BASE_FLAGS = (
     "--mode", "json", "--no-session", "--offline", "--no-approve", "--no-context-files",

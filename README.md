@@ -23,7 +23,7 @@ Give your agent only the exported workspace. Ask it to follow `prompt.md` and pr
 pmx-eval grade d1_tierc_019 --workspace ./workspaces/d1_example --execute-script --rubric 3
 ```
 
-The grader runs the submitted analysis in a fresh copy of the task inputs and scores the newly written outputs. It supports a self-contained Python or R script. Use a separate runtime with restricted filesystem and network access to evaluate code from an untrusted agent. For headless CLI agents, custom SDKs, batch runs, and Docker setup, see the [integration guide](docs/AGENT_INTEGRATION_GUIDE.md). To find other cases, run `pmx-eval list --domain D1,D6 --tier C --difficulty challenge`.
+The grader runs the submitted Python or R analysis in a fresh copy of the task inputs and scores the newly written outputs. Declare any local code dependencies in `execution_metadata.supporting_code`. Use a separate runtime with restricted filesystem and network access to evaluate code from an untrusted agent. For headless CLI agents, custom SDKs, batch runs, and Docker setup, see the [integration guide](docs/AGENT_INTEGRATION_GUIDE.md). To find other cases, run `pmx-eval list --domain D1,D6 --tier C --difficulty challenge`.
 
 ## Run a batch
 
