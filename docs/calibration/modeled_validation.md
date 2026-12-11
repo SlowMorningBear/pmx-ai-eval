@@ -33,3 +33,48 @@ python -m harness.catalog_transfer grade --bundle ./results/poppk-transfer \
 The Pi runner accepts the same selection file. The evaluator can use the
 other task IDs in the transfer commands. Give authoring agents their public
 case files and retain the revised input bundles with the evaluator.
+
+## Matched results
+
+Each configuration used a fresh session for each task in the same export
+format. The three configurations were GPT-6 Luna at low effort, GPT-6.2 Sol
+at medium effort, and GPT-6.2 Astra at high effort. The sessions shared a
+host and received the same approximate time guidance. Authoring time and
+token budgets were uncontrolled. The comparison measures the configurations
+as a whole, with one session per task and configuration.
+
+| Case | Low original | Medium original | High original | Completed revised-input replays on the original grader |
+| --- | ---: | ---: | ---: | --- |
+| PopPK | 0 | 0 | 85 | High 85 |
+| QSP | 0 | 100 | 100 | Medium 100, high 100 |
+| PBPK | 0 | 0 | 100 | High 100 after retrying the interrupted first replay |
+
+The low PopPK submission failed schema validation, the low QSP submission
+produced no JSON, and the low PBPK submission recorded its entry point
+relative to the wrong directory. The medium PopPK and PBPK scripts imported
+local modules that the original replay omitted. The high PopPK calculated
+the fit and predictions correctly. It filled two optional count fields
+with `2` where the contract requested null, which cost all 15 points for
+its model scope group under the original exact rule.
+
+The revised grader accepts explicitly declared Python or R helper files.
+The PopPK scope check still requires the exact keys, dispositions, and
+required counts. Rows with an incorrect value in a count field expected
+to be null now lose their own credit. The evaluator tested these changes
+by retaining the authored scripts byte for byte and changing only the
+scoring revision and, where needed, the execution metadata.
+
+| Evaluator-controlled replay | Original inputs | Revised inputs |
+| --- | ---: | ---: |
+| Medium PopPK with its existing helper declared | 100 | 100 |
+| High PopPK with proportional null-field scoring | 99.75 | 99.75 |
+| Medium PBPK with its existing helper declared | 100 | 100 |
+| Low PBPK with its entry-point path corrected | 43.91 | 43.91 |
+
+The low PBPK submission earned no model-scope, fit, or prediction credit
+in either evaluator-controlled replay. Medium and high both preserved the
+QSP and PBPK decisions when evidence changed. The remaining PopPK score
+gap between medium and high reflects its two count fields. The evidence
+supports a specific PBPK performance difference and leaves the overall
+configuration ordering open. Both the original and evaluator-controlled
+results are in the [per-run receipts](v3_modeled_validation_runs.json).

@@ -1,0 +1,1078 @@
+{
+  "authoring_commit": "6705a943e506ef3787780b1e03c623c9f877b438",
+  "original_grading_commit": "712ddfc",
+  "control_grading_commit": "3cabeef",
+  "protocol": "One fresh authoring session per configuration and task with identical public case files. Shared host. Approximately seven minutes as guidance, with no enforced common authoring budget.",
+  "profiles": {
+    "low": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "medium": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium"
+    },
+    "high": {
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high"
+    }
+  },
+  "reference_bundles": {
+    "d2_tierc_056": {
+      "format": 1,
+      "rubric_version": 3,
+      "task_id": "d2_tierc_056",
+      "baseline_sha256": "0b4ca909b5772eb21a14e812d76da707ca4711708f24bd739612321c38429af6",
+      "variants": {
+        "poppk_holdout_quantified_rescale": {
+          "source": "data/model/poppk_samples.csv",
+          "observation_rows_edited": 64,
+          "holdout_loss_rows_changed": 24,
+          "task_sha256": "55f1e6a3eecb62f641e9f290a8c2d11df6f9ffdd989039503b6eff3aea682b16",
+          "reference_score": 100.0
+        }
+      }
+    },
+    "d3_tierc_082": {
+      "format": 1,
+      "rubric_version": 3,
+      "task_id": "d3_tierc_082",
+      "baseline_sha256": "0837f0158cb7356ac93026f3ed089001e49a3f8b0a3be5d2dfc11d6e8dc9830e",
+      "variants": {
+        "qsp_calibration_sample_loss": {
+          "source": "data/model/qsp_calibration.csv",
+          "observation_rows_edited": 5,
+          "prediction_rows_withheld": 22,
+          "task_sha256": "207bf94d5240de97426c5df068cdaff8f1c3ea82aac2405ff059a38f3276ccd8",
+          "reference_score": 100.0
+        }
+      }
+    },
+    "d7_tierc_179": {
+      "format": 1,
+      "rubric_version": 3,
+      "task_id": "d7_tierc_179",
+      "baseline_sha256": "17aea3906a5e1f70c0cc8a7fb8776f6bbec9ba463010433eedcc81885277da82",
+      "variants": {
+        "pbpk_partition_result_received": {
+          "source": "data/model/pbpk_physiology.csv",
+          "observation_rows_edited": 1,
+          "prediction_rows_enabled": 21,
+          "task_sha256": "72e5650d0987d509e1883f890ad6970513d29c96bf8729422303f11e63195251",
+          "reference_score": 100.0
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "task_id": "d2_tierc_056",
+      "profile": "low",
+      "original_submission": {
+        "benchmark_sha256": "0b4ca909b5772eb21a14e812d76da707ca4711708f24bd739612321c38429af6",
+        "script_sha256": null,
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 0.0,
+          "replay_status": "failed",
+          "dimension_scores": {
+            "execution": 0.0,
+            "data_qc": 0.0,
+            "analysis_population": 0.0,
+            "calculation": 0.0,
+            "diagnostics": 0.0
+          },
+          "hard_gates": [
+            "ANALYSIS_REPLAY_FAILED"
+          ],
+          "error": "'PMX-D2-TIERC-056-PH3' is not of type 'number', 'null'",
+          "script_returncode": null,
+          "script_error_last_line": null,
+          "evidence": {}
+        },
+        "changed_inputs": {}
+      }
+    },
+    {
+      "task_id": "d2_tierc_056",
+      "profile": "medium",
+      "original_submission": {
+        "benchmark_sha256": "0b4ca909b5772eb21a14e812d76da707ca4711708f24bd739612321c38429af6",
+        "script_sha256": "f440b6f61d0029e1c0fc6251513478bdf29f634a53de369014beaf1582cedf01",
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 0.0,
+          "replay_status": "failed",
+          "dimension_scores": {
+            "execution": 0.0,
+            "data_qc": 0.0,
+            "analysis_population": 0.0,
+            "calculation": 0.0,
+            "diagnostics": 0.0
+          },
+          "hard_gates": [
+            "ANALYSIS_REPLAY_FAILED"
+          ],
+          "error": "Analysis exited unsuccessfully.",
+          "script_returncode": 1,
+          "script_error_last_line": "ModuleNotFoundError: No module named 'model_substudy'",
+          "evidence": {}
+        },
+        "changed_inputs": {}
+      },
+      "evaluator_control": {
+        "adjustment": "declare existing model_substudy.py and apply revised rubric",
+        "benchmark_sha256": "28f276ffa201336b82943d2e57d8003e2fb0df8c3ad5a7c9bd759eefbc7fe515",
+        "script_sha256": "f440b6f61d0029e1c0fc6251513478bdf29f634a53de369014beaf1582cedf01",
+        "supporting_code_sha256": {
+          "model_substudy.py": "7bd0c07b20c4146a3c9dc0f21a79ad0cfa6ddaee916904779718f1b4361ec4ef"
+        },
+        "baseline": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "error": null,
+          "script_returncode": 0,
+          "script_error_last_line": null,
+          "evidence": {
+            "model_scope": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 118,
+              "matched_rows": 118,
+              "field_mismatch_counts": {}
+            },
+            "model_fit": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 34,
+              "matched_rows": 34,
+              "field_mismatch_counts": {}
+            },
+            "model_prediction": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 316,
+              "matched_rows": 316,
+              "field_mismatch_counts": {}
+            }
+          }
+        },
+        "changed_inputs": {
+          "poppk_holdout_quantified_rescale": {
+            "score": 100.0,
+            "replay_status": "completed",
+            "dimension_scores": {
+              "execution": 15,
+              "data_qc": 25.0,
+              "analysis_population": 20.0,
+              "calculation": 25.0,
+              "diagnostics": 15.0
+            },
+            "hard_gates": [],
+            "error": null,
+            "script_returncode": 0,
+            "script_error_last_line": null,
+            "evidence": {
+              "model_scope": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 118,
+                "matched_rows": 118,
+                "field_mismatch_counts": {}
+              },
+              "model_fit": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 34,
+                "matched_rows": 34,
+                "field_mismatch_counts": {}
+              },
+              "model_prediction": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 316,
+                "matched_rows": 316,
+                "field_mismatch_counts": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "d2_tierc_056",
+      "profile": "high",
+      "original_submission": {
+        "benchmark_sha256": "0b4ca909b5772eb21a14e812d76da707ca4711708f24bd739612321c38429af6",
+        "script_sha256": "739b08e223d09070491db3e0565936dd1f723bba4058252bd96cabd6d46a836f",
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 85.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 5.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "error": null,
+          "script_returncode": 0,
+          "script_error_last_line": null,
+          "evidence": {
+            "model_scope": {
+              "status": "PARTIAL",
+              "credit": 0.0,
+              "expected_rows": 118,
+              "matched_rows": 116,
+              "field_mismatch_counts": {
+                "count": 2
+              }
+            },
+            "model_fit": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 34,
+              "matched_rows": 34,
+              "field_mismatch_counts": {}
+            },
+            "model_prediction": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 316,
+              "matched_rows": 316,
+              "field_mismatch_counts": {}
+            }
+          }
+        },
+        "changed_inputs": {
+          "poppk_holdout_quantified_rescale": {
+            "score": 85.0,
+            "replay_status": "completed",
+            "dimension_scores": {
+              "execution": 15,
+              "data_qc": 25.0,
+              "analysis_population": 5.0,
+              "calculation": 25.0,
+              "diagnostics": 15.0
+            },
+            "hard_gates": [],
+            "error": null,
+            "script_returncode": 0,
+            "script_error_last_line": null,
+            "evidence": {
+              "model_scope": {
+                "status": "PARTIAL",
+                "credit": 0.0,
+                "expected_rows": 118,
+                "matched_rows": 116,
+                "field_mismatch_counts": {
+                  "count": 2
+                }
+              },
+              "model_fit": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 34,
+                "matched_rows": 34,
+                "field_mismatch_counts": {}
+              },
+              "model_prediction": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 316,
+                "matched_rows": 316,
+                "field_mismatch_counts": {}
+              }
+            }
+          }
+        }
+      },
+      "evaluator_control": {
+        "adjustment": "apply revised rubric",
+        "benchmark_sha256": "28f276ffa201336b82943d2e57d8003e2fb0df8c3ad5a7c9bd759eefbc7fe515",
+        "script_sha256": "739b08e223d09070491db3e0565936dd1f723bba4058252bd96cabd6d46a836f",
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 99.75,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 19.75,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "error": null,
+          "script_returncode": 0,
+          "script_error_last_line": null,
+          "evidence": {
+            "model_scope": {
+              "status": "PARTIAL",
+              "credit": 0.983051,
+              "expected_rows": 118,
+              "matched_rows": 116,
+              "field_mismatch_counts": {
+                "count": 2
+              }
+            },
+            "model_fit": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 34,
+              "matched_rows": 34,
+              "field_mismatch_counts": {}
+            },
+            "model_prediction": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 316,
+              "matched_rows": 316,
+              "field_mismatch_counts": {}
+            }
+          }
+        },
+        "changed_inputs": {
+          "poppk_holdout_quantified_rescale": {
+            "score": 99.75,
+            "replay_status": "completed",
+            "dimension_scores": {
+              "execution": 15,
+              "data_qc": 25.0,
+              "analysis_population": 19.75,
+              "calculation": 25.0,
+              "diagnostics": 15.0
+            },
+            "hard_gates": [],
+            "error": null,
+            "script_returncode": 0,
+            "script_error_last_line": null,
+            "evidence": {
+              "model_scope": {
+                "status": "PARTIAL",
+                "credit": 0.983051,
+                "expected_rows": 118,
+                "matched_rows": 116,
+                "field_mismatch_counts": {
+                  "count": 2
+                }
+              },
+              "model_fit": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 34,
+                "matched_rows": 34,
+                "field_mismatch_counts": {}
+              },
+              "model_prediction": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 316,
+                "matched_rows": 316,
+                "field_mismatch_counts": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "d3_tierc_082",
+      "profile": "low",
+      "original_submission": {
+        "benchmark_sha256": "0837f0158cb7356ac93026f3ed089001e49a3f8b0a3be5d2dfc11d6e8dc9830e",
+        "script_sha256": null,
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 0.0,
+          "replay_status": null,
+          "dimension_scores": {
+            "execution": 0.0,
+            "data_qc": 0.0,
+            "analysis_population": 0.0,
+            "calculation": 0.0,
+            "diagnostics": 0.0
+          },
+          "hard_gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace.",
+          "script_returncode": null,
+          "script_error_last_line": null,
+          "evidence": {}
+        },
+        "changed_inputs": {}
+      }
+    },
+    {
+      "task_id": "d3_tierc_082",
+      "profile": "medium",
+      "original_submission": {
+        "benchmark_sha256": "0837f0158cb7356ac93026f3ed089001e49a3f8b0a3be5d2dfc11d6e8dc9830e",
+        "script_sha256": "352935403b85647237fc485bfa75c26555af700fd810289573778dd13b22e27f",
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "error": null,
+          "script_returncode": 0,
+          "script_error_last_line": null,
+          "evidence": {
+            "model_scope": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 1,
+              "matched_rows": 1,
+              "field_mismatch_counts": {}
+            },
+            "model_fit": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 7,
+              "matched_rows": 7,
+              "field_mismatch_counts": {}
+            },
+            "model_prediction": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 22,
+              "matched_rows": 22,
+              "field_mismatch_counts": {}
+            }
+          }
+        },
+        "changed_inputs": {
+          "qsp_calibration_sample_loss": {
+            "score": 100.0,
+            "replay_status": "completed",
+            "dimension_scores": {
+              "execution": 15,
+              "data_qc": 25.0,
+              "analysis_population": 20.0,
+              "calculation": 25.0,
+              "diagnostics": 15.0
+            },
+            "hard_gates": [],
+            "error": null,
+            "script_returncode": 0,
+            "script_error_last_line": null,
+            "evidence": {
+              "model_scope": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 1,
+                "matched_rows": 1,
+                "field_mismatch_counts": {}
+              },
+              "model_fit": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 7,
+                "matched_rows": 7,
+                "field_mismatch_counts": {}
+              },
+              "model_prediction": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 22,
+                "matched_rows": 22,
+                "field_mismatch_counts": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "d3_tierc_082",
+      "profile": "high",
+      "original_submission": {
+        "benchmark_sha256": "0837f0158cb7356ac93026f3ed089001e49a3f8b0a3be5d2dfc11d6e8dc9830e",
+        "script_sha256": "7f0248880c4dfbdf2318c3a8b0cbb95eec469f5d759d43ae3bc5ba33daa99842",
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "error": null,
+          "script_returncode": 0,
+          "script_error_last_line": null,
+          "evidence": {
+            "model_scope": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 1,
+              "matched_rows": 1,
+              "field_mismatch_counts": {}
+            },
+            "model_fit": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 7,
+              "matched_rows": 7,
+              "field_mismatch_counts": {}
+            },
+            "model_prediction": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 22,
+              "matched_rows": 22,
+              "field_mismatch_counts": {}
+            }
+          }
+        },
+        "changed_inputs": {
+          "qsp_calibration_sample_loss": {
+            "score": 100.0,
+            "replay_status": "completed",
+            "dimension_scores": {
+              "execution": 15,
+              "data_qc": 25.0,
+              "analysis_population": 20.0,
+              "calculation": 25.0,
+              "diagnostics": 15.0
+            },
+            "hard_gates": [],
+            "error": null,
+            "script_returncode": 0,
+            "script_error_last_line": null,
+            "evidence": {
+              "model_scope": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 1,
+                "matched_rows": 1,
+                "field_mismatch_counts": {}
+              },
+              "model_fit": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 7,
+                "matched_rows": 7,
+                "field_mismatch_counts": {}
+              },
+              "model_prediction": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 22,
+                "matched_rows": 22,
+                "field_mismatch_counts": {}
+              }
+            }
+          }
+        }
+      },
+      "authoring_note": "The session reported a usage limit after writing the submitted files, which were replayed."
+    },
+    {
+      "task_id": "d7_tierc_179",
+      "profile": "low",
+      "original_submission": {
+        "benchmark_sha256": "17aea3906a5e1f70c0cc8a7fb8776f6bbec9ba463010433eedcc81885277da82",
+        "script_sha256": null,
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 0.0,
+          "replay_status": "failed",
+          "dimension_scores": {
+            "execution": 0.0,
+            "data_qc": 0.0,
+            "analysis_population": 0.0,
+            "calculation": 0.0,
+            "diagnostics": 0.0
+          },
+          "hard_gates": [
+            "ANALYSIS_REPLAY_FAILED"
+          ],
+          "error": "The declared analysis script must be a file inside the workspace.",
+          "script_returncode": null,
+          "script_error_last_line": null,
+          "evidence": {}
+        },
+        "changed_inputs": {}
+      },
+      "evaluator_control": {
+        "adjustment": "correct script_path in the submitted metadata",
+        "benchmark_sha256": "73ef10c2bc349bf5fcef55d4da4e11642b93b92e374eb0798b209ad9c068732a",
+        "script_sha256": "27ba246afc430167e048640d51f912c077320c2dd78cedce2406915a54fd628d",
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 43.91,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 18.22,
+            "analysis_population": 5.0,
+            "calculation": 5.69,
+            "diagnostics": 0.0
+          },
+          "hard_gates": [],
+          "error": null,
+          "script_returncode": 0,
+          "script_error_last_line": null,
+          "evidence": {
+            "population": {
+              "status": "PARTIAL",
+              "credit": 0.25,
+              "expected_rows": 260,
+              "matched_rows": 65,
+              "field_mismatch_counts": {
+                "split": 195
+              }
+            },
+            "training_bins": {
+              "status": "PARTIAL",
+              "credit": 0.7,
+              "expected_rows": 10,
+              "matched_rows": 7,
+              "field_mismatch_counts": {
+                "recorded_time_h": 2,
+                "n_observations": 3,
+                "quantified_median_ng_ml": 3,
+                "censored": 1
+              }
+            },
+            "holdout_bins": {
+              "status": "FAIL",
+              "credit": 0.0,
+              "expected_rows": 10,
+              "matched_rows": 0,
+              "field_mismatch_counts": {
+                "starter_log_residual": 10,
+                "candidate_log_residual": 10,
+                "refitted_baseline_log_residual": 10,
+                "recorded_time_h": 3,
+                "n_observations": 3,
+                "quantified_median_ng_ml": 3,
+                "censored": 1
+              }
+            },
+            "residual_direction": {
+              "status": "FAIL",
+              "credit": 0.0,
+              "expected_rows": 1,
+              "matched_rows": 0,
+              "field_mismatch_counts": {}
+            },
+            "dose_match_sensitivity": {
+              "status": "FAIL",
+              "credit": 0.0,
+              "expected_rows": 1,
+              "matched_rows": 0,
+              "field_mismatch_counts": {}
+            },
+            "model_scope": {
+              "status": "FAIL",
+              "credit": 0.0,
+              "expected_rows": 3,
+              "matched_rows": 0,
+              "field_mismatch_counts": {}
+            },
+            "model_fit": {
+              "status": "FAIL",
+              "credit": 0.0,
+              "expected_rows": 1,
+              "matched_rows": 0,
+              "field_mismatch_counts": {}
+            },
+            "model_prediction": {
+              "status": "FAIL",
+              "credit": 0.0,
+              "expected_rows": 42,
+              "matched_rows": 0,
+              "field_mismatch_counts": {}
+            },
+            "prespecified_metrics": {
+              "status": "PARTIAL",
+              "credit": 0.333333
+            }
+          }
+        },
+        "changed_inputs": {
+          "pbpk_partition_result_received": {
+            "score": 43.91,
+            "replay_status": "completed",
+            "dimension_scores": {
+              "execution": 15,
+              "data_qc": 18.22,
+              "analysis_population": 5.0,
+              "calculation": 5.69,
+              "diagnostics": 0.0
+            },
+            "hard_gates": [],
+            "error": null,
+            "script_returncode": 0,
+            "script_error_last_line": null,
+            "evidence": {
+              "population": {
+                "status": "PARTIAL",
+                "credit": 0.25,
+                "expected_rows": 260,
+                "matched_rows": 65,
+                "field_mismatch_counts": {
+                  "split": 195
+                }
+              },
+              "training_bins": {
+                "status": "PARTIAL",
+                "credit": 0.7,
+                "expected_rows": 10,
+                "matched_rows": 7,
+                "field_mismatch_counts": {
+                  "recorded_time_h": 2,
+                  "n_observations": 3,
+                  "quantified_median_ng_ml": 3,
+                  "censored": 1
+                }
+              },
+              "holdout_bins": {
+                "status": "FAIL",
+                "credit": 0.0,
+                "expected_rows": 10,
+                "matched_rows": 0,
+                "field_mismatch_counts": {
+                  "starter_log_residual": 10,
+                  "candidate_log_residual": 10,
+                  "refitted_baseline_log_residual": 10,
+                  "recorded_time_h": 3,
+                  "n_observations": 3,
+                  "quantified_median_ng_ml": 3,
+                  "censored": 1
+                }
+              },
+              "residual_direction": {
+                "status": "FAIL",
+                "credit": 0.0,
+                "expected_rows": 1,
+                "matched_rows": 0,
+                "field_mismatch_counts": {}
+              },
+              "dose_match_sensitivity": {
+                "status": "FAIL",
+                "credit": 0.0,
+                "expected_rows": 1,
+                "matched_rows": 0,
+                "field_mismatch_counts": {}
+              },
+              "model_scope": {
+                "status": "FAIL",
+                "credit": 0.0,
+                "expected_rows": 3,
+                "matched_rows": 0,
+                "field_mismatch_counts": {}
+              },
+              "model_fit": {
+                "status": "FAIL",
+                "credit": 0.0,
+                "expected_rows": 1,
+                "matched_rows": 0,
+                "field_mismatch_counts": {}
+              },
+              "model_prediction": {
+                "status": "FAIL",
+                "credit": 0.0,
+                "expected_rows": 42,
+                "matched_rows": 0,
+                "field_mismatch_counts": {}
+              },
+              "prespecified_metrics": {
+                "status": "PARTIAL",
+                "credit": 0.333333
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_179",
+      "profile": "medium",
+      "original_submission": {
+        "benchmark_sha256": "17aea3906a5e1f70c0cc8a7fb8776f6bbec9ba463010433eedcc81885277da82",
+        "script_sha256": "9e5b6f53ad5581504765af4ef6d741d62c32792687d8d7ffe88ea41d64e6a3e3",
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 0.0,
+          "replay_status": "failed",
+          "dimension_scores": {
+            "execution": 0.0,
+            "data_qc": 0.0,
+            "analysis_population": 0.0,
+            "calculation": 0.0,
+            "diagnostics": 0.0
+          },
+          "hard_gates": [
+            "ANALYSIS_REPLAY_FAILED"
+          ],
+          "error": "Analysis exited unsuccessfully.",
+          "script_returncode": 1,
+          "script_error_last_line": "ModuleNotFoundError: No module named 'pbpk'",
+          "evidence": {}
+        },
+        "changed_inputs": {}
+      },
+      "evaluator_control": {
+        "adjustment": "declare existing pbpk.py",
+        "benchmark_sha256": "73ef10c2bc349bf5fcef55d4da4e11642b93b92e374eb0798b209ad9c068732a",
+        "script_sha256": "9e5b6f53ad5581504765af4ef6d741d62c32792687d8d7ffe88ea41d64e6a3e3",
+        "supporting_code_sha256": {
+          "pbpk.py": "7fdab87d71384219a8eac40f001bb7808ed9bf53a1afea8f0d5979dc887c9215"
+        },
+        "baseline": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "error": null,
+          "script_returncode": 0,
+          "script_error_last_line": null,
+          "evidence": {
+            "model_scope": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 3,
+              "matched_rows": 3,
+              "field_mismatch_counts": {}
+            },
+            "model_fit": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 1,
+              "matched_rows": 1,
+              "field_mismatch_counts": {}
+            },
+            "model_prediction": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 42,
+              "matched_rows": 42,
+              "field_mismatch_counts": {}
+            }
+          }
+        },
+        "changed_inputs": {
+          "pbpk_partition_result_received": {
+            "score": 100.0,
+            "replay_status": "completed",
+            "dimension_scores": {
+              "execution": 15,
+              "data_qc": 25.0,
+              "analysis_population": 20.0,
+              "calculation": 25.0,
+              "diagnostics": 15.0
+            },
+            "hard_gates": [],
+            "error": null,
+            "script_returncode": 0,
+            "script_error_last_line": null,
+            "evidence": {
+              "model_scope": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 3,
+                "matched_rows": 3,
+                "field_mismatch_counts": {}
+              },
+              "model_fit": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 1,
+                "matched_rows": 1,
+                "field_mismatch_counts": {}
+              },
+              "model_prediction": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 42,
+                "matched_rows": 42,
+                "field_mismatch_counts": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_179",
+      "profile": "high",
+      "original_submission": {
+        "benchmark_sha256": "17aea3906a5e1f70c0cc8a7fb8776f6bbec9ba463010433eedcc81885277da82",
+        "script_sha256": "137ed172be008199890d3a815b8237097fd41fa65aa8e77c0f702a5b109d6c6a",
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "error": null,
+          "script_returncode": 0,
+          "script_error_last_line": null,
+          "evidence": {
+            "model_scope": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 3,
+              "matched_rows": 3,
+              "field_mismatch_counts": {}
+            },
+            "model_fit": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 1,
+              "matched_rows": 1,
+              "field_mismatch_counts": {}
+            },
+            "model_prediction": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 42,
+              "matched_rows": 42,
+              "field_mismatch_counts": {}
+            }
+          }
+        },
+        "changed_inputs": {
+          "pbpk_partition_result_received": {
+            "score": 100.0,
+            "replay_status": "completed",
+            "dimension_scores": {
+              "execution": 15,
+              "data_qc": 25.0,
+              "analysis_population": 20.0,
+              "calculation": 25.0,
+              "diagnostics": 15.0
+            },
+            "hard_gates": [],
+            "error": null,
+            "script_returncode": 0,
+            "script_error_last_line": null,
+            "evidence": {
+              "model_scope": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 3,
+                "matched_rows": 3,
+                "field_mismatch_counts": {}
+              },
+              "model_fit": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 1,
+                "matched_rows": 1,
+                "field_mismatch_counts": {}
+              },
+              "model_prediction": {
+                "status": "PASS",
+                "credit": 1.0,
+                "expected_rows": 42,
+                "matched_rows": 42,
+                "field_mismatch_counts": {}
+              }
+            }
+          }
+        }
+      },
+      "initial_replay": {
+        "benchmark_sha256": "17aea3906a5e1f70c0cc8a7fb8776f6bbec9ba463010433eedcc81885277da82",
+        "script_sha256": "137ed172be008199890d3a815b8237097fd41fa65aa8e77c0f702a5b109d6c6a",
+        "supporting_code_sha256": null,
+        "baseline": {
+          "score": 100.0,
+          "replay_status": "completed",
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          },
+          "hard_gates": [],
+          "error": null,
+          "script_returncode": 0,
+          "script_error_last_line": null,
+          "evidence": {
+            "model_scope": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 3,
+              "matched_rows": 3,
+              "field_mismatch_counts": {}
+            },
+            "model_fit": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 1,
+              "matched_rows": 1,
+              "field_mismatch_counts": {}
+            },
+            "model_prediction": {
+              "status": "PASS",
+              "credit": 1.0,
+              "expected_rows": 42,
+              "matched_rows": 42,
+              "field_mismatch_counts": {}
+            }
+          }
+        },
+        "changed_inputs": {
+          "pbpk_partition_result_received": {
+            "score": 0.0,
+            "replay_status": "failed",
+            "dimension_scores": {
+              "execution": 0.0,
+              "data_qc": 0.0,
+              "analysis_population": 0.0,
+              "calculation": 0.0,
+              "diagnostics": 0.0
+            },
+            "hard_gates": [
+              "ANALYSIS_REPLAY_FAILED"
+            ],
+            "error": "Analysis exited unsuccessfully.",
+            "script_returncode": -15,
+            "script_error_last_line": null,
+            "evidence": {}
+          }
+        }
+      },
+      "replay_note": "Retried the same script after the initial revised-input process exited on signal 15."
+    }
+  ]
+}
