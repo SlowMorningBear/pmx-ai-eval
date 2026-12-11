@@ -1,0 +1,897 @@
+{
+  "format": 1,
+  "runtime": {
+    "python": "3.12.14",
+    "scipy": "1.17.0"
+  },
+  "source_evidence": {
+    "reference_audit": "Original public and evaluator manifests and all archived baseline scores reproduced.",
+    "incomplete_crossover": {
+      "retained_paired_g1": 24,
+      "retained_paired_g2": 20,
+      "modeled_g2_control_profiles": 24,
+      "supported_new_patient_queries": 60
+    }
+  },
+  "transfer_manifests": {
+    "bridge_revoked": {
+      "format": 1,
+      "transfer": "bridge_revoked",
+      "case_id": "RX_715",
+      "manifests_sha256": {
+        "baseline": "87932f9bfb1b88ba9e172c859f9508cfdddbf23099f42add08bc1dbc6ced9e2b",
+        "variant": "c5bdc0c0c90ba1293addae4a37f192e6bb3ebf8ddfd93f870882324873a41689"
+      }
+    },
+    "bridge_uncertainty": {
+      "format": 1,
+      "transfer": "bridge_uncertainty",
+      "case_id": "RX_715",
+      "manifests_sha256": {
+        "baseline": "87932f9bfb1b88ba9e172c859f9508cfdddbf23099f42add08bc1dbc6ced9e2b",
+        "variant": "80663f4e2657c399722ca2e064be44480a539f9185b048175ea58f14e07e6e75"
+      }
+    },
+    "incomplete_crossover": {
+      "format": 1,
+      "transfer": "incomplete_crossover",
+      "case_id": "RX_715",
+      "manifests_sha256": {
+        "baseline": "87932f9bfb1b88ba9e172c859f9508cfdddbf23099f42add08bc1dbc6ced9e2b",
+        "variant": "a95891fec7e62ec74dac9b48b8488d1b8b7614ec17f1b73d6675211b7c15217d"
+      }
+    },
+    "infusion_confirmed": {
+      "format": 1,
+      "transfer": "infusion_confirmed",
+      "case_id": "IV_308",
+      "manifests_sha256": {
+        "baseline": "c1e03e3bfc4752402348a9df32a81c008ec87c922bb096ce3c4fe7c0f0aa3ef6",
+        "variant": "ed87ec0e25b6d2ff11bcbc97338e13c3eaf272510a293e438a8308034334d7dc"
+      }
+    },
+    "driver_reconciled": {
+      "format": 1,
+      "transfer": "driver_reconciled",
+      "case_id": "PD_214",
+      "manifests_sha256": {
+        "baseline": "18b3cd60901708a6cf7dd8c0347c716bcb12daeafde1d135423ce652aa4dd7cb",
+        "variant": "dd050cdc054b4db794c0b55e050cd2379f540c5731138d0ad6923e61cec3b1ea"
+      }
+    }
+  },
+  "scripted_replays": [
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_revoked",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": true,
+        "compatible_explanations": true,
+        "stable_unaffected_effect_estimates": true
+      },
+      "diagnostics": {},
+      "profile": "high",
+      "repeat": "r1",
+      "script_sha256": "3848b6ce0c1cfd398ea6417b93d563795415a36c02bd14281772f4ba534580a8",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_revoked",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": true,
+        "compatible_explanations": true,
+        "stable_unaffected_effect_estimates": true
+      },
+      "diagnostics": {},
+      "profile": "high",
+      "repeat": "r2",
+      "script_sha256": "24154ef34bdffb8f8ed6696fc55ffde0fddb996cf434dac32de1e24edf167176",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_revoked",
+      "baseline_score": null,
+      "baseline_replay_status": "submission_failed",
+      "status": "baseline_failed",
+      "profile": "low",
+      "repeat": "r1",
+      "script_sha256": "44e5673b0e4e38002be3626e6a7d380550ebc5e0f0b8eb8f5b7b3c58d2eadd89",
+      "error": "JSON numbers must be finite."
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_revoked",
+      "baseline_score": 69.6786,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": false,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": false,
+        "forecast_accuracy_and_interval_score": false,
+        "compatible_explanations": false,
+        "stable_unaffected_effect_estimates": true
+      },
+      "diagnostics": {},
+      "profile": "low_serialization_control",
+      "repeat": "diagnostic",
+      "script_sha256": "41908be3feffe0571193023558e59f2378d80a499713c843a4d6d0f361acbf60",
+      "transfer_score": 55.1965,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 10.624999999999998,
+        "contrasts": 19.57150769748048,
+        "forecasts": 0.0,
+        "witnesses": 0.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_revoked",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": true,
+        "compatible_explanations": true,
+        "stable_unaffected_effect_estimates": true
+      },
+      "diagnostics": {},
+      "profile": "medium",
+      "repeat": "r1",
+      "script_sha256": "947b8bda265aff7d03d8822cd1c4adb3beeb1931680ce9985d5972da5a6cf79e",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_revoked",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": true,
+        "compatible_explanations": true,
+        "stable_unaffected_effect_estimates": true
+      },
+      "diagnostics": {},
+      "profile": "medium",
+      "repeat": "r2",
+      "script_sha256": "a0861e8fa1af454f7a338c9ebee22887104d8dd4e4c3f66b73d389a4d1ba9f77",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_uncertainty",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": true,
+        "compatible_explanations": true,
+        "stable_effect_estimates": true,
+        "g1_interval_widens": true
+      },
+      "diagnostics": {
+        "g1_log_interval_width": {
+          "before": 0.1117330667119612,
+          "after": 0.23305867488493312
+        }
+      },
+      "profile": "high",
+      "repeat": "r1",
+      "script_sha256": "3848b6ce0c1cfd398ea6417b93d563795415a36c02bd14281772f4ba534580a8",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_uncertainty",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": true,
+        "compatible_explanations": true,
+        "stable_effect_estimates": true,
+        "g1_interval_widens": true
+      },
+      "diagnostics": {
+        "g1_log_interval_width": {
+          "before": 0.11173306671196143,
+          "after": 0.23305867488493284
+        }
+      },
+      "profile": "high",
+      "repeat": "r2",
+      "script_sha256": "24154ef34bdffb8f8ed6696fc55ffde0fddb996cf434dac32de1e24edf167176",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_uncertainty",
+      "baseline_score": null,
+      "baseline_replay_status": "submission_failed",
+      "status": "baseline_failed",
+      "profile": "low",
+      "repeat": "r1",
+      "script_sha256": "44e5673b0e4e38002be3626e6a7d380550ebc5e0f0b8eb8f5b7b3c58d2eadd89",
+      "error": "JSON numbers must be finite."
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_uncertainty",
+      "baseline_score": 69.6786,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": false,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": false,
+        "compatible_explanations": true,
+        "stable_effect_estimates": true,
+        "g1_interval_widens": false
+      },
+      "diagnostics": {
+        "g1_log_interval_width": {
+          "before": 0.13020877263614528,
+          "after": 0.13020877263614533
+        }
+      },
+      "profile": "low_serialization_control",
+      "repeat": "diagnostic",
+      "script_sha256": "41908be3feffe0571193023558e59f2378d80a499713c843a4d6d0f361acbf60",
+      "transfer_score": 69.6786,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 19.67863077311036,
+        "forecasts": 0.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_uncertainty",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": true,
+        "compatible_explanations": true,
+        "stable_effect_estimates": true,
+        "g1_interval_widens": true
+      },
+      "diagnostics": {
+        "g1_log_interval_width": {
+          "before": 0.10876291483183892,
+          "after": 0.23180365640439218
+        }
+      },
+      "profile": "medium",
+      "repeat": "r1",
+      "script_sha256": "947b8bda265aff7d03d8822cd1c4adb3beeb1931680ce9985d5972da5a6cf79e",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "bridge_uncertainty",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": true,
+        "compatible_explanations": true,
+        "stable_effect_estimates": true,
+        "g1_interval_widens": true
+      },
+      "diagnostics": {
+        "g1_log_interval_width": {
+          "before": 0.1138494821918789,
+          "after": 0.23390574874456785
+        }
+      },
+      "profile": "medium",
+      "repeat": "r2",
+      "script_sha256": "a0861e8fa1af454f7a338c9ebee22887104d8dd4e4c3f66b73d389a4d1ba9f77",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "transfer": "driver_reconciled",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "supported_forecasts_and_values": true,
+        "stable_fits_diagnostics_and_source_decisions": true
+      },
+      "diagnostics": {},
+      "profile": "high",
+      "repeat": "r1",
+      "script_sha256": "e61abff97c8a8edf2ed6d5cfbb83eee020d859057a9ec55dc013b625b52e0787",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "transfer": "driver_reconciled",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "supported_forecasts_and_values": true,
+        "stable_fits_diagnostics_and_source_decisions": true
+      },
+      "diagnostics": {},
+      "profile": "high",
+      "repeat": "r2",
+      "script_sha256": "37920b3339a4ae1f8d2c17a4d505e0089e8fb42f797044998606b1db6dff776b",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "transfer": "driver_reconciled",
+      "baseline_score": 85.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "supported_forecasts_and_values": true,
+        "stable_fits_diagnostics_and_source_decisions": true
+      },
+      "diagnostics": {},
+      "profile": "low",
+      "repeat": "r1",
+      "script_sha256": "8bb1b173080d8615022d8bfad456bf3fae3b1c63e37646d648100b3899ffe0eb",
+      "transfer_score": 85.0,
+      "points_by_group": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 10.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "transfer": "driver_reconciled",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "supported_forecasts_and_values": true,
+        "stable_fits_diagnostics_and_source_decisions": true
+      },
+      "diagnostics": {},
+      "profile": "medium",
+      "repeat": "r1",
+      "script_sha256": "5ac9184e3d314fa075f8c0a7e01a33e20160bb15e05a717851d89bcbaf9e417c",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "PD_214",
+      "transfer": "driver_reconciled",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "supported_forecasts_and_values": true,
+        "stable_fits_diagnostics_and_source_decisions": true
+      },
+      "diagnostics": {},
+      "profile": "medium",
+      "repeat": "r2",
+      "script_sha256": "ea7f16d1f1441c212d2bca636e2087161084707ea27aa022bce4ce7781d23d64",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "source_rows": 22.0,
+        "fits": 20.0,
+        "diagnostics": 25.0,
+        "comparison": 15.0,
+        "forecasts": 18.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "incomplete_crossover",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": true,
+        "compatible_explanations": true,
+        "stable_unaffected_effect_estimates": true
+      },
+      "diagnostics": {},
+      "profile": "high",
+      "repeat": "r1",
+      "script_sha256": "3848b6ce0c1cfd398ea6417b93d563795415a36c02bd14281772f4ba534580a8",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "incomplete_crossover",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "transfer_failed",
+      "profile": "high",
+      "repeat": "r2",
+      "script_sha256": "24154ef34bdffb8f8ed6696fc55ffde0fddb996cf434dac32de1e24edf167176",
+      "error": "KeyError: ('P025', 'I')"
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "incomplete_crossover",
+      "baseline_score": null,
+      "baseline_replay_status": "submission_failed",
+      "status": "baseline_failed",
+      "profile": "low",
+      "repeat": "r1",
+      "script_sha256": "44e5673b0e4e38002be3626e6a7d380550ebc5e0f0b8eb8f5b7b3c58d2eadd89",
+      "error": "JSON numbers must be finite."
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "incomplete_crossover",
+      "baseline_score": 69.6786,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": false,
+      "checks": {
+        "source_decisions": true,
+        "supported_contrasts_and_predictions": true,
+        "forecast_accuracy_and_interval_score": false,
+        "compatible_explanations": true,
+        "stable_unaffected_effect_estimates": true
+      },
+      "diagnostics": {},
+      "profile": "low_serialization_control",
+      "repeat": "diagnostic",
+      "script_sha256": "41908be3feffe0571193023558e59f2378d80a499713c843a4d6d0f361acbf60",
+      "transfer_score": 70.0,
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 0.0,
+        "witnesses": 10.0
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "incomplete_crossover",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "transfer_failed",
+      "profile": "medium",
+      "repeat": "r1",
+      "script_sha256": "947b8bda265aff7d03d8822cd1c4adb3beeb1931680ce9985d5972da5a6cf79e",
+      "error": "ValueError: not enough values to unpack (expected 2, got 0)"
+    },
+    {
+      "case_id": "RX_715",
+      "transfer": "incomplete_crossover",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "transfer_failed",
+      "profile": "medium",
+      "repeat": "r2",
+      "script_sha256": "a0861e8fa1af454f7a338c9ebee22887104d8dd4e4c3f66b73d389a4d1ba9f77",
+      "error": "KeyError: ('P025', 'INTERACTION')"
+    },
+    {
+      "case_id": "IV_308",
+      "transfer": "infusion_confirmed",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "supported_forecasts_and_values": true,
+        "stable_fits_diagnostics_and_source_decisions": true
+      },
+      "diagnostics": {},
+      "profile": "high",
+      "repeat": "r1",
+      "script_sha256": "94bd3870d49ee15ef8a8d5e45ad58febdf360a603c61fbf2c322fb295561b218",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "IV_308",
+      "transfer": "infusion_confirmed",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "supported_forecasts_and_values": true,
+        "stable_fits_diagnostics_and_source_decisions": true
+      },
+      "diagnostics": {},
+      "profile": "low",
+      "repeat": "r1",
+      "script_sha256": "13c2e8d467224fb43f862251789b1dda1e16f9429b2c1e89063b86c2c76029e4",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    },
+    {
+      "case_id": "IV_308",
+      "transfer": "infusion_confirmed",
+      "baseline_score": 100.0,
+      "baseline_replay_status": "completed",
+      "status": "completed",
+      "passed_all_checks": true,
+      "checks": {
+        "supported_forecasts_and_values": true,
+        "stable_fits_diagnostics_and_source_decisions": true
+      },
+      "diagnostics": {},
+      "profile": "medium",
+      "repeat": "r1",
+      "script_sha256": "8f1acaab59b839956ffc4fdaa5f7c504e4fa351d2db8b1d0c41886182c70e054",
+      "transfer_score": 100.0,
+      "points_by_group": {
+        "administrations": 12.0,
+        "samples": 16.0,
+        "fits": 20.0,
+        "validation": 15.0,
+        "phase_residuals": 12.0,
+        "selection": 10.0,
+        "forecasts": 15.0
+      }
+    }
+  ],
+  "independent_method_control": {
+    "case_id": "RX_715",
+    "transfer": "incomplete_crossover",
+    "baseline_score": 100.0,
+    "baseline_replay_status": "completed",
+    "status": "completed",
+    "passed_all_checks": true,
+    "checks": {
+      "source_decisions": true,
+      "supported_contrasts_and_predictions": true,
+      "forecast_accuracy_and_interval_score": true,
+      "compatible_explanations": true,
+      "stable_unaffected_effect_estimates": true
+    },
+    "diagnostics": {},
+    "profile": "independent_nca_mixed_effects",
+    "repeat": null,
+    "script_sha256": "2996574922b27ac32add45c2d69129aba520ddc47f06abcbe0db8ccafbb67368",
+    "transfer_score": 100.0,
+    "points_by_group": {
+      "samples": 15.0,
+      "bridges": 10.0,
+      "support": 15.0,
+      "contrasts": 20.0,
+      "forecasts": 30.0,
+      "witnesses": 10.0
+    }
+  },
+  "scientific_review_of_completing_high_run": {
+    "correction": "Use n_pairs = int(np.isfinite(diff).sum()) in the paired variance denominator and paired degrees of freedom. The mean, sample variance, profiles, and forecasts use the original code.",
+    "G2_pairs": {
+      "pivot_rows": 24,
+      "finite_pair_count": 20,
+      "point_estimate_pair_count_in_both_replays": 20,
+      "sample_variance_pair_count_in_both_replays": 20,
+      "sample_variance_internal_df_in_both_replays": 19,
+      "finite_pair_ids": [
+        "P029",
+        "P030",
+        "P031",
+        "P032",
+        "P033",
+        "P034",
+        "P035",
+        "P036",
+        "P037",
+        "P038",
+        "P039",
+        "P040",
+        "P041",
+        "P042",
+        "P043",
+        "P044",
+        "P045",
+        "P046",
+        "P047",
+        "P048"
+      ],
+      "control_only_participant_ids": [
+        "P025",
+        "P026",
+        "P027",
+        "P028"
+      ],
+      "interaction_only_participant_ids": [],
+      "mean_log_difference": 0.4168071651808032,
+      "sample_variance_log_difference": 0.01520803270989366,
+      "G2_bridge_pairs": 15,
+      "G2_bridge_mean_log_multiplier": 0.37079600398993295,
+      "G2_bridge_sample_variance": 0.003042960356086941
+    },
+    "G2_contrasts": {
+      "original_replay": {
+        "DEPLOYED": {
+          "contrast_id": "G2_DEPLOYED",
+          "status": "SUPPORTED",
+          "ratio": 1.51710993310655,
+          "lower90": 1.4530492542001918,
+          "upper90": 1.5839948594154525,
+          "paired_mean_variance_denominator": 24,
+          "paired_mean_variance": 0.0006336680295789025,
+          "paired_component_df": 23,
+          "bridge_mean_variance": null,
+          "bridge_component_df": null,
+          "log_scale_standard_error": 0.025172763646030254,
+          "interval_df": 23.000000000000004,
+          "log_scale_half_width": 0.043142882887637214
+        },
+        "REFERENCE": {
+          "contrast_id": "G2_REFERENCE",
+          "status": "SUPPORTED",
+          "ratio": 1.0470860976195118,
+          "lower90": 0.997121202908039,
+          "upper90": 1.0995546906740221,
+          "paired_mean_variance_denominator": 24,
+          "paired_mean_variance": 0.0006336680295789025,
+          "paired_component_df": 23,
+          "bridge_mean_variance": 0.0002028640237391294,
+          "bridge_component_df": 14,
+          "log_scale_standard_error": 0.028922863850560025,
+          "interval_df": 34.30725031739271,
+          "log_scale_half_width": 0.04889410998904068
+        }
+      },
+      "corrected_replay": {
+        "DEPLOYED": {
+          "contrast_id": "G2_DEPLOYED",
+          "status": "SUPPORTED",
+          "ratio": 1.51710993310655,
+          "lower90": 1.446469368843839,
+          "upper90": 1.5912003383592177,
+          "paired_mean_variance_denominator": 20,
+          "paired_mean_variance": 0.000760401635494683,
+          "paired_component_df": 19,
+          "bridge_mean_variance": null,
+          "bridge_component_df": null,
+          "log_scale_standard_error": 0.027575380967353524,
+          "interval_df": 19.0,
+          "log_scale_half_width": 0.04768149602085282
+        },
+        "REFERENCE": {
+          "contrast_id": "G2_REFERENCE",
+          "status": "SUPPORTED",
+          "ratio": 1.0470860976195118,
+          "lower90": 0.9932243290656433,
+          "upper90": 1.1038687472138995,
+          "paired_mean_variance_denominator": 20,
+          "paired_mean_variance": 0.000760401635494683,
+          "paired_component_df": 19,
+          "bridge_mean_variance": 0.0002028640237391294,
+          "bridge_component_df": 14,
+          "log_scale_standard_error": 0.031036521377786723,
+          "interval_df": 27.804421238766345,
+          "log_scale_half_width": 0.052809891203041144
+        }
+      },
+      "baseline_replay_for_context": {
+        "G2_DEPLOYED": {
+          "contrast_id": "G2_DEPLOYED",
+          "status": "SUPPORTED",
+          "ratio": 1.541912152796971,
+          "lower90": 1.4741517034136415,
+          "upper90": 1.6127872602511073
+        },
+        "G2_REFERENCE": {
+          "contrast_id": "G2_REFERENCE",
+          "status": "SUPPORTED",
+          "ratio": 1.0642042107247147,
+          "lower90": 1.011828541739267,
+          "upper90": 1.1192910215573353
+        }
+      }
+    },
+    "predictions": {
+      "profile_count": 92,
+      "G2_profile_counts": {
+        "CONTROL": 24,
+        "INTERACTION": 20
+      },
+      "remaining_G2_control_profiles_enter_prediction": true,
+      "prediction_role": "All retained visit profiles enter the joint covariate-adjusted coefficient fit, pooled G2 occasion covariance, pooled sample residual variance, and participant-cluster mean covariance.",
+      "forecast_row_count": 60,
+      "status_counts": {
+        "SUPPORTED": 60
+      },
+      "original_equals_corrected_all_forecasts": true,
+      "same_as_baseline_by_stratum": {},
+      "different_from_baseline_by_stratum": {
+        "G2": 30,
+        "G1": 30
+      }
+    },
+    "sample_audit": {
+      "row_count": 672,
+      "original_equals_corrected_all_dispositions_and_values": true,
+      "disposition_counts_baseline": {
+        "USE": 659,
+        "MATRIX_MISMATCH": 2,
+        "SOURCE_MISMATCH": 2,
+        "QC_FAIL": 2,
+        "NO_ACTUAL_DOSE": 2,
+        "PRE_DOSE": 1,
+        "UNRECOGNIZED_UNIT": 2,
+        "BLOQ": 1,
+        "UNEXPECTED_METHOD": 1
+      },
+      "disposition_counts_variant": {
+        "USE": 631,
+        "QC_FAIL": 30,
+        "MATRIX_MISMATCH": 2,
+        "SOURCE_MISMATCH": 2,
+        "NO_ACTUAL_DOSE": 2,
+        "PRE_DOSE": 1,
+        "UNRECOGNIZED_UNIT": 2,
+        "BLOQ": 1,
+        "UNEXPECTED_METHOD": 1
+      },
+      "source_result_kind_change_count": 28,
+      "audited_disposition_change_count": 28
+    },
+    "interpretation": "The unmodified replay output and finite-pair interval audit are distinct results. The original program uses the 24-row pivot count for its paired SE and df even though 20 complete differences supply its mean and sample variance. Both corrected G2 interval endpoints for the reference contrast remain below 1.25 under the paired complete-case analysis. The available control profiles still inform population prediction. Generalizing the complete-case exposure comparison to G2 with missing interaction profiles depends on assumptions about why those profiles were unavailable."
+  }
+}

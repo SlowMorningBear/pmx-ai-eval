@@ -1,0 +1,137 @@
+{
+  "difficulty": "standard",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "scenario_dose_support": {
+      "keys": [
+        "dose_level"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Emit one row for every prespecified candidate using its assigned level and declared dose basis. Use the first delivered nonmissing ASSIGNED_DOSE_LEVEL per subject, or the prescribed amount when the column is absent in an mg study. Count first-period non-exploratory assignments at that level, including profiles without positive fixed-window AUC. Among profiles with positive AUC, count administered vs prescribed deviations above the plan's absolute mg tolerance. For the mg basis also count prescribed vs assigned deviations above that tolerance. Count remaining eligible profiles and those reaching the AUC target. Label evidence `DIRECT_DOSE_COHORT` when eligible profiles exist and `UNSUPPORTED_DOSE` otherwise. Set the criterion flag from the direct cohort's two-sided exact lower limit or false when unsupported.",
+      "properties": {
+        "dose_level": {
+          "type": "number"
+        },
+        "dose_basis": {
+          "enum": [
+            "mg",
+            "mg/kg"
+          ]
+        },
+        "assigned_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_window_auc_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dose_deviation_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_attainers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_source": {
+          "enum": [
+            "DIRECT_DOSE_COHORT",
+            "UNSUPPORTED_DOSE"
+          ]
+        },
+        "meets_attainment_criterion": {
+          "type": "boolean"
+        }
+      },
+      "relative_tolerance": {}
+    },
+    "scenario_scaling_sensitivity": {
+      "keys": [
+        "dose_level"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "For each unsupported candidate above a directly observed lowest candidate, multiply the lowest candidate's eligible AUC values by the candidate-to-base dose ratio. Report base dose level and its source subject count, attainment and the exact cohort interval, and virtual attainment and its Wilson interval in percent. Reuse the lowest candidate's PCG64 resample indices. Submit an empty array when this sensitivity has no applicable candidate. The dose decision uses direct cohorts only.",
+      "properties": {
+        "dose_level": {
+          "type": "number"
+        },
+        "dose_basis": {
+          "enum": [
+            "mg",
+            "mg/kg"
+          ]
+        },
+        "base_dose_level": {
+          "type": "number"
+        },
+        "source_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "empirical_attainment_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cohort_exact_ci95_lower_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cohort_exact_ci95_upper_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "virtual_pta_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "virtual_wilson_ci95_lower_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "virtual_wilson_ci95_upper_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "relative_tolerance": {
+        "empirical_attainment_pct": 0.002,
+        "cohort_exact_ci95_lower_pct": 0.002,
+        "cohort_exact_ci95_upper_pct": 0.002,
+        "virtual_pta_pct": 0.002,
+        "virtual_wilson_ci95_lower_pct": 0.002,
+        "virtual_wilson_ci95_upper_pct": 0.002
+      }
+    }
+  }
+}

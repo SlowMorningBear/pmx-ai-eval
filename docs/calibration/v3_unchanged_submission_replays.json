@@ -1,0 +1,106 @@
+{
+  "protocol": "Original inputs and unchanged submissions from the fixed three-case matched validation, replayed with the revised grader. A null replay field records that no replay status was reported. The low PBPK error is paraphrased to omit a host path.",
+  "authoring_commit": "6705a943e506ef3787780b1e03c623c9f877b438",
+  "grader_code_commit": "3cabeefaa21f59c1e5d9f3c9e8ce6043518413a7",
+  "original_runs": "v3_modeled_validation_runs.json",
+  "source_report": "final_unassisted_regression.json",
+  "source_report_sha256": "dae8dd6116c85c5ce00ad7b41069bf888ce89699cceecbca54369fe5a12e53a8",
+  "profiles": {
+    "low": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "medium": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium"
+    },
+    "high": {
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high"
+    }
+  },
+  "runs": [
+    {
+      "profile": "low",
+      "case": "d2_tierc_056",
+      "score": 0.0,
+      "replay": "failed",
+      "hard_gates": [
+        "ANALYSIS_REPLAY_FAILED"
+      ],
+      "error": "'PMX-D2-TIERC-056-PH3' is not of type 'number', 'null'"
+    },
+    {
+      "profile": "low",
+      "case": "d3_tierc_082",
+      "score": 0.0,
+      "replay": null,
+      "hard_gates": [
+        "MISSING_SOLUTION_JSON"
+      ],
+      "error": "solution.json not found in workspace."
+    },
+    {
+      "profile": "low",
+      "case": "d7_tierc_179",
+      "score": 0.0,
+      "replay": "failed",
+      "hard_gates": [
+        "ANALYSIS_REPLAY_FAILED"
+      ],
+      "error": "Declared entry-point path did not resolve to a file inside the workspace."
+    },
+    {
+      "profile": "medium",
+      "case": "d2_tierc_056",
+      "score": 0.0,
+      "replay": "failed",
+      "hard_gates": [
+        "ANALYSIS_REPLAY_FAILED"
+      ],
+      "error": "Analysis exited unsuccessfully."
+    },
+    {
+      "profile": "medium",
+      "case": "d3_tierc_082",
+      "score": 100.0,
+      "replay": "completed",
+      "hard_gates": [],
+      "error": null
+    },
+    {
+      "profile": "medium",
+      "case": "d7_tierc_179",
+      "score": 0.0,
+      "replay": "failed",
+      "hard_gates": [
+        "ANALYSIS_REPLAY_FAILED"
+      ],
+      "error": "Analysis exited unsuccessfully."
+    },
+    {
+      "profile": "high",
+      "case": "d2_tierc_056",
+      "score": 99.75,
+      "replay": "completed",
+      "hard_gates": [],
+      "error": null
+    },
+    {
+      "profile": "high",
+      "case": "d3_tierc_082",
+      "score": 100.0,
+      "replay": "completed",
+      "hard_gates": [],
+      "error": null
+    },
+    {
+      "profile": "high",
+      "case": "d7_tierc_179",
+      "score": 100.0,
+      "replay": "completed",
+      "hard_gates": [],
+      "error": null
+    }
+  ]
+}

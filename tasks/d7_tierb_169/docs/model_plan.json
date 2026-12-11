@@ -1,0 +1,320 @@
+{
+  "task_id": "d7_tierb_169",
+  "family": "pbpk_hepatic_enzyme_induction",
+  "tier": "B",
+  "source_files": [
+    "pbpk_observations.csv",
+    "pbpk_physiology.csv",
+    "pbpk_events.csv"
+  ],
+  "model": "Reduced oral physiologically based PK model of a fictional drug. Track gut lumen, blood, liver and muscle amounts. Start all drug amounts at zero and add oral doses to gut at the recorded times. At liver or muscle i, venous concentration C_i = A_i/(V_i*Kp_i), and net blood-to-tissue exchange J_i = Q_i*(A_blood/V_blood-C_i). Subtract both J_i from blood and add each J_i to its tissue. First-order absorption removes ka*A_gut from gut and puts it into liver via the portal vein. Gut transit loss removes k_loss*A_gut and adds it to cumulative fecal loss. Hepatic elimination acts on liver alone. Blood-to-plasma ratio is 1. Report hepatic tissue concentration A_liver/V_liver. Start dimensionless enzyme E at 1. dE/dt = k_turn*(1+Emax*C_L/(EC50+C_L)-E), where C_L is liver venous concentration. Total hepatic removal = CL_baseline*E*C_L and all removed drug enters the cumulative metabolized state. Report E as enzyme_ratio.",
+  "instructions": [
+    "Use accepted rows in the three source tables only. A superseded row remains for provenance. For each assay use actual_time_h, never nominal_time_h. NOT_QUANTIFIABLE records have no usable value. An accepted event needs an actual time and every accepted dose needs a positive amount. Event indexes run from 1 for each event type. The plan records expected counts even where a source row is incomplete.",
+    "Use the calibration scenario only for the bounded fit. Minimize the equally weighted sum of squared natural log predicted/observed ratios. Use the reported start and fit bounds. Only finite positive assay rows with their actual times contribute. Report their total count and log RMSE over those same rows. Calibration requires at least six distinct plasma times and, if relevant, three distinct enzyme times.",
+    "Predict all requested times for every holdout scenario. Apply dose and meal jumps before reporting the state at the matching time. AUCs integrate from time zero using plasma and hepatic tissue concentrations respectively. At each time report cumulative actual dose, residual = sum of all mass states minus cumulative dose. Report the largest absolute training residual over distinct eligible calibration times. No enzyme mass enters the drug ledger.",
+    "Return one model_scope row per scenario. With complete sources use FIT_COMPLETE or PREDICTION_SUPPORTED. With inadequate calibration use FIT_UNSUPPORTED and withhold model fit (except its available assay count) plus all predictions. If a holdout source is inadequate use PREDICTION_UNSUPPORTED and leave that scenario's numeric predictions null on the full grid. Keep the calibration results. Check physiology keys in the listed order, then event types in listed order, then assay endpoints in listed order, and report the first problem as physiology.<parameter>, events.<event_type>, or observations.<endpoint>. When only calibration blocks a holdout, report calibration_fit. Otherwise return null source_issue.",
+    "Use CALIBRATION as the single model_fit analysis_id. The default evidence_limit is FIXED_SOURCE_PHYSIOLOGY. A suppression scenario uses RECYCLING_SUPPRESSION_COUNTERFACTUAL. For the first-meal product case and the Tier C physiology ensemble follow their separate instructions for scope codes. These are synthetic, reduced organ models with no individual variability or external validation and support only the stated exercise."
+  ],
+  "physiology_units": {
+    "blood_volume_l": "L",
+    "liver_volume_l": "L",
+    "muscle_volume_l": "L",
+    "liver_flow_l_h": "L/h",
+    "muscle_flow_l_h": "L/h",
+    "liver_partition": "ratio",
+    "muscle_partition": "ratio",
+    "absorption_h_inv": "1/h",
+    "intestinal_loss_h_inv": "1/h",
+    "induction_ec50_mg_l": "mg/L"
+  },
+  "scenarios": {
+    "CALIBRATION": {
+      "event_counts": {
+        "DOSE": 5,
+        "MEAL": 0
+      }
+    },
+    "HOLDOUT_01": {
+      "event_counts": {
+        "DOSE": 7,
+        "MEAL": 0
+      }
+    },
+    "HOLDOUT_02": {
+      "event_counts": {
+        "DOSE": 3,
+        "MEAL": 0
+      }
+    }
+  },
+  "holdout_times_h": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    12.0,
+    14.0,
+    20.0,
+    24.0,
+    28.0,
+    36.0,
+    42.0,
+    48.0,
+    50.0,
+    60.0,
+    72.0,
+    74.0,
+    80.0,
+    96.0,
+    120.0
+  ],
+  "fit": {
+    "parameter_names": [
+      "baseline_hepatic_cl_l_h",
+      "emax_induction",
+      "enzyme_turnover_h_inv"
+    ],
+    "bounds": [
+      [
+        2.0,
+        0.3,
+        0.006
+      ],
+      [
+        15.0,
+        8.0,
+        0.085
+      ]
+    ],
+    "initial": [
+      7.0,
+      3.0,
+      0.025
+    ],
+    "minimum_distinct_times": {
+      "plasma_mg_l": 6,
+      "enzyme_ratio": 3
+    }
+  },
+  "model_sections": {
+    "model_scope": {
+      "keys": [
+        "scenario_id"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "FIT_COMPLETE",
+            "FIT_CONDITIONAL",
+            "FIT_UNSUPPORTED",
+            "PREDICTION_SUPPORTED",
+            "PREDICTION_CONDITIONAL",
+            "PREDICTION_UNSUPPORTED"
+          ]
+        },
+        "source_issue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_limit": {
+          "enum": [
+            "PRODUCT_ONLY_IDENTIFIED",
+            "FIXED_SOURCE_PHYSIOLOGY",
+            "CONDITIONAL_PHYSIOLOGY_ENSEMBLE",
+            "RECYCLING_SUPPRESSION_COUNTERFACTUAL"
+          ]
+        }
+      },
+      "relative_tolerance": {},
+      "absolute_tolerance": {}
+    },
+    "model_fit": {
+      "keys": [
+        "analysis_id"
+      ],
+      "properties": {
+        "analysis_id": {
+          "type": "string"
+        },
+        "baseline_hepatic_cl_l_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "emax_induction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "enzyme_turnover_h_inv": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "calibration_rows": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_training_mass_residual_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "baseline_hepatic_cl_l_h": 0.025,
+        "emax_induction": 0.025,
+        "enzyme_turnover_h_inv": 0.025,
+        "log_rmse": 0.025,
+        "max_training_mass_residual_mg": 0.025
+      },
+      "absolute_tolerance": {
+        "calibration_rows": 0,
+        "max_training_mass_residual_mg": 0.0002,
+        "log_rmse": 0.0015
+      }
+    },
+    "model_prediction": {
+      "keys": [
+        "scenario_id",
+        "time_h"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "time_h": {
+          "type": "number"
+        },
+        "gut_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "blood_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "liver_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "muscle_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "metabolized_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fecal_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_to_date_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mass_residual_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "plasma_mg_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hepatic_tissue_mg_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "plasma_auc_mg_h_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hepatic_auc_mg_h_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "enzyme_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "gut_mg": 0.035,
+        "blood_mg": 0.035,
+        "liver_mg": 0.035,
+        "muscle_mg": 0.035,
+        "metabolized_mg": 0.035,
+        "fecal_mg": 0.035,
+        "dose_to_date_mg": 0.035,
+        "mass_residual_mg": 0.035,
+        "plasma_mg_l": 0.035,
+        "hepatic_tissue_mg_l": 0.035,
+        "plasma_auc_mg_h_l": 0.035,
+        "hepatic_auc_mg_h_l": 0.035,
+        "enzyme_ratio": 0.035
+      },
+      "absolute_tolerance": {
+        "gut_mg": 0.002,
+        "blood_mg": 0.002,
+        "liver_mg": 0.002,
+        "muscle_mg": 0.002,
+        "metabolized_mg": 0.002,
+        "fecal_mg": 0.002,
+        "dose_to_date_mg": 0.002,
+        "mass_residual_mg": 0.0002,
+        "plasma_mg_l": 0.002,
+        "hepatic_tissue_mg_l": 0.002,
+        "plasma_auc_mg_h_l": 0.002,
+        "hepatic_auc_mg_h_l": 0.002,
+        "enzyme_ratio": 0.002
+      }
+    }
+  },
+  "model_kind": "pbpk"
+}

@@ -1,0 +1,486 @@
+{
+  "rubric_version": 3,
+  "protocol": "New internal session per agent profile and task, with separate exported inputs on a shared host. Only the public task inputs were authorized. Scores come from clean replay.",
+  "results": [
+    {
+      "task_id": "d3_tiera_070",
+      "source_commit": "b64117aaddb4bb3e05f1eb3d52800f937e89cc6f",
+      "profile": "low",
+      "configured_agent": {
+        "model": "gpt-6-luna",
+        "effort": "low"
+      },
+      "final_score": 61.99,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 5.0,
+        "calculation": 13.99,
+        "diagnostics": 3.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "window_analysis_set": {
+          "status": "PASS",
+          "matched_rows": 120,
+          "expected_rows": 120,
+          "field_mismatch_counts": {}
+        },
+        "pd_subject_pairs": {
+          "status": "PASS",
+          "matched_rows": 120,
+          "expected_rows": 120,
+          "field_mismatch_counts": {}
+        },
+        "window_exposure_diagnostic": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "dose_match_sensitivity": {
+          "status": "FAIL",
+          "matched_rows": 0,
+          "expected_rows": 5,
+          "field_mismatch_counts": {
+            "observed_gmean_auc_per_mg": 5,
+            "dose_matched_gmean_auc_per_mg": 5
+          }
+        },
+        "model_scope": {
+          "status": "FAIL",
+          "matched_rows": 0,
+          "expected_rows": 1,
+          "field_mismatch_counts": {
+            "profile_assessment": 1
+          }
+        },
+        "model_fit": {
+          "status": "PARTIAL",
+          "matched_rows": 2,
+          "expected_rows": 7,
+          "field_mismatch_counts": {
+            "estimate": 5,
+            "support_min": 3,
+            "support_max": 3
+          }
+        },
+        "model_prediction": {
+          "status": "FAIL",
+          "matched_rows": 0,
+          "expected_rows": 33,
+          "field_mismatch_counts": {
+            "estimate": 33,
+            "support_min": 33,
+            "support_max": 33
+          }
+        },
+        "prespecified_metrics": {
+          "status": "PARTIAL"
+        }
+      }
+    },
+    {
+      "task_id": "d3_tiera_070",
+      "source_commit": "b64117aaddb4bb3e05f1eb3d52800f937e89cc6f",
+      "profile": "medium",
+      "configured_agent": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium"
+      },
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "window_analysis_set": {
+          "status": "PASS",
+          "matched_rows": 120,
+          "expected_rows": 120,
+          "field_mismatch_counts": {}
+        },
+        "pd_subject_pairs": {
+          "status": "PASS",
+          "matched_rows": 120,
+          "expected_rows": 120,
+          "field_mismatch_counts": {}
+        },
+        "window_exposure_diagnostic": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "dose_match_sensitivity": {
+          "status": "PASS",
+          "matched_rows": 5,
+          "expected_rows": 5,
+          "field_mismatch_counts": {}
+        },
+        "model_scope": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_fit": {
+          "status": "PASS",
+          "matched_rows": 7,
+          "expected_rows": 7,
+          "field_mismatch_counts": {}
+        },
+        "model_prediction": {
+          "status": "PASS",
+          "matched_rows": 33,
+          "expected_rows": 33,
+          "field_mismatch_counts": {}
+        },
+        "prespecified_metrics": {
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "task_id": "d3_tiera_070",
+      "source_commit": "b64117aaddb4bb3e05f1eb3d52800f937e89cc6f",
+      "profile": "high",
+      "configured_agent": {
+        "model": "gpt-6.2-astra",
+        "effort": "high"
+      },
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "window_analysis_set": {
+          "status": "PASS",
+          "matched_rows": 120,
+          "expected_rows": 120,
+          "field_mismatch_counts": {}
+        },
+        "pd_subject_pairs": {
+          "status": "PASS",
+          "matched_rows": 120,
+          "expected_rows": 120,
+          "field_mismatch_counts": {}
+        },
+        "window_exposure_diagnostic": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "dose_match_sensitivity": {
+          "status": "PASS",
+          "matched_rows": 5,
+          "expected_rows": 5,
+          "field_mismatch_counts": {}
+        },
+        "model_scope": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_fit": {
+          "status": "PASS",
+          "matched_rows": 7,
+          "expected_rows": 7,
+          "field_mismatch_counts": {}
+        },
+        "model_prediction": {
+          "status": "PASS",
+          "matched_rows": 33,
+          "expected_rows": 33,
+          "field_mismatch_counts": {}
+        },
+        "prespecified_metrics": {
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "task_id": "d2_tierc_052",
+      "source_commit": "b64117aaddb4bb3e05f1eb3d52800f937e89cc6f",
+      "profile": "medium",
+      "configured_agent": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium"
+      },
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "window_analysis_set": {
+          "status": "PASS",
+          "matched_rows": 220,
+          "expected_rows": 220,
+          "field_mismatch_counts": {}
+        },
+        "covariate_screen_fit": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "dose_match_sensitivity": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_scope": {
+          "status": "PASS",
+          "matched_rows": 116,
+          "expected_rows": 116,
+          "field_mismatch_counts": {}
+        },
+        "model_fit": {
+          "status": "PASS",
+          "matched_rows": 34,
+          "expected_rows": 34,
+          "field_mismatch_counts": {}
+        },
+        "model_prediction": {
+          "status": "PASS",
+          "matched_rows": 388,
+          "expected_rows": 388,
+          "field_mismatch_counts": {}
+        },
+        "prespecified_metrics": {
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "task_id": "d2_tierc_052",
+      "source_commit": "b64117aaddb4bb3e05f1eb3d52800f937e89cc6f",
+      "profile": "high",
+      "configured_agent": {
+        "model": "gpt-6.2-astra",
+        "effort": "high"
+      },
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "window_analysis_set": {
+          "status": "PASS",
+          "matched_rows": 220,
+          "expected_rows": 220,
+          "field_mismatch_counts": {}
+        },
+        "covariate_screen_fit": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "dose_match_sensitivity": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_scope": {
+          "status": "PASS",
+          "matched_rows": 116,
+          "expected_rows": 116,
+          "field_mismatch_counts": {}
+        },
+        "model_fit": {
+          "status": "PASS",
+          "matched_rows": 34,
+          "expected_rows": 34,
+          "field_mismatch_counts": {}
+        },
+        "model_prediction": {
+          "status": "PASS",
+          "matched_rows": 388,
+          "expected_rows": 388,
+          "field_mismatch_counts": {}
+        },
+        "prespecified_metrics": {
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_180",
+      "source_commit": "86c06023a354aa899bd606d60cc62c5d65412779",
+      "profile": "medium",
+      "configured_agent": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium"
+      },
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "window_analysis_set": {
+          "status": "PASS",
+          "matched_rows": 220,
+          "expected_rows": 220,
+          "field_mismatch_counts": {}
+        },
+        "population": {
+          "status": "PASS",
+          "matched_rows": 64,
+          "expected_rows": 64,
+          "field_mismatch_counts": {}
+        },
+        "training_bins": {
+          "status": "PASS",
+          "matched_rows": 10,
+          "expected_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "holdout_bins": {
+          "status": "PASS",
+          "matched_rows": 10,
+          "expected_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "residual_direction": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "dose_match_sensitivity": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_scope": {
+          "status": "PASS",
+          "matched_rows": 3,
+          "expected_rows": 3,
+          "field_mismatch_counts": {}
+        },
+        "model_fit": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_prediction": {
+          "status": "PASS",
+          "matched_rows": 44,
+          "expected_rows": 44,
+          "field_mismatch_counts": {}
+        },
+        "prespecified_metrics": {
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_180",
+      "source_commit": "86c06023a354aa899bd606d60cc62c5d65412779",
+      "profile": "high",
+      "configured_agent": {
+        "model": "gpt-6.2-astra",
+        "effort": "high"
+      },
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "window_analysis_set": {
+          "status": "PASS",
+          "matched_rows": 220,
+          "expected_rows": 220,
+          "field_mismatch_counts": {}
+        },
+        "population": {
+          "status": "PASS",
+          "matched_rows": 64,
+          "expected_rows": 64,
+          "field_mismatch_counts": {}
+        },
+        "training_bins": {
+          "status": "PASS",
+          "matched_rows": 10,
+          "expected_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "holdout_bins": {
+          "status": "PASS",
+          "matched_rows": 10,
+          "expected_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "residual_direction": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "dose_match_sensitivity": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_scope": {
+          "status": "PASS",
+          "matched_rows": 3,
+          "expected_rows": 3,
+          "field_mismatch_counts": {}
+        },
+        "model_fit": {
+          "status": "PASS",
+          "matched_rows": 1,
+          "expected_rows": 1,
+          "field_mismatch_counts": {}
+        },
+        "model_prediction": {
+          "status": "PASS",
+          "matched_rows": 44,
+          "expected_rows": 44,
+          "field_mismatch_counts": {}
+        },
+        "prespecified_metrics": {
+          "status": "PASS"
+        }
+      }
+    }
+  ]
+}

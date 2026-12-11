@@ -897,14 +897,20 @@ def calculate_metrics(joined, profiles, primary, plan):
             "gmean_auc_window_per_mg": gmean(first["AUC_PER_MG"]),
         }, {}
     if domain == "D4":
+        population = []
         if plan["population"] == "pediatric":
-            adult = first.loc[first["PED_COHORT"].eq("ADULT_REF"), "AUC_PER_MG"]
-            pediatric = first.loc[~first["PED_COHORT"].eq("ADULT_REF"), "AUC_PER_MG"]
+            evaluable = first.loc[first["AUC_PER_MG"].notna()]
+            adult = evaluable.loc[evaluable["PED_COHORT"].eq("ADULT_REF"), "AUC_PER_MG"]
+            pediatric = evaluable.loc[~evaluable["PED_COHORT"].eq("ADULT_REF"), "AUC_PER_MG"]
             metrics = {
-                "n_adult_evaluable": int(adult.notna().sum()),
-                "n_pediatric_evaluable": int(pediatric.notna().sum()),
+                "n_adult_evaluable": len(adult),
+                "n_pediatric_evaluable": len(pediatric),
                 "pediatric_to_adult_auc_window_per_mg_ratio": finite_ratio(gmean(pediatric), gmean(adult)),
             }
+            population = [
+                {"usubjid": str(row.USUBJID), "stratum": "ADULT" if row.PED_COHORT == "ADULT_REF" else "PEDIATRIC"}
+                for row in evaluable.itertuples(index=False)
+            ]
         else:
             normal = gmean(first.loc[first["ORGAN_GROUP"].eq("NORMAL"), "AUC_PER_MG"])
             metrics = {
@@ -913,7 +919,7 @@ def calculate_metrics(joined, profiles, primary, plan):
                 ) for group in ("MILD", "MODERATE", "SEVERE")
             }
         metrics["dose_decision"] = "NO_CLINICAL_TARGET_PRESPECIFIED"
-        return metrics, {}
+        return metrics, {"population": population}
     if domain == "D5":
         return _crossover_summary(primary, plan)
     if domain == "D6":
@@ -990,6 +996,7 @@ def evaluate_release_task(workspace, write_outputs=False):
         "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
         "execution_metadata": {"script_path": "run_analysis.py", "seed": plan["seed"], "software_stack": "Python, NumPy, pandas and SciPy"},
     }
+    solution["benchmark_evidence"] = {"stratified_exposure_population": diagnostics.pop("population")}
     if plan["tier"] in {"B", "C"}:
         # The unresolved screen and sensitivity both use the adjudicated
         # observation set. Known ineligible specimens stay in the source file.

@@ -1,0 +1,315 @@
+"""Replay a catalog submission after controlled source revisions."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+from hashlib import sha256
+from io import StringIO
+import json
+from math import isclose, log
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+
+import pandas as pd
+
+from harness.model_transfers import MODELED_CHANGES, revise_model_sources, verify_model_revision
+from harness.regression import suite_fingerprint
+from harness.replay_references import replay_reference
+from harness.scorers.regulatory_grader import (
+    _ReplayError, _declared_analysis_files, _read_json_object, copy_public_inputs,
+    grade_transferred_workspace, grade_workspace,
+)
+from synthetic_factory.expanded_workflow import evaluate_expanded_task
+from synthetic_factory.reference_exposure import standardize_records
+from synthetic_factory.release_substudy import evaluate_modeled_task
+
+
+ROOT = Path(__file__).resolve().parent.parent
+CHANGES = {
+    "d5_tierc_128": {"confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
+    "d5_tierc_132": {"confirmed_sample_loss": (1, 2), "reconciled_administered_dose": (3,)},
+    "d7_tierc_178": {"heldout_assay_rescale": 1.25},
+    **MODELED_CHANGES,
+}
+MANIFEST = "transfer_manifest.json"
+GOLD = Path("grader/gold_solution")
+
+
+def _write_json(path, value):
+    path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+
+def _load_ledger(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = csv.DictReader(stream)
+        return rows.fieldnames, list(rows)
+
+
+def _save_ledger(path, columns, rows):
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, columns)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _task_digest(task):
+    digest = sha256()
+    for path in sorted(task.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("Transfer bundles require regular files and directories.")
+        if path.is_file():
+            digest.update(path.relative_to(task).as_posix().encode() + b"\0")
+            digest.update(sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def _apply_crossover_change(task, variant, subject_numbers):
+    data = task / "data"
+    plan = _read_json_object(task / "docs/analysis_plan.json")
+    subject_ids = {f"PMX-{plan['task_id'].replace('_', '-').upper()}-{n:04d}" for n in subject_numbers}
+    _, assignment = _load_ledger(data / "assignment.csv")
+    keys = {(row["USUBJID"], int(row["PERIOD"])) for row in assignment
+            if row["USUBJID"] in subject_ids and row["ANALYSIS_COHORT"] == "RANDOMIZED"
+            and row["ASSIGNED_TREATMENT"] == plan["test_treatment"]}
+    if len(keys) != len(subject_ids) or {subject for subject, _ in keys} != subject_ids:
+        raise ValueError("The transfer expects one randomized test period per selected subject.")
+
+    if variant == "confirmed_sample_loss":
+        observations = standardize_records(pd.read_csv(task / plan["primary_data"], low_memory=False))
+        path = data / "sample_adjudication.csv"
+        columns, rows = _load_ledger(path)
+        existing = {(row["USUBJID"], int(row["PERIOD"]), float(row["NOMTIME"])) for row in rows
+                    if row["DECISION"] == "EXCLUDE_SAMPLE"}
+        edited = 0
+        for subject, period in sorted(keys):
+            samples = observations.loc[observations["USUBJID"].eq(subject) & observations["PERIOD"].eq(period)
+                                       & observations["EVID"].eq(0), "NOMTIME"]
+            nominal = sorted(set(samples) - {time for s, p, time in existing if (s, p) == (subject, period)})
+            if not nominal or not samples.notna().all() or not samples.ge(0).all():
+                raise ValueError(f"Transfer sample loss has no eligible nominal keys for {subject}/{period}.")
+            for time in nominal:
+                rows.append({"USUBJID": subject, "PERIOD": period, "NOMTIME": time, "DECISION": "EXCLUDE_SAMPLE",
+                             "SOURCE": "SYNTHETIC_TRANSFER_LAB_RECONCILIATION",
+                             "REASON": "Confirmed accession discrepancy affects the submitted period specimens."})
+            edited += len(nominal)
+    else:
+        path = data / "administration.csv"
+        columns, rows = _load_ledger(path)
+        edited = 0
+        for row in rows:
+            if (row["USUBJID"], int(row["PERIOD"])) in keys:
+                dose = float(row["PRESCRIBED_DOSE_MG"])
+                if dose <= 0 or float(row["ADMINISTERED_DOSE_MG"]) != dose:
+                    raise ValueError("The corrected administration must be positive and initially dose matched.")
+                row.update(ADMINISTERED_DOSE_MG=str(.8 * dose), ADMINISTRATION_STATUS="MODIFIED",
+                           MODIFICATION_REASON="SYNTHETIC_TRANSFER_ADMINISTRATION_RECONCILIATION")
+                edited += 1
+        if edited != len(keys):
+            raise ValueError("The correction must match one administration row per targeted period.")
+    _save_ledger(path, columns, rows)
+    return {"source": path.relative_to(task).as_posix(), "ledger_rows_edited": edited,
+            "test_periods": [{"usubjid": s, "period": p} for s, p in sorted(keys)]}
+
+
+def _apply_holdout_change(task, baseline_evidence, multiplier):
+    plan = _read_json_object(task / "docs/analysis_plan.json")
+    specification = plan["diagnostic"]
+    held_out = {row["usubjid"] for row in baseline_evidence["population"] if row["split"] == "HOLDOUT"}
+    path = task / plan["primary_data"]
+    observations = standardize_records(pd.read_csv(path, low_memory=False))
+    keys = ["USUBJID", "PERIOD", "NOMTIME"]
+    adjudicated = pd.read_csv(task / "data/sample_adjudication.csv")
+    excluded = pd.MultiIndex.from_frame(adjudicated.loc[adjudicated["DECISION"].eq("EXCLUDE_SAMPLE"), keys])
+    affected = observations["USUBJID"].isin(held_out) & observations["PERIOD"].eq(specification["period"])
+    affected &= observations["EVID"].eq(0) & observations["TIME"].gt(0) & observations["NOMTIME"].gt(0)
+    affected &= observations["WT"].between(*specification["fit_weight_range_kg"])
+    affected &= observations["BLOQ"].eq(0) & observations["DV"].gt(0) & observations["DV"].lt(float("inf"))
+    affected &= ~pd.MultiIndex.from_frame(observations[keys]).isin(excluded)
+    scaled = (observations.loc[affected, "DV"] * multiplier).to_dict()
+    if not scaled:
+        raise ValueError("The holdout revision requires eligible quantified concentrations.")
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        columns, rows = reader.fieldnames, list(reader)
+    if len(rows) != len(observations):
+        raise ValueError("The concentration CSV and analysis row indexing disagree.")
+    for index, value in scaled.items():
+        rows[index]["CONC_ng_mL"] = repr(value)
+    stream = StringIO(newline="")
+    writer = csv.DictWriter(stream, columns)
+    writer.writeheader()
+    writer.writerows(rows)
+    path.write_bytes(gzip.compress(stream.getvalue().encode(), mtime=0))
+    return {"source": plan["primary_data"], "observation_rows_edited": len(scaled), "multiplier": multiplier}
+
+
+def _verify_holdout_change(original, revised, multiplier):
+    before, after = (solution["benchmark_evidence"] for solution in (original, revised))
+    if any(before[key] != after[key] for key in ("population", "training_bins", "km_support_summary")):
+        raise ValueError("The holdout concentration change must preserve the split and training results.")
+    for old, new in zip(before["km_support"], after["km_support"], strict=True):
+        if any(value != new[field] for field, value in old.items() if not field.startswith("holdout_")):
+            raise ValueError("The fixed-Km fits must be invariant to holdout concentration changes.")
+    residual_fields = ("starter_log_residual", "candidate_log_residual", "refitted_baseline_log_residual")
+    quantified_bins = 0
+    for old, new in zip(before["holdout_bins"], after["holdout_bins"], strict=True):
+        if old["censored"]:
+            if old != new:
+                raise ValueError("Censored holdout bins must be invariant to quantified assay rescaling.")
+        else:
+            quantified_bins += 1
+            concentration = "quantified_median_ng_ml"
+            if (any(value != new[field] for field, value in old.items()
+                    if field not in (*residual_fields, concentration))
+                    or not isclose(old[concentration] * multiplier, new[concentration], rel_tol=1e-10)
+                    or any(not isclose(old[field] - log(multiplier), new[field], abs_tol=1e-10)
+                           for field in residual_fields)):
+                raise ValueError("Quantified residuals must shift by exactly minus the log of the scale factor.")
+    if not quantified_bins:
+        raise ValueError("The source revision must change at least one scored holdout bin.")
+    return quantified_bins
+
+
+def _prepare_variant(task, target, variant, change):
+    target.mkdir(parents=True)
+    copy_public_inputs(task, target)
+    holdout = variant == "heldout_assay_rescale"
+    modeled = task.name in MODELED_CHANGES
+    evaluate = evaluate_modeled_task if modeled else evaluate_expanded_task
+    original = evaluate(task) if modeled or holdout else _read_json_object(task / GOLD / "solution.json")
+    if modeled:
+        edit = revise_model_sources(target, variant, change)
+    elif holdout:
+        edit = _apply_holdout_change(target, original["benchmark_evidence"], change)
+    else:
+        edit = _apply_crossover_change(target, variant, change)
+    revised = evaluate(target)
+    before, after = original["metrics"], revised["metrics"]
+    initial, current = original["operations_review"], revised["operations_review"]
+    if modeled:
+        edit.update(verify_model_revision(original, revised, variant, edit["observation_rows_edited"]))
+    elif holdout:
+        edit["quantified_bins_changed"] = _verify_holdout_change(original, revised, change)
+    else:
+        if (before["n_primary_pairs"] - after["n_primary_pairs"] != len(change)
+                or before["decision"] != after["decision"]
+                or initial["n_randomized_subjects"] != current["n_randomized_subjects"]):
+            raise ValueError(f"{variant} must remove only the targeted primary pairs while preserving study scope.")
+        edit["observed_pairs"] = after["n_primary_pairs"]
+
+    truth = _read_json_object(task / "grader/ground_truth.json")
+    truth.update(expected_metrics=after, expected_operations_review=current,
+                 expected_sample_actions=revised["data_exclusion_log"], expected_pk_tail_review=revised["pk_tail_review"])
+    # In the sample-loss variant this period's records are source-adjudicated, including any prior unresolved flags.
+    if variant == "confirmed_sample_loss":
+        keys = {(row["usubjid"], row["period"]) for row in edit["test_periods"]}
+        truth["retained_pk_issues"] = [row for row in truth["retained_pk_issues"]
+                                      if (row["usubjid"], row["period"]) not in keys]
+    gold = target / GOLD
+    gold.mkdir(parents=True)
+    _write_json(gold / "solution.json", revised)
+    _write_json(target / "grader/ground_truth.json", truth)
+    shutil.copy2(task / GOLD / "run_analysis.py", gold)
+    report = replay_reference(target)
+    if report["final_score"] != 100 or report["hard_gates_triggered"] or report["failure_classes"]:
+        raise ValueError(f"{variant} revised reference did not pass a clean replay.")
+    return {**edit, "task_sha256": _task_digest(target), "reference_score": report["final_score"]}
+
+
+def prepare(repo, task_id, destination):
+    if task_id not in CHANGES:
+        raise ValueError(f"No catalog transfers configured for {task_id}.")
+    if destination.exists():
+        raise FileExistsError(destination)
+    task = repo / "tasks" / task_id
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".pmx-transfer-", dir=destination.parent) as directory:
+        staged = Path(directory) / "bundle"
+        (staged / "baseline").mkdir(parents=True)
+        copy_public_inputs(task, staged / "baseline")
+        variants = {name: _prepare_variant(task, staged / "evaluator" / name, name, change)
+                    for name, change in CHANGES[task_id].items()}
+        manifest = {"format": 1, "rubric_version": 3, "task_id": task_id,
+                    "baseline_sha256": suite_fingerprint(repo, [task_id]), "variants": variants}
+        _write_json(staged / MANIFEST, manifest)
+        staged.rename(destination)
+    return manifest
+
+
+def grade(repo, bundle, submission):
+    manifest = _read_json_object(bundle / MANIFEST)
+    task_id = manifest["task_id"]
+    variants = manifest["variants"]
+    if (manifest["format"] != 1 or manifest["rubric_version"] != 3 or task_id not in CHANGES
+            or set(variants) != CHANGES[task_id].keys()
+            or manifest["baseline_sha256"] != suite_fingerprint(repo, [task_id])):
+        raise ValueError("The transfer bundle and benchmark checkout must match.")
+    for name, variant in variants.items():
+        if variant["task_sha256"] != _task_digest(bundle / "evaluator" / name):
+            raise ValueError(f"The frozen transfer files changed for {name}.")
+
+    result = {"task_id": task_id, "baseline_sha256": manifest["baseline_sha256"], "variants": {}}
+    with TemporaryDirectory(prefix="pmx-transfer-submission-") as directory:
+        workspace = Path(directory)
+        declared_issue = None
+        if (submission / "solution.json").is_file():
+            shutil.copy2(submission / "solution.json", workspace)
+            try:
+                payload = _read_json_object(workspace / "solution.json")
+                files = _declared_analysis_files(payload, submission.resolve())
+            except (OSError, ValueError, _ReplayError) as error:
+                declared_issue = str(error)
+            else:
+                hashes = {}
+                for target, source in files.items():
+                    destination = workspace / target
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(source, destination)
+                    hashes[target.as_posix()] = sha256(destination.read_bytes()).hexdigest()
+                result["script_sha256"] = hashes.pop(next(iter(hashes)))
+                if hashes:
+                    result["supporting_code_sha256"] = hashes
+        baseline = grade_workspace(repo / "tasks" / task_id, workspace, execute_script=True, rubric_version=3)
+        if declared_issue is not None and "ANALYSIS_REPLAY_FAILED" in baseline["hard_gates_triggered"]:
+            baseline["details"]["error"] = declared_issue
+        result["baseline"] = baseline
+        if baseline["hard_gates_triggered"] or baseline["details"].get("replay_status") != "completed":
+            return {**result, "status": "BASELINE_FAILED"}
+        for name in variants:
+            result["variants"][name] = grade_transferred_workspace(bundle / "evaluator" / name, workspace)
+    complete = all(report["details"].get("replay_status") == "completed" for report in result["variants"].values())
+    return {**result, "status": "COMPLETED" if complete else "REVISED_REPLAY_FAILED"}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    make = commands.add_parser("prepare", help="Freeze the original public task and its evaluator-only revisions")
+    make.add_argument("--task", choices=CHANGES, required=True)
+    make.add_argument("--out", type=Path, required=True)
+    score = commands.add_parser("grade", help="Replay one reviewed submission on its baseline and each revision")
+    score.add_argument("--bundle", type=Path, required=True)
+    score.add_argument("--submission", type=Path, required=True)
+    score.add_argument("--out", type=Path, required=True)
+    score.add_argument("--execute-script", action="store_true", required=True)
+    args = parser.parse_args()
+    try:
+        if args.command == "prepare":
+            summary = prepare(ROOT, args.task, args.out)
+        else:
+            report = grade(ROOT, args.bundle, args.submission)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            _write_json(args.out, report)
+            summary = {"status": report["status"], "baseline_score": report["baseline"]["final_score"],
+                       "revised_scores": {name: r["final_score"] for name, r in report["variants"].items()},
+                       "report": str(args.out.resolve())}
+    except (KeyError, OSError, ValueError) as error:
+        parser.error(str(error))
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()

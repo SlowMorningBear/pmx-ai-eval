@@ -1,0 +1,198 @@
+{
+  "difficulty": "advanced",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "population": {
+      "keys": [
+        "usubjid"
+      ],
+      "dimension": "analysis_population",
+      "instructions": "One row per eligible diagnostic subject. Report TRAIN or HOLDOUT using the prespecified subject split.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "split": {
+          "type": "string"
+        }
+      },
+      "relative_tolerance": {}
+    },
+    "training_bins": {
+      "keys": [
+        "nominal_time_h"
+      ],
+      "dimension": "calculation",
+      "instructions": "One row per observed training bin, including when the fit cannot be completed. Report median recorded time, eligible observation count, censoring, and the observed median (null when censored).",
+      "properties": {
+        "nominal_time_h": {
+          "type": "number"
+        },
+        "recorded_time_h": {
+          "type": "number"
+        },
+        "n_observations": {
+          "type": "integer"
+        },
+        "censored": {
+          "type": "boolean"
+        },
+        "quantified_median_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "recorded_time_h": 0.0001,
+        "quantified_median_ng_ml": 0.001
+      }
+    },
+    "holdout_bins": {
+      "keys": [
+        "nominal_time_h"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "One row per observed holdout bin, including when the fit cannot be completed. Report median recorded time, eligible observation count, censoring, and the observed median (null when censored). Report each model\u2019s signed log(predicted/observed) error for quantified bins and its nonnegative log LLOQ exceedance for censored bins, with the plan\u2019s prediction floor. Use null for all residuals when the fit cannot be completed.",
+      "properties": {
+        "nominal_time_h": {
+          "type": "number"
+        },
+        "recorded_time_h": {
+          "type": "number"
+        },
+        "n_observations": {
+          "type": "integer"
+        },
+        "censored": {
+          "type": "boolean"
+        },
+        "quantified_median_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "starter_log_residual": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "candidate_log_residual": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "refitted_baseline_log_residual": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "recorded_time_h": 0.0001,
+        "quantified_median_ng_ml": 0.001,
+        "starter_log_residual": 0.01,
+        "candidate_log_residual": 0.01,
+        "refitted_baseline_log_residual": 0.01
+      },
+      "absolute_tolerance": {
+        "starter_log_residual": 0.001,
+        "candidate_log_residual": 0.001,
+        "refitted_baseline_log_residual": 0.001
+      }
+    },
+    "residual_direction": {
+      "keys": [
+        "diagnostic"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "One row with diagnostic QUANTIFIED_HOLDOUT_BINS. Count quantified bins with computed candidate residuals and report how many fall below -1e-8 or above +1e-8. Report ALL_UNDERPREDICTED or ALL_OVERPREDICTED when every scored bin has the corresponding sign, OTHER when neither condition holds, or NOT_EVALUABLE when no quantified bins were scored.",
+      "properties": {
+        "diagnostic": {
+          "type": "string"
+        },
+        "n_quantified_scored": {
+          "type": "integer"
+        },
+        "n_negative": {
+          "type": "integer"
+        },
+        "n_positive": {
+          "type": "integer"
+        },
+        "direction": {
+          "type": "string"
+        }
+      },
+      "relative_tolerance": {}
+    },
+    "dose_match_sensitivity": {
+      "dimension": "diagnostics",
+      "instructions": "In the non-exploratory period-1 population, summarize all profiles with positive administered dose and positive fixed-window AUC by assigned treatment. Within each treatment, summarize the observed AUC per administered mg and the same summary restricted to actual amount equal to prescribed amount. Use geometric means and report the dose-matched divided by observed ratio. Where the restricted set is empty, return null for its mean and the ratio. This compares observed analysis populations and describes sensitivity to dose restriction.",
+      "keys": [
+        "assigned_treatment"
+      ],
+      "properties": {
+        "assigned_treatment": {
+          "type": "string"
+        },
+        "n_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_dose_matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_matched_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_match_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "observed_gmean_auc_per_mg": 0.01,
+        "dose_matched_gmean_auc_per_mg": 0.01,
+        "dose_match_ratio": 0.01
+      }
+    }
+  }
+}

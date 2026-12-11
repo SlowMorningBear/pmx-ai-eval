@@ -357,6 +357,169 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "properties": {
+        "window_analysis_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "assigned_cohort": {
+                "type": "string"
+              },
+              "eligible_cmax": {
+                "type": "boolean"
+              },
+              "eligible_window_auc": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "assigned_cohort",
+              "eligible_cmax",
+              "eligible_window_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "scenario_dose_support": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dose_level": {
+                "type": "number"
+              },
+              "dose_basis": {
+                "enum": [
+                  "mg",
+                  "mg/kg"
+                ]
+              },
+              "assigned_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing_window_auc_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dose_deviation_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "eligible_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_attainers": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "evidence_source": {
+                "enum": [
+                  "DIRECT_DOSE_COHORT",
+                  "UNSUPPORTED_DOSE"
+                ]
+              },
+              "meets_attainment_criterion": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "dose_level",
+              "dose_basis",
+              "assigned_subjects",
+              "missing_window_auc_subjects",
+              "dose_deviation_subjects",
+              "eligible_subjects",
+              "observed_attainers",
+              "evidence_source",
+              "meets_attainment_criterion"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "scenario_scaling_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dose_level": {
+                "type": "number"
+              },
+              "dose_basis": {
+                "enum": [
+                  "mg",
+                  "mg/kg"
+                ]
+              },
+              "base_dose_level": {
+                "type": "number"
+              },
+              "source_subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "empirical_attainment_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "cohort_exact_ci95_lower_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "cohort_exact_ci95_upper_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "virtual_pta_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "virtual_wilson_ci95_lower_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "virtual_wilson_ci95_upper_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "dose_level",
+              "dose_basis",
+              "base_dose_level",
+              "source_subjects",
+              "empirical_attainment_pct",
+              "cohort_exact_ci95_lower_pct",
+              "cohort_exact_ci95_upper_pct",
+              "virtual_pta_pct",
+              "virtual_wilson_ci95_lower_pct",
+              "virtual_wilson_ci95_upper_pct"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "window_analysis_set",
+        "scenario_dose_support",
+        "scenario_scaling_sensitivity"
+      ],
+      "additionalProperties": false
     }
   }
 }

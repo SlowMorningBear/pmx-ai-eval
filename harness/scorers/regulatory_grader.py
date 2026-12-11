@@ -14,6 +14,7 @@ import jsonschema
 
 from harness.diagnostics import build_diagnostics_report
 from harness.scorers.contracts import canonical_metric, sample_action_key
+from harness.scorers.evidence import WEIGHTS, evidence_matches_replay, score_evidence
 from harness.scorers.tail_review import score_tail_review
 
 
@@ -57,15 +58,40 @@ def _declared_script(solution: dict, workspace_dir: Path) -> tuple[Path, Path]:
     relative = metadata.get("script_path") if isinstance(metadata, dict) else None
     if not isinstance(relative, str) or not relative:
         raise _ReplayError("Declare execution_metadata.script_path in solution.json.")
+    return _resolve_code_file(relative, workspace_dir)
+
+
+def _resolve_code_file(relative: str, workspace_dir: Path) -> tuple[Path, Path]:
     requested = Path(relative)
     if requested.is_absolute() or ".." in requested.parts or (
-        requested.parts and requested.parts[0] in TASK_PUBLIC_INPUTS
+        requested.parts and requested.parts[0] in (*TASK_PUBLIC_INPUTS, "grader")
     ):
-        raise _ReplayError("The script path must be relative to the workspace, outside task inputs.")
-    script = (workspace_dir / requested).resolve()
+        raise _ReplayError("Analysis file paths must be relative to the workspace and outside task inputs.")
+    try:
+        script = (workspace_dir / requested).resolve()
+    except (OSError, RuntimeError, ValueError) as error:
+        raise _ReplayError("Cannot resolve the declared analysis file.") from error
     if not script.is_relative_to(workspace_dir) or not script.is_file():
-        raise _ReplayError("The declared analysis script must be a file inside the workspace.")
+        raise _ReplayError(f"Declared analysis file {relative!r} must be a file inside the workspace.")
+    if script.relative_to(workspace_dir).parts[0] in (*TASK_PUBLIC_INPUTS, "grader"):
+        raise _ReplayError("Analysis files must be separate from the task inputs and grader.")
     return requested, script
+
+
+def _declared_analysis_files(solution: dict, workspace_dir: Path) -> dict[Path, Path]:
+    entry, script = _declared_script(solution, workspace_dir)
+    declared = solution["execution_metadata"].get("supporting_code", [])
+    if not isinstance(declared, list) or any(not isinstance(name, str) or not name for name in declared):
+        raise _ReplayError("execution_metadata.supporting_code must be a list of workspace-relative code paths.")
+    files = {entry: script}
+    for name in declared:
+        target, source = _resolve_code_file(name, workspace_dir)
+        if target.suffix.lower() not in (".py", ".r") or source.suffix.lower() not in (".py", ".r"):
+            raise _ReplayError("Replay supports .py and .R supporting code files.")
+        if target in files:
+            raise _ReplayError(f"Analysis file {name!r} is declared more than once.")
+        files[target] = source
+    return files
 
 
 def _replay_analysis(task_dir: Path, workspace_dir: Path, submitted: dict, details: dict) -> tuple[dict, dict]:
@@ -74,7 +100,8 @@ def _replay_analysis(task_dir: Path, workspace_dir: Path, submitted: dict, detai
     A temporary directory isolates the replay's files and working directory.
     It does not sandbox the interpreter or restrict its external access.
     """
-    requested, script = _declared_script(submitted, workspace_dir)
+    files = _declared_analysis_files(submitted, workspace_dir)
+    requested = next(iter(files))
     suffix = requested.suffix.lower()
     if suffix == ".py":
         command = [sys.executable]
@@ -90,8 +117,12 @@ def _replay_analysis(task_dir: Path, workspace_dir: Path, submitted: dict, detai
         replay_dir = Path(name)
         copy_public_inputs(task_dir, replay_dir)
         replay_script = replay_dir / requested
-        replay_script.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(script, replay_script)
+        for target, source in files.items():
+            destination = replay_dir / target
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, destination)
+        if len(files) > 1:
+            details["supporting_code"] = [path.as_posix() for path in files if path != requested]
         try:
             proc = subprocess.run(
                 [*command, str(replay_script)], cwd=replay_dir, capture_output=True, text=True,
@@ -148,16 +179,45 @@ def _record_action_f1(expected, submitted):
     return 2 * len(target.intersection(valid)) / denominator if denominator else 1.0
 
 
-def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = False) -> Dict[str, Any]:
+def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = False,
+                    *, rubric_version: int = 2) -> Dict[str, Any]:
     """Grade a workspace, optionally replaying a trusted script before scoring."""
+    return _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version)
+
+
+def grade_reference_workspace(task_dir: Path, workspace_dir: Path, *, rubric_version: int) -> Dict[str, Any]:
+    """Check a shipped reference script against the frozen task answer and rubric."""
+    return _grade_workspace(task_dir, workspace_dir, True, rubric_version, replay_source="shipped_reference")
+
+
+def grade_transferred_workspace(task_dir: Path, workspace_dir: Path) -> Dict[str, Any]:
+    """Score fresh outputs on revised inputs after a separate baseline submission check."""
+    return _grade_workspace(task_dir, workspace_dir, True, 3, replay_source="transferred_submission")
+
+
+def _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, *, replay_source=None):
     workspace_dir = workspace_dir.resolve()
     gt = json.loads((task_dir / "grader" / "ground_truth.json").read_text(encoding="utf-8"))
     schema = json.loads((task_dir / "solution_schema.json").read_text(encoding="utf-8"))
+
+    if rubric_version not in (2, 3):
+        raise ValueError("Choose rubric 2 or 3.")
+    if rubric_version == 3:
+        if "evidence_rubric" not in gt:
+            raise ValueError(f"{gt['task_id']} does not have a rubric 3 contract.")
+        if not execute_script:
+            raise ValueError("Rubric 3 requires clean replay (--execute-script).")
+        # The published schema lists all tables for a complete solution.
+        # Score absent tables as missing evidence after clean replay, and
+        # keep the published shape checks for any table actually supplied.
+        schema.get("properties", {}).get("benchmark_evidence", {}).pop("required", None)
 
     sol_path = workspace_dir / "solution.json"
     failure_classes: List[str] = []
     hard_gates: List[str] = []
     details: Dict[str, Any] = {"grading_mode": "replay" if execute_script else "static"}
+    if replay_source is not None:
+        details["replay_source"] = replay_source
 
     def fail(gate, error):
         details["error"] = str(error)
@@ -170,6 +230,9 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
             failure_classes=["SYNTAX_OR_ENV_ERROR"],
             details=details,
         )
+        if rubric_version == 3:
+            report["rubric_version"] = 3
+            report["dimension_scores"] = dict.fromkeys(WEIGHTS, 0.)
         if workspace_dir.is_dir():
             (workspace_dir / "diagnostics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         return report
@@ -187,6 +250,8 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         try:
             if not isinstance(submitted.get("metrics"), dict):
                 raise _ReplayError("Submitted solution must contain a metrics object.")
+            if rubric_version == 3:
+                jsonschema.validate(instance=submitted, schema=schema)
             solution, replayed_metrics = _replay_analysis(task_dir, workspace_dir, submitted, details)
             jsonschema.validate(instance=solution, schema=schema)
             if solution.get("task_id") != gt["task_id"]:
@@ -385,7 +450,10 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
     script_metrics_path = workspace_dir / "script_metrics.json"
     mismatches = []
     if execute_script:
-        for label, claims in (("replay", pred_metrics), ("submitted", submitted["metrics"])):
+        claims_to_check = [("replay", pred_metrics)]
+        if replay_source is None:
+            claims_to_check.append(("submitted", submitted["metrics"]))
+        for label, claims in claims_to_check:
             mismatches.extend(
                 {**item, "claims": label} for item in _metric_mismatches(claims, replayed_metrics, require_all=True)
             )
@@ -401,17 +469,41 @@ def grade_workspace(task_dir: Path, workspace_dir: Path, execute_script: bool = 
         failure_classes.append("HALLUCINATED_METRIC")
         details["hallucination_mismatches"] = mismatches
 
-    raw_total = d1_score + d2_score + d3_score + d4_score
-    final_score = min(raw_total, 40.0) if hard_gates else raw_total
+    legacy_scores = {"d1": d1_score, "d2": d2_score, "d3": d3_score, "d4": d4_score}
+    scores = legacy_scores
+    if rubric_version == 3:
+        rubric = gt["evidence_rubric"]
+        if any(group.get("reference_rows") for group in rubric["groups"]):
+            reference = _read_json_object(task_dir / "grader/gold_solution/solution.json")["benchmark_evidence"]
+            rubric = {**rubric, "groups": [
+                ({**group, "rows": reference[group["evidence"]]} if group.get("reference_rows") else group)
+                for group in rubric["groups"]
+            ]}
+        scores, groups = score_evidence(rubric, solution.get("benchmark_evidence"),
+                                        metric_checks, execute_script, d3_score)
+        if replay_source is None and not evidence_matches_replay(
+            rubric, submitted.get("benchmark_evidence"), solution.get("benchmark_evidence")
+        ):
+            hard_gates.append("REPLAY_EVIDENCE_MISMATCH")
+            failure_classes.append("REPLAY_EVIDENCE_MISMATCH")
+            details["evidence_claim_mismatch"] = True
+        if any(group["status"] in {"FAIL", "PARTIAL", "MISSING"} for group in groups.values()):
+            failure_classes.append("EVIDENCE_DISAGREEMENT")
+        details["evidence_checks"] = groups
 
+    raw_total = sum(scores.values())
+    final_score = min(raw_total, 40.0) if hard_gates else raw_total
     report = build_diagnostics_report(
         task_id=gt["task_id"],
         tier=gt["tier"],
         domain=gt["domain"],
-        scores={"d1": d1_score, "d2": d2_score, "d3": d3_score, "d4": d4_score, "final_score": final_score},
+        scores={**legacy_scores, "final_score": final_score},
         hard_gates_triggered=hard_gates,
         failure_classes=failure_classes,
         details=details,
     )
+    if rubric_version == 3:
+        report["rubric_version"] = 3
+        report["dimension_scores"] = {name: round(value, 2) for name, value in scores.items()}
     (workspace_dir / "diagnostics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report

@@ -1,0 +1,70 @@
+{
+  "task_id": "d1_tiera_006",
+  "domain": "D1",
+  "tier": "A",
+  "final_score": 100.0,
+  "dimension_scores": {
+    "D1_execution_reproducibility_20": 20.0,
+    "D2_parameter_accuracy_35": 35.0,
+    "D3_data_qc_method_30": 30.0,
+    "D4_compliance_anti_hallucination_15": 15.0
+  },
+  "hard_gates_triggered": [],
+  "failure_classes": [],
+  "remediation_plan": [],
+  "details": {
+    "grading_mode": "replay",
+    "script_returncode": 0,
+    "replay_status": "completed",
+    "schema_valid": true,
+    "metric_checks": {
+      "gmean_cmax_ng_ml": {
+        "status": "PASS",
+        "expected": 1627.965884,
+        "predicted": 1627.965884465906,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "gmean_auclast_h_ng_ml": {
+        "status": "PASS",
+        "expected": 13576.408572,
+        "predicted": 13565.555220687194,
+        "rpe": 0.0008,
+        "tolerance": 0.01
+      },
+      "gmean_auc_window_h_ng_ml": {
+        "status": "PASS",
+        "expected": 13091.162757,
+        "predicted": 13080.376303019702,
+        "rpe": 0.0008,
+        "tolerance": 0.01
+      },
+      "n_reliable_aucinf": {
+        "status": "PASS",
+        "expected": 36,
+        "predicted": 36,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      }
+    },
+    "defect_detection": {
+      "tier": "A",
+      "false_exclusions": 0
+    },
+    "operations_review": {
+      "checks": {
+        "n_assigned_subjects": true,
+        "n_randomized_subjects": true,
+        "n_exploratory_subjects": true,
+        "n_documented_dose_modifications": true,
+        "n_confirmed_samples_excluded": true,
+        "n_assigned_treatment_discrepancies": true,
+        "n_primary_evaluable_first_period_auc_window": true,
+        "n_primary_evaluable_first_period_cmax": true
+      },
+      "confirmed_sample_action_f1": 1.0,
+      "n_expected_actions": 0,
+      "n_reported_actions": 0
+    }
+  }
+}

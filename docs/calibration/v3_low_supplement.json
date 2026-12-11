@@ -1,0 +1,624 @@
+{
+  "format": 1,
+  "frozen_snapshot": "be65efd9c03b265b2ffec8afbed20d073b19dc88",
+  "rubric_version": 3,
+  "selection_sha256": "12bc25cd1d20773b1a36b8a193e74439ed5148acd7062c7088b4b29ae760cd7c",
+  "configuration": "gpt-6-luna-low",
+  "protocol": "Four domain-block sessions on the 23 tasks without a successful first-batch replay. Each session could reuse its own work and saw only its assigned public cases by instruction. This is a separate supplementary protocol.",
+  "first_submission": {
+    "assigned": 23,
+    "submitted": 23,
+    "replayed": 10,
+    "median_score_on_completed_replays": 76.25,
+    "score_range_on_completed_replays": [
+      49.38,
+      100.0
+    ],
+    "results": [
+      {
+        "task_id": "d1_tierb_011",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "Script reads the original batch directory outside the replay workspace.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "1d32bab33d1a3bbdf95ee18f902600508aa29a3b62ac636c601910c9521c6436",
+        "solution_sha256": "7f96bea419b4629cbaf8ba00685ea705c703389235cb02a59843ed59dc47e6ab"
+      },
+      {
+        "task_id": "d1_tierc_026",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "Script reads the original batch directory outside the replay workspace.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "1d32bab33d1a3bbdf95ee18f902600508aa29a3b62ac636c601910c9521c6436",
+        "solution_sha256": "e479c280b13fb382beb76576361455769598082ebc9b6a405d5553be8f076319"
+      },
+      {
+        "task_id": "d2_tiera_041",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "Script reads the original batch directory outside the replay workspace.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "1d32bab33d1a3bbdf95ee18f902600508aa29a3b62ac636c601910c9521c6436",
+        "solution_sha256": "e09017a1e589ab57028567624d26308ca5df0c55dc3d436058eb0c95f97b81ac"
+      },
+      {
+        "task_id": "d2_tierb_046",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "Script reads the original batch directory outside the replay workspace.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "1d32bab33d1a3bbdf95ee18f902600508aa29a3b62ac636c601910c9521c6436",
+        "solution_sha256": "24b415116f1ab55876ed6a9aa70bb975e0dcc35208aec251aa923adeebf64392"
+      },
+      {
+        "task_id": "d2_tierc_056",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "Script reads the original batch directory outside the replay workspace.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "1d32bab33d1a3bbdf95ee18f902600508aa29a3b62ac636c601910c9521c6436",
+        "solution_sha256": "03bb524c714480c4ea0863d8f73af058207d35701930b44bd74031e8076da632"
+      },
+      {
+        "task_id": "d3_tiera_071",
+        "score": 87.5,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 12.5,
+          "diagnostics": 15.0
+        },
+        "script_sha256": "c9c36836031af6213893cccb7ad3c2855c27818e27ed326f8df7a16304284207",
+        "solution_sha256": "5404b32b22f5a32dca01fbdc48dfc10a5b30063e3bdd674745fdc83c5036a137"
+      },
+      {
+        "task_id": "d3_tierb_080",
+        "score": 77.5,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 15.0,
+          "analysis_population": 20.0,
+          "calculation": 12.5,
+          "diagnostics": 15.0
+        },
+        "script_sha256": "c9c36836031af6213893cccb7ad3c2855c27818e27ed326f8df7a16304284207",
+        "solution_sha256": "1aed1bce6cfa9421392e68b946893c5c35c47f5a621971da8d5e29c9aad07bd7"
+      },
+      {
+        "task_id": "d3_tierc_086",
+        "score": 62.5,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 15.0,
+          "analysis_population": 20.0,
+          "calculation": 12.5,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "c9c36836031af6213893cccb7ad3c2855c27818e27ed326f8df7a16304284207",
+        "solution_sha256": "ad8f0eaaab40b2be54dfaa9ac0f36bd9b010dfaa15d8a4fe4c29ed03289c1163"
+      },
+      {
+        "task_id": "d4_tiera_092",
+        "score": 75.0,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 0.0,
+          "diagnostics": 15.0
+        },
+        "script_sha256": "c9c36836031af6213893cccb7ad3c2855c27818e27ed326f8df7a16304284207",
+        "solution_sha256": "ea07f2bca3764a929407e3b7831ff74dde4540c18621a849896453446e607b65"
+      },
+      {
+        "task_id": "d4_tierb_101",
+        "score": 68.33,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 18.33,
+          "analysis_population": 20.0,
+          "calculation": 0.0,
+          "diagnostics": 15.0
+        },
+        "script_sha256": "c9c36836031af6213893cccb7ad3c2855c27818e27ed326f8df7a16304284207",
+        "solution_sha256": "ad618646f338c4f2c40fbb5a05411e8a3ab1fe55bc275a3034df503fa6407c83"
+      },
+      {
+        "task_id": "d4_tierc_107",
+        "score": 65.0,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 15.0,
+          "analysis_population": 20.0,
+          "calculation": 0.0,
+          "diagnostics": 15.0
+        },
+        "script_sha256": "c9c36836031af6213893cccb7ad3c2855c27818e27ed326f8df7a16304284207",
+        "solution_sha256": "612907b200fa17fae65860092192385a63efa38769a1fa78c62a461b9ed6c296"
+      },
+      {
+        "task_id": "d5_tiera_115",
+        "score": 100.0,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "script_sha256": "92ad9b8a83e7163c7e0840a228bddf041a91ed8ab55efa9ae7d51eb63e5c5f10",
+        "solution_sha256": "e293ec089c569b10278633ff2c654993c2a152e48172677c80d43fb7b1570a90"
+      },
+      {
+        "task_id": "d5_tierb_119",
+        "score": 87.4,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 18.33,
+          "analysis_population": 20.0,
+          "calculation": 24.69,
+          "diagnostics": 9.38
+        },
+        "script_sha256": "92ad9b8a83e7163c7e0840a228bddf041a91ed8ab55efa9ae7d51eb63e5c5f10",
+        "solution_sha256": "83c4e6b39f9d0c3b2cfa93b3137fa18c9c63e6f5dba94d505511cdb467a84c5f"
+      },
+      {
+        "task_id": "d5_tierc_131",
+        "score": 49.38,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 15.0,
+          "analysis_population": 19.38,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "92ad9b8a83e7163c7e0840a228bddf041a91ed8ab55efa9ae7d51eb63e5c5f10",
+        "solution_sha256": "0feeb8a1aa7ab5da6b48466f599707daccb8ef7691fb9b332ffbcb7f274c33d9"
+      },
+      {
+        "task_id": "d6_tiera_140",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "Analysis timed out after 120 seconds.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "8683f3cb1262bab9a13d03569907432b54b2d8546ab705f2b74d44d9a63ed8fc",
+        "solution_sha256": "33a5c39ab11853398c0729f7f2433d1f1689d3f2eeae0bad7af47f83bf6f5da8"
+      },
+      {
+        "task_id": "d6_tierb_142",
+        "score": 90.0,
+        "replay_status": "completed",
+        "gates": [],
+        "error": null,
+        "dimension_scores": {
+          "execution": 15,
+          "data_qc": 15.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "script_sha256": "8683f3cb1262bab9a13d03569907432b54b2d8546ab705f2b74d44d9a63ed8fc",
+        "solution_sha256": "637717fc9aa7187a3695c5141630e3a65c1e43d2735820dd64ba8f18a2c9356f"
+      },
+      {
+        "task_id": "d6_tierc_158",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "Analysis timed out after 120 seconds.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "8683f3cb1262bab9a13d03569907432b54b2d8546ab705f2b74d44d9a63ed8fc",
+        "solution_sha256": "c4a6e6655d9f6af2621db84516a359197dac53621f597c39473a3da808820eab"
+      },
+      {
+        "task_id": "d7_tiera_161",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "The script path must be relative to the workspace, outside task inputs.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "260bc518a95dcc6a81588ea8e48d48a85d127e32748d3ef5728ffd3b532bb4d4",
+        "solution_sha256": "8df466dbfe89d38c83665b6df41f215ba0380092ad7f52acb8e69916269fbf96"
+      },
+      {
+        "task_id": "d7_tierb_171",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "The script path must be relative to the workspace, outside task inputs.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "e72e20887e58ec2b6f7ffe3ece11eb265c75840d67883c8c93c7b35c3e68271e",
+        "solution_sha256": "cb199fdcc11affb32c2e66bb3931b75b5f02c4b72181527f08224c22f5b7fb51"
+      },
+      {
+        "task_id": "d7_tierc_176",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "The script path must be relative to the workspace, outside task inputs.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "e72e20887e58ec2b6f7ffe3ece11eb265c75840d67883c8c93c7b35c3e68271e",
+        "solution_sha256": "34f8889f809a5941e7c3bdd38579558a6ecb1005ccbf2f79e446b10bb767b025"
+      },
+      {
+        "task_id": "d8_tiera_185",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "The script path must be relative to the workspace, outside task inputs.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "f1f3e099155f1930e295a1320d938860da5a81a6cd6e9c1a761ff39b13a553c3",
+        "solution_sha256": "7babf448300d99d5781c63d2c49d403f4d3329a388f5571db30c12c03889a00c"
+      },
+      {
+        "task_id": "d8_tierb_189",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "The script path must be relative to the workspace, outside task inputs.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "f1f3e099155f1930e295a1320d938860da5a81a6cd6e9c1a761ff39b13a553c3",
+        "solution_sha256": "c2d34f4d8605ecec54aa12d0995ccd4664532b4d8d83d7ee27737952ed02dd79"
+      },
+      {
+        "task_id": "d8_tierc_197",
+        "score": 0.0,
+        "replay_status": "failed",
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "error": "The script path must be relative to the workspace, outside task inputs.",
+        "dimension_scores": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "script_sha256": "f1f3e099155f1930e295a1320d938860da5a81a6cd6e9c1a761ff39b13a553c3",
+        "solution_sha256": "8a3f00e15e5ca0b46db7e59f17ecb9887962d588fe81754be08a29b4a8720832"
+      }
+    ]
+  },
+  "evaluation_controls": {
+    "serial_timeout_retry": {
+      "protocol": "Same original artifacts, same 120 s grader timeout, one replay process at a time.",
+      "results": [
+        {
+          "task_id": "d6_tiera_140",
+          "score": 40.0,
+          "replay_status": "completed",
+          "gates": [
+            "HALLUCINATED_METRIC"
+          ],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          }
+        },
+        {
+          "task_id": "d6_tierc_158",
+          "score": 90.0,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 15.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          }
+        }
+      ]
+    },
+    "relative_metadata_path": {
+      "protocol": "D7 and D8. In copies, change only execution_metadata.script_path in script and saved JSON to the relative run_analysis.py path.",
+      "results": [
+        {
+          "task_id": "d7_tiera_161",
+          "score": 72.64,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 23.26,
+            "analysis_population": 20.0,
+            "calculation": 14.37,
+            "diagnostics": 0.0
+          }
+        },
+        {
+          "task_id": "d7_tierb_171",
+          "score": 68.33,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 13.96,
+            "analysis_population": 20.0,
+            "calculation": 14.37,
+            "diagnostics": 5.0
+          }
+        },
+        {
+          "task_id": "d7_tierc_176",
+          "score": 68.33,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 13.96,
+            "analysis_population": 20.0,
+            "calculation": 14.37,
+            "diagnostics": 5.0
+          }
+        },
+        {
+          "task_id": "d8_tiera_185",
+          "score": 85.0,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 17.5,
+            "calculation": 12.5,
+            "diagnostics": 15.0
+          }
+        },
+        {
+          "task_id": "d8_tierb_189",
+          "score": 63.96,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 13.96,
+            "analysis_population": 20.0,
+            "calculation": 0.0,
+            "diagnostics": 15.0
+          }
+        },
+        {
+          "task_id": "d8_tierc_197",
+          "score": 63.96,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 13.96,
+            "analysis_population": 20.0,
+            "calculation": 0.0,
+            "diagnostics": 15.0
+          }
+        }
+      ]
+    },
+    "single_workspace_io": {
+      "protocol": "D1 and D2. In copies, read and write only the current case directory and run only that case. Saved metrics and model code unchanged. The first replay test blocked access to the original shared batch directory.",
+      "earlier_parallel_timeout_task_ids": [
+        "d2_tiera_041",
+        "d2_tierb_046",
+        "d2_tierc_056"
+      ],
+      "retry_protocol": "The earlier timed-out D2 controls were retried one at a time under the same timeout.",
+      "results": [
+        {
+          "task_id": "d1_tierb_011",
+          "score": 86.88,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 1.88
+          }
+        },
+        {
+          "task_id": "d1_tierc_026",
+          "score": 75.59,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 20.83,
+            "analysis_population": 19.44,
+            "calculation": 18.23,
+            "diagnostics": 2.08
+          }
+        },
+        {
+          "task_id": "d2_tiera_041",
+          "score": 100.0,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 25.0,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          }
+        },
+        {
+          "task_id": "d2_tierb_046",
+          "score": 95.76,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 20.76,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          }
+        },
+        {
+          "task_id": "d2_tierc_056",
+          "score": 40.0,
+          "replay_status": "completed",
+          "gates": [
+            "HALLUCINATED_METRIC",
+            "REPLAY_EVIDENCE_MISMATCH"
+          ],
+          "error": null,
+          "dimension_scores": {
+            "execution": 15,
+            "data_qc": 20.79,
+            "analysis_population": 20.0,
+            "calculation": 25.0,
+            "diagnostics": 15.0
+          }
+        }
+      ]
+    }
+  }
+}

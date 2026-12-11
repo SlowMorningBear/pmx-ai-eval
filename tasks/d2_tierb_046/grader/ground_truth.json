@@ -1223,5 +1223,114 @@
       "observed_tail_auc_gmean_h_ng_ml": 14581.3599,
       "capped_tail_auc_gmean_h_ng_ml": 12714.5453
     }
+  },
+  "evidence_rubric": {
+    "version": 3,
+    "groups": [
+      {
+        "id": "window_analysis_set",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "window_analysis_set",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "covariate_screen_fit",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "covariate_screen_fit",
+        "keys": [
+          "model"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "log_weight_crcl_correlation": 0.002,
+          "weight_coefficient": 0.002,
+          "crcl_coefficient": 0.002,
+          "residual_log_rmse": 0.002
+        }
+      },
+      {
+        "id": "dose_match_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "dose_match_sensitivity",
+        "keys": [
+          "assigned_treatment"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "observed_gmean_auc_per_mg": 0.01,
+          "dose_matched_gmean_auc_per_mg": 0.01,
+          "dose_match_ratio": 0.01
+        }
+      },
+      {
+        "id": "model_scope",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "model_scope",
+        "keys": [
+          "scenario",
+          "item"
+        ],
+        "reference_rows": true,
+        "exact": true,
+        "allow_partial_for_null_fields": [
+          "count"
+        ]
+      },
+      {
+        "id": "model_fit",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "model_fit",
+        "keys": [
+          "scenario",
+          "term"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "estimate": 0.035,
+          "standard_error": 0.08
+        },
+        "absolute_tolerance": {
+          "estimate": 0.001,
+          "standard_error": 0.001
+        }
+      },
+      {
+        "id": "model_prediction",
+        "dimension": "diagnostics",
+        "weight": 3,
+        "evidence": "model_prediction",
+        "keys": [
+          "scenario",
+          "stratum",
+          "metric"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "value": 0.035
+        },
+        "absolute_tolerance": {
+          "value": 0.002
+        }
+      },
+      {
+        "id": "prespecified_metrics",
+        "dimension": "calculation",
+        "weight": 2,
+        "metrics": [
+          "n_evaluable_window_auc",
+          "gmean_auc_window_per_mg",
+          "log_crcl_exposure_association_adjusted_for_log_wt",
+          "model_scope"
+        ]
+      }
+    ]
   }
 }

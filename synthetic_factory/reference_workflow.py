@@ -57,7 +57,7 @@ def _crossover_summary(profiles, plan):
     return summary, {"crossover": result}
 
 
-def calculate_metrics(joined, profiles, primary, plan):
+def calculate_metrics(joined, profiles, primary, plan, *, include_evidence=False):
     domain = plan["domain"]
     first = primary.loc[primary["PERIOD"].eq(1) & primary["AMT"].gt(0)].copy()
     first["AUC_PER_MG"] = first["AUC_FIXED"] / first["AMT"]
@@ -150,7 +150,10 @@ def calculate_metrics(joined, profiles, primary, plan):
         distinct = analysis.drop_duplicates(["USUBJID", "PERIOD"]).copy()
         distinct["AMT"] = distinct["ADMINISTERED_DOSE_MG"]
         distinct["EVID"] = 1
-        diagnostic = evaluate_diagnostic_challenge(pd.concat([analysis, distinct], ignore_index=True), plan["mechanism"])
+        diagnostic_data = pd.concat([analysis, distinct], ignore_index=True)
+        diagnostic = evaluate_diagnostic_challenge(
+            diagnostic_data, plan["mechanism"], **({"include_evidence": True} if include_evidence else {})
+        )
         keys = ("period1_postdose_blq_pct", "training_subject_count", "holdout_subject_count",
                 "training_censored_bin_count", "holdout_censored_bin_count",
                 "fit_status", "heldout_starter_log_rmse", "heldout_candidate_log_rmse",
@@ -174,7 +177,7 @@ def calculate_metrics(joined, profiles, primary, plan):
     raise ValueError(f"Unknown task domain {domain}")
 
 
-def evaluate_release_task(workspace, write_outputs=False):
+def evaluate_release_task(workspace, write_outputs=False, *, evidence_builder=None):
     workspace = Path(workspace)
     plan = json.loads((workspace / "docs" / "analysis_plan.json").read_text())
     data = standardize_records(pd.read_csv(workspace / plan["primary_data"], low_memory=False))
@@ -182,7 +185,9 @@ def evaluate_release_task(workspace, write_outputs=False):
     doses = pd.read_csv(workspace / "data" / "administration.csv")
     resolution = pd.read_csv(workspace / "data" / "sample_adjudication.csv")
     joined, profiles, primary, counts = assemble_analysis(data, assignment, doses, resolution, plan)
-    metrics, diagnostics = calculate_metrics(joined, profiles, primary, plan)
+    metrics, diagnostics = calculate_metrics(
+        joined, profiles, primary, plan, include_evidence=evidence_builder is not None
+    )
     actions = [
         {"usubjid": row.USUBJID, "period": int(row.PERIOD), "nominal_h": float(row.NOMTIME),
          "defect_type": "CONFIRMED_SAMPLE_DISCREPANCY", "action_taken": "EXCLUDE_SAMPLE",
@@ -196,6 +201,10 @@ def evaluate_release_task(workspace, write_outputs=False):
         "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
         "execution_metadata": {"script_path": "run_analysis.py", "seed": plan["seed"], "software_stack": "Python, NumPy, pandas and SciPy"},
     }
+    if evidence_builder is not None:
+        solution["benchmark_evidence"] = evidence_builder(workspace, joined, profiles, primary, assignment, diagnostics, plan)
+        if "diagnostic" in diagnostics:
+            diagnostics["diagnostic"].pop("_pk_evidence", None)
     if plan["tier"] in {"B", "C"}:
         # The unresolved screen and sensitivity both use the adjudicated
         # observation set. Known ineligible specimens stay in the source file.

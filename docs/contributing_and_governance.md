@@ -1,20 +1,26 @@
-# Contributing & Benchmark Governance SOP
+# Contributing and benchmark governance
 
-## 1. Language Policy
-All files in this repository — code, comments, synthetic generators, specifications, protocols, task prompts, regulatory review notes, issues, and Pull Requests — must be written strictly in **English**.
+## Language and source material
 
-## 2. Submitting an Agent Evaluation to `LEADERBOARD.md`
-To preserve benchmark credibility and prevent cherry-picking, leaderboard PRs must include:
-1. **Agent Metadata**: Agent name, version/commit hash, adapter mode (`CLI`, `IDE`, or `Custom SDK`), and underlying LLM ID(s).
-2. **Reproducible Logs**: Full execution summary (`eval_summary.json`) and per-task `diagnostics.json` outputs.
-3. **Efficiency Metrics**: Mean wall-clock runtime and estimated API token/USD cost per task.
-4. **Held-Out Integrity**: Official rankings require verification on the current quarterly held-out seed rotation.
+Write current code, comments, synthetic generators, specifications, protocols, prompts, review notes, issues and pull requests in English. The publisher's archived v2.0 white paper retains its original Chinese text. The bank master plan describes the current design and its limitations. [Design archive](history/README.md) · [Bank master plan](BANK_MASTER_PLAN.md)
 
-## 3. Contributing a New Pharmacometrics Task
-Every new task PR must pass the **Dual-Expert Review Gate**:
-- **Zero Proprietary Data**: Only public classic datasets (with license citation) or parameterized scripts inside `synthetic_factory/`.
-- **Complete Bundle**: Must contain `task.yaml`, `prompt.md`, `docs/`, `data/`, `solution_schema.json`, `grader/grade.py`, `grader/ground_truth.json`, and `grader/regulatory_review_note.md`.
-- **Gold + Adversarial Verification**: Every task must include a verified Gold Solution (scoring >= 95) and at least one adversarial baseline (e.g., naive fit on Tier C dirty data triggering the <= 40 hard-fail cap) passing CI.
+## Submitting an agent evaluation
 
-## 4. Anti-Contamination Quarterly Seed Rotation
-The 200-project v1.0 suite is split into **100 Public Dev** projects (full graders open for local agent debugging) and **60 Rolling Held-Out** projects whose synthetic parameters and random seeds are rotated quarterly via `synthetic_factory/`.
+Rubric 3 defines the current bank evidence contract. Pass `--rubric 3` explicitly to the CLI for new comparisons. Give the agent only the exported task workspace. Preserve the public task selection, exact benchmark commit and scorer fingerprint so another evaluator can reproduce the comparison. [Run guide](../RUN_BENCHMARK.md)
+
+- Record the agent name and revision, adapter mode, underlying model IDs and tool settings.
+- Supply the execution summary, per-task diagnostics, assigned task IDs and completed replay count. Include missing submissions when reporting the mean across assigned tasks.
+- Report mean wall-clock runtime and estimated cost per task. Mark unavailable cost or token data explicitly.
+- Compare runs on the same tasks and rubric. Report the split and any earlier access to the cases. [Leaderboard](../LEADERBOARD.md)
+
+## Contributing a task
+
+Submit the task for dual-expert review. Reviewers should check the scientific question, estimand, synthetic inputs, reference calculation and grading behavior against the public study instructions.
+
+- Use synthetic study records and cite the license for public reference materials. Exclude proprietary files and patient records.
+- Include the task metadata, prompt, output schema, input data and study documents. Supply the ground truth, regulatory review note and executable reference analysis under `grader/`. Record any required changes to the shared grader or generator.
+- Verify the reference score by replay and include an incorrect submission that exercises the intended failure condition. Document the expected score or cap and check the actual diagnostics.
+
+## Public splits and evaluation integrity
+
+The released catalog contains 200 tasks. The 125 `dev` tasks and 75 `heldout_rolling` tasks both ship with public inputs and graders. The rolling label identifies a subset within the published snapshot. A claim about performance on unseen cases requires a separately controlled evaluation with documented access and versioning. [Catalog](../catalog.json)

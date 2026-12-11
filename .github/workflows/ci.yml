@@ -1,6 +1,7 @@
 name: pmx-ai-eval CI & Regulatory Self-Audit
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
   pull_request:
@@ -17,5 +18,28 @@ jobs:
           python-version: "3.11"
       - name: Install package
         run: pip install -e .
+      - name: Verify the published task inventory
+        run: python -m harness.bank_inventory
       - name: Run full 200-project regulatory & harness audit suite
         run: python3 -m unittest discover -s tests -v
+      - name: Replay calibration, modeled and revised references
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: >-
+          python -m harness.replay_references
+          --selection docs/calibration/v3_calibration_matrix.json
+          --selection docs/calibration/v3_scientific_revision.json
+          --include-modeled --require-rubric-3
+          --out "${{ runner.temp }}/reference-pilots.json" --jobs 2
+      - name: Replay all 200 release references
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: python -m harness.replay_references --require-rubric-3 --out "${{ runner.temp }}/reference-full.json" --jobs 2
+      - name: Verify the revised D7 holdout reference
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: python -m harness.catalog_transfer prepare --task d7_tierc_178 --out "${{ runner.temp }}/d7-transfer"

@@ -568,6 +568,10 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
         "period1_postdose_blq_pct": float(100 * obs["BLOQ"].eq(1).mean()) if len(obs) else None,
         "training_subject_count": len(subjects) - len(holdout_members),
         "holdout_subject_count": len(holdout_members),
+        "population": [
+            {"usubjid": subject, "split": "HOLDOUT" if subject in holdout_members else "TRAIN"}
+            for subject in sorted(subjects)
+        ],
         "training_bin_count": len(training),
         "holdout_bin_count": len(holdout),
         "training_censored_bin_count": int(training["blq_fraction"].ge(.5).sum()),
@@ -990,6 +994,30 @@ def evaluate_release_task(workspace, write_outputs=False):
         "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
         "execution_metadata": {"script_path": "run_analysis.py", "seed": plan["seed"], "software_stack": "Python, NumPy, pandas and SciPy"},
     }
+    diagnostic = diagnostics["diagnostic"]
+    bins = diagnostic.get("holdout_bin_diagnostics", [])
+    quantified = [row["candidate_log_residual"] for row in bins if not row["censored"]]
+    negative = sum(error < 0 for error in quantified)
+    positive = sum(error > 0 for error in quantified)
+    direction = ("ALL_UNDERPREDICTED" if negative == len(quantified) else
+                 "ALL_OVERPREDICTED" if positive == len(quantified) else "OTHER")
+    solution["benchmark_evidence"] = {
+        "population": diagnostic["population"],
+        "holdout_bins": bins,
+        "residual_direction": [
+            {"diagnostic": "QUANTIFIED_HOLDOUT_BINS", "n_quantified": len(quantified),
+             "n_negative": negative, "direction": direction if quantified else "NOT_EVALUABLE",
+             "model_use": "CAUTION_SYSTEMATIC_BIAS" if quantified and direction != "OTHER"
+             else "NO_UNIFORM_DIRECTION" if quantified else "NOT_EVALUABLE"}
+        ],
+    }
+    if quantified and direction in {"ALL_UNDERPREDICTED", "ALL_OVERPREDICTED"}:
+        verb = "underpredicts" if direction == "ALL_UNDERPREDICTED" else "overpredicts"
+        solution["regulatory_conclusion"] += (
+            f" The candidate {verb} every quantified holdout bin. The aggregated fit "
+            "can rank prediction errors in this exercise, with systematic bias limiting "
+            "the use of its absolute concentration forecasts."
+        )
     if plan["tier"] in {"B", "C"}:
         # The unresolved screen and sensitivity both use the adjudicated
         # observation set. Known ineligible specimens stay in the source file.

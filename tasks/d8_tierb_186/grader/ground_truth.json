@@ -1299,5 +1299,72 @@
       "observed_tail_auc_gmean_h_ng_ml": 11881.7751,
       "capped_tail_auc_gmean_h_ng_ml": 10462.8234
     }
+  },
+  "evidence_rubric": {
+    "version": 3,
+    "groups": [
+      {
+        "id": "window_analysis_set",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "window_analysis_set",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "scenario_dose_support",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "scenario_dose_support",
+        "keys": [
+          "dose_level"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {}
+      },
+      {
+        "id": "scenario_scaling_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "scenario_scaling_sensitivity",
+        "keys": [
+          "dose_level"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "empirical_attainment_pct": 0.002,
+          "cohort_exact_ci95_lower_pct": 0.002,
+          "cohort_exact_ci95_upper_pct": 0.002,
+          "virtual_pta_pct": 0.002,
+          "virtual_wilson_ci95_lower_pct": 0.002,
+          "virtual_wilson_ci95_upper_pct": 0.002
+        }
+      },
+      {
+        "id": "prespecified_metrics",
+        "dimension": "calculation",
+        "weight": 2,
+        "metrics": [
+          "attainment_decision",
+          "selected_scenario_dose",
+          "candidate_1_observed_subjects",
+          "candidate_1_observed_attainment_pct",
+          "candidate_1_virtual_pta_pct",
+          "candidate_1_cohort_exact_ci95_lower_pct",
+          "candidate_1_cohort_exact_ci95_upper_pct",
+          "candidate_1_virtual_wilson_ci95_lower_pct",
+          "candidate_1_virtual_wilson_ci95_upper_pct",
+          "candidate_2_observed_subjects",
+          "candidate_2_observed_attainment_pct",
+          "candidate_2_virtual_pta_pct",
+          "candidate_2_cohort_exact_ci95_lower_pct",
+          "candidate_2_cohort_exact_ci95_upper_pct",
+          "candidate_2_virtual_wilson_ci95_lower_pct",
+          "candidate_2_virtual_wilson_ci95_upper_pct"
+        ]
+      }
+    ]
   }
 }

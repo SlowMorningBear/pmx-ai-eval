@@ -322,5 +322,181 @@
       "observed_tail_auc_gmean_h_ng_ml": 24301.142,
       "capped_tail_auc_gmean_h_ng_ml": 22179.38
     }
+  },
+  "evidence_rubric": {
+    "version": 3,
+    "groups": [
+      {
+        "id": "window_analysis_set",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "window_analysis_set",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "population",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "population",
+        "keys": [
+          "usubjid",
+          "period"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {}
+      },
+      {
+        "id": "subject_exposure",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "subject_exposure",
+        "keys": [
+          "usubjid",
+          "period"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "cmax_ng_ml": 0.0001,
+          "auclast_h_ng_ml": 0.0001,
+          "auc_window_h_ng_ml": 0.0001,
+          "aucinf_h_ng_ml": 0.0001
+        }
+      },
+      {
+        "id": "terminal_diagnostics",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "terminal_diagnostics",
+        "keys": [
+          "usubjid",
+          "period"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "tmax_h": 0.0001,
+          "last_auc_time_h": 0.0001,
+          "terminal_r_squared": 0.0001,
+          "lambda_z_per_h": 0.0001,
+          "extrapolated_fraction": 0.0001
+        },
+        "absolute_tolerance": {
+          "terminal_r_squared": 1e-08
+        }
+      },
+      {
+        "id": "dose_match_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "dose_match_sensitivity",
+        "keys": [
+          "assigned_treatment"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "observed_gmean_auc_per_mg": 0.01,
+          "dose_matched_gmean_auc_per_mg": 0.01,
+          "dose_match_ratio": 0.01
+        }
+      },
+      {
+        "id": "nca_clock_provenance",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "nca_clock_provenance",
+        "keys": [
+          "usubjid",
+          "period",
+          "source_row"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "nominal_h": 0.0001,
+          "recorded_h": 0.0001,
+          "nominal_order_h": 0.0001
+        },
+        "absolute_tolerance": {
+          "nominal_h": 1e-06,
+          "recorded_h": 1e-06,
+          "nominal_order_h": 1e-06
+        }
+      },
+      {
+        "id": "nca_chronology_estimates",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "nca_chronology_estimates",
+        "keys": [
+          "usubjid",
+          "period",
+          "clock"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "early_peak_h": 0.0001,
+          "early_peak_ng_ml": 0.0001,
+          "trough_h": 0.0001,
+          "trough_ng_ml": 0.0001,
+          "late_peak_h": 0.0001,
+          "late_peak_ng_ml": 0.0001,
+          "rebound_ratio": 0.0001,
+          "auc4_to_12_h_ng_ml": 0.0001,
+          "auc_window_h_ng_ml": 0.0001,
+          "auclast_h_ng_ml": 0.0001
+        },
+        "absolute_tolerance": {
+          "early_peak_h": 1e-06,
+          "early_peak_ng_ml": 1e-06,
+          "trough_h": 1e-06,
+          "trough_ng_ml": 1e-06,
+          "late_peak_h": 1e-06,
+          "late_peak_ng_ml": 1e-06,
+          "rebound_ratio": 1e-06,
+          "auc4_to_12_h_ng_ml": 1e-06,
+          "auc_window_h_ng_ml": 1e-06,
+          "auclast_h_ng_ml": 1e-06
+        }
+      },
+      {
+        "id": "nca_chronology_bounds",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "nca_chronology_bounds",
+        "keys": [
+          "usubjid",
+          "period"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "auc4_to_12_lower_h_ng_ml": 0.0001,
+          "auc4_to_12_upper_h_ng_ml": 0.0001,
+          "auc_window_lower_h_ng_ml": 0.0001,
+          "auc_window_upper_h_ng_ml": 0.0001,
+          "auclast_lower_h_ng_ml": 0.0001,
+          "auclast_upper_h_ng_ml": 0.0001
+        },
+        "absolute_tolerance": {
+          "auc4_to_12_lower_h_ng_ml": 1e-06,
+          "auc4_to_12_upper_h_ng_ml": 1e-06,
+          "auc_window_lower_h_ng_ml": 1e-06,
+          "auc_window_upper_h_ng_ml": 1e-06,
+          "auclast_lower_h_ng_ml": 1e-06,
+          "auclast_upper_h_ng_ml": 1e-06
+        }
+      },
+      {
+        "id": "prespecified_metrics",
+        "dimension": "calculation",
+        "weight": 2,
+        "metrics": [
+          "gmean_cmax_ng_ml",
+          "gmean_auclast_h_ng_ml",
+          "gmean_auc_window_h_ng_ml",
+          "n_reliable_aucinf"
+        ]
+      }
+    ]
   }
 }

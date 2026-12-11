@@ -43,5 +43,53 @@
   "expected_sample_actions": [],
   "planted_defects": [],
   "retained_pk_issues": [],
-  "requires_assumption_disclosure": false
+  "requires_assumption_disclosure": false,
+  "evidence_rubric": {
+    "version": 3,
+    "groups": [
+      {
+        "id": "window_analysis_set",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "window_analysis_set",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "window_exposure_diagnostic",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "window_exposure_diagnostic",
+        "keys": [
+          "diagnostic"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "cmax_with_window_ng_ml": 0.01,
+          "cmax_without_window_ng_ml": 0.01
+        }
+      },
+      {
+        "id": "prespecified_metrics",
+        "dimension": "calculation",
+        "weight": 2,
+        "metrics": [
+          "period1_postdose_blq_pct",
+          "training_subject_count",
+          "holdout_subject_count",
+          "training_censored_bin_count",
+          "holdout_censored_bin_count",
+          "fit_status",
+          "heldout_starter_log_rmse",
+          "heldout_candidate_log_rmse",
+          "heldout_refitted_baseline_log_rmse",
+          "holdout_candidate_quantified_log_rmse",
+          "training_candidate_soft_l1_loss",
+          "identifiability_limit"
+        ]
+      }
+    ]
+  }
 }

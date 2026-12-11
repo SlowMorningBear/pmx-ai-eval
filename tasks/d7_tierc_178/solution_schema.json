@@ -330,6 +330,362 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "properties": {
+        "window_analysis_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "assigned_cohort": {
+                "type": "string"
+              },
+              "eligible_cmax": {
+                "type": "boolean"
+              },
+              "eligible_window_auc": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "assigned_cohort",
+              "eligible_cmax",
+              "eligible_window_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "split": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "usubjid",
+              "split"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "training_bins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nominal_time_h": {
+                "type": "number"
+              },
+              "recorded_time_h": {
+                "type": "number"
+              },
+              "n_observations": {
+                "type": "integer"
+              },
+              "censored": {
+                "type": "boolean"
+              },
+              "quantified_median_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "nominal_time_h",
+              "recorded_time_h",
+              "n_observations",
+              "censored",
+              "quantified_median_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "holdout_bins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nominal_time_h": {
+                "type": "number"
+              },
+              "recorded_time_h": {
+                "type": "number"
+              },
+              "n_observations": {
+                "type": "integer"
+              },
+              "censored": {
+                "type": "boolean"
+              },
+              "quantified_median_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "starter_log_residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "candidate_log_residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "refitted_baseline_log_residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "nominal_time_h",
+              "recorded_time_h",
+              "n_observations",
+              "censored",
+              "quantified_median_ng_ml",
+              "starter_log_residual",
+              "candidate_log_residual",
+              "refitted_baseline_log_residual"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "residual_direction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "diagnostic": {
+                "type": "string"
+              },
+              "n_quantified_scored": {
+                "type": "integer"
+              },
+              "n_negative": {
+                "type": "integer"
+              },
+              "n_positive": {
+                "type": "integer"
+              },
+              "direction": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "diagnostic",
+              "n_quantified_scored",
+              "n_negative",
+              "n_positive",
+              "direction"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dose_match_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assigned_treatment": {
+                "type": "string"
+              },
+              "n_observed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_dose_matched": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_gmean_auc_per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_matched_gmean_auc_per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_match_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "assigned_treatment",
+              "n_observed",
+              "n_dose_matched",
+              "observed_gmean_auc_per_mg",
+              "dose_matched_gmean_auc_per_mg",
+              "dose_match_ratio"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "km_support": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "enum": [
+                  "HALF_NOMINAL_KM",
+                  "NOMINAL_KM",
+                  "DOUBLE_NOMINAL_KM"
+                ]
+              },
+              "km_mg_l": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "fit_status": {
+                "enum": [
+                  "AGGREGATE_FIT_COMPLETE",
+                  "INSUFFICIENT_DATA",
+                  "OPTIMIZER_DID_NOT_COMPLETE"
+                ]
+              },
+              "clearance_l_h": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "central_volume_l": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "ka_h_inv": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "vmax_mg_h": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "training_soft_l1_loss": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "training_loss_delta_from_best": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "holdout_log_rmse": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "holdout_quantified_log_rmse": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "scenario",
+              "km_mg_l",
+              "fit_status",
+              "clearance_l_h",
+              "central_volume_l",
+              "ka_h_inv",
+              "vmax_mg_h",
+              "training_soft_l1_loss",
+              "training_loss_delta_from_best",
+              "holdout_log_rmse",
+              "holdout_quantified_log_rmse"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "km_support_summary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "audit": {
+                "const": "SINGLE_DOSE_FIXED_KM"
+              },
+              "near_best_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 3
+              },
+              "near_best_vmax_fold_range": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            },
+            "required": [
+              "audit",
+              "near_best_count",
+              "near_best_vmax_fold_range"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "window_analysis_set",
+        "population",
+        "training_bins",
+        "holdout_bins",
+        "residual_direction",
+        "dose_match_sensitivity",
+        "km_support",
+        "km_support_summary"
+      ],
+      "additionalProperties": false
     }
   }
 }

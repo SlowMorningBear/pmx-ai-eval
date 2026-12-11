@@ -3564,5 +3564,151 @@
       "observed_tail_auc_gmean_h_ng_ml": 14984.3612,
       "capped_tail_auc_gmean_h_ng_ml": 12271.1183
     }
+  },
+  "evidence_rubric": {
+    "version": 3,
+    "groups": [
+      {
+        "id": "window_analysis_set",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "window_analysis_set",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "population",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "population",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {}
+      },
+      {
+        "id": "training_bins",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "training_bins",
+        "keys": [
+          "nominal_time_h"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "recorded_time_h": 0.0001,
+          "quantified_median_ng_ml": 0.001
+        }
+      },
+      {
+        "id": "holdout_bins",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "holdout_bins",
+        "keys": [
+          "nominal_time_h"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "recorded_time_h": 0.0001,
+          "quantified_median_ng_ml": 0.001,
+          "starter_log_residual": 0.01,
+          "candidate_log_residual": 0.01,
+          "refitted_baseline_log_residual": 0.01
+        },
+        "absolute_tolerance": {
+          "starter_log_residual": 0.001,
+          "candidate_log_residual": 0.001,
+          "refitted_baseline_log_residual": 0.001
+        }
+      },
+      {
+        "id": "residual_direction",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "residual_direction",
+        "keys": [
+          "diagnostic"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {}
+      },
+      {
+        "id": "dose_match_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "dose_match_sensitivity",
+        "keys": [
+          "assigned_treatment"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "observed_gmean_auc_per_mg": 0.01,
+          "dose_matched_gmean_auc_per_mg": 0.01,
+          "dose_match_ratio": 0.01
+        }
+      },
+      {
+        "id": "km_support",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "km_support",
+        "keys": [
+          "scenario"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "clearance_l_h": 0.001,
+          "central_volume_l": 0.001,
+          "ka_h_inv": 0.001,
+          "vmax_mg_h": 0.001,
+          "training_soft_l1_loss": 0.001,
+          "training_loss_delta_from_best": 0.001,
+          "holdout_log_rmse": 0.001,
+          "holdout_quantified_log_rmse": 0.001
+        },
+        "absolute_tolerance": {
+          "km_mg_l": 1e-09,
+          "training_loss_delta_from_best": 1e-05,
+          "holdout_log_rmse": 0.0001,
+          "holdout_quantified_log_rmse": 0.0001
+        }
+      },
+      {
+        "id": "km_support_summary",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "km_support_summary",
+        "keys": [
+          "audit"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "near_best_vmax_fold_range": 0.001
+        }
+      },
+      {
+        "id": "prespecified_metrics",
+        "dimension": "calculation",
+        "weight": 2,
+        "metrics": [
+          "period1_postdose_blq_pct",
+          "training_subject_count",
+          "holdout_subject_count",
+          "training_censored_bin_count",
+          "holdout_censored_bin_count",
+          "fit_status",
+          "heldout_starter_log_rmse",
+          "heldout_candidate_log_rmse",
+          "heldout_refitted_baseline_log_rmse",
+          "holdout_candidate_quantified_log_rmse",
+          "training_candidate_soft_l1_loss",
+          "identifiability_limit"
+        ]
+      }
+    ]
   }
 }

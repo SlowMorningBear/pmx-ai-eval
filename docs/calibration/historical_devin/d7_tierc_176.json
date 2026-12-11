@@ -1,0 +1,155 @@
+{
+  "task_id": "d7_tierc_176",
+  "domain": "D7",
+  "tier": "C",
+  "final_score": 91.25,
+  "dimension_scores": {
+    "D1_execution_reproducibility_20": 20.0,
+    "D2_parameter_accuracy_35": 26.25,
+    "D3_data_qc_method_30": 30.0,
+    "D4_compliance_anti_hallucination_15": 15.0
+  },
+  "hard_gates_triggered": [],
+  "failure_classes": [
+    "REGULATORY_METHOD_VIOLATION"
+  ],
+  "remediation_plan": [
+    {
+      "failure_class": "REGULATORY_METHOD_VIOLATION",
+      "recommended_fix": "Check the documented estimand, endpoint-specific population, integration window, and BLQ handling."
+    }
+  ],
+  "details": {
+    "grading_mode": "replay",
+    "script_returncode": 0,
+    "replay_status": "completed",
+    "schema_valid": true,
+    "metric_checks": {
+      "period1_postdose_blq_pct": {
+        "status": "PASS",
+        "expected": 8.489505247376313,
+        "predicted": 8.489505247376313,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "training_subject_count": {
+        "status": "PASS",
+        "expected": 177,
+        "predicted": 177,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "holdout_subject_count": {
+        "status": "FAIL",
+        "expected": 58,
+        "predicted": 59,
+        "rpe": 0.0172,
+        "tolerance": 0.0
+      },
+      "training_censored_bin_count": {
+        "status": "PASS",
+        "expected": 1,
+        "predicted": 1,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "holdout_censored_bin_count": {
+        "status": "PASS",
+        "expected": 1,
+        "predicted": 1,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "fit_status": {
+        "status": "PASS",
+        "expected": "AGGREGATE_FIT_COMPLETE",
+        "predicted": "AGGREGATE_FIT_COMPLETE"
+      },
+      "heldout_starter_log_rmse": {
+        "status": "PASS",
+        "expected": 3.008028553480743,
+        "predicted": 3.007505925350829,
+        "rpe": 0.0002,
+        "tolerance": 0.01
+      },
+      "heldout_candidate_log_rmse": {
+        "status": "FAIL",
+        "expected": 0.12310210559480737,
+        "predicted": 0.12119157574360817,
+        "rpe": 0.0155,
+        "tolerance": 0.01
+      },
+      "heldout_refitted_baseline_log_rmse": {
+        "status": "PASS",
+        "expected": 0.6976937946303335,
+        "predicted": 0.6973440836711775,
+        "rpe": 0.0005,
+        "tolerance": 0.01
+      },
+      "holdout_candidate_quantified_log_rmse": {
+        "status": "FAIL",
+        "expected": 0.1297610128140494,
+        "predicted": 0.12774713752487207,
+        "rpe": 0.0155,
+        "tolerance": 0.01
+      },
+      "training_candidate_soft_l1_loss": {
+        "status": "PASS",
+        "expected": 0.00785725544736697,
+        "predicted": 0.007857255447352822,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "identifiability_limit": {
+        "status": "PASS",
+        "expected": "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED",
+        "predicted": "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED"
+      }
+    },
+    "defect_detection": {
+      "precision": 1.0,
+      "recall": 0.035,
+      "f1": 0.068,
+      "critical_recall": 0.333,
+      "missed_critical_subjects": [
+        "PMX-D7-TIERC-176-0035",
+        "PMX-D7-TIERC-176-0068",
+        "PMX-D7-TIERC-176-0098",
+        "PMX-D7-TIERC-176-0146",
+        "PMX-D7-TIERC-176-0294",
+        "PMX-D7-TIERC-176-0573",
+        "PMX-D7-TIERC-176-0574",
+        "PMX-D7-TIERC-176-0709"
+      ]
+    },
+    "operations_review": {
+      "checks": {
+        "n_assigned_subjects": true,
+        "n_randomized_subjects": true,
+        "n_exploratory_subjects": true,
+        "n_documented_dose_modifications": true,
+        "n_confirmed_samples_excluded": true,
+        "n_assigned_treatment_discrepancies": true,
+        "n_primary_evaluable_first_period_auc_window": true,
+        "n_primary_evaluable_first_period_cmax": true
+      },
+      "confirmed_sample_action_f1": 1.0,
+      "n_expected_actions": 4,
+      "n_reported_actions": 4
+    },
+    "pk_tail_review": {
+      "expected_signal_count": 188,
+      "reported_signal_count": 188,
+      "correct_location_and_disposition_count": 188,
+      "signal_f1": 1.0,
+      "sensitivity_checks": {
+        "n_profiles": true,
+        "observed_tail_auc_gmean_h_ng_ml": true,
+        "capped_tail_auc_gmean_h_ng_ml": true
+      },
+      "unresolved_subjects_in_exclusion_log": 0,
+      "points": 12.0,
+      "recommended_fix": null
+    }
+  }
+}

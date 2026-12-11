@@ -1,0 +1,142 @@
+{
+  "difficulty": "advanced",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "special_population_exposure": {
+      "keys": [
+        "stratum"
+      ],
+      "dimension": "calculation",
+      "instructions": "Emit one row per stratum. Use observed `PED_COHORT` values as stratum labels and include `ADULT_REF` as the reference. Count first-period non-exploratory assignments using the first delivered nonmissing stratum per subject. Count evaluable subjects with positive actual dose and positive fixed-window AUC using retained profiles. Report each geometric mean of fixed-window AUC per actual mg and its ratio to the reference geometric mean, including the reference stratum itself. Use null for unsupported geometric means and ratios.",
+      "properties": {
+        "stratum": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evaluable_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gmean_auc_window_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ratio_to_reference": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "gmean_auc_window_per_mg": 0.002,
+        "ratio_to_reference": 0.002
+      }
+    },
+    "window_exposure_diagnostic": {
+      "dimension": "diagnostics",
+      "instructions": "Report one row with diagnostic PERIOD1_WINDOW for the non-exploratory positive-administration period-1 profiles with positive quantified Cmax. Count those with and without positive fixed-window AUC. Report their geometric mean Cmax in ng/mL in each group, or null for an empty group.",
+      "keys": [
+        "diagnostic"
+      ],
+      "properties": {
+        "diagnostic": {
+          "const": "PERIOD1_WINDOW"
+        },
+        "n_with_window": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_without_window": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cmax_with_window_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cmax_without_window_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "cmax_with_window_ng_ml": 0.01,
+        "cmax_without_window_ng_ml": 0.01
+      }
+    },
+    "dose_match_sensitivity": {
+      "dimension": "diagnostics",
+      "instructions": "In the non-exploratory period-1 population, summarize all profiles with positive administered dose and positive fixed-window AUC by assigned treatment. Within each treatment, summarize the observed AUC per administered mg and the same summary restricted to actual amount equal to prescribed amount. Use geometric means and report the dose-matched divided by observed ratio. Where the restricted set is empty, return null for its mean and the ratio. This compares observed analysis populations and describes sensitivity to dose restriction.",
+      "keys": [
+        "assigned_treatment"
+      ],
+      "properties": {
+        "assigned_treatment": {
+          "type": "string"
+        },
+        "n_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_dose_matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_matched_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_match_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "observed_gmean_auc_per_mg": 0.01,
+        "dose_matched_gmean_auc_per_mg": 0.01,
+        "dose_match_ratio": 0.01
+      }
+    }
+  }
+}

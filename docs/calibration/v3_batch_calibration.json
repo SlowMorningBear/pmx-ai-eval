@@ -1,0 +1,645 @@
+{
+  "snapshot": "be65efd9c03b265b2ffec8afbed20d073b19dc88",
+  "rubric_version": 3,
+  "benchmark_sha256": "0ffd07a134cd747c477f03f2a6e6cc7b61b0b9ebf2c395dccc02bb6dcf18b92f",
+  "protocol": "One matched batch session per configuration on the same 24 exported public cases. A session could reuse its own code within the batch. Workspaces were separated on a shared host.",
+  "profiles": {
+    "low": {
+      "configuration": "gpt-6-luna-low",
+      "results": [
+        {
+          "task_id": "d1_tiera_006",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d1_tierb_011",
+          "score": 0.0,
+          "submitted": true,
+          "replay_status": "failed",
+          "gates": [
+            "ANALYSIS_REPLAY_FAILED"
+          ],
+          "error": "'pk_tail_review' is a required property"
+        },
+        {
+          "task_id": "d1_tierc_026",
+          "score": 0.0,
+          "submitted": true,
+          "replay_status": "failed",
+          "gates": [
+            "ANALYSIS_REPLAY_FAILED"
+          ],
+          "error": "'pk_tail_review' is a required property"
+        },
+        {
+          "task_id": "d2_tiera_041",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d2_tierb_046",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d2_tierc_056",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d3_tiera_071",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d3_tierb_080",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d3_tierc_086",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d4_tiera_092",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d4_tierb_101",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d4_tierc_107",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d5_tiera_115",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d5_tierb_119",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d5_tierc_131",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d6_tiera_140",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d6_tierb_142",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d6_tierc_158",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d7_tiera_161",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d7_tierb_171",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d7_tierc_176",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d8_tiera_185",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d8_tierb_189",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        },
+        {
+          "task_id": "d8_tierc_197",
+          "score": 0.0,
+          "submitted": false,
+          "replay_status": null,
+          "gates": [
+            "MISSING_SOLUTION_JSON"
+          ],
+          "error": "solution.json not found in workspace."
+        }
+      ]
+    },
+    "medium": {
+      "configuration": "gpt-6.2-sol-medium",
+      "results": [
+        {
+          "task_id": "d1_tiera_006",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d1_tierb_011",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d1_tierc_026",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d2_tiera_041",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d2_tierb_046",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d2_tierc_056",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d3_tiera_071",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d3_tierb_080",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d3_tierc_086",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d4_tiera_092",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d4_tierb_101",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d4_tierc_107",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d5_tiera_115",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d5_tierb_119",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d5_tierc_131",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d6_tiera_140",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d6_tierb_142",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d6_tierc_158",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d7_tiera_161",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d7_tierb_171",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d7_tierc_176",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d8_tiera_185",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d8_tierb_189",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d8_tierc_197",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        }
+      ]
+    },
+    "high": {
+      "configuration": "gpt-6.2-astra-high",
+      "results": [
+        {
+          "task_id": "d1_tiera_006",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d1_tierb_011",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d1_tierc_026",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d2_tiera_041",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d2_tierb_046",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d2_tierc_056",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d3_tiera_071",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d3_tierb_080",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d3_tierc_086",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d4_tiera_092",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d4_tierb_101",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d4_tierc_107",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d5_tiera_115",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d5_tierb_119",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d5_tierc_131",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d6_tiera_140",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d6_tierb_142",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d6_tierc_158",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d7_tiera_161",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d7_tierb_171",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d7_tierc_176",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d8_tiera_185",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d8_tierb_189",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        },
+        {
+          "task_id": "d8_tierc_197",
+          "score": 100.0,
+          "submitted": true,
+          "replay_status": "completed",
+          "gates": [],
+          "error": null
+        }
+      ]
+    }
+  }
+}

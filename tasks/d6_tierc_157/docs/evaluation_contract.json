@@ -1,0 +1,297 @@
+{
+  "difficulty": "challenge",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "onco_cohort_exposure": {
+      "keys": [
+        "cohort",
+        "assigned_treatment"
+      ],
+      "dimension": "calculation",
+      "instructions": "Emit one row per first-period ledger cohort and assigned treatment, including exploratory groups when present. Count distinct assigned subjects, then report positive first-period AUC and Cmax profile counts and geometric means after sample exclusions and a positive administered dose. For cycle 2, use each group's retained positive quantified nominal-zero concentration records and report their count and geometric mean. Use null for an empty geometric mean.",
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_evaluable_auc": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_evaluable_cmax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_quantified_cycle2_predoses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gmean_auc_window_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gmean_cmax_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gmean_cycle2_predose_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "gmean_auc_window_h_ng_ml": 0.002,
+        "gmean_cmax_ng_ml": 0.002,
+        "gmean_cycle2_predose_ng_ml": 0.002
+      }
+    },
+    "postbaseline_ada_subjects": {
+      "keys": [
+        "usubjid",
+        "cohort"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Emit one row per subject and ledger cohort with a retained EVID=0 record after period 1 where ADA_STATUS is 1. Include randomized and exploratory lead-in subjects. Identify the first positive row ordered by period, recorded time, then CSV row. Give the period, both elapsed times, and the source row number counting the CSV header as row 1.",
+      "properties": {
+        "usubjid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cohort": {
+          "enum": [
+            "RANDOMIZED",
+            "EXPLORATORY_LEAD_IN"
+          ]
+        },
+        "first_positive_period": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "first_positive_recorded_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "first_positive_nominal_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "first_positive_source_row": {
+          "type": "integer",
+          "minimum": 2
+        }
+      },
+      "relative_tolerance": {
+        "first_positive_recorded_h": 0.002,
+        "first_positive_nominal_h": 0.002
+      }
+    },
+    "dose_match_sensitivity": {
+      "dimension": "diagnostics",
+      "instructions": "In the non-exploratory period-1 population, summarize all profiles with positive administered dose and positive fixed-window AUC by assigned treatment. Within each treatment, summarize the observed AUC per administered mg and the same summary restricted to actual amount equal to prescribed amount. Use geometric means and report the dose-matched divided by observed ratio. Where the restricted set is empty, return null for its mean and the ratio. This compares observed analysis populations and describes sensitivity to dose restriction.",
+      "keys": [
+        "assigned_treatment"
+      ],
+      "properties": {
+        "assigned_treatment": {
+          "type": "string"
+        },
+        "n_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_dose_matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_matched_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_match_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "observed_gmean_auc_per_mg": 0.01,
+        "dose_matched_gmean_auc_per_mg": 0.01,
+        "dose_match_ratio": 0.01
+      }
+    },
+    "ada_landmark_subjects": {
+      "keys": [
+        "usubjid",
+        "landmark"
+      ],
+      "dimension": "analysis_population",
+      "instructions": "For every subject in the period-1 assignment ledger, report two rows using their period-1 cohort and assigned treatment. Use a baseline of period 1 NOMTIME=0. For SECOND_CYCLE use period 2, and for FINAL_SCHEDULED_CYCLE use the highest period anywhere in assignment.csv. At each landmark use the exact nominal time equal to exposure_window_h in analysis_plan.json. Use retained EVID=0 rows and ADA_STATUS of 0 or 1, independently of the concentration and dose. For each visit report MISSING for no retained binary status, DISCORDANT when both binary values occur at the same visit, or the unanimous NEGATIVE or POSITIVE. Use no carry-forward or visit substitutions.",
+      "properties": {
+        "usubjid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "landmark": {
+          "enum": [
+            "SECOND_CYCLE",
+            "FINAL_SCHEDULED_CYCLE"
+          ]
+        },
+        "landmark_period": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baseline_status": {
+          "enum": [
+            "NEGATIVE",
+            "POSITIVE",
+            "MISSING",
+            "DISCORDANT"
+          ]
+        },
+        "landmark_status": {
+          "enum": [
+            "NEGATIVE",
+            "POSITIVE",
+            "MISSING",
+            "DISCORDANT"
+          ]
+        }
+      },
+      "relative_tolerance": {}
+    },
+    "ada_landmark_sensitivity": {
+      "keys": [
+        "cohort",
+        "assigned_treatment",
+        "landmark"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "For each period-1 ledger cohort and assigned treatment, and for each landmark, count all assigned subjects and those with NEGATIVE baseline. Among the latter count binary follow-up (NEGATIVE or POSITIVE), observed positives, MISSING follow-up and DISCORDANT follow-up. Divide positives by binary follow-up for the observed rate. Divide positives by all baseline negatives for the lower rate, and positives plus MISSING and DISCORDANT by all baseline negatives for the upper rate. Report percentages and use null for a zero denominator. These are descriptive landmark positivity bounds in those with documented negative baseline.",
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assigned_treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "landmark": {
+          "enum": [
+            "SECOND_CYCLE",
+            "FINAL_SCHEDULED_CYCLE"
+          ]
+        },
+        "n_assigned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative_with_binary_followup": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative_observed_positive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative_followup_missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_baseline_negative_followup_discordant": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_positive_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "lower_positive_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "upper_positive_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "relative_tolerance": {
+        "observed_positive_pct": 0.002,
+        "lower_positive_pct": 0.002,
+        "upper_positive_pct": 0.002
+      }
+    }
+  }
+}

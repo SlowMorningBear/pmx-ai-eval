@@ -260,6 +260,209 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "properties": {
+        "window_analysis_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "assigned_cohort": {
+                "type": "string"
+              },
+              "eligible_cmax": {
+                "type": "boolean"
+              },
+              "eligible_window_auc": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "assigned_cohort",
+              "eligible_cmax",
+              "eligible_window_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "covariate_screen_fit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "const": "LOG_AUC_PER_MG"
+              },
+              "subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "design_rank": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "log_weight_crcl_correlation": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "weight_coefficient": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "crcl_coefficient": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "residual_log_rmse": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "model",
+              "subjects",
+              "design_rank",
+              "log_weight_crcl_correlation",
+              "weight_coefficient",
+              "crcl_coefficient",
+              "residual_log_rmse"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dose_match_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assigned_treatment": {
+                "type": "string"
+              },
+              "n_observed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_dose_matched": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_gmean_auc_per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_matched_gmean_auc_per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_match_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "assigned_treatment",
+              "n_observed",
+              "n_dose_matched",
+              "observed_gmean_auc_per_mg",
+              "dose_matched_gmean_auc_per_mg",
+              "dose_match_ratio"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "covariate_stratum_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stratum": {
+                "enum": [
+                  "POOLED",
+                  "CRCL_LT30_WT_LT70",
+                  "CRCL_LT30_WT_GE70",
+                  "CRCL_30_TO_LT60_WT_LT70",
+                  "CRCL_30_TO_LT60_WT_GE70",
+                  "CRCL_60_TO_LT90_WT_LT70",
+                  "CRCL_60_TO_LT90_WT_GE70",
+                  "CRCL_GE90_WT_LT70",
+                  "CRCL_GE90_WT_GE70"
+                ]
+              },
+              "scenario": {
+                "enum": [
+                  "ALL",
+                  "PRESCRIBED_MATCH"
+                ]
+              },
+              "subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "design_rank": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "log_weight_coefficient": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_crcl_coefficient": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "INSUFFICIENT_SUBJECTS",
+                  "RANK_DEFICIENT",
+                  "ESTIMABLE"
+                ]
+              }
+            },
+            "required": [
+              "stratum",
+              "scenario",
+              "subjects",
+              "design_rank",
+              "log_weight_coefficient",
+              "log_crcl_coefficient",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "window_analysis_set",
+        "covariate_screen_fit",
+        "dose_match_sensitivity",
+        "covariate_stratum_sensitivity"
+      ],
+      "additionalProperties": false
     }
   }
 }

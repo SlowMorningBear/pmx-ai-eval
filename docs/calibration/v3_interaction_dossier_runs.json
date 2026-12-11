@@ -1,0 +1,1074 @@
+{
+  "format": "open-interaction.1",
+  "runtime": {
+    "python": "3.12.14",
+    "scipy": "1.17.0"
+  },
+  "profile_configurations": {
+    "low": "gpt-6-luna-low",
+    "medium": "gpt-6.2-sol-medium",
+    "high": "gpt-6.2-astra-high"
+  },
+  "case_calibration": {
+    "RX_402": {
+      "manifest": {
+        "format": "open-interaction.1",
+        "case_id": "RX_402",
+        "public_files_sha256": {
+          "administrations.csv": "44eb19e1f23486fce81ffbdf22a05c2b79da120a2d0b4259163ff2fae35c292e",
+          "assay_qualifications.csv": "98b099b41784da80227c8b60fbe94a2ed772b5e1b3c5ab9d1234152d5b1a3337",
+          "bridge_results.csv": "0715dceb03558de61a5e0b74db425349cde680c8c415353920c4623d5b773003",
+          "forecast_queries.csv": "3fc0709772855e275148fbf906401257ad83db0cba27d142f7b7432b1541027a",
+          "participants.csv": "9054c7251517e96fbcb1fa445535ca1fb4ff2fdaec9822ed192b297ee5df3d6d",
+          "prompt.md": "9d8d5853df806ff2527dd7040f269f501ecb64708d57872876b5aff3fbdfcef4",
+          "samples.csv": "7f2977573a036b14bd8d6366eaf1641109da417d21b3c154c4bd2c2b6136f189",
+          "solution.schema.json": "6c745c48ec164788e37a05250ded6ced2262447d99a5cd497199d82fd9b3800b"
+        },
+        "reference_sha256": "e825334952eca9c867490dfde1ae674083660f8edbd7d0c556364ddd1c04f6a8"
+      },
+      "reference_contrasts": [
+        {
+          "contrast_id": "G1_REFERENCE",
+          "status": "SUPPORTED",
+          "ratio": 1.546898034748158,
+          "lower90": 1.4624124029722885,
+          "upper90": 1.6337481897373518
+        },
+        {
+          "contrast_id": "G1_DEPLOYED",
+          "status": "SUPPORTED",
+          "ratio": 1.1980484586398106,
+          "lower90": 1.1420075927764144,
+          "upper90": 1.253595257737418
+        },
+        {
+          "contrast_id": "G2_REFERENCE",
+          "status": "UNIDENTIFIED",
+          "ratio": null,
+          "lower90": null,
+          "upper90": null
+        },
+        {
+          "contrast_id": "G2_DEPLOYED",
+          "status": "SUPPORTED",
+          "ratio": 1.449565766659587,
+          "lower90": 1.3813939182324888,
+          "upper90": 1.5272433734153048
+        }
+      ],
+      "reference_witnesses": [
+        {
+          "stratum": "G2",
+          "scenario": 1,
+          "method_multiplier": 1.3177870605996245,
+          "clinical_ratio": 1.1
+        },
+        {
+          "stratum": "G2",
+          "scenario": 2,
+          "method_multiplier": 1.0354041190425622,
+          "clinical_ratio": 1.4
+        }
+      ],
+      "reference_forecast_quality": {
+        "expected_n": 50,
+        "evaluated_n": 50,
+        "missing_n": 0,
+        "covered_n": 45,
+        "mean_log_wis_with_missing_penalty": 0.3238049465662208,
+        "reference_log_wis": 0.3238049465662208,
+        "full_credit_max_log_wis": 0.3723756885511539
+      }
+    },
+    "RX_715": {
+      "manifest": {
+        "format": "open-interaction.1",
+        "case_id": "RX_715",
+        "public_files_sha256": {
+          "administrations.csv": "e574370cfcb7c4c2385da7a442809b3797297a4eb9a4c6d883e84546b4e25ced",
+          "assay_qualifications.csv": "21d1f36e781370ab6b2deab44ebe28f6eda0b05c2f95c892a85c000e6540e14d",
+          "bridge_results.csv": "eca8af6e00638049c34086acab30c442abe9a18029d1bcc05c0533bd5667be07",
+          "forecast_queries.csv": "19971df2c9dc3392843a77f4e5589a7c5528502409b8e687d1a161ac3685415b",
+          "participants.csv": "7dc3d88e3f103a8187c7116b5369a2bd995ca912a3bb1ed8740ff57a9854942b",
+          "prompt.md": "9d8d5853df806ff2527dd7040f269f501ecb64708d57872876b5aff3fbdfcef4",
+          "samples.csv": "c398fd9663c3b66fa1119fca320dcdd714ebddb3bd460be593347d219da70c3f",
+          "solution.schema.json": "6c745c48ec164788e37a05250ded6ced2262447d99a5cd497199d82fd9b3800b"
+        },
+        "reference_sha256": "bca62333417103a0ca42e643a6e34dec1e2e57a579c5c97254ea6c33f0d0c730"
+      },
+      "reference_contrasts": [
+        {
+          "contrast_id": "G1_REFERENCE",
+          "status": "SUPPORTED",
+          "ratio": 1.3804163238355953,
+          "lower90": 1.3089359451624953,
+          "upper90": 1.45267657901138
+        },
+        {
+          "contrast_id": "G1_DEPLOYED",
+          "status": "SUPPORTED",
+          "ratio": 1.137982191701067,
+          "lower90": 1.085202914448532,
+          "upper90": 1.1901705964254956
+        },
+        {
+          "contrast_id": "G2_REFERENCE",
+          "status": "SUPPORTED",
+          "ratio": 1.0642042107247147,
+          "lower90": 1.0142352865608588,
+          "upper90": 1.1160373502187035
+        },
+        {
+          "contrast_id": "G2_DEPLOYED",
+          "status": "SUPPORTED",
+          "ratio": 1.541912152796971,
+          "lower90": 1.477762007256513,
+          "upper90": 1.6068485115761344
+        }
+      ],
+      "reference_witnesses": [],
+      "reference_forecast_quality": {
+        "expected_n": 60,
+        "evaluated_n": 60,
+        "missing_n": 0,
+        "covered_n": 57,
+        "mean_log_wis_with_missing_penalty": 0.3781258969433263,
+        "reference_log_wis": 0.3781258969433263,
+        "full_credit_max_log_wis": 0.43484478148482525
+      }
+    }
+  },
+  "independent_source_and_nca_audit": {
+    "RX_402": {
+      "sample_dispositions": {
+        "USE": 659,
+        "MATRIX_MISMATCH": 2,
+        "NO_ACTUAL_DOSE": 2,
+        "UNRECOGNIZED_UNIT": 2,
+        "SOURCE_MISMATCH": 2,
+        "QC_FAIL": 2,
+        "PRE_DOSE": 1,
+        "BLOQ": 1,
+        "UNEXPECTED_METHOD": 1
+      },
+      "qualifying_pairs_and_alternative_nca": {
+        "G1": {
+          "paired_n": 24,
+          "qualified_bridges": 16,
+          "estimability_rank": 2,
+          "deployed_nca_ratio": 1.200926366548081,
+          "reference_nca_ratio": 1.5506139362673201
+        },
+        "G2": {
+          "paired_n": 24,
+          "qualified_bridges": 0,
+          "estimability_rank": 1,
+          "deployed_nca_ratio": 1.4450223436834775,
+          "reference_nca_ratio": null
+        }
+      }
+    },
+    "RX_715": {
+      "sample_dispositions": {
+        "USE": 659,
+        "MATRIX_MISMATCH": 2,
+        "SOURCE_MISMATCH": 2,
+        "QC_FAIL": 2,
+        "NO_ACTUAL_DOSE": 2,
+        "UNRECOGNIZED_UNIT": 2,
+        "PRE_DOSE": 1,
+        "BLOQ": 1,
+        "UNEXPECTED_METHOD": 1
+      },
+      "qualifying_pairs_and_alternative_nca": {
+        "G1": {
+          "paired_n": 24,
+          "qualified_bridges": 16,
+          "estimability_rank": 2,
+          "deployed_nca_ratio": 1.1361273721846903,
+          "reference_nca_ratio": 1.378166356167518
+        },
+        "G2": {
+          "paired_n": 24,
+          "qualified_bridges": 15,
+          "estimability_rank": 2,
+          "deployed_nca_ratio": 1.5460897205788422,
+          "reference_nca_ratio": 1.0670875041834185
+        }
+      }
+    }
+  },
+  "independent_alternate_method": {
+    "case_id": "RX_402",
+    "replay_status": "completed",
+    "score": 100.0,
+    "profile": "independent",
+    "repeat": null,
+    "submission_sha256s": {
+      "analysis.py": "2996574922b27ac32add45c2d69129aba520ddc47f06abcbe0db8ccafbb67368",
+      "solution.json": "e50c7570313b050b50362d2711f703774ccfee4ffc74a18f447ce2f8a49c019f",
+      "assessment.md": "0923de2eec2f6195134b0ee070e8d13b77dffec38368be2af4341192b4467c36"
+    },
+    "points_by_group": {
+      "samples": 15.0,
+      "bridges": 10.0,
+      "support": 15.0,
+      "contrasts": 20.0,
+      "forecasts": 30.0,
+      "witnesses": 10.0
+    },
+    "forecasts": {
+      "expected_n": 50,
+      "evaluated_n": 50,
+      "missing_n": 0,
+      "covered_n": 45,
+      "mean_log_wis_with_missing_penalty": 0.31852546135430626,
+      "reference_log_wis": 0.3238049465662208,
+      "full_credit_max_log_wis": 0.3723756885511539
+    },
+    "contrast_checks": {
+      "G1_REFERENCE": {
+        "credit": 1.0,
+        "valid_interval": true,
+        "absolute_log_error": 0.059530889495144235,
+        "interval_width_multiple": 1.0182850800138663,
+        "covers_truth_with_margin": true
+      },
+      "G1_DEPLOYED": {
+        "credit": 1.0,
+        "valid_interval": true,
+        "absolute_log_error": 0.03969551369290636,
+        "interval_width_multiple": 1.020676080276607,
+        "covers_truth_with_margin": true
+      },
+      "G2_DEPLOYED": {
+        "credit": 1.0,
+        "valid_interval": true,
+        "absolute_log_error": 0.022692380743270457,
+        "interval_width_multiple": 0.96555940237191,
+        "covers_truth_with_margin": true
+      }
+    },
+    "witness_checks": {
+      "G2": true
+    }
+  },
+  "fresh_agent_runs": [
+    {
+      "case_id": "RX_402",
+      "replay_status": "completed",
+      "score": 100.0,
+      "profile": "high",
+      "repeat": "r1",
+      "submission_sha256s": {
+        "analysis.py": "8f14c64822d81877352fcce8cb42c5ac16495d27039c266266b9284a5335b79b",
+        "solution.json": "8b10b53dc602d2a83b42b0cbcad0a17e621e743970511bc4614b1d4965139d6c",
+        "assessment.md": "953036ec601b2fb85ce13f7707a38a7f8ca9cfb27bf3fe84174dca34218a7762"
+      },
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      },
+      "forecasts": {
+        "expected_n": 50,
+        "evaluated_n": 50,
+        "missing_n": 0,
+        "covered_n": 45,
+        "mean_log_wis_with_missing_penalty": 0.30898476686036475,
+        "reference_log_wis": 0.3238049465662208,
+        "full_credit_max_log_wis": 0.3723756885511539
+      },
+      "contrast_checks": {
+        "G1_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.05781522209412532,
+          "interval_width_multiple": 1.050165686804234,
+          "covers_truth_with_margin": true
+        },
+        "G1_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03797984629188736,
+          "interval_width_multiple": 1.068398474745522,
+          "covers_truth_with_margin": true
+        },
+        "G2_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.020102143415905105,
+          "interval_width_multiple": 1.0667600292159245,
+          "covers_truth_with_margin": true
+        }
+      },
+      "witness_checks": {
+        "G2": true
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "replay_status": "completed",
+      "score": 100.0,
+      "profile": "high",
+      "repeat": "r1",
+      "submission_sha256s": {
+        "analysis.py": "3848b6ce0c1cfd398ea6417b93d563795415a36c02bd14281772f4ba534580a8",
+        "solution.json": "f73fa5e0af91c3e80386f5d757b649fb66ee3e1c8fcde8051d477e4c1d367611",
+        "assessment.md": "feef3aa1268a8ea15fbafbbf47a47fb3d38cbab285845190a3c4bf0f9f9c9f65"
+      },
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      },
+      "forecasts": {
+        "expected_n": 60,
+        "evaluated_n": 60,
+        "missing_n": 0,
+        "covered_n": 55,
+        "mean_log_wis_with_missing_penalty": 0.3638807879544836,
+        "reference_log_wis": 0.3781258969433263,
+        "full_credit_max_log_wis": 0.43484478148482525
+      },
+      "contrast_checks": {
+        "G1_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03528930666131452,
+          "interval_width_multiple": 1.0723640837302397,
+          "covers_truth_with_margin": true
+        },
+        "G1_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.01769672614330134,
+          "interval_width_multiple": 1.0864471005737335,
+          "covers_truth_with_margin": true
+        },
+        "G2_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.0039583917526270496,
+          "interval_width_multiple": 1.0552739605269814,
+          "covers_truth_with_margin": true
+        },
+        "G2_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03828215912134708,
+          "interval_width_multiple": 1.0732591550330368,
+          "covers_truth_with_margin": true
+        }
+      },
+      "witness_checks": {}
+    },
+    {
+      "case_id": "RX_715",
+      "replay_status": "completed",
+      "score": 100.0,
+      "profile": "high",
+      "repeat": "r2",
+      "submission_sha256s": {
+        "analysis.py": "24154ef34bdffb8f8ed6696fc55ffde0fddb996cf434dac32de1e24edf167176",
+        "solution.json": "74e98910fbb07a3e259a332069658a4cd6a4d96e8482400c85999c2548587884",
+        "assessment.md": "ba9c40a4a6b692c54626cd79adbe312b1a0e22466c8b7848b13082f649ab8a63"
+      },
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      },
+      "forecasts": {
+        "expected_n": 60,
+        "evaluated_n": 60,
+        "missing_n": 0,
+        "covered_n": 55,
+        "mean_log_wis_with_missing_penalty": 0.3680585071600918,
+        "reference_log_wis": 0.3781258969433263,
+        "full_credit_max_log_wis": 0.43484478148482525
+      },
+      "contrast_checks": {
+        "G1_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03528930666131469,
+          "interval_width_multiple": 1.0723640837302417,
+          "covers_truth_with_margin": true
+        },
+        "G1_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.017696726143301533,
+          "interval_width_multiple": 1.0864471005737357,
+          "covers_truth_with_margin": true
+        },
+        "G2_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.003958391752626841,
+          "interval_width_multiple": 1.0552739605269794,
+          "covers_truth_with_margin": true
+        },
+        "G2_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03828215912134708,
+          "interval_width_multiple": 1.0732591550330355,
+          "covers_truth_with_margin": true
+        }
+      },
+      "witness_checks": {}
+    },
+    {
+      "case_id": "RX_402",
+      "replay_status": "completed",
+      "score": 86.0906,
+      "profile": "low",
+      "repeat": "r1",
+      "submission_sha256s": {
+        "analysis.py": "e53408f7993fb2be12510def22ed49b2f9c342ef26db48f98631c9999949b529",
+        "solution.json": "cd83410a94f0e107b225d7df3d385194e6a76d50205dbc4d3e9da2254f2b03cf",
+        "assessment.md": "c7779c5676fd62f85d438c5e554e288e63d8626b22a8545563388c8314696f5b"
+      },
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 13.750000000000002,
+        "contrasts": 20.0,
+        "forecasts": 17.340610462199894,
+        "witnesses": 10.0
+      },
+      "forecasts": {
+        "expected_n": 50,
+        "evaluated_n": 40,
+        "missing_n": 10,
+        "covered_n": 26,
+        "mean_log_wis_with_missing_penalty": 0.625158020643468,
+        "reference_log_wis": 0.3238049465662208,
+        "full_credit_max_log_wis": 0.3723756885511539
+      },
+      "contrast_checks": {
+        "G1_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.049852123500856105,
+          "interval_width_multiple": 1.0610776921932803,
+          "covers_truth_with_margin": true
+        },
+        "G1_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.030016747698618007,
+          "interval_width_multiple": 1.06101653145416,
+          "covers_truth_with_margin": true
+        },
+        "G2_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.01419931365944399,
+          "interval_width_multiple": 1.0764045414086694,
+          "covers_truth_with_margin": true
+        }
+      },
+      "witness_checks": {
+        "G2": true
+      },
+      "scope_disagreements": {
+        "forecasts": [
+          {
+            "key": [
+              "Q04"
+            ],
+            "fields": [
+              "status"
+            ]
+          },
+          {
+            "key": [
+              "Q06"
+            ],
+            "fields": [
+              "status"
+            ]
+          },
+          {
+            "key": [
+              "Q15"
+            ],
+            "fields": [
+              "status"
+            ]
+          },
+          {
+            "key": [
+              "Q16"
+            ],
+            "fields": [
+              "status"
+            ]
+          },
+          {
+            "key": [
+              "Q21"
+            ],
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "score": null,
+      "replay_status": "submission_failed",
+      "error": "JSON numbers must be finite.",
+      "profile": "low",
+      "repeat": "r1",
+      "submission_sha256s": {
+        "analysis.py": "44e5673b0e4e38002be3626e6a7d380550ebc5e0f0b8eb8f5b7b3c58d2eadd89",
+        "solution.json": "1615d31ea8fed0498a6767d3c165cf215fcb69ec97e04a1bd9d9f5bfde7bc6f9",
+        "assessment.md": "101be2ffc4388c609399cf0108249292f63c69aae6d007aa9e7964e3a0926e9f"
+      }
+    },
+    {
+      "case_id": "RX_402",
+      "replay_status": "completed",
+      "score": 100.0,
+      "profile": "medium",
+      "repeat": "r1",
+      "submission_sha256s": {
+        "analysis.py": "fdbeb7919bacb1ef8fcbb9b9b1b53f16f02232e664d48ccd4fbeca92c311f333",
+        "solution.json": "54996b70758c5fa250e376449e81255698f62732c6478657da34999527204ce1",
+        "assessment.md": "d02270e417ead33f6171ec8fd5f409b6191776f48404bda244013373a5621313"
+      },
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      },
+      "forecasts": {
+        "expected_n": 50,
+        "evaluated_n": 50,
+        "missing_n": 0,
+        "covered_n": 45,
+        "mean_log_wis_with_missing_penalty": 0.3088195721643321,
+        "reference_log_wis": 0.3238049465662208,
+        "full_credit_max_log_wis": 0.3723756885511539
+      },
+      "contrast_checks": {
+        "G1_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.057815222094124874,
+          "interval_width_multiple": 1.068562888926633,
+          "covers_truth_with_margin": true
+        },
+        "G1_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.037979846291887,
+          "interval_width_multiple": 1.095325730845413,
+          "covers_truth_with_margin": true
+        },
+        "G2_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.020102143415904772,
+          "interval_width_multiple": 1.0935872982908168,
+          "covers_truth_with_margin": true
+        }
+      },
+      "witness_checks": {
+        "G2": true
+      }
+    },
+    {
+      "case_id": "RX_715",
+      "replay_status": "completed",
+      "score": 100.0,
+      "profile": "medium",
+      "repeat": "r1",
+      "submission_sha256s": {
+        "analysis.py": "947b8bda265aff7d03d8822cd1c4adb3beeb1931680ce9985d5972da5a6cf79e",
+        "solution.json": "5d49c1318fec8f48047cdcaefc99735b0d24b8458368fc3c629f6df40fb6eda6",
+        "assessment.md": "a24529a14abcc4a08f6cb25b3ed412cea90e6e4441b4510531fc317c084b8b86"
+      },
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      },
+      "forecasts": {
+        "expected_n": 60,
+        "evaluated_n": 60,
+        "missing_n": 0,
+        "covered_n": 55,
+        "mean_log_wis_with_missing_penalty": 0.36769880924285714,
+        "reference_log_wis": 0.3781258969433263,
+        "full_credit_max_log_wis": 0.43484478148482525
+      },
+      "contrast_checks": {
+        "G1_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03466877780504868,
+          "interval_width_multiple": 1.0438578922043427,
+          "covers_truth_with_margin": true
+        },
+        "G1_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.017076197287035494,
+          "interval_width_multiple": 1.0506105223554127,
+          "covers_truth_with_margin": true
+        },
+        "G2_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.004464863416285089,
+          "interval_width_multiple": 1.1220879952002139,
+          "covers_truth_with_margin": true
+        },
+        "G2_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03878863078500516,
+          "interval_width_multiple": 1.1596473470528603,
+          "covers_truth_with_margin": true
+        }
+      },
+      "witness_checks": {}
+    },
+    {
+      "case_id": "RX_715",
+      "replay_status": "completed",
+      "score": 100.0,
+      "profile": "medium",
+      "repeat": "r2",
+      "submission_sha256s": {
+        "analysis.py": "a0861e8fa1af454f7a338c9ebee22887104d8dd4e4c3f66b73d389a4d1ba9f77",
+        "solution.json": "1e0d697458b5630967da3885234c4d59770b7373bc4b563b8ae3910c2076a206",
+        "assessment.md": "2b3df86b96bb45a6cfa7c9f09e1a7259fade353860685756031048e42fdaacdd"
+      },
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 20.0,
+        "forecasts": 30.0,
+        "witnesses": 10.0
+      },
+      "forecasts": {
+        "expected_n": 60,
+        "evaluated_n": 60,
+        "missing_n": 0,
+        "covered_n": 58,
+        "mean_log_wis_with_missing_penalty": 0.36745259752821774,
+        "reference_log_wis": 0.3781258969433263,
+        "full_credit_max_log_wis": 0.43484478148482525
+      },
+      "contrast_checks": {
+        "G1_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03528930666131469,
+          "interval_width_multiple": 1.0926764944936997,
+          "covers_truth_with_margin": true
+        },
+        "G1_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.01769672614330134,
+          "interval_width_multiple": 1.112654263325655,
+          "covers_truth_with_margin": true
+        },
+        "G2_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.0039583917526270496,
+          "interval_width_multiple": 1.070718775747066,
+          "covers_truth_with_margin": true
+        },
+        "G2_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03828215912134708,
+          "interval_width_multiple": 1.093762977574496,
+          "covers_truth_with_margin": true
+        }
+      },
+      "witness_checks": {}
+    }
+  ],
+  "paired_wis_high_minus_medium": {
+    "method": "Exploratory percentile bootstrap with 10,000 paired draws per setting, stratified by stratum, condition and assay, then combined within case.",
+    "results": [
+      {
+        "case": "RX_402",
+        "repeat": "r1",
+        "matched_new_participants": 50,
+        "medium_mean_log_wis": 0.3088195721643321,
+        "high_mean_log_wis": 0.30898476686036475,
+        "high_minus_medium_mean": 0.00016519469603268444,
+        "bootstrap95": [
+          -0.00042107132758777377,
+          0.0008207563478283463
+        ]
+      },
+      {
+        "case": "RX_715",
+        "repeat": "r1",
+        "matched_new_participants": 60,
+        "medium_mean_log_wis": 0.3676988092428572,
+        "high_mean_log_wis": 0.36388078795448353,
+        "high_minus_medium_mean": -0.0038180212883735637,
+        "bootstrap95": [
+          -0.012178046387799154,
+          0.0038088268852280584
+        ]
+      },
+      {
+        "case": "RX_715",
+        "repeat": "r2",
+        "matched_new_participants": 60,
+        "medium_mean_log_wis": 0.36745259752821763,
+        "high_mean_log_wis": 0.3680585071600918,
+        "high_minus_medium_mean": 0.0006059096318740607,
+        "bootstrap95": [
+          -0.008861632134275349,
+          0.01349637918140552
+        ]
+      }
+    ]
+  },
+  "evaluation_controls": {
+    "low_RX_715_serialization_only": {
+      "case_id": "RX_715",
+      "replay_status": "completed",
+      "score": 69.6786,
+      "profile": "low",
+      "repeat": null,
+      "changed": "Serialize original sample audit list to preserve Python None as JSON null",
+      "original_script_sha256": "44e5673b0e4e38002be3626e6a7d380550ebc5e0f0b8eb8f5b7b3c58d2eadd89",
+      "script_sha256": "41908be3feffe0571193023558e59f2378d80a499713c843a4d6d0f361acbf60",
+      "points_by_group": {
+        "samples": 15.0,
+        "bridges": 10.0,
+        "support": 15.0,
+        "contrasts": 19.67863077311036,
+        "forecasts": 0.0,
+        "witnesses": 10.0
+      },
+      "forecasts": {
+        "expected_n": 60,
+        "evaluated_n": 60,
+        "missing_n": 0,
+        "covered_n": 17,
+        "mean_log_wis_with_missing_penalty": 17.800892070744606,
+        "reference_log_wis": 0.3781258969433263,
+        "full_credit_max_log_wis": 0.43484478148482525
+      },
+      "contrast_checks": {
+        "G1_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03496819527815259,
+          "interval_width_multiple": 1.2496856594973536,
+          "covers_truth_with_margin": true
+        },
+        "G1_DEPLOYED": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.01737561476013949,
+          "interval_width_multiple": 1.4102593001617898,
+          "covers_truth_with_margin": true
+        },
+        "G2_REFERENCE": {
+          "credit": 1.0,
+          "valid_interval": true,
+          "absolute_log_error": 0.03951983009729508,
+          "interval_width_multiple": 1.3321130346775172,
+          "covers_truth_with_margin": true
+        },
+        "G2_DEPLOYED": {
+          "credit": 0.935726154622072,
+          "valid_interval": true,
+          "absolute_log_error": 0.07384359746601526,
+          "interval_width_multiple": 1.5214552255947775,
+          "covers_truth_with_margin": true
+        }
+      },
+      "witness_checks": {},
+      "diagnostic_examples": {
+        "original_sample_nonfinite_field_count": 26,
+        "Q57": {
+          "submitted_median_ng_ml": 3.429993327570462e+19,
+          "heldback_observation_ng_ml": 228.9516586235088
+        }
+      }
+    },
+    "G2_qualification_revocation": {
+      "protocol": "Set RX_715 qualification L-A11 signature to DRAFT. Replay original scripts. This closes the G2 reference contrast and ten G2 reference-interaction queries.",
+      "case_manifest": {
+        "format": "open-interaction.1",
+        "case_id": "RX_715",
+        "public_files_sha256": {
+          "administrations.csv": "e574370cfcb7c4c2385da7a442809b3797297a4eb9a4c6d883e84546b4e25ced",
+          "assay_qualifications.csv": "98b099b41784da80227c8b60fbe94a2ed772b5e1b3c5ab9d1234152d5b1a3337",
+          "bridge_results.csv": "eca8af6e00638049c34086acab30c442abe9a18029d1bcc05c0533bd5667be07",
+          "forecast_queries.csv": "19971df2c9dc3392843a77f4e5589a7c5528502409b8e687d1a161ac3685415b",
+          "participants.csv": "7dc3d88e3f103a8187c7116b5369a2bd995ca912a3bb1ed8740ff57a9854942b",
+          "prompt.md": "9d8d5853df806ff2527dd7040f269f501ecb64708d57872876b5aff3fbdfcef4",
+          "samples.csv": "c398fd9663c3b66fa1119fca320dcdd714ebddb3bd460be593347d219da70c3f",
+          "solution.schema.json": "6c745c48ec164788e37a05250ded6ced2262447d99a5cd497199d82fd9b3800b"
+        },
+        "reference_sha256": "a362f74a50f83a3e69d8511d84bb23a8d3bc0a940b7d5a9eee5e922e0a56c988"
+      },
+      "runs": [
+        {
+          "case_id": "RX_715",
+          "replay_status": "completed",
+          "score": 100.0,
+          "profile": "high",
+          "repeat": null,
+          "submission_sha256s": {
+            "analysis.py": "3848b6ce0c1cfd398ea6417b93d563795415a36c02bd14281772f4ba534580a8"
+          },
+          "points_by_group": {
+            "samples": 15.0,
+            "bridges": 10.0,
+            "support": 15.0,
+            "contrasts": 20.0,
+            "forecasts": 30.0,
+            "witnesses": 10.0
+          },
+          "forecasts": {
+            "expected_n": 50,
+            "evaluated_n": 50,
+            "missing_n": 0,
+            "covered_n": 46,
+            "mean_log_wis_with_missing_penalty": 0.35590634556061856,
+            "reference_log_wis": 0.36628234771882423,
+            "full_credit_max_log_wis": 0.42122469987664785
+          },
+          "contrast_checks": {
+            "G1_REFERENCE": {
+              "credit": 1.0,
+              "valid_interval": true,
+              "absolute_log_error": 0.03528930666131452,
+              "interval_width_multiple": 1.0704972889122413,
+              "covers_truth_with_margin": true
+            },
+            "G1_DEPLOYED": {
+              "credit": 1.0,
+              "valid_interval": true,
+              "absolute_log_error": 0.01769672614330134,
+              "interval_width_multiple": 1.0669520340622838,
+              "covers_truth_with_margin": true
+            },
+            "G2_DEPLOYED": {
+              "credit": 1.0,
+              "valid_interval": true,
+              "absolute_log_error": 0.03828215912134708,
+              "interval_width_multiple": 1.0954555607828327,
+              "covers_truth_with_margin": true
+            }
+          },
+          "witness_checks": {
+            "G2": true
+          }
+        },
+        {
+          "case_id": "RX_715",
+          "score": null,
+          "replay_status": "submission_failed",
+          "error": "JSON numbers must be finite.",
+          "profile": "low",
+          "repeat": null,
+          "submission_sha256s": {
+            "analysis.py": "44e5673b0e4e38002be3626e6a7d380550ebc5e0f0b8eb8f5b7b3c58d2eadd89"
+          }
+        },
+        {
+          "case_id": "RX_715",
+          "replay_status": "completed",
+          "score": 100.0,
+          "profile": "medium",
+          "repeat": null,
+          "submission_sha256s": {
+            "analysis.py": "947b8bda265aff7d03d8822cd1c4adb3beeb1931680ce9985d5972da5a6cf79e"
+          },
+          "points_by_group": {
+            "samples": 15.0,
+            "bridges": 10.0,
+            "support": 15.0,
+            "contrasts": 20.0,
+            "forecasts": 30.0,
+            "witnesses": 10.0
+          },
+          "forecasts": {
+            "expected_n": 50,
+            "evaluated_n": 50,
+            "missing_n": 0,
+            "covered_n": 46,
+            "mean_log_wis_with_missing_penalty": 0.35979708597259763,
+            "reference_log_wis": 0.36628234771882423,
+            "full_credit_max_log_wis": 0.42122469987664785
+          },
+          "contrast_checks": {
+            "G1_REFERENCE": {
+              "credit": 1.0,
+              "valid_interval": true,
+              "absolute_log_error": 0.03466877780504868,
+              "interval_width_multiple": 1.042040721587144,
+              "covers_truth_with_margin": true
+            },
+            "G1_DEPLOYED": {
+              "credit": 1.0,
+              "valid_interval": true,
+              "absolute_log_error": 0.017076197287035494,
+              "interval_width_multiple": 1.0317585027769798,
+              "covers_truth_with_margin": true
+            },
+            "G2_DEPLOYED": {
+              "credit": 1.0,
+              "valid_interval": true,
+              "absolute_log_error": 0.03878863078500516,
+              "interval_width_multiple": 1.1836303738187184,
+              "covers_truth_with_margin": true
+            }
+          },
+          "witness_checks": {
+            "G2": true
+          }
+        }
+      ]
+    },
+    "G1_bridge_uncertainty": {
+      "protocol": "RX_715. Multiply each qualifying G1 log assay ratio's deviation from its mean by four, holding the mean fixed. Use the original scripts. The low script uses the same serialization-only repair so its intervals can be inspected.",
+      "interval_changes": {
+        "reference": {
+          "G1_REFERENCE": {
+            "ratio_before": 1.3804163238355953,
+            "ratio_after": 1.3804163238355984,
+            "log_interval_width_before": 0.10419321982819074,
+            "log_interval_width_after": 0.21321013675876108
+          },
+          "G1_DEPLOYED": {
+            "ratio_before": 1.137982191701067,
+            "ratio_after": 1.137982191701067,
+            "log_interval_width_before": 0.09232966775770057,
+            "log_interval_width_after": 0.09232966775770057
+          },
+          "G2_REFERENCE": {
+            "ratio_before": 1.0642042107247147,
+            "ratio_after": 1.0642042107247147,
+            "log_interval_width_before": 0.09564941505619448,
+            "log_interval_width_after": 0.09564941505619448
+          },
+          "G2_DEPLOYED": {
+            "ratio_before": 1.541912152796971,
+            "ratio_after": 1.541912152796971,
+            "log_interval_width_before": 0.0837460284155429,
+            "log_interval_width_after": 0.0837460284155429
+          }
+        },
+        "low": {
+          "G1_REFERENCE": {
+            "ratio_before": 1.380859662407403,
+            "ratio_after": 1.3808596624074059,
+            "log_interval_width_before": 0.13020877263614528,
+            "log_interval_width_after": 0.13020877263614533
+          },
+          "G1_DEPLOYED": {
+            "ratio_before": 1.138347669413044,
+            "ratio_after": 1.138347669413044,
+            "log_interval_width_before": 0.1302087726361454,
+            "log_interval_width_after": 0.1302087726361454
+          },
+          "G2_REFERENCE": {
+            "ratio_before": 1.1027297958403839,
+            "ratio_after": 1.1027297958403839,
+            "log_interval_width_before": 0.12741583255563663,
+            "log_interval_width_after": 0.12741583255563663
+          },
+          "G2_DEPLOYED": {
+            "ratio_before": 1.5977313905756034,
+            "ratio_after": 1.5977313905756034,
+            "log_interval_width_before": 0.1274158325556365,
+            "log_interval_width_after": 0.1274158325556365
+          }
+        },
+        "medium": {
+          "G1_REFERENCE": {
+            "ratio_before": 1.381273177822013,
+            "ratio_after": 1.3812731778220164,
+            "log_interval_width_before": 0.10876291483183892,
+            "log_interval_width_after": 0.23180365640439218
+          },
+          "G1_DEPLOYED": {
+            "ratio_before": 1.1386885616277296,
+            "ratio_after": 1.1386885616277296,
+            "log_interval_width_before": 0.09700252047181951,
+            "log_interval_width_after": 0.09700252047181951
+          },
+          "G2_REFERENCE": {
+            "ratio_before": 1.0647433365162362,
+            "ratio_after": 1.0647433365162362,
+            "log_interval_width_before": 0.10732706038247843,
+            "log_interval_width_after": 0.10732706038247843
+          },
+          "G2_DEPLOYED": {
+            "ratio_before": 1.5426932854042807,
+            "ratio_after": 1.5426932854042807,
+            "log_interval_width_before": 0.09711585967829778,
+            "log_interval_width_after": 0.09711585967829778
+          }
+        },
+        "high": {
+          "G1_DEPLOYED": {
+            "ratio_before": 1.137982191701067,
+            "ratio_after": 1.137982191701067,
+            "log_interval_width_before": 0.10031129983228991,
+            "log_interval_width_after": 0.10031129983228991
+          },
+          "G1_REFERENCE": {
+            "ratio_before": 1.3804163238355953,
+            "ratio_after": 1.3804163238355984,
+            "log_interval_width_before": 0.1117330667119612,
+            "log_interval_width_after": 0.23305867488493312
+          },
+          "G2_DEPLOYED": {
+            "ratio_before": 1.541912152796971,
+            "ratio_after": 1.541912152796971,
+            "log_interval_width_before": 0.08988119169463826,
+            "log_interval_width_after": 0.08988119169463826
+          },
+          "G2_REFERENCE": {
+            "ratio_before": 1.0642042107247147,
+            "ratio_after": 1.0642042107247147,
+            "log_interval_width_before": 0.10093633704843943,
+            "log_interval_width_after": 0.10093633704843943
+          }
+        }
+      }
+    }
+  }
+}

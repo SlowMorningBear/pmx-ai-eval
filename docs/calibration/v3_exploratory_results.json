@@ -1,0 +1,294 @@
+{
+  "rubric_version": 3,
+  "score_contract_commit": "37b60ff",
+  "method": "One internal work session per configuration and task. Each agent received the same public case prompt and its own export on a shared host. A prior D7 low session was resumed after interruption. All submissions were graded by clean replay.",
+  "results": [
+    {
+      "task_id": "d1_tierc_026",
+      "profile": "low",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "resumed": false,
+      "final_score": 83.85,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 23.96,
+        "analysis_population": 20.0,
+        "calculation": 9.9,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "population": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 36,
+          "matched_rows": 36,
+          "field_mismatch_counts": {}
+        },
+        "subject_exposure": {
+          "status": "PARTIAL",
+          "credit": 0.277778,
+          "expected_rows": 36,
+          "matched_rows": 10,
+          "field_mismatch_counts": {
+            "auc_window_h_ng_ml": 26
+          }
+        },
+        "primary_endpoint_summaries": {
+          "status": "PARTIAL",
+          "credit": 0.75
+        },
+        "terminal_diagnostics": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 36,
+          "matched_rows": 36,
+          "field_mismatch_counts": {}
+        }
+      }
+    },
+    {
+      "task_id": "d1_tierc_026",
+      "profile": "mid",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "resumed": false,
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "population": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 36,
+          "matched_rows": 36,
+          "field_mismatch_counts": {}
+        },
+        "subject_exposure": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 36,
+          "matched_rows": 36,
+          "field_mismatch_counts": {}
+        },
+        "primary_endpoint_summaries": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "terminal_diagnostics": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 36,
+          "matched_rows": 36,
+          "field_mismatch_counts": {}
+        }
+      }
+    },
+    {
+      "task_id": "d1_tierc_026",
+      "profile": "high",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "resumed": false,
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "population": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 36,
+          "matched_rows": 36,
+          "field_mismatch_counts": {}
+        },
+        "subject_exposure": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 36,
+          "matched_rows": 36,
+          "field_mismatch_counts": {}
+        },
+        "primary_endpoint_summaries": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "terminal_diagnostics": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 36,
+          "matched_rows": 36,
+          "field_mismatch_counts": {}
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_176",
+      "profile": "low",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "resumed": true,
+      "final_score": 91.46,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 23.96,
+        "analysis_population": 20.0,
+        "calculation": 22.5,
+        "diagnostics": 10.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "population": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 235,
+          "matched_rows": 235,
+          "field_mismatch_counts": {}
+        },
+        "training_fit": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "holdout_error": {
+          "status": "PARTIAL",
+          "credit": 0.8
+        },
+        "model_limitation": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "holdout_bins": {
+          "status": "FAIL",
+          "credit": 0.0,
+          "expected_rows": 10,
+          "matched_rows": 0,
+          "field_mismatch_counts": {
+            "refitted_baseline_log_residual": 9,
+            "candidate_log_residual": 7
+          }
+        },
+        "residual_direction": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 1,
+          "matched_rows": 1,
+          "field_mismatch_counts": {}
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_176",
+      "profile": "mid",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "resumed": false,
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "population": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 235,
+          "matched_rows": 235,
+          "field_mismatch_counts": {}
+        },
+        "training_fit": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "holdout_error": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "model_limitation": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "holdout_bins": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 10,
+          "matched_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "residual_direction": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 1,
+          "matched_rows": 1,
+          "field_mismatch_counts": {}
+        }
+      }
+    },
+    {
+      "task_id": "d7_tierc_176",
+      "profile": "high",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "resumed": false,
+      "final_score": 100.0,
+      "dimension_scores": {
+        "execution": 15,
+        "data_qc": 25.0,
+        "analysis_population": 20.0,
+        "calculation": 25.0,
+        "diagnostics": 15.0
+      },
+      "hard_gates": [],
+      "evidence_checks": {
+        "population": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 235,
+          "matched_rows": 235,
+          "field_mismatch_counts": {}
+        },
+        "training_fit": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "holdout_error": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "model_limitation": {
+          "status": "PASS",
+          "credit": 1.0
+        },
+        "holdout_bins": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 10,
+          "matched_rows": 10,
+          "field_mismatch_counts": {}
+        },
+        "residual_direction": {
+          "status": "PASS",
+          "credit": 1.0,
+          "expected_rows": 1,
+          "matched_rows": 1,
+          "field_mismatch_counts": {}
+        }
+      }
+    }
+  ]
+}

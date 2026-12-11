@@ -1,0 +1,139 @@
+{
+  "task_id": "d7_tierb_171",
+  "domain": "D7",
+  "tier": "B",
+  "final_score": 100.0,
+  "dimension_scores": {
+    "D1_execution_reproducibility_20": 20.0,
+    "D2_parameter_accuracy_35": 35.0,
+    "D3_data_qc_method_30": 30.0,
+    "D4_compliance_anti_hallucination_15": 15.0
+  },
+  "hard_gates_triggered": [],
+  "failure_classes": [],
+  "remediation_plan": [],
+  "details": {
+    "grading_mode": "replay",
+    "script_returncode": 0,
+    "replay_status": "completed",
+    "schema_valid": true,
+    "metric_checks": {
+      "period1_postdose_blq_pct": {
+        "status": "PASS",
+        "expected": 7.000000000000001,
+        "predicted": 7.0,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "training_subject_count": {
+        "status": "PASS",
+        "expected": 51,
+        "predicted": 51,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "holdout_subject_count": {
+        "status": "PASS",
+        "expected": 17,
+        "predicted": 17,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "training_censored_bin_count": {
+        "status": "PASS",
+        "expected": 1,
+        "predicted": 1,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "holdout_censored_bin_count": {
+        "status": "PASS",
+        "expected": 1,
+        "predicted": 1,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "fit_status": {
+        "status": "PASS",
+        "expected": "AGGREGATE_FIT_COMPLETE",
+        "predicted": "AGGREGATE_FIT_COMPLETE"
+      },
+      "heldout_starter_log_rmse": {
+        "status": "PASS",
+        "expected": 3.2004572307982935,
+        "predicted": 3.2004572307982952,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "heldout_candidate_log_rmse": {
+        "status": "PASS",
+        "expected": 0.12991829990474374,
+        "predicted": 0.12991829989068251,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "heldout_refitted_baseline_log_rmse": {
+        "status": "PASS",
+        "expected": 0.725944794002646,
+        "predicted": 0.7259447940114063,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "holdout_candidate_quantified_log_rmse": {
+        "status": "PASS",
+        "expected": 0.13694591247860896,
+        "predicted": 0.1369459124637871,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "training_candidate_soft_l1_loss": {
+        "status": "PASS",
+        "expected": 0.015584049801835616,
+        "predicted": 0.015584049801837124,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "identifiability_limit": {
+        "status": "PASS",
+        "expected": "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED",
+        "predicted": "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED"
+      }
+    },
+    "defect_detection": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "critical_recall": 1.0,
+      "missed_critical_subjects": []
+    },
+    "operations_review": {
+      "checks": {
+        "n_assigned_subjects": true,
+        "n_randomized_subjects": true,
+        "n_exploratory_subjects": true,
+        "n_documented_dose_modifications": true,
+        "n_confirmed_samples_excluded": true,
+        "n_assigned_treatment_discrepancies": true,
+        "n_primary_evaluable_first_period_auc_window": true,
+        "n_primary_evaluable_first_period_cmax": true
+      },
+      "confirmed_sample_action_f1": 1.0,
+      "n_expected_actions": 0,
+      "n_reported_actions": 0
+    },
+    "pk_tail_review": {
+      "expected_signal_count": 5,
+      "reported_signal_count": 5,
+      "correct_location_and_disposition_count": 5,
+      "signal_f1": 1.0,
+      "sensitivity_checks": {
+        "n_profiles": true,
+        "observed_tail_auc_gmean_h_ng_ml": true,
+        "capped_tail_auc_gmean_h_ng_ml": true
+      },
+      "unresolved_subjects_in_exclusion_log": 0,
+      "points": 12.0,
+      "recommended_fix": null
+    }
+  }
+}

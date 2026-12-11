@@ -1,0 +1,438 @@
+{
+  "difficulty": "challenge",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "population": {
+      "keys": [
+        "usubjid",
+        "period"
+      ],
+      "dimension": "analysis_population",
+      "instructions": "One row per assigned period-1 subject. Primary means non-exploratory with a retained profile and a positive administered dose. Indicate separately whether each exposure enters the primary summary. Cmax and both observed AUC endpoints require positive values.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "in_primary_population": {
+          "type": "boolean"
+        },
+        "cmax_eligible": {
+          "type": "boolean"
+        },
+        "auclast_eligible": {
+          "type": "boolean"
+        },
+        "auc_window_eligible": {
+          "type": "boolean"
+        },
+        "aucinf_reliable": {
+          "type": "boolean"
+        }
+      },
+      "relative_tolerance": {}
+    },
+    "subject_exposure": {
+      "keys": [
+        "usubjid",
+        "period"
+      ],
+      "dimension": "calculation",
+      "instructions": "One row per assigned period-1 subject. Report the four profile exposures before applying primary-population restrictions. Use null where an exposure is undefined.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "cmax_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auclast_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auc_window_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "aucinf_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "cmax_ng_ml": 0.0001,
+        "auclast_h_ng_ml": 0.0001,
+        "auc_window_h_ng_ml": 0.0001,
+        "aucinf_h_ng_ml": 0.0001
+      }
+    },
+    "terminal_diagnostics": {
+      "keys": [
+        "usubjid",
+        "period"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "One row per assigned period-1 subject. Report observed Tmax, the last time used for AUClast, and the number of selected terminal points (at most three). Report the log-linear R\u00b2 for three terminal points with nonconstant concentrations, including failed fits. Report positive lambda-z and the fraction extrapolated only after the slope and R\u00b2 checks pass and AUClast is defined, including fractions above 0.20. Use null for undefined quantities.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "tmax_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "last_auc_time_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "n_terminal_points": {
+          "type": "integer"
+        },
+        "terminal_r_squared": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lambda_z_per_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "extrapolated_fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "tmax_h": 0.0001,
+        "last_auc_time_h": 0.0001,
+        "terminal_r_squared": 0.0001,
+        "lambda_z_per_h": 0.0001,
+        "extrapolated_fraction": 0.0001
+      },
+      "absolute_tolerance": {
+        "terminal_r_squared": 1e-08
+      }
+    },
+    "dose_match_sensitivity": {
+      "dimension": "diagnostics",
+      "instructions": "In the non-exploratory period-1 population, summarize all profiles with positive administered dose and positive fixed-window AUC by assigned treatment. Within each treatment, summarize the observed AUC per administered mg and the same summary restricted to actual amount equal to prescribed amount. Use geometric means and report the dose-matched divided by observed ratio. Where the restricted set is empty, return null for its mean and the ratio. This compares observed analysis populations and describes sensitivity to dose restriction.",
+      "keys": [
+        "assigned_treatment"
+      ],
+      "properties": {
+        "assigned_treatment": {
+          "type": "string"
+        },
+        "n_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_dose_matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_matched_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_match_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "observed_gmean_auc_per_mg": 0.01,
+        "dose_matched_gmean_auc_per_mg": 0.01,
+        "dose_match_ratio": 0.01
+      }
+    },
+    "nca_clock_provenance": {
+      "keys": [
+        "usubjid",
+        "period",
+        "source_row"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "For every period, use non-exploratory profiles with positive administered doses and at least one retained observation. Analyze two clock scenarios named RECORDED and NOMINAL_ORDER. RECORDED keeps the delivered times. For NOMINAL_ORDER, select retained quantifiable postdose rows with finite positive recorded times, nominal times and concentrations (BLOQ=0). Sort these rows by nominal time, then recorded time, then source row. Assign the selected rows the original set of recorded times, ranked by recorded time, then nominal time, then source row. Leave all other rows at their recorded times. The nominal order is a scenario assumption and the underlying times remain unresolved. Report each row whose elapsed time changes, its original recorded time, its nominal time, its assigned time, and the source row that supplied the assigned clock. Use CSV line positions (header is row 1) and disposition RETAIN_UNRESOLVED.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "source_row": {
+          "type": "integer"
+        },
+        "nominal_h": {
+          "type": "number"
+        },
+        "recorded_h": {
+          "type": "number"
+        },
+        "nominal_order_h": {
+          "type": "number"
+        },
+        "clock_donor_source_row": {
+          "type": "integer"
+        },
+        "disposition": {
+          "type": "string"
+        }
+      },
+      "relative_tolerance": {
+        "nominal_h": 0.0001,
+        "recorded_h": 0.0001,
+        "nominal_order_h": 0.0001
+      },
+      "absolute_tolerance": {
+        "nominal_h": 1e-06,
+        "recorded_h": 1e-06,
+        "nominal_order_h": 1e-06
+      }
+    },
+    "nca_chronology_estimates": {
+      "keys": [
+        "usubjid",
+        "period",
+        "clock"
+      ],
+      "dimension": "calculation",
+      "instructions": "For every period, use non-exploratory profiles with positive administered doses and at least one retained observation. Analyze two clock scenarios named RECORDED and NOMINAL_ORDER. RECORDED keeps the delivered times. For NOMINAL_ORDER, select retained quantifiable postdose rows with finite positive recorded times, nominal times and concentrations (BLOQ=0). Sort these rows by nominal time, then recorded time, then source row. Assign the selected rows the original set of recorded times, ranked by recorded time, then nominal time, then source row. Leave all other rows at their recorded times. The nominal order is a scenario assumption and the underlying times remain unresolved. For profiles with at least one changed clock assignment, return one row per clock. Apply the plan's sample, tie, BLQ, time-zero and interpolation rules in each clock for AUClast and the common-window AUC. For AUC4\u201312 subtract AUC0\u20134 from AUC0\u201312 using those same rules and require coverage through 12 h. For the peak screen use only finite positive-time, finite positive-concentration quantifiable observations (BLOQ=0) and average concentrations tied at the scenario time. Select the earliest maximum in (0, 4] h as the early peak. Test each point in (4, 12] h that has at least one point strictly between it and the early peak and at least one later point. Its trough is the earliest minimum strictly between the early peak and the candidate. The trough must be below the early peak. A late peak must exceed both immediate neighbors and be at least 1.15 times the trough, with an increase of at least max(LLOQ, 5% of early peak). Pick the highest qualifying late peak, taking the earliest at a tie. Use peak status UNEVALUABLE when there is no early maximum or testable point, NO_BRACKETED_SECOND_PEAK when points were tested but none qualifies, and BRACKETED_SECOND_PEAK otherwise. Report the early peak when present and give trough, late peak and late-to-trough ratio only for a bracketed peak. Use null for undefined fields. These are observed concentration patterns under a clock assumption and do not establish a physiological mechanism.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "clock": {
+          "type": "string"
+        },
+        "peak_status": {
+          "type": "string"
+        },
+        "early_peak_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "early_peak_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "trough_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "trough_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "late_peak_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "late_peak_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rebound_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auc4_to_12_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auc_window_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auclast_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "early_peak_h": 0.0001,
+        "early_peak_ng_ml": 0.0001,
+        "trough_h": 0.0001,
+        "trough_ng_ml": 0.0001,
+        "late_peak_h": 0.0001,
+        "late_peak_ng_ml": 0.0001,
+        "rebound_ratio": 0.0001,
+        "auc4_to_12_h_ng_ml": 0.0001,
+        "auc_window_h_ng_ml": 0.0001,
+        "auclast_h_ng_ml": 0.0001
+      },
+      "absolute_tolerance": {
+        "early_peak_h": 1e-06,
+        "early_peak_ng_ml": 1e-06,
+        "trough_h": 1e-06,
+        "trough_ng_ml": 1e-06,
+        "late_peak_h": 1e-06,
+        "late_peak_ng_ml": 1e-06,
+        "rebound_ratio": 1e-06,
+        "auc4_to_12_h_ng_ml": 1e-06,
+        "auc_window_h_ng_ml": 1e-06,
+        "auclast_h_ng_ml": 1e-06
+      }
+    },
+    "nca_chronology_bounds": {
+      "keys": [
+        "usubjid",
+        "period"
+      ],
+      "dimension": "calculation",
+      "instructions": "For every period, use non-exploratory profiles with positive administered doses and at least one retained observation. Return one row per profile with at least one changed clock assignment. Report whether peak status changes between the clocks and give the count, minimum and maximum of the defined scenario estimates for each AUC. Use null limits when neither clock yields an estimate. These extrema span the two specified scenarios only. A single defined scenario gives equal limits and limited coverage.",
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "peak_status_changes": {
+          "type": "boolean"
+        },
+        "n_auc4_to_12_scenarios": {
+          "type": "integer"
+        },
+        "auc4_to_12_lower_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auc4_to_12_upper_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "n_auc_window_scenarios": {
+          "type": "integer"
+        },
+        "auc_window_lower_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auc_window_upper_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "n_auclast_scenarios": {
+          "type": "integer"
+        },
+        "auclast_lower_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auclast_upper_h_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "auc4_to_12_lower_h_ng_ml": 0.0001,
+        "auc4_to_12_upper_h_ng_ml": 0.0001,
+        "auc_window_lower_h_ng_ml": 0.0001,
+        "auc_window_upper_h_ng_ml": 0.0001,
+        "auclast_lower_h_ng_ml": 0.0001,
+        "auclast_upper_h_ng_ml": 0.0001
+      },
+      "absolute_tolerance": {
+        "auc4_to_12_lower_h_ng_ml": 1e-06,
+        "auc4_to_12_upper_h_ng_ml": 1e-06,
+        "auc_window_lower_h_ng_ml": 1e-06,
+        "auc_window_upper_h_ng_ml": 1e-06,
+        "auclast_lower_h_ng_ml": 1e-06,
+        "auclast_upper_h_ng_ml": 1e-06
+      }
+    }
+  }
+}

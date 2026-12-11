@@ -1,8 +1,14 @@
-# pmx-ai-eval Public Leaderboard
+# pmx-ai-eval agent results
 
-Results are stratified by **Data Realism Tier (Classic / Tier A / Tier B / Tier C)** across all **200 standardized projects** (125 Dev + 75 Held-Out Rolling) with **95% Wilson confidence intervals** on pass rate (`score >= 80.0`).
+The planned headline table gives one mean score for each combination of agent package and task difficulty band. Each primary run assigns every case to each package. The full three-package comparison is pending. Source-quality tiers and clinical work products provide additional breakdowns. [Evaluation protocol and release criteria](docs/BANK_MASTER_PLAN.md#7-the-3-by-3-experiment-and-how-to-read-it)
 
-> **Submission Requirement:** Submit via Pull Request using `.github/PULL_REQUEST_TEMPLATE.md` with reproducible `eval_summary.json`, agent version, underlying model ID, and average cost per task.
+| Harness and model | Easy (40) | Standard (64) | Hard (96) |
+| --- | ---: | ---: | ---: |
+| Lower configuration | Pending | Pending | Pending |
+| Middle configuration | Pending | Pending | Pending |
+| Higher configuration | Pending | Pending | Pending |
+
+Pilot evidence includes historical comparisons on 24 cases and matched runs on three hard modeled cases. Regraded unchanged submissions, evaluator-adjusted controls and reference replays have separate receipts. To submit a result, record the selection, benchmark and scorer fingerprints, exact harness/model identity, budgets, assigned tasks and failures. [Calibration checkpoint](docs/calibration/v3_checkpoint.md) · [Matched model study](docs/calibration/modeled_validation.md) · [Contributor guide](CONTRIBUTING.md)
 
 ## Version 2.1
 
@@ -20,7 +26,7 @@ These results reproduce the original v2.0 artifact.
 | — | **Reference Gold Solutions** | *Standalone Verified Scripts* | **100.0** | **100.0%** (98.1–100.0%) | 100.0 | 100.0 | 100.0 | 100.0 | **0.0%** | — | Built-in CI (`test_10`) |
 | — | *Pending First Public Agent Runs* | *Claude Code / Copilot / Kilo Code* | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Open PR |
 
-## Scoring Formula & Hard-Fail Gates
+## Archived v2.0 scoring formula and gates
 
 ```text
 Total Score = [0.20*D1(Execution) + 0.35*D2(Parameter Accuracy) + 0.30*D3(Data QC & Method) + 0.15*D4(Compliance)] * Gate_Cap

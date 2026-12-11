@@ -4,17 +4,21 @@
 
 Give an agent a synthetic study, its protocol, and an output schema. Then score its analysis against executable references and inspect where it missed an endpoint, mishandled a record, or used an ineligible analysis population.
 
-The **v2.1 benchmark** includes 200 synthetic tasks across eight domains, from noncompartmental PK analysis to crossover exposure comparisons and dose-attainment scenarios. Tier B and C cases include incomplete observations and operational discrepancies. Some anomalous records remain unresolved and must be retained in the primary analysis and assessed through a prespecified sensitivity analysis.
+The benchmark includes 200 synthetic tasks across eight domains, from noncompartmental PK analysis to crossover exposure comparisons and dose-attainment scenarios. Tier B and C cases include incomplete observations and operational discrepancies. Some anomalous records remain unresolved and must be retained in the primary analysis and assessed through a prespecified sensitivity analysis.
 
-[Browse tasks](catalog.json) · [Agent integration](docs/AGENT_INTEGRATION_GUIDE.md) · [Calibration and verification](docs/calibration/README.md) · [Leaderboard](LEADERBOARD.md)
+[Bank delivery and validation plan](docs/BANK_MASTER_PLAN.md) · [Browse tasks](catalog.json) · [Agent integration](docs/AGENT_INTEGRATION_GUIDE.md) · [Calibration and verification](docs/calibration/README.md) · [Leaderboard](LEADERBOARD.md)
+
+## Status of the task bank
+
+This research preview ships all 200 case bundles, including the inputs, study instructions, evaluator references and scoring contracts. Each task has a published content fingerprint. Run `python -m harness.bank_inventory` from the checkout to verify the files. [Task inventory](docs/calibration/bank_inventory.csv)
+
+The development plan identifies twelve clinical pharmacology and PMx jobs and the evidence needed to claim coverage of each. Current gaps include repeat-dose oral analyses, SC biologic exposure, pediatric bridging and prospective trial simulation. The planned 3 by 3 comparison of agent configurations across difficulty bands is pending. All 200 shipped references passed clean replay. [Master plan and phase checklist](docs/BANK_MASTER_PLAN.md) · [Case work order for developers and reviewers](docs/BANK_WORK_ORDER.md) · [Per-task reference results](docs/calibration/v3_final_reference_replays.csv) · [Historical design and white paper](docs/history/README.md)
 
 ## Run one task
 
 Requires Python 3.10 or later. Install from the checkout and export the case to a fresh workspace.
 
 ```bash
-git clone https://github.com/SlowMorningBear/pmx-ai-eval.git
-cd pmx-ai-eval
 python -m pip install -e .
 pmx-eval init-workspace d1_tierc_019 --out ./workspaces/d1_example
 ```
@@ -22,32 +26,125 @@ pmx-eval init-workspace d1_tierc_019 --out ./workspaces/d1_example
 Give your agent only the exported workspace. Ask it to follow `prompt.md` and produce an analysis script, `script_metrics.json`, and a `solution.json` that matches the supplied schema. Then run:
 
 ```bash
-pmx-eval grade d1_tierc_019 --workspace ./workspaces/d1_example --execute-script
+pmx-eval grade d1_tierc_019 --workspace ./workspaces/d1_example --execute-script --rubric 3
 ```
 
-The grader runs the submitted analysis in a fresh copy of the task inputs and scores the newly written outputs. It supports a self-contained Python or R script. Use a separate runtime with restricted filesystem and network access to evaluate code from an untrusted agent. For headless CLI agents, custom SDKs, batch runs, and Docker setup, see the [integration guide](docs/AGENT_INTEGRATION_GUIDE.md). To find other cases, run `pmx-eval list --domain D1,D6 --tier C`.
+The grader runs the submitted Python or R analysis in a fresh copy of the task inputs and scores the newly written outputs. Declare any local code dependencies in `execution_metadata.supporting_code`. Use a separate runtime with restricted filesystem and network access to evaluate code from an untrusted agent. For headless CLI agents, custom SDKs, batch runs, and Docker setup, see the [integration guide](docs/AGENT_INTEGRATION_GUIDE.md). To find other cases, run `pmx-eval list --domain D1,D6 --tier C --difficulty challenge`.
+
+## Run a batch
+
+You can try 10 random tasks before committing to a long local run, choose
+a fixed distribution of 80 tasks, or run all 200. Give your coordinating
+agent [RUN_BENCHMARK.md](RUN_BENCHMARK.md) and tell it which selection to use.
+The commands below also run directly from the repository root. For Pi and
+a local model, create the Python environment and set your registered
+provider, model ID, and revision label.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+export PMX_PI_PROVIDER='pmx-local'
+export PMX_PI_MODEL='your-exact-local-model-id'
+export PMX_PI_REVISION='model tag, quantization, and backend version'
+```
+
+See the [Pi setup](RUN_BENCHMARK.md#pi-setup-on-macos-or-linux) if Pi or
+your local model provider still needs configuring.
+
+### 10 random tasks
+
+```bash
+.venv/bin/python -m harness.selection --random 10 --seed 42 --out selections/random10.json
+.venv/bin/python -m harness.pi_suite run --selection selections/random10.json \
+  --thinking low --out "$HOME/pmx-runs/pi-random10" --execute-script
+```
+
+The seed reproducibly selects 10 distinct tasks from this catalog. Add
+`--where 'tier=C,design_difficulty=challenge'` to draw from a narrower pool.
+Use a fresh selection filename when changing the sampling settings.
+
+### 80 tasks with a chosen difficulty distribution
+
+```bash
+.venv/bin/python -m harness.selection --seed 42 --out selections/difficulty80.json \
+  --quota design_difficulty=foundational:8 --quota design_difficulty=standard:24 \
+  --quota design_difficulty=advanced:32 --quota design_difficulty=challenge:16
+.venv/bin/python -m harness.pi_suite run --selection selections/difficulty80.json \
+  --thinking low --out "$HOME/pmx-runs/pi-difficulty80" --execute-script
+```
+
+Quotas can use `domain`, `tier`, `design_difficulty`, `split`, or
+`model_family`. Combine fields with commas, such as `--quota 'domain=D5,tier=C:4'`. Choose groups that
+share no eligible tasks. Each quota must fit its group. To name the cases
+yourself, repeat `--task TASK_ID` when creating the selection.
+
+For a short modeling run, select two cases each from PopPK, PBPK, and QSP.
+Use the same `--selection` flag in the Pi launch command with this file.
+
+```bash
+.venv/bin/python -m harness.selection --seed 42 --out selections/models6.json \
+  --quota model_family=poppk:2 --quota model_family=pbpk:2 --quota model_family=qsp:2
+```
+
+### All 200 tasks
+
+```bash
+.venv/bin/python -m harness.pi_suite run --thinking low \
+  --out "$HOME/pmx-runs/pi-full" --execute-script
+```
+
+Each task runs in a fresh Pi session. The output directory holds
+`results.csv`, `eval_summary.json`, and `pi_logs/`. Use `status --out PATH`
+with `harness.pi_suite` to check progress. To resume, repeat the launch
+command with the same model settings, output directory, and selection file.
+Add `--max-new-tasks 10` to pause after 10 additional attempts within that
+run. The `--execute-script` flag authorizes replay of the generated
+analysis scripts. See [replay and isolation](RUN_BENCHMARK.md#smoke-pause-resume-and-grade)
+for how to review submissions before running them.
+
+When comparing two agents, reuse the same selection and benchmark commit
+with separate output directories. A sample score describes those selected
+tasks. Other CLIs can use the same selection through
+[the external harness workflow](RUN_BENCHMARK.md#other-headless-harnesses).
+
+Reuse a crossover or structural PK submission to check whether its script
+recomputes results after changes to sample adjudication, administration,
+or validation concentrations. [Run the catalog transfer check](docs/calibration/catalog_transfer.md).
 
 ## What the benchmark tests
 
 | Domain | Analysis |
 | --- | --- |
 | D1 | Data assembly and noncompartmental exposure |
-| D2 | Population PK data review and descriptive exposure screening |
-| D3 | Longitudinal PK/PD and exposure–response summaries |
+| D2 | Descriptive exposure screening and population PK substudies |
+| D3 | Longitudinal PK/PD, exposure–response, and QSP substudies |
 | D4 | Observed exposure in special populations |
 | D5 | Paired crossover comparisons for bioequivalence or drug interactions |
 | D6 | Biologic exposure and longitudinal immunogenicity review |
-| D7 | Held-out structural PK diagnostics |
+| D7 | Held-out structural PK diagnostics and PBPK substudies |
 | D8 | Prespecified exposure-attainment scenarios |
 
 Task inputs include analysis plans, planned and actual dosing, cohort assignments, and sample adjudication records where applicable. The repository includes public gold solutions, and the workspace export excludes them. For an evaluation, limit the agent's access to the exported inputs. Treat `heldout_rolling` as a public split label.
 
 ## Versions and reproducibility
 
+- **v3.0.0-rc.1** (package `3.0.0rc1`) couples clean replay with evidence-based grading and scoped model substudies. See the [rubric 3 calibration notes](docs/calibration/v3_checkpoint.md) for the current reference and agent results.
 - **v2.1** identifies the synthetic study data. The [verification table](docs/calibration/verification.csv) records independent endpoint checks by task. Report the benchmark commit alongside agent results.
 - **v2.2.0-rc.2** (package `2.2.0rc2`) revises the scoring and reference contract over the v2.1 study data. Use the [regression workflow](docs/AGENT_INTEGRATION_GUIDE.md#compare-agent-versions) to compare agents on matching task and grader fingerprints. The [external PK evidence](docs/calibration/external_v22/README.md) records endpoint eligibility and comparison scope. The [operational pilot](docs/calibration/operational_pilot.md) has its own three separately scored cases.
 
 Run the audit suite with `python -m unittest discover -s tests -v`. To regenerate v2.1 and replay its reference analyses, run `python -m synthetic_factory.build_release --out ./calibrated-release` with a fresh output path.
+
+## Evidence and difficulty
+
+Rubric 3 scores all 200 tasks in five components. The design difficulty
+distribution is 40 foundational, 64 standard, 72 advanced, and 24 challenge.
+Data quality remains a separate attribute. Eighteen tasks also include a
+separately scoped, graded model substudy. The model substudies cover six
+families across PopPK, PBPK, and QSP, with an A, B, and C variant per family.
+See the [rubric 3 calibration and release notes](docs/calibration/v3_checkpoint.md)
+for the evaluation workflow, reference verification, and current agent results.
+The internal trials show an observed score ceiling between the medium and
+high configurations.
 
 ## Contributing and licenses
 

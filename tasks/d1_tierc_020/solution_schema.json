@@ -262,6 +262,456 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "properties": {
+        "window_analysis_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "assigned_cohort": {
+                "type": "string"
+              },
+              "eligible_cmax": {
+                "type": "boolean"
+              },
+              "eligible_window_auc": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "assigned_cohort",
+              "eligible_cmax",
+              "eligible_window_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "in_primary_population": {
+                "type": "boolean"
+              },
+              "cmax_eligible": {
+                "type": "boolean"
+              },
+              "auclast_eligible": {
+                "type": "boolean"
+              },
+              "auc_window_eligible": {
+                "type": "boolean"
+              },
+              "aucinf_reliable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "in_primary_population",
+              "cmax_eligible",
+              "auclast_eligible",
+              "auc_window_eligible",
+              "aucinf_reliable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "subject_exposure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "cmax_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc_window_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "aucinf_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "cmax_ng_ml",
+              "auclast_h_ng_ml",
+              "auc_window_h_ng_ml",
+              "aucinf_h_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "terminal_diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "tmax_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "last_auc_time_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "n_terminal_points": {
+                "type": "integer"
+              },
+              "terminal_r_squared": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lambda_z_per_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "extrapolated_fraction": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "tmax_h",
+              "last_auc_time_h",
+              "n_terminal_points",
+              "terminal_r_squared",
+              "lambda_z_per_h",
+              "extrapolated_fraction"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dose_match_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assigned_treatment": {
+                "type": "string"
+              },
+              "n_observed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_dose_matched": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_gmean_auc_per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_matched_gmean_auc_per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_match_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "assigned_treatment",
+              "n_observed",
+              "n_dose_matched",
+              "observed_gmean_auc_per_mg",
+              "dose_matched_gmean_auc_per_mg",
+              "dose_match_ratio"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nca_clock_provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "source_row": {
+                "type": "integer"
+              },
+              "nominal_h": {
+                "type": "number"
+              },
+              "recorded_h": {
+                "type": "number"
+              },
+              "nominal_order_h": {
+                "type": "number"
+              },
+              "clock_donor_source_row": {
+                "type": "integer"
+              },
+              "disposition": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "source_row",
+              "nominal_h",
+              "recorded_h",
+              "nominal_order_h",
+              "clock_donor_source_row",
+              "disposition"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nca_chronology_estimates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "clock": {
+                "type": "string"
+              },
+              "peak_status": {
+                "type": "string"
+              },
+              "early_peak_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "early_peak_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "trough_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "trough_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "late_peak_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "late_peak_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rebound_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc4_to_12_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc_window_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "clock",
+              "peak_status",
+              "early_peak_h",
+              "early_peak_ng_ml",
+              "trough_h",
+              "trough_ng_ml",
+              "late_peak_h",
+              "late_peak_ng_ml",
+              "rebound_ratio",
+              "auc4_to_12_h_ng_ml",
+              "auc_window_h_ng_ml",
+              "auclast_h_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nca_chronology_bounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer"
+              },
+              "peak_status_changes": {
+                "type": "boolean"
+              },
+              "n_auc4_to_12_scenarios": {
+                "type": "integer"
+              },
+              "auc4_to_12_lower_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc4_to_12_upper_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "n_auc_window_scenarios": {
+                "type": "integer"
+              },
+              "auc_window_lower_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc_window_upper_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "n_auclast_scenarios": {
+                "type": "integer"
+              },
+              "auclast_lower_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auclast_upper_h_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usubjid",
+              "period",
+              "peak_status_changes",
+              "n_auc4_to_12_scenarios",
+              "auc4_to_12_lower_h_ng_ml",
+              "auc4_to_12_upper_h_ng_ml",
+              "n_auc_window_scenarios",
+              "auc_window_lower_h_ng_ml",
+              "auc_window_upper_h_ng_ml",
+              "n_auclast_scenarios",
+              "auclast_lower_h_ng_ml",
+              "auclast_upper_h_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "window_analysis_set",
+        "population",
+        "subject_exposure",
+        "terminal_diagnostics",
+        "dose_match_sensitivity",
+        "nca_clock_provenance",
+        "nca_chronology_estimates",
+        "nca_chronology_bounds"
+      ],
+      "additionalProperties": false
     }
   }
 }

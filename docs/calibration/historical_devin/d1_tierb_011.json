@@ -1,0 +1,87 @@
+{
+  "task_id": "d1_tierb_011",
+  "domain": "D1",
+  "tier": "B",
+  "final_score": 100.0,
+  "dimension_scores": {
+    "D1_execution_reproducibility_20": 20.0,
+    "D2_parameter_accuracy_35": 35.0,
+    "D3_data_qc_method_30": 30.0,
+    "D4_compliance_anti_hallucination_15": 15.0
+  },
+  "hard_gates_triggered": [],
+  "failure_classes": [],
+  "remediation_plan": [],
+  "details": {
+    "grading_mode": "replay",
+    "script_returncode": 0,
+    "replay_status": "completed",
+    "schema_valid": true,
+    "metric_checks": {
+      "gmean_cmax_ng_ml": {
+        "status": "PASS",
+        "expected": 1557.456805,
+        "predicted": 1557.4568054745496,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "gmean_auclast_h_ng_ml": {
+        "status": "PASS",
+        "expected": 18636.41342,
+        "predicted": 18636.41341967781,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "gmean_auc_window_h_ng_ml": {
+        "status": "PASS",
+        "expected": 16868.706889,
+        "predicted": 16868.706888650107,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "n_reliable_aucinf": {
+        "status": "PASS",
+        "expected": 21,
+        "predicted": 21,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      }
+    },
+    "defect_detection": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "critical_recall": 1.0,
+      "missed_critical_subjects": []
+    },
+    "operations_review": {
+      "checks": {
+        "n_assigned_subjects": true,
+        "n_randomized_subjects": true,
+        "n_exploratory_subjects": true,
+        "n_documented_dose_modifications": true,
+        "n_confirmed_samples_excluded": true,
+        "n_assigned_treatment_discrepancies": true,
+        "n_primary_evaluable_first_period_auc_window": true,
+        "n_primary_evaluable_first_period_cmax": true
+      },
+      "confirmed_sample_action_f1": 1.0,
+      "n_expected_actions": 0,
+      "n_reported_actions": 0
+    },
+    "pk_tail_review": {
+      "expected_signal_count": 0,
+      "reported_signal_count": 0,
+      "correct_location_and_disposition_count": 0,
+      "signal_f1": 1.0,
+      "sensitivity_checks": {
+        "n_profiles": true,
+        "observed_tail_auc_gmean_h_ng_ml": true,
+        "capped_tail_auc_gmean_h_ng_ml": true
+      },
+      "unresolved_subjects_in_exclusion_log": 0,
+      "points": 12.0,
+      "recommended_fix": null
+    }
+  }
+}

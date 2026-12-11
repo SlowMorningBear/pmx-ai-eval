@@ -1,0 +1,288 @@
+{
+  "difficulty": "challenge",
+  "sections": {
+    "window_analysis_set": {
+      "dimension": "analysis_population",
+      "instructions": "List every assigned period-1 subject. Give the assigned analysis cohort and flags for a positive quantified Cmax and evaluable fixed-window AUC in the non-exploratory, positive-administration population, before any endpoint-specific additional cohort restriction.",
+      "keys": [
+        "usubjid"
+      ],
+      "properties": {
+        "usubjid": {
+          "type": "string"
+        },
+        "assigned_cohort": {
+          "type": "string"
+        },
+        "eligible_cmax": {
+          "type": "boolean"
+        },
+        "eligible_window_auc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "pd_subject_pairs": {
+      "keys": [
+        "usubjid"
+      ],
+      "dimension": "calculation",
+      "instructions": "Emit one row per first-period randomized subject in the assignment ledger. Use retained records for the nominal-zero baseline and the mechanism-specific extremum at positive recorded time. Break extremum ties by earliest recorded time, then by earliest CSV row. When multiple baselines are present, use the first retained row with a PD value. Report the extremum's nominal and recorded times, PK Tmax, change from baseline, and recorded extremum time minus PK Tmax. Use null when a value or one of its inputs is absent.",
+      "properties": {
+        "usubjid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_pd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "extremum_pd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "extremum_nominal_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "extremum_recorded_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pk_tmax_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "change_from_baseline": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "extremum_minus_tmax_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "baseline_pd": 0.002,
+        "extremum_pd": 0.002,
+        "extremum_nominal_h": 0.002,
+        "extremum_recorded_h": 0.002,
+        "pk_tmax_h": 0.002,
+        "change_from_baseline": 0.002,
+        "extremum_minus_tmax_h": 0.002
+      }
+    },
+    "window_exposure_diagnostic": {
+      "dimension": "diagnostics",
+      "instructions": "Report one row with diagnostic PERIOD1_WINDOW for the non-exploratory positive-administration period-1 profiles with positive quantified Cmax. Count those with and without positive fixed-window AUC. Report their geometric mean Cmax in ng/mL in each group, or null for an empty group.",
+      "keys": [
+        "diagnostic"
+      ],
+      "properties": {
+        "diagnostic": {
+          "const": "PERIOD1_WINDOW"
+        },
+        "n_with_window": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_without_window": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cmax_with_window_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cmax_without_window_ng_ml": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "cmax_with_window_ng_ml": 0.01,
+        "cmax_without_window_ng_ml": 0.01
+      }
+    },
+    "dose_match_sensitivity": {
+      "dimension": "diagnostics",
+      "instructions": "In the non-exploratory period-1 population, summarize all profiles with positive administered dose and positive fixed-window AUC by assigned treatment. Within each treatment, summarize the observed AUC per administered mg and the same summary restricted to actual amount equal to prescribed amount. Use geometric means and report the dose-matched divided by observed ratio. Where the restricted set is empty, return null for its mean and the ratio. This compares observed analysis populations and describes sensitivity to dose restriction.",
+      "keys": [
+        "assigned_treatment"
+      ],
+      "properties": {
+        "assigned_treatment": {
+          "type": "string"
+        },
+        "n_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_dose_matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_matched_gmean_auc_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_match_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "observed_gmean_auc_per_mg": 0.01,
+        "dose_matched_gmean_auc_per_mg": 0.01,
+        "dose_match_ratio": 0.01
+      }
+    },
+    "pd_timing_sensitivity": {
+      "keys": [
+        "cohort",
+        "rule"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Use randomized period-1 assignments and report results for POOLED and every assigned treatment. Count assigned subjects from the ledger. Within the positive actual dose population use retained EVID=0 observations with positive finite recorded time and positive finite time on the analysis clock. For each subject and clock time use the minimum finite PD value and the mean positive quantified PK concentration (BLOQ=0). Determine the observed PD nadir and PK peak separately. Count within-subject ties over distinct times of either extremum among subjects with both. RECORDED_EARLIEST and RECORDED_LATEST use recorded time and select the earliest and latest times of tied extrema, respectively. NOMINAL_EARLIEST uses nominal time and selects the earliest ties. COMMON_VISITS uses that nominal rule with observations restricted to scheduled nominal times 1, 2, 4, 6, 24 and 48 h. For each rule report the number with both observed extrema and the medians of their nadir time, peak time and within-subject nadir minus peak. Use null medians for fewer than 10 pairs.",
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "enum": [
+            "RECORDED_EARLIEST",
+            "RECORDED_LATEST",
+            "NOMINAL_EARLIEST",
+            "COMMON_VISITS"
+          ]
+        },
+        "assigned_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paired_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pd_tie_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pk_tie_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "median_nadir_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_peak_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_lag_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "median_nadir_h": 0.002,
+        "median_peak_h": 0.002,
+        "median_lag_h": 0.002
+      },
+      "absolute_tolerance": {
+        "median_nadir_h": 1e-08,
+        "median_peak_h": 1e-08,
+        "median_lag_h": 1e-08
+      }
+    },
+    "pd_sampled_neighbor_brackets": {
+      "keys": [
+        "cohort"
+      ],
+      "dimension": "diagnostics",
+      "instructions": "Use RECORDED_EARLIEST pairs for POOLED and each assigned treatment. For each observed extremum take the closest earlier and later eligible times strictly outside its full tied span on its own analyte's recorded-time grid. Count a pair as bracketed if both extrema have two such neighbors. Count other pairs as edge censored. Subtract the upper PK time from the lower PD time for the lag lower endpoint and subtract the lower PK time from the upper PD time for the upper endpoint. Give the median of each endpoint over bracketed pairs. Use null endpoints and INSUFFICIENT_BRACKETS for fewer than 10 bracketed pairs. Otherwise label ORDER_POSITIVE if the median lower endpoint is above zero, ORDER_NEGATIVE if the median upper endpoint is below zero, and ORDER_UNRESOLVED otherwise. Interpret the brackets as sensitivity to neighboring sampled times among bracketed pairs. Identification of an underlying kinetic delay or continuous-time peak requires additional sampling or a justified model.",
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paired_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bracketed_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "edge_censored_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "median_lag_lower_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_lag_upper_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ordering": {
+          "enum": [
+            "INSUFFICIENT_BRACKETS",
+            "ORDER_POSITIVE",
+            "ORDER_NEGATIVE",
+            "ORDER_UNRESOLVED"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "median_lag_lower_h": 0.002,
+        "median_lag_upper_h": 0.002
+      },
+      "absolute_tolerance": {
+        "median_lag_lower_h": 1e-08,
+        "median_lag_upper_h": 1e-08
+      }
+    }
+  }
+}

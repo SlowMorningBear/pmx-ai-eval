@@ -5,7 +5,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
+from harness.manual_suite import grade
 from harness.regression import DIMENSIONS, MANIFEST, compare_suites
 from harness.scorers.regulatory_grader import grade_workspace
 
@@ -13,6 +15,33 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class BenchmarkRegressionTest(unittest.TestCase):
+    def test_manual_suite_reports_delivery_separately_from_scored_replays(self):
+        names = ["a", "b", "c"]
+        manifest = {"format": 1, "task_ids": names, "benchmark_sha256": "same", "rubric_version": 3}
+        reports = [
+            {"task_id": "a", "final_score": 0, "details": {},
+             "hard_gates_triggered": ["MISSING_SOLUTION_JSON"]},
+            {"task_id": "b", "final_score": 0, "details": {"replay_status": "failed"},
+             "hard_gates_triggered": ["ANALYSIS_REPLAY_FAILED"]},
+            {"task_id": "c", "final_score": 90, "details": {"replay_status": "completed"},
+             "hard_gates_triggered": []},
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            (out / MANIFEST).write_text(json.dumps(manifest))
+            with (patch("harness.manual_suite.suite_fingerprint", return_value="same"),
+                  patch("harness.manual_suite.grade_workspace", side_effect=reports)):
+                result = grade(ROOT, out)
+
+        self.assertEqual(result["overall"]["mean_score"], 30)
+        self.assertEqual(result["replay_completed"], 1)
+        self.assertEqual(result["submission_outcomes"], {
+            "submitted": 2,
+            "missing_submission_task_ids": ["a"],
+            "submitted_without_completed_replay_task_ids": ["b"],
+            "mean_score_on_completed_replays": 90,
+        })
+
     def test_sample_alias_and_correct_scope(self):
         source = ROOT / "tasks/d1_tierc_019"
         original = json.loads((source / "grader/gold_solution/solution.json").read_text())

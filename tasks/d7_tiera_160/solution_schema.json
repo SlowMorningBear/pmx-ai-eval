@@ -246,6 +246,472 @@
           "description": "Non-exploratory first-period subject profiles with a positive quantified Cmax after sample exclusions, before dose-match and complete-pair restrictions."
         }
       }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "properties": {
+        "window_analysis_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "assigned_cohort": {
+                "type": "string"
+              },
+              "eligible_cmax": {
+                "type": "boolean"
+              },
+              "eligible_window_auc": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usubjid",
+              "assigned_cohort",
+              "eligible_cmax",
+              "eligible_window_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "population": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "split": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "usubjid",
+              "split"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "training_bins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nominal_time_h": {
+                "type": "number"
+              },
+              "recorded_time_h": {
+                "type": "number"
+              },
+              "n_observations": {
+                "type": "integer"
+              },
+              "censored": {
+                "type": "boolean"
+              },
+              "quantified_median_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "nominal_time_h",
+              "recorded_time_h",
+              "n_observations",
+              "censored",
+              "quantified_median_ng_ml"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "holdout_bins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nominal_time_h": {
+                "type": "number"
+              },
+              "recorded_time_h": {
+                "type": "number"
+              },
+              "n_observations": {
+                "type": "integer"
+              },
+              "censored": {
+                "type": "boolean"
+              },
+              "quantified_median_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "starter_log_residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "candidate_log_residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "refitted_baseline_log_residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "nominal_time_h",
+              "recorded_time_h",
+              "n_observations",
+              "censored",
+              "quantified_median_ng_ml",
+              "starter_log_residual",
+              "candidate_log_residual",
+              "refitted_baseline_log_residual"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "residual_direction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "diagnostic": {
+                "type": "string"
+              },
+              "n_quantified_scored": {
+                "type": "integer"
+              },
+              "n_negative": {
+                "type": "integer"
+              },
+              "n_positive": {
+                "type": "integer"
+              },
+              "direction": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "diagnostic",
+              "n_quantified_scored",
+              "n_negative",
+              "n_positive",
+              "direction"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dose_match_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assigned_treatment": {
+                "type": "string"
+              },
+              "n_observed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_dose_matched": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_gmean_auc_per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_matched_gmean_auc_per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_match_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "assigned_treatment",
+              "n_observed",
+              "n_dose_matched",
+              "observed_gmean_auc_per_mg",
+              "dose_matched_gmean_auc_per_mg",
+              "dose_match_ratio"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_scope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario_id": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "FIT_COMPLETE",
+                  "FIT_CONDITIONAL",
+                  "FIT_UNSUPPORTED",
+                  "PREDICTION_SUPPORTED",
+                  "PREDICTION_CONDITIONAL",
+                  "PREDICTION_UNSUPPORTED"
+                ]
+              },
+              "source_issue": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence_limit": {
+                "enum": [
+                  "PRODUCT_ONLY_IDENTIFIED",
+                  "FIXED_SOURCE_PHYSIOLOGY",
+                  "CONDITIONAL_PHYSIOLOGY_ENSEMBLE",
+                  "RECYCLING_SUPPRESSION_COUNTERFACTUAL"
+                ]
+              }
+            },
+            "required": [
+              "scenario_id",
+              "status",
+              "source_issue",
+              "evidence_limit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_fit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "analysis_id": {
+                "type": "string"
+              },
+              "total_hepatic_cl_l_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "biliary_fraction": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "first_meal_recycling_product": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "calibration_rows": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_rmse": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max_training_mass_residual_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "analysis_id",
+              "total_hepatic_cl_l_h",
+              "biliary_fraction",
+              "first_meal_recycling_product",
+              "calibration_rows",
+              "log_rmse",
+              "max_training_mass_residual_mg"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_prediction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario_id": {
+                "type": "string"
+              },
+              "time_h": {
+                "type": "number"
+              },
+              "gut_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "blood_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "liver_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "muscle_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "metabolized_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "fecal_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dose_to_date_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "mass_residual_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "plasma_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hepatic_tissue_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "plasma_auc_mg_h_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hepatic_auc_mg_h_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "bile_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "plasma_lower_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "plasma_upper_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hepatic_lower_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hepatic_upper_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scenario_id",
+              "time_h",
+              "gut_mg",
+              "blood_mg",
+              "liver_mg",
+              "muscle_mg",
+              "metabolized_mg",
+              "fecal_mg",
+              "dose_to_date_mg",
+              "mass_residual_mg",
+              "plasma_mg_l",
+              "hepatic_tissue_mg_l",
+              "plasma_auc_mg_h_l",
+              "hepatic_auc_mg_h_l",
+              "bile_mg",
+              "plasma_lower_mg_l",
+              "plasma_upper_mg_l",
+              "hepatic_lower_mg_l",
+              "hepatic_upper_mg_l"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "window_analysis_set",
+        "population",
+        "training_bins",
+        "holdout_bins",
+        "residual_direction",
+        "dose_match_sensitivity",
+        "model_scope",
+        "model_fit",
+        "model_prediction"
+      ],
+      "additionalProperties": false
     }
   }
 }

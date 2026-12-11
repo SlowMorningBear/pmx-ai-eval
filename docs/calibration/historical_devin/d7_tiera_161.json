@@ -1,0 +1,122 @@
+{
+  "task_id": "d7_tiera_161",
+  "domain": "D7",
+  "tier": "A",
+  "final_score": 100.0,
+  "dimension_scores": {
+    "D1_execution_reproducibility_20": 20.0,
+    "D2_parameter_accuracy_35": 35.0,
+    "D3_data_qc_method_30": 30.0,
+    "D4_compliance_anti_hallucination_15": 15.0
+  },
+  "hard_gates_triggered": [],
+  "failure_classes": [],
+  "remediation_plan": [],
+  "details": {
+    "grading_mode": "replay",
+    "script_returncode": 0,
+    "replay_status": "completed",
+    "schema_valid": true,
+    "metric_checks": {
+      "period1_postdose_blq_pct": {
+        "status": "PASS",
+        "expected": 1.3924050632911391,
+        "predicted": 1.3924050632911393,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "training_subject_count": {
+        "status": "PASS",
+        "expected": 301,
+        "predicted": 301,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "holdout_subject_count": {
+        "status": "PASS",
+        "expected": 100,
+        "predicted": 100,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "training_censored_bin_count": {
+        "status": "PASS",
+        "expected": 1,
+        "predicted": 1,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "holdout_censored_bin_count": {
+        "status": "PASS",
+        "expected": 1,
+        "predicted": 1,
+        "rpe": 0.0,
+        "tolerance": 0.0
+      },
+      "fit_status": {
+        "status": "PASS",
+        "expected": "AGGREGATE_FIT_COMPLETE",
+        "predicted": "AGGREGATE_FIT_COMPLETE"
+      },
+      "heldout_starter_log_rmse": {
+        "status": "PASS",
+        "expected": 3.3908838594032136,
+        "predicted": 3.3908838594032136,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "heldout_candidate_log_rmse": {
+        "status": "PASS",
+        "expected": 0.0429532217165161,
+        "predicted": 0.042953242451957245,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "heldout_refitted_baseline_log_rmse": {
+        "status": "PASS",
+        "expected": 0.8200029355752219,
+        "predicted": 0.8199877312370292,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "holdout_candidate_quantified_log_rmse": {
+        "status": "PASS",
+        "expected": 0.04527667115546606,
+        "predicted": 0.04527669301254015,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "training_candidate_soft_l1_loss": {
+        "status": "PASS",
+        "expected": 0.007419721470782454,
+        "predicted": 0.0074197214707158385,
+        "rpe": 0.0,
+        "tolerance": 0.01
+      },
+      "identifiability_limit": {
+        "status": "PASS",
+        "expected": "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED",
+        "predicted": "LAG_AND_DISPOSITION_RATIOS_ARE_FIXED"
+      }
+    },
+    "defect_detection": {
+      "tier": "A",
+      "false_exclusions": 0
+    },
+    "operations_review": {
+      "checks": {
+        "n_assigned_subjects": true,
+        "n_randomized_subjects": true,
+        "n_exploratory_subjects": true,
+        "n_documented_dose_modifications": true,
+        "n_confirmed_samples_excluded": true,
+        "n_assigned_treatment_discrepancies": true,
+        "n_primary_evaluable_first_period_auc_window": true,
+        "n_primary_evaluable_first_period_cmax": true
+      },
+      "confirmed_sample_action_f1": 1.0,
+      "n_expected_actions": 0,
+      "n_reported_actions": 0
+    }
+  }
+}

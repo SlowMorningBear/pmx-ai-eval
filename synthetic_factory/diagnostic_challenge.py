@@ -5,6 +5,7 @@ starter and a one-compartment baseline fitted on the same training summaries.
 It operates on subject-split median profiles.
 """
 
+from functools import partial
 from hashlib import sha256
 
 import numpy as np
@@ -13,12 +14,15 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import least_squares
 
 
+_D7_DEFAULT_KM_MG_L = 1.2
 _D7_MODEL_ASSUMPTIONS = {
     "auto_induction_td_cl": {"model": "Oral one compartment in Period 1; induction has no between-period role in this exercise"},
     "2cpt_oral_tlag": {"model": "Oral two compartment with fixed lag", "lag_h": .8, "q_over_cl": 1.5, "vp_over_vc": 1.8},
     "ehc_double_peak": {"model": "Two compartments with a phenomenological second gut input; no biliary mass balance is asserted", "secondary_input_h": 5., "secondary_input_fraction": .38, "q_over_cl": .6, "vp_over_vc": 1.2},
     "flip_flop_sr": {"model": "Oral one compartment with the absorption rate constrained below elimination", "ka_range_h_inv": [.025, .070], "ke_minus_ka_range_h_inv": [.005, 3.0]},
-    "mm_nonlinear_saturation": {"model": "Oral one compartment with Michaelis–Menten elimination", "km_mg_l": 1.2},
+    "mm_nonlinear_saturation": {
+        "model": "Oral one compartment with Michaelis–Menten elimination", "km_mg_l": _D7_DEFAULT_KM_MG_L,
+    },
 }
 _D7_STARTER = (120., 800., .05)
 _D7_STARTS = ((5.5, 50., 1.1), (7., 65., .6), (5., 39., 2.5))
@@ -105,7 +109,7 @@ def _d7_two_compartment(time, dose, clearance, volume, ka, q_ratio, vp_ratio, la
     )
 
 
-def _d7_prediction(time, dose, parameters, mechanism):
+def _d7_prediction(time, dose, parameters, mechanism, *, km_mg_l=_D7_DEFAULT_KM_MG_L):
     clearance, volume, ka = parameters
     if mechanism == "flip_flop_sr":
         clearance = (clearance + ka) * volume
@@ -117,7 +121,7 @@ def _d7_prediction(time, dose, parameters, mechanism):
             + _d7_two_compartment(time, .38 * dose, clearance, volume, ka, .6, 1.2, 5.)
         )
     if mechanism == "mm_nonlinear_saturation":
-        km = 1.2
+        km = km_mg_l
 
         def derivative(elapsed, amount):
             concentration = max(amount[0], 0.) / volume
@@ -142,8 +146,9 @@ def _d7_median_profile(observations):
     ).reset_index(names="nominal_time_h")
 
 
-def _d7_log_residuals(log_parameters, trajectory, dose, lloq, mechanism):
-    prediction = _d7_prediction(trajectory["time"].to_numpy(), dose, np.exp(log_parameters), mechanism)
+def _d7_log_residuals(log_parameters, trajectory, dose, lloq, mechanism, *, km_mg_l=_D7_DEFAULT_KM_MG_L):
+    prediction = _d7_prediction(trajectory["time"].to_numpy(), dose, np.exp(log_parameters), mechanism,
+                                km_mg_l=km_mg_l)
     predicted_log = np.log(np.maximum(prediction, lloq * .01))
     censored = trajectory["blq_fraction"].ge(.5).to_numpy()
     observed = trajectory["concentration"].to_numpy()
@@ -154,9 +159,10 @@ def _d7_log_residuals(log_parameters, trajectory, dose, lloq, mechanism):
 
 
 def _d7_fit(specification, training, dose, lloq, mechanism):
+    residuals = partial(_d7_log_residuals, km_mg_l=specification.get("km_mg_l", _D7_DEFAULT_KM_MG_L))
     fits = [
         least_squares(
-            _d7_log_residuals, np.log(initial), bounds=np.log(specification["bounds"]),
+            residuals, np.log(initial), bounds=np.log(specification["bounds"]),
             args=(training, dose, lloq, mechanism), max_nfev=100, loss="soft_l1", f_scale=.2,
         )
         for initial in specification["initial_parameters"]
@@ -164,13 +170,14 @@ def _d7_fit(specification, training, dose, lloq, mechanism):
     return min((fit for fit in fits if fit.success), key=lambda fit: fit.cost, default=None)
 
 
-def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
+def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str, *, include_evidence: bool = False) -> dict:
     """Fit and assess the public D7 median-profile challenge.
 
     Input must be normalized and contain ``USUBJID``, ``PERIOD``, ``TIME``,
     ``NOMTIME``, ``EVID``, ``DV``, ``BLOQ``, ``WT``, and ``AMT``. The caller
     retains unresolved suspect observations and documents independently
     substantiated corrections or exclusions before calling this function.
+    Optional evidence exposes the actual split and bins from the same fit.
     """
     plan = diagnostic_challenge_plan(mechanism)
     columns = {"USUBJID", "PERIOD", "TIME", "NOMTIME", "EVID", "DV", "BLOQ", "WT", "AMT"}
@@ -215,6 +222,17 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
         "candidate_parameters": None,
         "flip_flop_equivalence": None,
     }
+    if include_evidence:
+        result["_pk_evidence"] = {
+            "population": [
+                {"usubjid": subject, "split": "HOLDOUT" if subject in holdout_members else "TRAIN"}
+                for subject in sorted(subjects)
+            ],
+            "training_bins": _d7_bin_evidence(training),
+            "holdout_bins": _d7_bin_evidence(holdout),
+        }
+        for row in result["_pk_evidence"]["holdout_bins"]:
+            row.update(starter_log_residual=None, candidate_log_residual=None, refitted_baseline_log_residual=None)
     if len(subjects) < plan["minimum_subjects"] or training["blq_fraction"].lt(.5).sum() < 3 or holdout.empty:
         return result
 
@@ -224,9 +242,14 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
         result["fit_status"] = "OPTIMIZER_DID_NOT_COMPLETE"
         return result
     clearance, volume, ka = np.exp(fit.x)
-    candidate_error = _d7_log_residuals(fit.x, holdout, dose, lloq, mechanism)
+    candidate_error = _d7_log_residuals(fit.x, holdout, dose, lloq, mechanism,
+                                     km_mg_l=plan["candidate"].get("km_mg_l", _D7_DEFAULT_KM_MG_L))
     starter_error = _d7_log_residuals(np.log(_D7_STARTER), holdout, dose, lloq, "starter")
     baseline_error = _d7_log_residuals(baseline.x, holdout, dose, lloq, "starter")
+    if include_evidence:
+        for row, rs, rc, rb in zip(result["_pk_evidence"]["holdout_bins"], starter_error, candidate_error, baseline_error):
+            row.update(starter_log_residual=float(rs), candidate_log_residual=float(rc),
+                       refitted_baseline_log_residual=float(rb))
     candidate_rmse = float(np.sqrt(np.mean(candidate_error**2)))
     starter_rmse = float(np.sqrt(np.mean(starter_error**2)))
     quantified = holdout["blq_fraction"].lt(.5).to_numpy()
@@ -264,3 +287,12 @@ def evaluate_diagnostic_challenge(data: pd.DataFrame, mechanism: str) -> dict:
         },
     )
     return result
+
+
+def _d7_bin_evidence(trajectory):
+    return [
+        {"nominal_time_h": float(row.nominal_time_h), "recorded_time_h": float(row.time),
+         "n_observations": int(row.n), "censored": bool(row.blq_fraction >= .5),
+         "quantified_median_ng_ml": float(row.concentration) if row.blq_fraction < .5 else None}
+        for row in trajectory.itertuples(index=False)
+    ]
