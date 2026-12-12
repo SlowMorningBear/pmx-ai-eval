@@ -12,6 +12,8 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 
 Write `benchmark_evidence` in solution.json. Derive its tables using the definitions, keys and units in docs/evaluation_contract.json. See solution_schema.json for field types and nulls. Apply each analysis population to the corresponding output.
 
+Also analyze the new longitudinal cohort in data/landmark/ following docs/landmark_plan.md. Add the six landmark tables to benchmark_evidence. Keep the original study metrics, sample actions and operations scoped to the isolated occasions.
+
 ## Analysis replay
 
 Set `execution_metadata.script_path` to the workspace-relative entry point, for example `run_analysis.py`.

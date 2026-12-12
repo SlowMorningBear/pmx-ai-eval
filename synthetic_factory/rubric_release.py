@@ -17,6 +17,8 @@ from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import copy_public_inputs
 from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
+from synthetic_factory.landmark_sources import write_landmark
+from synthetic_factory.landmark_release import landmark_sections, split_event_credit
 from synthetic_factory.trial_release import TRIAL_MODULES, TRIAL_TASKS, install_trial, trial_sections
 from synthetic_factory.repeat_release import extend_repeat_task, repeat_sections, split_pair_credit
 
@@ -138,6 +140,16 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
     task_id = row["task_id"]
     sections = expanded_sections(plan, row["proposed_difficulty"])
     public_contract = {"difficulty": row["proposed_difficulty"], "sections": sections}
+    if task_id == "d3_tierc_088":
+        write_landmark(target)
+        sections.update(landmark_sections())
+        public_contract["landmark_substudy"] = "landmark_088_v1"
+        metadata = target / "task.yaml"
+        text = metadata.read_text()
+        if "landmark_substudy:" not in text:
+            metadata.write_text(text.replace("- docs/evaluation_contract.json",
+                                             "- docs/evaluation_contract.json\n- docs/landmark_plan.md")
+                                .rstrip()+"\nlandmark_substudy: landmark_088_v1\n")
     if task_id in TRIAL_TASKS:
         install_trial(target)
         sections.update(trial_sections())
@@ -169,6 +181,10 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
         prompt += ("\nAlso complete the separate prospective trial exercise using docs/trial_plan.md "
                    "and data/trial/. Add its seven tables to benchmark_evidence. "
                    "Keep all original metrics and operational counts scoped to the original study.\n")
+    if task_id == "d3_tierc_088":
+        prompt += ("\nAlso analyze the new longitudinal cohort in data/landmark/ following docs/landmark_plan.md. "
+                   "Add the six landmark tables to benchmark_evidence. Keep the original study metrics, "
+                   "sample actions and operations scoped to the isolated occasions.\n")
     prompt += REPLAY_INSTRUCTIONS
     (target / "prompt.md").write_text(prompt, encoding="utf-8")
     truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"], truth.get("evidence_rubric"))
@@ -199,6 +215,8 @@ def _build_one(job):
                                                + _rubric(extra, {})["groups"])
     else:
         sections = _stage_standard(task, target, plan, row, modeled, program, truth)
+        if task_id == "d3_tierc_088":
+            program = _compose_standalone(COMMON_MODULES + ["landmark"], "evaluate_expanded_task")
         if task_id in TRIAL_TASKS:
             program = _compose_standalone(COMMON_MODULES + TRIAL_MODULES, "evaluate_expanded_task")
     (target / "grader/gold_solution/run_analysis.py").write_text(program, encoding="utf-8")
@@ -216,6 +234,11 @@ def _build_one(job):
                 raise ValueError(f"{task_id} legacy {field} differs after migration.")
         if result["benchmark_evidence"].keys() != sections.keys():
             raise ValueError(f"{task_id} evidence fields differ from the public plan.")
+        if task_id == "d3_tierc_088":
+            split_event_credit(truth, result)
+            for key, rows in original["benchmark_evidence"].items():
+                if key not in landmark_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Changed historical PD evidence {key}")
         if task_id in TRIAL_TASKS:
             for key, rows in original["benchmark_evidence"].items():
                 if key not in trial_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):
