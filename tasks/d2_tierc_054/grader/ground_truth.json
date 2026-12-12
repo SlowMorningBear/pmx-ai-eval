@@ -4062,6 +4062,132 @@
         }
       },
       {
+        "id": "rp_doses",
+        "dimension": "analysis_population",
+        "weight": 2,
+        "evidence": "rp_doses",
+        "keys": [
+          "record"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "clock_h": 1e-06,
+          "amount_mg": 1e-06
+        },
+        "absolute_tolerance": {
+          "clock_h": 1e-06,
+          "amount_mg": 1e-06
+        },
+        "exact": true
+      },
+      {
+        "id": "rp_samples",
+        "dimension": "analysis_population",
+        "weight": 2,
+        "evidence": "rp_samples",
+        "keys": [
+          "record"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "elapsed_h": 1e-06
+        },
+        "absolute_tolerance": {
+          "elapsed_h": 1e-06
+        },
+        "exact": true
+      },
+      {
+        "id": "rp_fit",
+        "dimension": "calculation",
+        "weight": 4,
+        "evidence": "rp_fit",
+        "keys": [
+          "model"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "c": 0.0001,
+          "omega": 0.0001,
+          "sigma": 0.0001,
+          "b": 0.0001,
+          "loglik": 0.0001,
+          "aic": 0.0001,
+          "se_log_c": 0.0001,
+          "se_log_omega": 0.0001,
+          "se_log_sigma": 0.0001,
+          "se_b": 0.0001,
+          "shrinkage": 0.0001
+        },
+        "absolute_tolerance": {
+          "c": 1e-05,
+          "omega": 1e-05,
+          "sigma": 1e-05,
+          "b": 1e-05,
+          "loglik": 1e-05,
+          "aic": 1e-05,
+          "se_log_c": 1e-05,
+          "se_log_omega": 1e-05,
+          "se_log_sigma": 1e-05,
+          "se_b": 1e-05,
+          "shrinkage": 1e-05
+        }
+      },
+      {
+        "id": "rp_subject",
+        "dimension": "calculation",
+        "weight": 2,
+        "evidence": "rp_subject",
+        "keys": [
+          "model",
+          "subject"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "loglik": 0.0001,
+          "post_eta": 0.0001
+        },
+        "absolute_tolerance": {
+          "loglik": 1e-05,
+          "post_eta": 1e-05
+        }
+      },
+      {
+        "id": "rp_choice",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "rp_choice",
+        "keys": [
+          "selected"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {},
+        "absolute_tolerance": {}
+      },
+      {
+        "id": "rp_forecast",
+        "dimension": "diagnostics",
+        "weight": 4,
+        "evidence": "rp_forecast",
+        "keys": [
+          "model",
+          "record"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "lower": 0.0001,
+          "median": 0.0001,
+          "upper": 0.0001,
+          "p_blq": 0.0001
+        },
+        "absolute_tolerance": {
+          "lower": 1e-05,
+          "median": 1e-05,
+          "upper": 1e-05,
+          "p_blq": 1e-06
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

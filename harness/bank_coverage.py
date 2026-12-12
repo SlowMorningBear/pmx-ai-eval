@@ -13,6 +13,7 @@ from harness.bank_inventory import ROOT
 COVERAGE = ROOT / "docs/coverage"
 CALIBRATION = ROOT / "docs/calibration"
 REPEAT_TABLES = {"repeat_windows", "repeat_pairs", "repeat_ratios", "repeat_inference"}
+RP_TABLES = {"rp_doses", "rp_samples", "rp_fit", "rp_subject", "rp_choice", "rp_forecast"}
 DIAGNOSTIC_TABLES = {"diag_support", "diag_fit", "diag_choice", "diag_residual", "diag_vpc"}
 LANDMARK_TABLES = {"landmark_history", "landmark_response", "landmark_safety",
                    "landmark_response_model", "landmark_safety_model", "landmark_arms"}
@@ -107,7 +108,9 @@ def case_rows(task, report, jobs):
     check(tables & LANDMARK_TABLES == (LANDMARK_TABLES if landmark else set()), name + " landmark")
     diagnostic = (base / "docs/diagnostic_plan.md").is_file()
     check(tables & DIAGNOSTIC_TABLES == (DIAGNOSTIC_TABLES if diagnostic else set()), name + " diagnostics")
-    extras = DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    repeated_pk = (base/"docs/repeat_pk.json").is_file()
+    check(tables & RP_TABLES == (RP_TABLES if repeated_pk else set()), name + " repeat PK")
+    extras = RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
     core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
@@ -130,6 +133,9 @@ def case_rows(task, report, jobs):
 
     if diagnostic:
         common["evidence_commit"] = "de0164044309611b648a26c4838e3e5b33804ca2"
+
+    if repeated_pk:
+        common["evidence_commit"] = "822f8408ae366748f41ae2408d36aef073683746"
 
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
@@ -197,6 +203,22 @@ def case_rows(task, report, jobs):
                       source, "panel/subject/sample_id", ids, DIAGNOSTIC_TABLES, signal)
         item.update(public_contract=public + " + docs/diagnostic_plan.md",
                     review_record="docs/coverage/reviews/174/README.md")
+        yield item
+    if repeated_pk:
+        version = "rp054_v1"
+        files = [f"data/repeat_pk/{key}.csv" for key in ("participants", "administrations", "samples", "corrections")]
+        check(all((base/f).is_file() for f in files), name + " repeat PK sources")
+        check((base/"grader/validation/assays.csv").is_file(), name + " withheld assays")
+        check(read_json(contract).get("repeat_pk_substudy") == version
+              and read_json(base/"docs/repeat_pk.json")["version"] == version, name + " repeat version")
+        ids = {g["id"] for g in groups if g.get("evidence") in RP_TABLES}
+        check(ids == RP_TABLES, name + " repeat PK groups")
+        selected = gold["benchmark_evidence"]["rp_choice"][0]["selected"]
+        item = record("03.fit", "substudy", "repeated oral population PK", version,
+                      "|".join(files), "subject/record/day", ids, RP_TABLES, "selected="+selected)
+        item.update(public_contract=public + " + docs/repeat_pk.md + docs/repeat_pk.json",
+                    generator_lineage="rp054_sources", review_record="docs/coverage/reviews/054/README.md",
+                    next_action="Test fresh agents and separate adaptation from changing bioavailability")
         yield item
     if modeled:
         model = read_json(base / "docs/model_plan.json")
