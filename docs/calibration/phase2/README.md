@@ -13,7 +13,13 @@ The [six-case selection](smoke6.json) fixes two tasks per band at [9fab64b](http
 
 Five of six analyses replayed. The assigned mean is 83.33 and the completed-replay mean is 100. Pi with the user's exact local quantized Qwen build and Devin with SWE-2 Flash lacked runnable configurations on the evaluation host. Their twelve assignments remain pending. These observations do not establish the scientific ordering of three packages. [Matrix with per-task receipts](smoke_results.json)
 
-The original 052 submission imported `substudy.py` at line 14. The evaluator copied only the declared entry point. Its diagnostic was `ModuleNotFoundError: No module named 'substudy'`. The candidate exports at this snapshot omitted instructions for declaring local modules across all 200 tasks. The repository-level integration guide described the option. In an evaluator-controlled copy, adding only `execution_metadata.supporting_code = ["substudy.py"]` made the same two scripts replay at 100. All seven scoring groups passed. Treat this as a public-contract defect and correct the exports before another comparison. [Control receipt](control052.json)
+The original 052 submission imported `substudy.py` at line 14. The evaluator copied only the declared entry point. Its diagnostic was `ModuleNotFoundError: No module named 'substudy'`. The candidate exports at this snapshot omitted instructions for declaring local modules across all 200 tasks. The repository-level integration guide described the option. In an evaluator-controlled copy, adding only `execution_metadata.supporting_code = ["substudy.py"]` made the same two scripts replay at 100. All seven scoring groups passed. This finding triggered a separate repair to the candidate-facing contract. [Control receipt](control052.json)
+
+## Public replay instructions after the smoke test
+
+All 200 public prompts now describe local Python and R dependencies. Each schema defines the optional list, and a regression test exports every workspace and checks the instructions and schema together. The task fingerprint changes across this revision. Use a new run directory and lock for new comparisons.
+
+The [same-script check](helper_replay.json) runs the six original submissions and the separate metadata control against the revised contract. The original 052 script still lacks its declaration and still fails. The control passes with the declared helper. One fresh GPT-6.2 Astra high session received the revised 052 workspace with the original authoring instruction. It declared its helper and scored 100 on clean replay with all seven groups passing. This single new observation is outside the original smoke run. An estimate of the effect on delivery rates requires a larger matched experiment.
 
 ## Operating the comparison
 

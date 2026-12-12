@@ -19,6 +19,24 @@ from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
 
 
+REPLAY_INSTRUCTIONS = """
+## Analysis replay
+
+Set `execution_metadata.script_path` to the workspace-relative entry point, for example `run_analysis.py`.
+The evaluator copies the entry point and declared helper code into a fresh copy of the inputs.
+If the script uses local Python or R files, list each one in `execution_metadata.supporting_code`,
+for example `["substudy.py", "lib/units.py"]`. Include any helpers imported by other helpers.
+Use distinct workspace-relative .py or .R paths. Omit this field for a single-file analysis.
+Generate both JSON outputs from scratch during replay.
+"""
+SUPPORTING_CODE = {
+    "type": "array",
+    "description": "Workspace-relative Python or R helper files needed by the entry point.",
+    "items": {"type": "string", "minLength": 1},
+    "uniqueItems": True,
+}
+
+
 COMMON_MODULES = [
     "reference_exposure", "tail_review", "clinical_crossover", "diagnostic_challenge",
     "trial_scenarios", "reference_workflow", "domain_evidence", "pk_domain_evidence",
@@ -130,6 +148,7 @@ def _build_one(job):
         public_contract["modeled_substudy"] = _add_model(target, row, sections)
     _save_json(target / "docs/evaluation_contract.json", public_contract)
     schema = _read_json(task / "solution_schema.json")
+    schema["properties"]["execution_metadata"]["properties"]["supporting_code"] = SUPPORTING_CODE
     schema["properties"]["benchmark_evidence"] = _evidence_schema(sections)
     _save_json(target / "solution_schema.json", schema)
 
@@ -148,11 +167,7 @@ def _build_one(job):
             "Use the declared calibration and prediction partitions. Keep supported inference and identify "
             "which parameters or predictions the supplied evidence cannot support.\n"
         )
-    prompt += (
-        "\n## Analysis replay\n\n"
-        "Set `execution_metadata.script_path` to the path relative to this workspace, "
-        "for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.\n"
-    )
+    prompt += REPLAY_INSTRUCTIONS
     (target / "prompt.md").write_text(prompt, encoding="utf-8")
     (target / "grader/gold_solution/run_analysis.py").write_text(program, encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="pmx-rubric-release-") as name:

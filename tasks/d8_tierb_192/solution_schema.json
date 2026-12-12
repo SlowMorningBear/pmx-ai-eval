@@ -216,6 +216,15 @@
         },
         "software_stack": {
           "type": "string"
+        },
+        "supporting_code": {
+          "type": "array",
+          "description": "Workspace-relative Python or R helper files needed by the entry point.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         }
       }
     },
