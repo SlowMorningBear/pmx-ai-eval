@@ -62,6 +62,20 @@ class IndividualDiagnostics(unittest.TestCase):
         for table in ("diag_vpc", "diag_residual"):
             self.assertFalse(any(r["panel"] == "C" and r["model"] == "split" for r in self.results[table]))
 
+    def test_all_late_panel_suppresses_split(self):
+        with TemporaryDirectory() as tmp:
+            write_diagnostic(tmp)
+            path = Path(tmp)/"data/diagnostic/samples.csv"
+            df = pd.read_csv(path)
+            df[(df.panel == "B") & (df.nominal_h >= 12)].to_csv(path, index=False)
+            evidence = diagnostic_evidence(Path(tmp))
+            common, split = evidence["diag_fit"]
+            self.assertEqual(common["status"], "OK")
+            self.assertEqual(split["status"], "NO_EARLY_SUPPORT")
+            self.assertIsNone(split["sigma_early"])
+            self.assertEqual(evidence["diag_choice"][0]["selected"], "common")
+            self.assertTrue(all(r["model"] == "common" for r in evidence["diag_vpc"]))
+
     def test_population_dependency_and_invented_late_model(self):
         updates = deepcopy(self.results)
         updates["diag_support"][0]["reduced"] = 0

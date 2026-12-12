@@ -3219,6 +3219,9 @@ def diagnostic_evidence(workspace):
             fields = "theta omega sigma_early sigma_late v_f cl_f loglik aic condition se_theta shrinkage validation_nll"
             row = dict(**labels, status="NO_LATE_SUPPORT", converged=0, **dict.fromkeys(fields.split()))
             result["diag_fit"].append(row)
+            if model == "split" and train.nominal_h.min() >= 12:
+                row["status"] = "NO_EARLY_SUPPORT"
+                continue
             if model == "split" and train.nominal_h.max() < 12:
                 continue
             row["converged"], fit = _diag_fit(objective, model == "split")
