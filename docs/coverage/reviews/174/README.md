@@ -21,3 +21,7 @@ Preserve the original split. Use a controlled companion for testing residual mod
 ## Checkpoint 2 · Controlled experiment
 
 The [frozen plan](plan.md) precedes generation. Regenerate via synthetic_factory.diagnostic_sources.write_diagnostic and verify [source hashes](source.sha256) in the resulting task. Three independent panels of 160 each use a typical 74 L volume and 0.12/h elimination rate close to the locally supported oral branch. The source generator sets a 0.32 log-scale subject SD. A uses constant 0.21 measurement SD, B uses 0.12 then 0.40, C has no late support. No subject-level estimate transfers to the historical analysis. These controlled experiments test error handling and qualification, not external clinical calibration.
+
+## Checkpoint 3 · Independent computation
+
+An agent with only the locked plan, field list and public CSV used [dense covariance and conditional prediction](blind/check.py). The deposited [digests](blind/SHA256SUMS) refer to the script and decompressed JSON. Run the script from a disposable copy of the public task. Compare the archived output to the posterior-precision implementation with `python -m docs.coverage.reviews.174.compare` at repository root. [All 26,556 cells](comparison.json) were compared by key including nulls. Maximum absolute log likelihood difference was below 6e-13 on the author platform. Both implementations share the specified random stream and numerical libraries. Agreement does not establish external scientific validity.
