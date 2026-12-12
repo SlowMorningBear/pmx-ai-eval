@@ -1,0 +1,107 @@
+{
+  "d8_tierc_199": {
+    "independent": [],
+    "stability": [],
+    "baseline": [
+      {
+        "mg": 160,
+        "count": 223,
+        "provenance": "EMPIRICAL",
+        "mean_auc": 6963819.252053808
+      },
+      {
+        "mg": 240,
+        "count": 229,
+        "provenance": "EMPIRICAL",
+        "mean_auc": 10617868.74867302
+      },
+      {
+        "mg": 360,
+        "count": 223,
+        "provenance": "EMPIRICAL",
+        "mean_auc": 16184255.445798986
+      }
+    ],
+    "break_dependence": {
+      "reasons": [
+        "OUTCOME_LINK_UNSUPPORTED"
+      ],
+      "exposure": [
+        {
+          "mg": 160,
+          "count": 223,
+          "provenance": "EMPIRICAL",
+          "mean_auc": 6963819.252053808
+        },
+        {
+          "mg": 240,
+          "count": 229,
+          "provenance": "EMPIRICAL",
+          "mean_auc": 10617868.74867302
+        },
+        {
+          "mg": 360,
+          "count": 223,
+          "provenance": "EMPIRICAL",
+          "mean_auc": 16184255.445798986
+        }
+      ]
+    }
+  },
+  "d8_tierc_200": {
+    "independent": [],
+    "stability": [],
+    "baseline": [
+      {
+        "mg": 100,
+        "count": 606,
+        "provenance": "EMPIRICAL",
+        "mean_auc": 16463.532800819652
+      },
+      {
+        "mg": 150,
+        "count": 606,
+        "provenance": "HYPOTHETICAL",
+        "mean_auc": 27373.541899241412
+      }
+    ],
+    "break_dependence": {
+      "reasons": [
+        "OUTCOME_LINK_UNSUPPORTED"
+      ],
+      "exposure": [
+        {
+          "mg": 100,
+          "count": 606,
+          "provenance": "EMPIRICAL",
+          "mean_auc": 16463.532800819652
+        },
+        {
+          "mg": 150,
+          "count": 606,
+          "provenance": "HYPOTHETICAL",
+          "mean_auc": 27373.541899241412
+        }
+      ]
+    },
+    "inflate_validation": {
+      "reasons": [
+        "BRIDGE_UNSUPPORTED"
+      ],
+      "exposure": [
+        {
+          "mg": 100,
+          "count": 632,
+          "provenance": "EMPIRICAL",
+          "mean_auc": 16048.175085736315
+        },
+        {
+          "mg": 150,
+          "count": 0,
+          "provenance": "UNSUPPORTED",
+          "mean_auc": null
+        }
+      ]
+    }
+  }
+}
