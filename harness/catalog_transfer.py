@@ -38,6 +38,7 @@ CHANGES = {
     "d1_tiera_006": {"withdraw_seventh_dose": "RC003"},
     "d5_tierc_128": {"confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
     "d5_tierc_132": {"confirmed_sample_loss": (1, 2), "reconciled_administered_dose": (3,)},
+    "d7_tierc_174": {"validation_shift": 1.5, "correct_calibration_dose": 80},
     "d7_tierc_178": {"heldout_assay_rescale": 1.25},
     "d8_tierc_199": {"break_dependence": None},
     "d8_tierc_200": {"break_dependence": None, "inflate_validation": None},
@@ -203,9 +204,45 @@ def _withdraw_seventh_dose(target, original, subject):
     return revised, {"dose_id": index["dose_id"], "observed_pairs": n}
 
 
+def _diagnostic_change(task, target, variant, change):
+    path = target / "data/diagnostic/samples.csv"
+    columns, rows = _load_ledger(path)
+    validation = variant == "validation_shift"
+    edited = 0
+    for row in rows:
+        if validation and row["partition"] == "validation" and row["blq"] == "0":
+            row["concentration"] = str(float(row["concentration"])*change)
+        elif not validation and row["partition"] == "calibration" and row["actual_mg"] == "65":
+            row["actual_mg"] = str(change)
+        else:
+            continue
+        edited += 1
+    _save_ledger(path, columns, rows)
+    original = evaluate_expanded_task(task)
+    revised = evaluate_expanded_task(target)
+    before, after = [x["benchmark_evidence"] for x in (original, revised)]
+    changed = {key for key in before if before[key] != after[key]}
+    expected = {"diag_fit", "diag_choice"}
+    if not validation:
+        expected.update(["diag_vpc", "diag_residual"])
+    if not edited or changed != expected or original["metrics"] != revised["metrics"]:
+        raise ValueError(f"Unexpected changes in {variant} {changed}")
+    if validation:
+        for table, field in (("diag_fit", "validation_nll"), ("diag_choice", "validation_gain")):
+            for a, b in zip(before[table], after[table], strict=True):
+                if any(b[k] != v for k, v in a.items() if k != field):
+                    raise ValueError("Validation outcomes leaked into calibration")
+                if a[field] is not None and a[field] == b[field]:
+                    raise ValueError("Revised outcomes did not affect validation")
+    truth = _read_json_object(task / "grader/ground_truth.json")
+    return _verify_variant(task, target, variant, dict(records_changed=edited, change=change), truth, revised)
+
+
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
+    if variant in {"validation_shift", "correct_calibration_dose"}:
+        return _diagnostic_change(task, target, variant, change)
     if variant in {"shift_reduction", "prior_event"}:
         original = evaluate_expanded_task(task)
         subject = revise_landmark(target, variant)
@@ -316,6 +353,24 @@ def prepare(repo, task_id, destination):
     return manifest
 
 
+def _diagnostic_qualification(result):
+    """Report joint evidence completeness without changing official task points."""
+    required = ("diag_support", "diag_fit", "diag_choice", "diag_residual", "diag_vpc")
+    issues = {}
+    reports = {"baseline": result["baseline"], **result["variants"]}
+    for source in ("baseline", *CHANGES["d7_tierc_174"]):
+        report = reports.get(source, {})
+        detail = report.get("details", {})
+        checks = detail.get("evidence_checks", {})
+        if detail.get("replay_status") != "completed" or report.get("hard_gates_triggered"):
+            issues[source] = ["REPLAY_NOT_CLEAN"]
+            continue
+        failed = [name for name in required if checks.get(name, {}).get("status") != "PASS"]
+        if failed:
+            issues[source] = failed
+    return {"passed": not issues, "issues": issues}
+
+
 def grade(repo, bundle, submission):
     manifest = _read_json_object(bundle / MANIFEST)
     task_id = manifest["task_id"]
@@ -354,9 +409,13 @@ def grade(repo, bundle, submission):
             baseline["details"]["error"] = declared_issue
         result["baseline"] = baseline
         if baseline["hard_gates_triggered"] or baseline["details"].get("replay_status") != "completed":
+            if task_id == "d7_tierc_174":
+                result["diagnostic_qualification"] = _diagnostic_qualification(result)
             return {**result, "status": "BASELINE_FAILED"}
         for name in variants:
             result["variants"][name] = grade_transferred_workspace(bundle / "evaluator" / name, workspace)
+    if task_id == "d7_tierc_174":
+        result["diagnostic_qualification"] = _diagnostic_qualification(result)
     complete = all(report["details"].get("replay_status") == "completed" for report in result["variants"].values())
     return {**result, "status": "COMPLETED" if complete else "REVISED_REPLAY_FAILED"}
 

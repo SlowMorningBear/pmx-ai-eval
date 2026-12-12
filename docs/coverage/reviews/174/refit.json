@@ -1,0 +1,44 @@
+{
+  "estimates": {
+    "heldout_starter_log_rmse": 3.661267856858869,
+    "heldout_candidate_log_rmse": 0.9625307307361589,
+    "holdout_candidate_quantified_log_rmse": 1.0145964756775003,
+    "training_candidate_soft_l1_loss": 0.04550533741436458,
+    "heldout_refitted_baseline_log_rmse": 0.9625307185343425
+  },
+  "fits": {
+    "candidate": {
+      "parameters": [
+        9.290187527935155,
+        74.34076400924403,
+        1.0505010503090404
+      ],
+      "loss": 0.04550533741436458,
+      "converged": 3
+    },
+    "refitted_baseline": {
+      "parameters": [
+        9.290187592244964,
+        8.843577238753982,
+        0.12496760697744264
+      ],
+      "loss": 0.0455053374143644,
+      "converged": 3
+    },
+    "equivalent_curve": {
+      "parameters": [
+        9.290187527935155,
+        8.843577572056812,
+        0.12496760897937437
+      ],
+      "maximum_absolute_log_difference": 1.865174681370263e-14
+    }
+  },
+  "absolute_differences": {
+    "heldout_starter_log_rmse": 1.3322676295501878e-15,
+    "heldout_candidate_log_rmse": 2.9705946369418257e-08,
+    "holdout_candidate_quantified_log_rmse": 3.131281700596844e-08,
+    "training_candidate_soft_l1_loss": 1.5806800313100666e-14,
+    "heldout_refitted_baseline_log_rmse": 1.7504102944876365e-08
+  }
+}
