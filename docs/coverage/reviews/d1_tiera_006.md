@@ -13,3 +13,21 @@ Baseline [4114bcc](https://github.com/SlowMorningBear/pmx-ai-eval/tree/4114bcc9a
 ## Resume
 
 Start from this branch's latest commit. Check the checkpoint log in [phase 4 progress](../PHASE4.md). Implementation files should be staged outside the catalog until a complete task can be regenerated. Recheck the inventory, fields, scorer, revised-source control, clean replays and independent review before installing the revised case.
+
+## Checkpoint 2 · First draw and independent analysis
+
+Seed 15622418044579756504 from the first eight SHA-256 bytes of repeat_nca_v1. Regeneration reproduced both CSV hashes. There are 252 dose records (250 administered), 720 draws and 36 initial blanks. The independent analyst received the public files alone. [Sealed outputs and hashes](006/independent.SHA256) predate the reference implementation. The original wording about clock time was ambiguous. The delivered plan specifies absolute actual_h and occasion-relative nominal_h. The analyst had already used the correct clocks. No data or estimands changed.
+
+Review of all 36 paired profiles on [linear](006_linear.png) and [log](006_log.png) axes showed variable carryover, occasional crossings (including RC025 after the day-6 omission) and the largest peak in RC011. The day-1 BLQ is omitted on log axes. Day-1 and day-7 median observed peaks were 1006 and 1388 ng/mL at median sampled peak times of 3.01 and 2.03 h. The median day-7 predose was 426 ng/mL. This clean cohort does not demonstrate internal BLQ handling or real-world source conflicts.
+
+To reproduce the independent check from the repo root, run these commands. The historical plan is restored only in the temporary copy for hash verification. Preserve the signed-off inputs even if future reference versions change.
+
+```sh
+scratch=$(mktemp -d)
+cp docs/coverage/reviews/006/{independent.py,independent.SHA256} "$scratch/"
+python -c 'import sys; from synthetic_factory.repeat_course import Path, write_public; write_public(Path(sys.argv[1]))' "$scratch/public"
+cp docs/coverage/reviews/006/plan_as_reviewed.md "$scratch/public/docs/repeat_plan.md"
+(cd "$scratch" && python independent.py && sha256sum -c independent.SHA256)
+```
+
+Exact output hashes may depend on library and platform versions. Use the field comparison tests for numerical reproducibility across platforms. The optional plotting script requires matplotlib.
