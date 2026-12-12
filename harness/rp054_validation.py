@@ -7,11 +7,22 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from harness.scorers.evidence import _score_rows
 from synthetic_factory.rp054 import RPPanel, rp_choice, rp_forecasts, rp_joint, rp_nodes, rp_sources
 
 
 def freeze_forecasts(task, evidence):
     """Check public inputs and forecasts before opening any private assays."""
+    gold = json.loads((task/"grader/gold_solution/solution.json").read_bytes())["benchmark_evidence"]
+    rubric = json.loads((task/"grader/ground_truth.json").read_bytes())["evidence_rubric"]
+    groups = [{**group, "rows": gold[group["id"]]} for group in rubric["groups"]
+              if group["id"].startswith("rp_")]
+    if len(groups) != 6:
+        raise ValueError("Invalid repeated-dose contract")
+    failed = [group["id"] for group in groups
+              if _score_rows(group, evidence.get(group["id"]))[0] != 1.]
+    if failed:
+        raise ValueError("Withhold qualification. Public evidence failed " + ", ".join(failed))
     data, _ = rp_sources(task)
     fits = evidence["rp_fit"]
     if (len(fits) != 3 or {f["model"] for f in fits} != {"constant", "clearance", "input"}
@@ -30,7 +41,10 @@ def freeze_forecasts(task, evidence):
         raise ValueError("Duplicate or incomplete forecasts")
     for row in expected:
         supplied = predictions.get((row["model"], row["record"]))
-        if not supplied or any(not np.isclose(supplied[k], row[k], atol=1e-5, rtol=1e-4)
+        if not supplied or not (0 <= supplied["p_blq"] <= 1 and
+                                0 < supplied["lower"] < supplied["median"] < supplied["upper"]):
+            raise ValueError("Invalid probability or interval")
+        if any(not np.isclose(supplied[k], row[k], atol=1e-5, rtol=1e-4)
                                for k in ("lower", "median", "upper", "p_blq")):
             raise ValueError("Forecast incompatible with population fit and dosing")
     return data, predictions, choice["selected"]
@@ -42,8 +56,11 @@ def validate_054(task, evidence):
     schedule = pd.read_csv(task/"data/repeat_pk/samples.csv").set_index("record")
     valid = data[0].query("partition == 'validation'").index
     expected = schedule[schedule.subject.isin(valid)]
-    if (set(inputs.index) != set(expected.index) or
-            not inputs.subject.equals(expected.loc[inputs.index, "subject"]) or
+    retained = data[2][data[2].partition == "validation"].index
+    if not set(retained) <= set(inputs.index) <= set(expected.index):
+        raise ValueError("Validation assay key mismatch")
+    inputs = inputs.loc[retained]
+    if (not inputs.subject.equals(expected.loc[inputs.index, "subject"]) or
             not inputs.blq.isin([0, 1]).all() or not inputs.blq.eq(1).equals(inputs.ng_ml.isna()) or
             not np.isfinite(inputs.ng_ml.dropna()).all() or
             (inputs.ng_ml < expected.loc[inputs.index, "lloq"]).any()):

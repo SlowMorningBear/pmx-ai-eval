@@ -18,6 +18,7 @@ from synthetic_factory.nca_sensitivity import nca_sensitivity_contract, nca_sens
 from synthetic_factory.pk_domain_evidence import pk_evidence, pk_evidence_contract
 from synthetic_factory.reference_exposure import gmean
 from synthetic_factory.trial_delivery import prospective_evidence
+from synthetic_factory.rp054 import rp_evidence
 from synthetic_factory.diagnostic import diagnostic_evidence
 from synthetic_factory.landmark import landmark_evidence
 from synthetic_factory.reference_workflow import evaluate_release_task
@@ -133,6 +134,8 @@ def build_expanded_evidence(workspace, joined, profiles, primary, assignment, di
         evidence.update(extra_builder(joined, profiles, primary, assignment, diagnostics, plan))
     evidence.update(crossover_robustness_evidence(primary, assignment, plan, joined=joined))
     evidence.update(ada_landmark_evidence(joined, assignment, plan))
+    if contract.get("repeat_pk_substudy") == "rp054_v1":
+        evidence.update(rp_evidence(workspace))
     if contract.get("diagnostic_substudy") == "diagnostic_174_v1":
         evidence.update(diagnostic_evidence(workspace))
     if contract.get("landmark_substudy") == "landmark_088_v1":

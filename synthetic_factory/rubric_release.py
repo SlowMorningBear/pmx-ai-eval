@@ -17,6 +17,7 @@ from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import copy_public_inputs
 from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
+from synthetic_factory.rp054_release import install_rp054, rp_sections
 from synthetic_factory.diagnostic_sources import write_diagnostic
 from synthetic_factory.diagnostic_release import diagnostic_sections
 from synthetic_factory.landmark_sources import write_landmark
@@ -152,6 +153,10 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
             metadata.write_text(text.replace("- docs/evaluation_contract.json",
                                              "- docs/evaluation_contract.json\n- docs/landmark_plan.md")
                                 .rstrip()+"\nlandmark_substudy: landmark_088_v1\n")
+    if task_id == "d2_tierc_054":
+        install_rp054(target)
+        sections.update(rp_sections())
+        public_contract["repeat_pk_substudy"] = "rp054_v1"
     if task_id == "d7_tierc_174":
         write_diagnostic(target)
         sections.update(diagnostic_sections())
@@ -201,6 +206,10 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
         prompt += ("\nAlso complete the independent individual diagnostic exercise in docs/diagnostic_plan.md "
                    "with data/diagnostic/. Add all five diag_ tables to benchmark_evidence. Keep historical "
                    "metrics, sample actions and operational counts scoped to the original study.\n")
+    if task_id == "d2_tierc_054":
+        prompt += ("\nAlso analyze the separate repeated-dose cohort using docs/repeat_pk.md, docs/repeat_pk.json "
+                   "and data/repeat_pk/. Supply all six rp_ tables. Keep original metrics, operations and "
+                   "exclusion accounting scoped to the isolated occasions. Validation outcomes are withheld.\n")
     prompt += REPLAY_INSTRUCTIONS
     (target / "prompt.md").write_text(prompt, encoding="utf-8")
     truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"], truth.get("evidence_rubric"))
@@ -233,6 +242,8 @@ def _build_one(job):
         sections = _stage_standard(task, target, plan, row, modeled, program, truth)
         if task_id == "d3_tierc_088":
             program = _compose_standalone(COMMON_MODULES + ["landmark"], "evaluate_expanded_task")
+        if task_id == "d2_tierc_054":
+            program = _compose_standalone(COMMON_MODULES + ["rp054"], "evaluate_expanded_task")
         if task_id == "d7_tierc_174":
             program = _compose_standalone(COMMON_MODULES + ["diagnostic"], "evaluate_expanded_task")
         if task_id in TRIAL_TASKS:
@@ -257,6 +268,10 @@ def _build_one(job):
             for key, rows in original["benchmark_evidence"].items():
                 if key not in landmark_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):
                     raise ValueError(f"Changed historical PD evidence {key}")
+        if task_id == "d2_tierc_054":
+            for key, rows in original["benchmark_evidence"].items():
+                if key not in rp_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Changed historical D2 evidence {key}")
         if task_id == "d7_tierc_174":
             for key, rows in original["benchmark_evidence"].items():
                 if key not in diagnostic_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):

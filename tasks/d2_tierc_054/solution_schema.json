@@ -399,12 +399,316 @@
             ],
             "additionalProperties": false
           }
+        },
+        "rp_doses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "day": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "clock_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "amount_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "revision": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "record",
+              "subject",
+              "status",
+              "day",
+              "clock_h",
+              "amount_mg",
+              "revision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rp_samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "partition": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "elapsed_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "revision": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "record",
+              "subject",
+              "partition",
+              "action",
+              "elapsed_h",
+              "revision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rp_fit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "converged": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "c": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "omega": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "sigma": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "b": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "loglik": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "aic": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "se_log_c": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "se_log_omega": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "se_log_sigma": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "se_b": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "shrinkage": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "model",
+              "status",
+              "converged",
+              "c",
+              "omega",
+              "sigma",
+              "b",
+              "loglik",
+              "aic",
+              "se_log_c",
+              "se_log_omega",
+              "se_log_sigma",
+              "se_b",
+              "shrinkage"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rp_subject": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "loglik": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "post_eta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "model",
+              "subject",
+              "loglik",
+              "post_eta"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rp_choice": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "selected": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "mechanism": {
+                "type": "string"
+              },
+              "input_equivalence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "selected",
+              "scope",
+              "mechanism",
+              "input_equivalence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rp_forecast": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "record": {
+                "type": "string"
+              },
+              "lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "median": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "p_blq": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "model",
+              "record",
+              "lower",
+              "median",
+              "upper",
+              "p_blq"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "covariate_screen_fit",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "rp_doses",
+        "rp_samples",
+        "rp_fit",
+        "rp_subject",
+        "rp_choice",
+        "rp_forecast"
       ],
       "additionalProperties": false
     }
