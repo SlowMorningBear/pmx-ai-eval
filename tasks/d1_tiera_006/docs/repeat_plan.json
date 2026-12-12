@@ -1,0 +1,31 @@
+{
+  "version": "repeat_nca_v1",
+  "population": "separate synthetic oral cohort",
+  "scheduled_days": 7,
+  "scheduled_interval_h": 24,
+  "planned_dose_mg": 100,
+  "lloq_ng_ml": 10.0,
+  "sample_hours": [
+    0,
+    0.5,
+    1,
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    24
+  ],
+  "index_days": [
+    1,
+    7
+  ],
+  "estimator": "paired_log_t",
+  "confidence": 0.9,
+  "source_files": [
+    "doses.csv",
+    "samples.csv"
+  ],
+  "instructions": "repeat_plan.md"
+}

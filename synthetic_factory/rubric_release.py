@@ -17,6 +17,7 @@ from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import copy_public_inputs
 from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
+from synthetic_factory.repeat_release import extend_repeat_task, repeat_sections
 
 
 REPLAY_INSTRUCTIONS = """
@@ -132,16 +133,7 @@ def _rubric(sections, metrics, previous=None):
     return {"version": 3, "groups": groups}
 
 
-def _build_one(job):
-    source, out, row, modeled, program = job
-    task_id = row["task_id"]
-    task = source / "tasks" / task_id
-    target = out / "tasks" / task_id
-    shutil.copytree(task, target)
-    plan = _read_json(task / "docs/analysis_plan.json")
-    truth = _read_json(task / "grader/ground_truth.json")
-    solution_path = Path("grader/gold_solution/solution.json")
-    original = _read_json(task / solution_path)
+def _stage_standard(task, target, plan, row, modeled, program, truth):
     sections = expanded_sections(plan, row["proposed_difficulty"])
     public_contract = {"difficulty": row["proposed_difficulty"], "sections": sections}
     if modeled:
@@ -169,6 +161,34 @@ def _build_one(job):
         )
     prompt += REPLAY_INSTRUCTIONS
     (target / "prompt.md").write_text(prompt, encoding="utf-8")
+    truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"], truth.get("evidence_rubric"))
+    return sections
+
+
+def _build_one(job):
+    source, out, row, modeled, program = job
+    task_id = row["task_id"]
+    task = source / "tasks" / task_id
+    target = out / "tasks" / task_id
+    shutil.copytree(task, target)
+    plan = _read_json(task / "docs/analysis_plan.json")
+    truth = _read_json(task / "grader/ground_truth.json")
+    solution_path = Path("grader/gold_solution/solution.json")
+    original = _read_json(task / solution_path)
+    if task_id == "d1_tiera_006":
+        program = extend_repeat_task(target)
+        extra = repeat_sections()
+        schema = _read_json(task / "solution_schema.json")
+        evidence = schema["properties"]["benchmark_evidence"]
+        sections = evidence["properties"]
+        sections.update(_evidence_schema(extra)["properties"])
+        evidence["required"] = list(sections)
+        _save_json(target / "solution_schema.json", schema)
+        groups = truth["evidence_rubric"]["groups"]
+        truth["evidence_rubric"]["groups"] = ([g for g in groups if g["id"] not in extra]
+                                               + _rubric(extra, {})["groups"])
+    else:
+        sections = _stage_standard(task, target, plan, row, modeled, program, truth)
     (target / "grader/gold_solution/run_analysis.py").write_text(program, encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="pmx-rubric-release-") as name:
         workspace = Path(name)
@@ -184,8 +204,11 @@ def _build_one(job):
                 raise ValueError(f"{task_id} legacy {field} differs after migration.")
         if result["benchmark_evidence"].keys() != sections.keys():
             raise ValueError(f"{task_id} evidence fields differ from the public plan.")
+        if task_id == "d1_tiera_006":
+            for key, rows in original["benchmark_evidence"].items():
+                if key not in extra and not _unchanged(rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Changed legacy NCA table {key}")
         _save_json(target / solution_path, result)
-    truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"], truth.get("evidence_rubric"))
     _save_json(target / "grader/ground_truth.json", truth)
     report = replay_reference(target)
     if report["final_score"] != 100 or report["failure_classes"] or report["hard_gates_triggered"]:

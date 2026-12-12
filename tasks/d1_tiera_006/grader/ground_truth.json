@@ -1030,6 +1030,81 @@
           "extrapolated_fraction": 0.0001
         },
         "weight": 3
+      },
+      {
+        "id": "repeat_windows",
+        "dimension": "calculation",
+        "weight": 2,
+        "evidence": "repeat_windows",
+        "keys": [
+          "subject",
+          "day"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "auc_0_24": 1e-06
+        },
+        "absolute_tolerance": {
+          "auc_0_24": 1e-06
+        }
+      },
+      {
+        "id": "repeat_pairs",
+        "dimension": "analysis_population",
+        "weight": 2,
+        "evidence": "repeat_pairs",
+        "keys": [
+          "subject"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "day7_predose_ng_ml": 1e-06,
+          "prior_gap_h": 1e-06
+        },
+        "absolute_tolerance": {
+          "day7_predose_ng_ml": 1e-06,
+          "prior_gap_h": 1e-06
+        },
+        "exact": true
+      },
+      {
+        "id": "repeat_ratios",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "repeat_ratios",
+        "keys": [
+          "subject"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "log_ratio": 1e-06
+        },
+        "absolute_tolerance": {
+          "log_ratio": 1e-06
+        }
+      },
+      {
+        "id": "repeat_inference",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "repeat_inference",
+        "keys": [
+          "analysis"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "gmr": 1e-06,
+          "log_se": 1e-06,
+          "ci90_lower": 1e-06,
+          "ci90_upper": 1e-06
+        },
+        "absolute_tolerance": {
+          "gmr": 1e-06,
+          "log_se": 1e-06,
+          "ci90_lower": 1e-06,
+          "ci90_upper": 1e-06
+        },
+        "depends_on": "repeat_pairs"
       }
     ]
   }
