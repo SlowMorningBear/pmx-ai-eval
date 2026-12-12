@@ -113,3 +113,24 @@ The same-platform replays reproduced both simulation files byte for byte. Cross-
 For both designs, destroying dependence without changing the marginal event counts blocked clinical selection and retained the exposure evidence. Inflating the validation panel alone withheld the 150 mg projection while retaining all 632 observed 100 mg donors. The supported 100 mg conditional mean in this fallback population was 16,048.18 h·ng/mL. The bridge-qualified comparison uses 606 donors in each arm. The correct alternative simulations passed under both seed choices. A one-count imbalance was rejected even though the individual proportion remained within tolerance. A changed paired claim failed without changing the marginal simulation results.
 
 The review does not yet test score loss in an actual submitted analysis. Installation still requires candidate documentation, public schemas, reference integration, score-group dependency checks and replay on altered inputs. Keep the original 200 task contracts active until those checks are complete.
+
+## Checkpoint 8 · Candidate integration
+
+[199 instructions](../../../../tasks/d8_tierc_199/docs/trial_plan.md) · [200 instructions](../../../../tasks/d8_tierc_200/docs/trial_plan.md) · [Scoring code](../../../../harness/scorers/trial.py). The released cases add seven scored tables to each of the five historical evidence tables. The derived historical metrics, actions, operational counts and original evidence remain unchanged. The earlier checkpoints document development before the candidate contracts were installed. The independent reviewer clarified the washout requirement, PRIMARY endpoint labels and derivation of observed proportions from the composite rates.
+
+| Case | Bundle hash at 12eeb12 | Primary historical decision |
+| --- | --- | --- |
+| 199 | 9e2b6af5c294aa9e14fc255aef1a6ef68ceb985db65e23cdb01a5894c265344b | 360 mg |
+| 200 | ccde6bf3b7050a6a881f757bc4bcb5b1cfe2bbba63c09436624bb17b2c0e867b | No supported dose |
+
+The evaluator applies stochastic equivalence to three groups only. It checks self-replay separately at the tighter ordinary tolerances. The independent and stability streams, substituted into the complete evidence package in reverse row order, both received full credit on both tasks. Substituting the alternate stream for a candidate's own replay failed the consistency check. Changing one donor ID removed membership and selection credit while retaining the historical summaries. The [release tests](../../../../tests/test_trial_release.py) also exercise duplicated, empty and inconsistent evidence.
+
+The two author-generated reference submissions and one fixed-output fixture per task were graded using [the complete transfer harness](replay_controls.py). Reproduce with `python docs/coverage/reviews/trials/replay_controls.py` in the installed checkout. Both types of submission scored 100 on the original input. On revised sources the updated reference retained 100 throughout. The following losses apply to the fixed-output fixture only.
+
+| Case | Source correction | Score | Score loss |
+| --- | --- | ---: | ---: |
+| 199 | Break conditional dependence | 76.74 | 23.26 |
+| 200 | Break conditional dependence | 76.32 | 23.68 |
+| 200 | Inflate validation test AUC | 65.28 | 34.72 |
+
+These public regression fixtures test the evaluator. Candidates with access to the repository can inspect them. They provide no evidence of discrimination among three real agent configurations. The scientific review and independent simulations are agent work, without human clinical approval. The new scorer files change the suite fingerprint even for selections that omit these cases. Use the original commit for historical scores and a new run directory for this revision.
