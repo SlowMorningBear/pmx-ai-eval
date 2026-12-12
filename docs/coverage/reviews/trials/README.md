@@ -37,3 +37,11 @@ diff -u docs/coverage/reviews/trials/observed.json /tmp/pmx-d8-observed.json
 ```
 
 The script checks proportions against the shipped percentages within 0.0000001 percentage points. Last-place differences in interval endpoints may vary with SciPy version. No candidate test has been added to the coverage matrix in this checkpoint.
+
+## Checkpoint 2 · Prospective design and independent review
+
+[Protocol](protocol.md) · [Analytic checks](design_checks.py) · [Results](design_checks.json). Run `python docs/coverage/reviews/trials/design_checks.py` to reproduce the pre-generation calculations. No synthetic outcomes were sampled in these checks.
+
+The independent design reviewer identified three weaknesses before generation. Independent binary endpoints with the correct marginal risks move any single joint probability by at most 0.00880. The original 0.08 screen could accept this shortcut. The revised protocol includes a pooled, within-exposure dependence statistic with nonoverlapping four-SE design bands. Both hypothetical oral arms now draw from the same supported 100 mg population. Exposure comparability and overlap are required. The dropout control tests cumulative loss and arm-level composite invariants. The probability of selecting no regimen is reported without forcing a particular direction.
+
+Under the analytic exchangeable null, the probability of any significant higher-dose comparison before selection filters is 0.030588 in 199 and 0.036668 in 200. These probabilities account for the shared control. They are separate from the chance of selecting any particular dose. A second check compares every conditional rejection boundary to a direct one-sided Fisher test. External generalizability, prospective outcomes and candidate performance remain unverified.
