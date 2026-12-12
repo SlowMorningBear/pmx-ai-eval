@@ -17,3 +17,7 @@ The fixed 336-hour spacing in the ledger covers isolated occasions by protocol. 
 ## Prospective design checkpoint
 
 [Design under review](design.md) and [locked enrollment](enrollment.csv) precede simulation and selection of an outcome seed. Recreate the latter with `python docs/coverage/reviews/054/allocate.py`. A separate tabulation confirmed 24 sparse and eight rich calibration subjects, 12 sparse and four rich validation subjects per schedule. The independent protocol review identified three issues. The revision defines an adaptation process that decays during holds, distinguishes unsupervised intake from unresolved records, and freezes calibration estimates for the adherence sensitivity. The [design hashes](design.sha256) apply only to this checkpoint. Public analog review, source generation, runtime and precision tests and independent model validation remain open.
+
+## Predraw feasibility
+
+[Public comparators and state checks](analogs.md) document the shorter half-life, the extent of censoring expected under the proposed assay and actual limits of the mechanistic comparison. The planned validation interface must keep outcomes evaluator-only until model selection and predictions are frozen. No new clinical panel or model answer has been added to the published task.
