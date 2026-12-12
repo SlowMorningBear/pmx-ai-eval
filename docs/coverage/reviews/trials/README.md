@@ -74,3 +74,34 @@ Run `python -m unittest discover -s tests -p test_trial_qualification.py -v`. Al
 ### Simulation comparison family, declared before execution
 
 Compare author replicate 0 with blind replicate 1 and stability replicate 2, separately. Include all arm and NONE selection probabilities for each scenario, plus all latent selection probabilities for 200. This gives 23 comparisons per rerun. Include arm-level mean response and toxicity proportions used for selection in all scenarios (24), 200 arm-level proportions with missed dose and cumulative loss by 8 and 16 hours (18). Exclude redundant latent selection checks in the paired stress case because the underlying outcomes must be unchanged. This leaves 62 comparisons per rerun and 124 total. Use the protocol binomial SE for selection indicators. Use the sample SD across independent trials divided by sqrt(20,000) for arm-level averages, which can be correlated within a trial. Combine the two SEs in quadrature with the same simultaneous multiplier and absolute floor. Check the two exchangeable null simulations against their exact probabilities in both author and independent runs as four further comparisons, using the exact null variance for each simulated proportion. The 128-comparison limit includes those null checks. Record donor source, seed and scenario even for suppressed outputs.
+
+## Checkpoint 5 · Simulated trials and a counting correction
+
+The pre-run list at bf72f3a inadvertently subtracted the three duplicate latent outcomes twice. Each rerun actually includes 23 distinct selection probabilities after deduplication, 24 endpoint averages and 18 dosing and loss averages. Two comparisons per measurement plus four analytic null comparisons give **134**. The comparison script stopped on this count discrepancy. The original list and cap remain above for audit. All 134 entries were retained with the original per-comparison multiplier 3.95008. No tolerance was widened. The nominal Bonferroni allocation before the absolute floor sums to 1.046875% instead of 1%. These are approximate Monte Carlo consistency checks. Do not cite exact 99% simultaneous coverage. Freeze a corrected family before future confirmatory runs.
+
+The [full comparison](comparisons.csv) passes all 134 checks. The largest error relative to its limit was 61.51% for cumulative loss at hour 16 in the hypothetical 150 mg arm under parameter uncertainty. The maximum binomial Monte Carlo SE for 20,000 trials was 0.003536. [Author and stability runs](simulation.json) · [Independent simulation](blind/trial.json) · [Paired checks](blind/trial_checks.json).
+
+| Synthetic scenario, author replicate 0 | Reference selected | Next dose selected | Highest of three selected | None selected |
+| --- | ---: | ---: | ---: | ---: |
+| 199 fixed | 1.965% | 51.550% | 46.395% | 0.090% |
+| 199 uncertain | 1.940% | 51.650% | 46.145% | 0.265% |
+| 200 fixed | 40.615% | 58.785% | n/a | 0.600% |
+| 200 uncertain | 40.800% | 57.685% | n/a | 1.515% |
+| 200 higher loss | 8.770% | 2.215% | n/a | 89.015% |
+
+In 199 the hypothetical rule compares 160, 240 and 360 mg. In 200 it compares 100 and 150 mg only within the overlap population. Under the paired loss perturbation, cumulative loss rose by 15.61 and 15.48 percentage points, respectively. The conservative rule counts missing outcomes as failure and toxicity. The 87.50 percentage point increase in NONE (paired Monte Carlo SE 0.234 points) reflects that rule and loss mechanism. Latent outcomes were unchanged. It does not establish a real increase in toxicity. Historical decisions remain 360 mg and NO_SUPPORTED_DOSE. Do not use simulated selection as observed dose support.
+
+To reproduce with the staged inputs from checkpoint 3, run the following commands. Each simulator uses separate seed keys. Replicate 1 uses independently derived donor exposures and an independent statistical implementation. The null scenario uses purpose null. Keep the blind files sealed.
+
+```sh
+review=docs/coverage/reviews/trials
+mkdir -p "$study/blind"
+python "$review/simulate.py" "$study" "$study/simulation.json"
+python "$review/blind/trial.py" "$review/blind/independent.json" "$study/blind"
+cmp "$review/simulation.json" "$study/simulation.json"
+cmp "$review/blind/trial.json" "$study/blind/trial.json"
+python "$review/compare.py" | cmp - "$review/comparisons.csv"
+python -m unittest discover -s tests -p 'test_trial*.py' -v
+```
+
+The same-platform replays reproduced both simulation files byte for byte. Cross-platform comparisons should account for floating-point and generator version differences. Before these studies can become graded tasks, define the candidate deliverables and stochastic equivalence policy, review the rubric with valid alternatives and negative controls, then integrate into the release builder and replay the changed sources.
