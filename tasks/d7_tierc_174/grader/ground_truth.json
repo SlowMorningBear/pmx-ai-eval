@@ -1170,6 +1170,142 @@
         }
       },
       {
+        "id": "diag_support",
+        "dimension": "analysis_population",
+        "weight": 2,
+        "evidence": "diag_support",
+        "keys": [
+          "panel",
+          "partition"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {},
+        "absolute_tolerance": {},
+        "exact": true
+      },
+      {
+        "id": "diag_fit",
+        "dimension": "calculation",
+        "weight": 4,
+        "evidence": "diag_fit",
+        "keys": [
+          "panel",
+          "model"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "theta": 1e-05,
+          "omega": 1e-05,
+          "sigma_early": 1e-05,
+          "sigma_late": 1e-05,
+          "v_f": 1e-05,
+          "cl_f": 1e-05,
+          "loglik": 1e-05,
+          "aic": 1e-05,
+          "condition": 0.0002,
+          "se_theta": 1e-05,
+          "shrinkage": 1e-05,
+          "validation_nll": 1e-05
+        },
+        "absolute_tolerance": {
+          "theta": 1e-05,
+          "omega": 1e-05,
+          "sigma_early": 1e-05,
+          "sigma_late": 1e-05,
+          "v_f": 1e-05,
+          "cl_f": 1e-05,
+          "loglik": 1e-05,
+          "aic": 1e-05,
+          "condition": 0.0002,
+          "se_theta": 1e-05,
+          "shrinkage": 1e-05,
+          "validation_nll": 1e-05
+        },
+        "depends_on": "diag_support"
+      },
+      {
+        "id": "diag_choice",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "diag_choice",
+        "keys": [
+          "panel"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "delta_aic": 1e-05,
+          "validation_gain": 1e-05
+        },
+        "absolute_tolerance": {
+          "delta_aic": 1e-05,
+          "validation_gain": 1e-05
+        }
+      },
+      {
+        "id": "diag_residual",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "diag_residual",
+        "keys": [
+          "panel",
+          "model",
+          "sample_id"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "actual_h": 1e-05,
+          "pred": 1e-05,
+          "residual": 1e-05
+        },
+        "absolute_tolerance": {
+          "actual_h": 1e-05,
+          "pred": 1e-05,
+          "residual": 1e-05
+        }
+      },
+      {
+        "id": "diag_vpc",
+        "dimension": "diagnostics",
+        "weight": 3,
+        "evidence": "diag_vpc",
+        "keys": [
+          "panel",
+          "model",
+          "nominal_h"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "nominal_h": 1e-05,
+          "target": 1e-05,
+          "blq_lo": 1e-05,
+          "blq_hi": 1e-05,
+          "q10": 1e-05,
+          "q10_lo": 1e-05,
+          "q10_hi": 1e-05,
+          "q50": 1e-05,
+          "q50_lo": 1e-05,
+          "q50_hi": 1e-05,
+          "q90": 1e-05,
+          "q90_lo": 1e-05,
+          "q90_hi": 1e-05
+        },
+        "absolute_tolerance": {
+          "nominal_h": 1e-05,
+          "target": 1e-05,
+          "blq_lo": 1e-05,
+          "blq_hi": 1e-05,
+          "q10": 1e-05,
+          "q10_lo": 1e-05,
+          "q10_hi": 1e-05,
+          "q50": 1e-05,
+          "q50_lo": 1e-05,
+          "q50_hi": 1e-05,
+          "q90": 1e-05,
+          "q90_lo": 1e-05,
+          "q90_hi": 1e-05
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

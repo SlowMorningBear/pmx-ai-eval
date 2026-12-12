@@ -554,6 +554,364 @@
             ],
             "additionalProperties": false
           }
+        },
+        "diag_support": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panel": {
+                "type": "string"
+              },
+              "partition": {
+                "type": "string"
+              },
+              "subjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "samples": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "blq": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "late": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reduced": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "panel",
+              "partition",
+              "subjects",
+              "samples",
+              "blq",
+              "late",
+              "reduced"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "diag_fit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panel": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "converged": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "theta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "omega": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "sigma_early": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "sigma_late": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "v_f": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cl_f": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "loglik": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "aic": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "condition": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "se_theta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "shrinkage": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "validation_nll": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "panel",
+              "model",
+              "status",
+              "converged",
+              "theta",
+              "omega",
+              "sigma_early",
+              "sigma_late",
+              "v_f",
+              "cl_f",
+              "loglik",
+              "aic",
+              "condition",
+              "se_theta",
+              "shrinkage",
+              "validation_nll"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "diag_choice": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panel": {
+                "type": "string"
+              },
+              "selected": {
+                "type": "string"
+              },
+              "delta_aic": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "validation_gain": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "panel",
+              "selected",
+              "delta_aic",
+              "validation_gain"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "diag_residual": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panel": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "sample_id": {
+                "type": "string"
+              },
+              "actual_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "pred": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "residual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "panel",
+              "model",
+              "sample_id",
+              "actual_h",
+              "pred",
+              "residual"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "diag_vpc": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panel": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "blq": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "supported": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "nominal_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "target": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "blq_lo": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "blq_hi": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q10": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q10_lo": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q10_hi": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q50": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q50_lo": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q50_hi": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q90": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q90_lo": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q90_hi": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "panel",
+              "model",
+              "n",
+              "blq",
+              "supported",
+              "nominal_h",
+              "target",
+              "blq_lo",
+              "blq_hi",
+              "q10",
+              "q10_lo",
+              "q10_hi",
+              "q50",
+              "q50_lo",
+              "q50_hi",
+              "q90",
+              "q90_lo",
+              "q90_hi"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -562,7 +920,12 @@
         "training_bins",
         "holdout_bins",
         "residual_direction",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "diag_support",
+        "diag_fit",
+        "diag_choice",
+        "diag_residual",
+        "diag_vpc"
       ],
       "additionalProperties": false
     }
