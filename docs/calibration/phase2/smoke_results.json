@@ -1,0 +1,432 @@
+{
+  "lock": {
+    "phase": "smoke",
+    "task_bands": {
+      "d1_tiera_007": "easy",
+      "d2_tierc_052": "hard",
+      "d3_tierb_074": "standard",
+      "d4_tiera_091": "easy",
+      "d5_tierb_119": "standard",
+      "d7_tierc_180": "hard"
+    },
+    "benchmark_sha256": "97e5f4b4c65585ec87b9fe516032379eefa58c191e56a9f078fb8910b917185c",
+    "catalog_sha256": "aeb977250f43f900d3e11640d8d894de5cc2d891b5123daf828a1f979fd91cfe",
+    "run_id": "smoke-20261212",
+    "packages": {
+      "high": {
+        "agent": "codex-native",
+        "revision": "gpt-6.2-astra-high",
+        "sha256": "51518ba0bdc46cba47af75e8ce08da26374fcfc9a40b6c093744a386a5af5ae1"
+      }
+    },
+    "rubric_version": 3
+  },
+  "complete": false,
+  "headline_eligible": false,
+  "matrix": {
+    "low": {
+      "easy": {
+        "assigned": 2,
+        "graded": 0,
+        "attempted": 0,
+        "submitted_among_graded": 0,
+        "replayed": 0,
+        "mean_replayed": null,
+        "mean_assigned": null,
+        "unresolved": [
+          "d1_tiera_007",
+          "d4_tiera_091"
+        ]
+      },
+      "standard": {
+        "assigned": 2,
+        "graded": 0,
+        "attempted": 0,
+        "submitted_among_graded": 0,
+        "replayed": 0,
+        "mean_replayed": null,
+        "mean_assigned": null,
+        "unresolved": [
+          "d3_tierb_074",
+          "d5_tierb_119"
+        ]
+      },
+      "hard": {
+        "assigned": 2,
+        "graded": 0,
+        "attempted": 0,
+        "submitted_among_graded": 0,
+        "replayed": 0,
+        "mean_replayed": null,
+        "mean_assigned": null,
+        "unresolved": [
+          "d2_tierc_052",
+          "d7_tierc_180"
+        ]
+      }
+    },
+    "middle": {
+      "easy": {
+        "assigned": 2,
+        "graded": 0,
+        "attempted": 0,
+        "submitted_among_graded": 0,
+        "replayed": 0,
+        "mean_replayed": null,
+        "mean_assigned": null,
+        "unresolved": [
+          "d1_tiera_007",
+          "d4_tiera_091"
+        ]
+      },
+      "standard": {
+        "assigned": 2,
+        "graded": 0,
+        "attempted": 0,
+        "submitted_among_graded": 0,
+        "replayed": 0,
+        "mean_replayed": null,
+        "mean_assigned": null,
+        "unresolved": [
+          "d3_tierb_074",
+          "d5_tierb_119"
+        ]
+      },
+      "hard": {
+        "assigned": 2,
+        "graded": 0,
+        "attempted": 0,
+        "submitted_among_graded": 0,
+        "replayed": 0,
+        "mean_replayed": null,
+        "mean_assigned": null,
+        "unresolved": [
+          "d2_tierc_052",
+          "d7_tierc_180"
+        ]
+      }
+    },
+    "high": {
+      "easy": {
+        "assigned": 2,
+        "graded": 2,
+        "attempted": 2,
+        "submitted_among_graded": 2,
+        "replayed": 2,
+        "mean_replayed": 100.0,
+        "mean_assigned": 100.0,
+        "unresolved": []
+      },
+      "standard": {
+        "assigned": 2,
+        "graded": 2,
+        "attempted": 2,
+        "submitted_among_graded": 2,
+        "replayed": 2,
+        "mean_replayed": 100.0,
+        "mean_assigned": 100.0,
+        "unresolved": []
+      },
+      "hard": {
+        "assigned": 2,
+        "graded": 2,
+        "attempted": 2,
+        "submitted_among_graded": 2,
+        "replayed": 1,
+        "mean_replayed": 100.0,
+        "mean_assigned": 50.0,
+        "unresolved": []
+      }
+    }
+  },
+  "paired_differences": {
+    "middle_minus_low": {
+      "easy": {
+        "assigned_difference": null,
+        "both_replayed": 0,
+        "both_replayed_difference": null
+      },
+      "standard": {
+        "assigned_difference": null,
+        "both_replayed": 0,
+        "both_replayed_difference": null
+      },
+      "hard": {
+        "assigned_difference": null,
+        "both_replayed": 0,
+        "both_replayed_difference": null
+      }
+    },
+    "high_minus_middle": {
+      "easy": {
+        "assigned_difference": null,
+        "both_replayed": 0,
+        "both_replayed_difference": null
+      },
+      "standard": {
+        "assigned_difference": null,
+        "both_replayed": 0,
+        "both_replayed_difference": null
+      },
+      "hard": {
+        "assigned_difference": null,
+        "both_replayed": 0,
+        "both_replayed_difference": null
+      }
+    }
+  },
+  "ledger": {
+    "low": {
+      "d1_tiera_007": {
+        "task_id": "d1_tiera_007",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d2_tierc_052": {
+        "task_id": "d2_tierc_052",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d3_tierb_074": {
+        "task_id": "d3_tierb_074",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d4_tiera_091": {
+        "task_id": "d4_tiera_091",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d5_tierb_119": {
+        "task_id": "d5_tierb_119",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d7_tierc_180": {
+        "task_id": "d7_tierc_180",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      }
+    },
+    "middle": {
+      "d1_tiera_007": {
+        "task_id": "d1_tiera_007",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d2_tierc_052": {
+        "task_id": "d2_tierc_052",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d3_tierb_074": {
+        "task_id": "d3_tierb_074",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d4_tiera_091": {
+        "task_id": "d4_tiera_091",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d5_tierb_119": {
+        "task_id": "d5_tierb_119",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      },
+      "d7_tierc_180": {
+        "task_id": "d7_tierc_180",
+        "attempt": {
+          "status": "pending"
+        },
+        "score": null
+      }
+    },
+    "high": {
+      "d1_tiera_007": {
+        "task_id": "d1_tiera_007",
+        "attempt": {
+          "task_id": "d1_tiera_007",
+          "status": "finished",
+          "session": "smoke007"
+        },
+        "score": 100.0,
+        "submitted": true,
+        "replayed": true,
+        "gates": [],
+        "failures": [],
+        "components": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "diagnostics_sha256": "e8a9692378b213269b07c5bbb4d7f79e8099caa3a7162fe2286305bac02b1d06",
+        "artifacts": {
+          "run_analysis.py": "de472cc2dd5f6ba48c3a9203249dd4c00cf7c38f43cfed68e2cbcc5f4e5f5868",
+          "script_metrics.json": "3b20d4c3dbe7dc0c854fa4ac0da5300403a866e4a336768376b54339d072a29e",
+          "solution.json": "31c3b18b69f98db9b22839517bea3c57fd7a00c53d56877426ac6e71daa95cce"
+        }
+      },
+      "d2_tierc_052": {
+        "task_id": "d2_tierc_052",
+        "attempt": {
+          "task_id": "d2_tierc_052",
+          "status": "finished",
+          "session": "smoke052"
+        },
+        "score": 0.0,
+        "submitted": true,
+        "replayed": false,
+        "gates": [
+          "ANALYSIS_REPLAY_FAILED"
+        ],
+        "failures": [
+          "SYNTAX_OR_ENV_ERROR"
+        ],
+        "components": {
+          "execution": 0.0,
+          "data_qc": 0.0,
+          "analysis_population": 0.0,
+          "calculation": 0.0,
+          "diagnostics": 0.0
+        },
+        "diagnostics_sha256": "ed75c586df4f8984ad42f8fb62bd99593735ebb606f8638f17fdf901c43459ce",
+        "artifacts": {
+          "run_analysis.py": "1b6c06b732aeee256e7b4648995e5851fee3cedd5e17bc577ae118caa40a3188",
+          "script_metrics.json": "261dba1b60cfad800c0b969c81a6c74cc6ab023467d19ac49d05e599a37825c6",
+          "solution.json": "0ef2a210ead0c26ebc1d8c149e8ab1dcb92606af47c19bd2f9f7a042850fc870",
+          "substudy.py": "4f5de9e872f018be13e9cf27a47ceca6d9841d663d2518eaa081a98497e6a364"
+        }
+      },
+      "d3_tierb_074": {
+        "task_id": "d3_tierb_074",
+        "attempt": {
+          "task_id": "d3_tierb_074",
+          "status": "finished",
+          "session": "smoke074"
+        },
+        "score": 100.0,
+        "submitted": true,
+        "replayed": true,
+        "gates": [],
+        "failures": [],
+        "components": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "diagnostics_sha256": "ff55f7d072b6a8d230e2e5067f48b8e72bdfab87fa1e87788751b0bfd99b7a2f",
+        "artifacts": {
+          "run_analysis.py": "6208de6a2802f330f1581225b9131b25765d73642c6ee4a241c9c3e758d1b7d0",
+          "script_metrics.json": "feda658f1edf653659c26dc4244587f9c881e8cce98bd2635d18e38c12e4911d",
+          "solution.json": "b89751e5479c1ab22626b2afe88b88d7eab5689abe0e284c36ab9231e41f37a0"
+        }
+      },
+      "d4_tiera_091": {
+        "task_id": "d4_tiera_091",
+        "attempt": {
+          "task_id": "d4_tiera_091",
+          "status": "finished",
+          "session": "smoke091"
+        },
+        "score": 100.0,
+        "submitted": true,
+        "replayed": true,
+        "gates": [],
+        "failures": [],
+        "components": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "diagnostics_sha256": "e35c0c2a12f939066a868f641f3edd2a35dbdcbec548fc26f0a15970c3b8045d",
+        "artifacts": {
+          "run_analysis.py": "6ad8eae231aeb066b8c607a119191952d8c02e3eeff63e69ad317084560168e8",
+          "script_metrics.json": "730ff9d733f500c94ac5dd838c12a0eb8bb08e7ceb6b3bec42cc84e12fe9c987",
+          "solution.json": "6b743cecb40bfe11cb82a3ae980c5e439d4667e68fd7083f473efa22f4ccca77"
+        }
+      },
+      "d5_tierb_119": {
+        "task_id": "d5_tierb_119",
+        "attempt": {
+          "task_id": "d5_tierb_119",
+          "status": "finished",
+          "session": "smoke119"
+        },
+        "score": 100.0,
+        "submitted": true,
+        "replayed": true,
+        "gates": [],
+        "failures": [],
+        "components": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "diagnostics_sha256": "4fb42aee28d96495175a2c9ee6125a60a4ac3a821f65e8868c257c17b60c2067",
+        "artifacts": {
+          "run_analysis.py": "e14c81d293bb99422604b98c9f88ff820f6ca8b6a536d1aa6229ff8df0ac1b8c",
+          "script_metrics.json": "571bc5740a5a7b32a41134f417345c69b4df14a8419f012b8c58bcac130492b1",
+          "solution.json": "f97071554500b35870f0abc38ca56f22414e4a3866613c4d080b99445ac7c2b1"
+        }
+      },
+      "d7_tierc_180": {
+        "task_id": "d7_tierc_180",
+        "attempt": {
+          "task_id": "d7_tierc_180",
+          "status": "finished",
+          "session": "smoke180"
+        },
+        "score": 100.0,
+        "submitted": true,
+        "replayed": true,
+        "gates": [],
+        "failures": [],
+        "components": {
+          "execution": 15,
+          "data_qc": 25.0,
+          "analysis_population": 20.0,
+          "calculation": 25.0,
+          "diagnostics": 15.0
+        },
+        "diagnostics_sha256": "8cc649a67372348d45fcb86c06a5df1ac9b47207cac469694e41721357a51a71",
+        "artifacts": {
+          "run_analysis.py": "519b52dacfdbc790ae8c7df09c7d4baba75562544d1d7196c2d6393d7083f0c1",
+          "script_metrics.json": "0f8f6a967a85d7c7587a73c1b60e4462a521dbf18724afacb5d0a47fab13ef67",
+          "solution.json": "0af8171c1e07bee94f4b57d0a6a9f1bf95a50f78db0bbe6e50f622a12f4c4f06",
+          "starter_model/broken_model.R": "1d19c084d76acd0ff4e1bb7b687af9cdaae44e2f51dae307e226fa8182218f98"
+        }
+      }
+    }
+  }
+}
