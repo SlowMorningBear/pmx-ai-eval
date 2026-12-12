@@ -114,4 +114,8 @@ The [006 reference report](https://github.com/SlowMorningBear/pmx-ai-eval/blob/f
 
 ### Prospective trial update
 
-The [current report](v3_full_reference_report.json.gz) was regenerated across all 200 tasks with the shared stochastic scoring extension. Only 199 and 200 diagnostics changed relative to 006. The other 198 results, including all 18 modeled cases, matched exactly. All 200 references scored 100. The uncompressed SHA-256 is `1386c7d53c2ef538e45b01de314f9f80053525ac4420054161af4d71c847de76`. See [D8 comparison controls](../coverage/reviews/trials/README.md) and preserve older agent results on their original fingerprint.
+The [D8 report](https://github.com/SlowMorningBear/pmx-ai-eval/blob/ccdd9216ad20ad43eb342036a0c008a273190d83/docs/calibration/v3_full_reference_report.json.gz) was regenerated across all 200 tasks with the shared stochastic scoring extension. Only 199 and 200 diagnostics changed relative to 006. The other 198 results, including all 18 modeled cases, matched exactly. All 200 references scored 100. The uncompressed SHA-256 is `1386c7d53c2ef538e45b01de314f9f80053525ac4420054161af4d71c847de76`. See [D8 comparison controls](../coverage/reviews/trials/README.md) and preserve older agent results on their original fingerprint.
+
+### Day-14 landmark update
+
+The [current report](v3_full_reference_report.json.gz) includes the 088 longitudinal cohort. All 200 references passed a fresh execution. The other 199 diagnostics matched the D8 report exactly. Uncompressed SHA-256 is `c2e69f4d7d271e2d9a7c31da94b4698b3de1bf324d3ec431b2b55ac0c19c8bba`. The [independent review](../coverage/reviews/088/README.md) separates single-record corrections from leakage affecting both models.

@@ -13,6 +13,8 @@ from harness.bank_inventory import ROOT
 COVERAGE = ROOT / "docs/coverage"
 CALIBRATION = ROOT / "docs/calibration"
 REPEAT_TABLES = {"repeat_windows", "repeat_pairs", "repeat_ratios", "repeat_inference"}
+LANDMARK_TABLES = {"landmark_history", "landmark_response", "landmark_safety",
+                   "landmark_response_model", "landmark_safety_model", "landmark_arms"}
 TRIAL_TABLES = {"trial_donors", "trial_support", "trial_validation", "trial_exposure",
                 "trial_selection", "trial_rates", "trial_sensitivity"}
 MODEL_GROUPS = {"model_scope", "model_fit", "model_prediction"}
@@ -100,7 +102,10 @@ def case_rows(task, report, jobs):
     check(tables & REPEAT_TABLES == (REPEAT_TABLES if repeat_plan.exists() else set()), name + " repeat")
     trial = (base / "docs/trial_plan.md").is_file()
     check(tables & TRIAL_TABLES == (TRIAL_TABLES if trial else set()), name + " trial")
-    core = [g["id"] for g in groups if g.get("evidence") not in MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES]
+    landmark = (base / "docs/landmark_plan.md").is_file()
+    check(tables & LANDMARK_TABLES == (LANDMARK_TABLES if landmark else set()), name + " landmark")
+    extras = MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
                   source_tier=task["source_tier"], design_difficulty=task["design_difficulty"],
@@ -116,6 +121,9 @@ def case_rows(task, report, jobs):
 
     if trial:
         common["evidence_commit"] = "12eeb12c758125b5198c1504e2f078bcaf486ec8"
+
+    if landmark:
+        common["evidence_commit"] = "f11a30e84a1edd9e8bee61660e4424ade1af8472"
 
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
@@ -156,6 +164,20 @@ def case_rows(task, report, jobs):
                       TRIAL_TABLES, TRIAL_TABLES, f"selection_supported={status['selection_supported']}")
         item.update(public_contract=public + " + docs/trial_plan.md",
                     review_record="docs/coverage/reviews/trials/README.md")
+        yield item
+    if landmark:
+        files = ["data/assignment.csv", "data/administration.csv"] + [
+            f"data/landmark/{key}.csv" for key in ("participants", "administrations", "corrections", "events")]
+        check(all((base / f).is_file() for f in files), name + " landmark sources")
+        check(read_json(contract).get("landmark_substudy") == "landmark_088_v1", name + " landmark version")
+        groups_088 = {g["id"] for g in groups if g.get("evidence") in LANDMARK_TABLES}
+        check(groups_088 == LANDMARK_TABLES | {"landmark_event_trace"}, name + " landmark groups")
+        signal = "|".join(key + "=" + str(gold["benchmark_evidence"]["landmark_"+key+"_model"][0]["n"])
+                          for key in ("response", "safety"))
+        item = record("04.landmark", "substudy", "day-14 exposure associations", "landmark_088_v1",
+                      "|".join(files), "subject/record_id/event_id/day", groups_088, LANDMARK_TABLES, signal)
+        item.update(public_contract=public + " + docs/landmark_plan.md",
+                    review_record="docs/coverage/reviews/088/README.md")
         yield item
     if modeled:
         model = read_json(base / "docs/model_plan.json")

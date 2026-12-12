@@ -405,12 +405,384 @@
             ],
             "additionalProperties": false
           }
+        },
+        "landmark_history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "assigned_mg": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "treated_days": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "actual_mg_14": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "actual_mg_total": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "modified_days": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "first_modified_day": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "auc14": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log2_auc": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "subject",
+              "assigned_mg",
+              "treated_days",
+              "actual_mg_14",
+              "actual_mg_total",
+              "modified_days",
+              "first_modified_day",
+              "auc14",
+              "log2_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "landmark_arms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string"
+              },
+              "assigned_mg": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "assigned": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "eligible": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "positives": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "endpoint",
+              "assigned_mg",
+              "assigned",
+              "eligible",
+              "observed",
+              "positives",
+              "missing",
+              "lower",
+              "upper"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "landmark_response": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  0,
+                  1,
+                  null
+                ]
+              }
+            },
+            "required": [
+              "subject",
+              "status",
+              "outcome"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "landmark_response_model": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "positives": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "intercept": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "beta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "severity_beta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "se": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "odds_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "endpoint",
+              "n",
+              "positives",
+              "status",
+              "scope",
+              "intercept",
+              "beta",
+              "severity_beta",
+              "se",
+              "odds_ratio",
+              "lower",
+              "upper"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "landmark_safety": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  0,
+                  1,
+                  null
+                ]
+              },
+              "first_event_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "first_event_day": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "subject",
+              "status",
+              "outcome",
+              "first_event_id",
+              "first_event_day"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "landmark_safety_model": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "positives": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "intercept": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "beta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "severity_beta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "se": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "odds_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "endpoint",
+              "n",
+              "positives",
+              "status",
+              "scope",
+              "intercept",
+              "beta",
+              "severity_beta",
+              "se",
+              "odds_ratio",
+              "lower",
+              "upper"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "pd_subject_pairs",
-        "window_exposure_diagnostic"
+        "window_exposure_diagnostic",
+        "landmark_history",
+        "landmark_arms",
+        "landmark_response",
+        "landmark_response_model",
+        "landmark_safety",
+        "landmark_safety_model"
       ],
       "additionalProperties": false
     }

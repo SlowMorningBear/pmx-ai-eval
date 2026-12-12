@@ -121,6 +121,382 @@
         "cmax_with_window_ng_ml": 0.01,
         "cmax_without_window_ng_ml": 0.01
       }
+    },
+    "landmark_history": {
+      "keys": [
+        "subject"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "assigned_mg": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "treated_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actual_mg_14": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "actual_mg_total": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "modified_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_modified_day": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "auc14": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log2_auc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "calculation",
+      "weight": 2,
+      "instructions": "Audit all treated days. Limit the exposure predictor to days 1 to 14.",
+      "relative_tolerance": {
+        "actual_mg_14": 1e-06,
+        "actual_mg_total": 1e-06,
+        "auc14": 1e-06,
+        "log2_auc": 1e-06
+      },
+      "absolute_tolerance": {
+        "actual_mg_14": 1e-06,
+        "actual_mg_total": 1e-06,
+        "auc14": 1e-06,
+        "log2_auc": 1e-06
+      }
+    },
+    "landmark_arms": {
+      "keys": [
+        "endpoint",
+        "assigned_mg"
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "assigned_mg": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "assigned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "diagnostics",
+      "weight": 2,
+      "instructions": "Summarize assigned arms and bound the eligible proportion using all missing outcomes.",
+      "relative_tolerance": {
+        "lower": 1e-06,
+        "upper": 1e-06
+      },
+      "absolute_tolerance": {
+        "lower": 1e-06,
+        "upper": 1e-06
+      }
+    },
+    "landmark_response": {
+      "keys": [
+        "subject"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        }
+      },
+      "dimension": "analysis_population",
+      "weight": 1,
+      "instructions": "Apply docs/landmark_plan.md. Require exact status and outcome for each subject. Safety event ID and day have separate per-subject diagnostic credit of weight 1.",
+      "relative_tolerance": {},
+      "absolute_tolerance": {},
+      "exact": true
+    },
+    "landmark_response_model": {
+      "keys": [
+        "endpoint"
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "intercept": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "beta": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "severity_beta": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "se": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "odds_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "calculation",
+      "weight": 2,
+      "instructions": "Fit the complete-case association in docs/landmark_plan.md. Require this endpoint's population.",
+      "relative_tolerance": {
+        "intercept": 1e-06,
+        "beta": 1e-06,
+        "severity_beta": 1e-06,
+        "se": 1e-06,
+        "odds_ratio": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06
+      },
+      "absolute_tolerance": {
+        "intercept": 1e-06,
+        "beta": 1e-06,
+        "severity_beta": 1e-06,
+        "se": 1e-06,
+        "odds_ratio": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06
+      },
+      "depends_on": "landmark_response"
+    },
+    "landmark_safety": {
+      "keys": [
+        "subject"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "first_event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "first_event_day": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "dimension": "analysis_population",
+      "weight": 1,
+      "instructions": "Apply docs/landmark_plan.md. Require exact status and outcome for each subject. Safety event ID and day have separate per-subject diagnostic credit of weight 1.",
+      "relative_tolerance": {},
+      "absolute_tolerance": {},
+      "exact": true
+    },
+    "landmark_safety_model": {
+      "keys": [
+        "endpoint"
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "intercept": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "beta": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "severity_beta": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "se": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "odds_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "calculation",
+      "weight": 2,
+      "instructions": "Fit the complete-case association in docs/landmark_plan.md. Require this endpoint's population.",
+      "relative_tolerance": {
+        "intercept": 1e-06,
+        "beta": 1e-06,
+        "severity_beta": 1e-06,
+        "se": 1e-06,
+        "odds_ratio": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06
+      },
+      "absolute_tolerance": {
+        "intercept": 1e-06,
+        "beta": 1e-06,
+        "severity_beta": 1e-06,
+        "se": 1e-06,
+        "odds_ratio": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06
+      },
+      "depends_on": "landmark_safety"
     }
-  }
+  },
+  "landmark_substudy": "landmark_088_v1"
 }

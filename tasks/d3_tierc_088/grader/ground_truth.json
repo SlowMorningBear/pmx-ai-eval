@@ -1302,6 +1302,1232 @@
         }
       },
       {
+        "id": "landmark_history",
+        "dimension": "calculation",
+        "weight": 2,
+        "evidence": "landmark_history",
+        "keys": [
+          "subject"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "actual_mg_14": 1e-06,
+          "actual_mg_total": 1e-06,
+          "auc14": 1e-06,
+          "log2_auc": 1e-06
+        },
+        "absolute_tolerance": {
+          "actual_mg_14": 1e-06,
+          "actual_mg_total": 1e-06,
+          "auc14": 1e-06,
+          "log2_auc": 1e-06
+        }
+      },
+      {
+        "id": "landmark_arms",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "landmark_arms",
+        "keys": [
+          "endpoint",
+          "assigned_mg"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "lower": 1e-06,
+          "upper": 1e-06
+        },
+        "absolute_tolerance": {
+          "lower": 1e-06,
+          "upper": 1e-06
+        }
+      },
+      {
+        "id": "landmark_response",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "landmark_response",
+        "keys": [
+          "subject"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {},
+        "absolute_tolerance": {},
+        "exact": true
+      },
+      {
+        "id": "landmark_response_model",
+        "dimension": "calculation",
+        "weight": 2,
+        "evidence": "landmark_response_model",
+        "keys": [
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "intercept": 1e-06,
+          "beta": 1e-06,
+          "severity_beta": 1e-06,
+          "se": 1e-06,
+          "odds_ratio": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06
+        },
+        "absolute_tolerance": {
+          "intercept": 1e-06,
+          "beta": 1e-06,
+          "severity_beta": 1e-06,
+          "se": 1e-06,
+          "odds_ratio": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06
+        },
+        "depends_on": "landmark_response"
+      },
+      {
+        "id": "landmark_safety",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "landmark_safety",
+        "keys": [
+          "subject"
+        ],
+        "relative_tolerance": {},
+        "absolute_tolerance": {},
+        "exact": true,
+        "rows": [
+          {
+            "subject": "PMX-D3-TIERC-088-0001",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0002",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0003",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0004",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0005",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0006",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0007",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0008",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0009",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0010",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0011",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0012",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0013",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0014",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0015",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0016",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0017",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0018",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0019",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0020",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0021",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0022",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0023",
+            "status": "NO_EXPOSURE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0024",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0025",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0026",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0027",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0028",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0029",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0030",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0031",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0032",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0033",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0034",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0035",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0036",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0037",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0038",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0039",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0040",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0041",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0042",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0043",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0044",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0045",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0046",
+            "status": "NO_EXPOSURE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0047",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0048",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0049",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0050",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0051",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0052",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0053",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0054",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0055",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0056",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0057",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0058",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0059",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0060",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0061",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0062",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0063",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0064",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0065",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0066",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0067",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0068",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0069",
+            "status": "NO_EXPOSURE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0070",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0071",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0072",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0073",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0074",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0075",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0076",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0077",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0078",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0079",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0080",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0081",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0082",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0083",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0084",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0085",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0086",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0087",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0088",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0089",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0090",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0091",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0092",
+            "status": "NO_EXPOSURE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0093",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0094",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0095",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0096",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0097",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0098",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0099",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0100",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0101",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0102",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0103",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0104",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0105",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0106",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0107",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0108",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0109",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0110",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0111",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0112",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0113",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0114",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0115",
+            "status": "NO_EXPOSURE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0116",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0117",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0118",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0119",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0120",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0121",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0122",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0123",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0124",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0125",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0126",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0127",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0128",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0129",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0130",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0131",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0132",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0133",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0134",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0135",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0136",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0137",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0138",
+            "status": "NO_EXPOSURE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0139",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0140",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0141",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0142",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0143",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0144",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0145",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0146",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0147",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0148",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0149",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0150",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0151",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0152",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0153",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0154",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0155",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0156",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0157",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0158",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0159",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0160",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0161",
+            "status": "NO_EXPOSURE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0162",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0163",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0164",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0165",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0166",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0167",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0168",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0169",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0170",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0171",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0172",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0173",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0174",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0175",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0176",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0177",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0178",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0179",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0180",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0181",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0182",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0183",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0184",
+            "status": "NO_EXPOSURE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0185",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0186",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0187",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0188",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0189",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0190",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0191",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0192",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0193",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0194",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0195",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0196",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0197",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0198",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0199",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0200",
+            "status": "ELIGIBLE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0201",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0202",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0203",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0204",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0205",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0206",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0207",
+            "status": "NO_EXPOSURE",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0208",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0209",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0210",
+            "status": "SHORT_HISTORY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0211",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0212",
+            "status": "STOPPED_EARLY",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0213",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0214",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0215",
+            "status": "ELIGIBLE",
+            "outcome": 1
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0216",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0217",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0218",
+            "status": "LEAD_IN",
+            "outcome": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0219",
+            "status": "ELIGIBLE",
+            "outcome": 0
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0220",
+            "status": "PRIOR_EVENT",
+            "outcome": null
+          }
+        ]
+      },
+      {
+        "id": "landmark_safety_model",
+        "dimension": "calculation",
+        "weight": 2,
+        "evidence": "landmark_safety_model",
+        "keys": [
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "intercept": 1e-06,
+          "beta": 1e-06,
+          "severity_beta": 1e-06,
+          "se": 1e-06,
+          "odds_ratio": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06
+        },
+        "absolute_tolerance": {
+          "intercept": 1e-06,
+          "beta": 1e-06,
+          "severity_beta": 1e-06,
+          "se": 1e-06,
+          "odds_ratio": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06
+        },
+        "depends_on": "landmark_safety"
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,
@@ -1310,6 +2536,1120 @@
           "median_change_from_pd_baseline",
           "median_pd_extremum_minus_pk_tmax_h",
           "gmean_auc_window_per_mg"
+        ]
+      },
+      {
+        "id": "landmark_event_trace",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "landmark_safety",
+        "keys": [
+          "subject"
+        ],
+        "relative_tolerance": {},
+        "absolute_tolerance": {},
+        "exact": false,
+        "rows": [
+          {
+            "subject": "PMX-D3-TIERC-088-0001",
+            "first_event_id": "E0001",
+            "first_event_day": 12
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0002",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0003",
+            "first_event_id": "E0006",
+            "first_event_day": 15
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0004",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0005",
+            "first_event_id": "E0008",
+            "first_event_day": 22
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0006",
+            "first_event_id": "E0010",
+            "first_event_day": 39
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0007",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0008",
+            "first_event_id": "E0011",
+            "first_event_day": 2
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0009",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0010",
+            "first_event_id": "E0014",
+            "first_event_day": 15
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0011",
+            "first_event_id": "E0015",
+            "first_event_day": 7
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0012",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0013",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0014",
+            "first_event_id": "E0017",
+            "first_event_day": 7
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0015",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0016",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0017",
+            "first_event_id": "E0021",
+            "first_event_day": 30
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0018",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0019",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0020",
+            "first_event_id": "E0024",
+            "first_event_day": 41
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0021",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0022",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0023",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0024",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0025",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0026",
+            "first_event_id": "E0028",
+            "first_event_day": 13
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0027",
+            "first_event_id": "E0030",
+            "first_event_day": 26
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0028",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0029",
+            "first_event_id": "E0033",
+            "first_event_day": 32
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0030",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0031",
+            "first_event_id": "E0034",
+            "first_event_day": 26
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0032",
+            "first_event_id": "E0036",
+            "first_event_day": 26
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0033",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0034",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0035",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0036",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0037",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0038",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0039",
+            "first_event_id": "E0038",
+            "first_event_day": 10
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0040",
+            "first_event_id": "E0040",
+            "first_event_day": 16
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0041",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0042",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0043",
+            "first_event_id": "E0041",
+            "first_event_day": 14
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0044",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0045",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0046",
+            "first_event_id": "E0044",
+            "first_event_day": 26
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0047",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0048",
+            "first_event_id": "E0046",
+            "first_event_day": 14
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0049",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0050",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0051",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0052",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0053",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0054",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0055",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0056",
+            "first_event_id": "E0050",
+            "first_event_day": 37
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0057",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0058",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0059",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0060",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0061",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0062",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0063",
+            "first_event_id": "E0054",
+            "first_event_day": 11
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0064",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0065",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0066",
+            "first_event_id": "E0055",
+            "first_event_day": 26
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0067",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0068",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0069",
+            "first_event_id": "E0059",
+            "first_event_day": 20
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0070",
+            "first_event_id": "E0060",
+            "first_event_day": 21
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0071",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0072",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0073",
+            "first_event_id": "E0061",
+            "first_event_day": 34
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0074",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0075",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0076",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0077",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0078",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0079",
+            "first_event_id": "E0064",
+            "first_event_day": 7
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0080",
+            "first_event_id": "E0065",
+            "first_event_day": 15
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0081",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0082",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0083",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0084",
+            "first_event_id": "E0067",
+            "first_event_day": 2
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0085",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0086",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0087",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0088",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0089",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0090",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0091",
+            "first_event_id": "E0071",
+            "first_event_day": 22
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0092",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0093",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0094",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0095",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0096",
+            "first_event_id": "E0073",
+            "first_event_day": 28
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0097",
+            "first_event_id": "E0074",
+            "first_event_day": 34
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0098",
+            "first_event_id": "E0075",
+            "first_event_day": 21
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0099",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0100",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0101",
+            "first_event_id": "E0080",
+            "first_event_day": 20
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0102",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0103",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0104",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0105",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0106",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0107",
+            "first_event_id": "E0084",
+            "first_event_day": 32
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0108",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0109",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0110",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0111",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0112",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0113",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0114",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0115",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0116",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0117",
+            "first_event_id": "E0089",
+            "first_event_day": 42
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0118",
+            "first_event_id": "E0091",
+            "first_event_day": 3
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0119",
+            "first_event_id": "E0093",
+            "first_event_day": 13
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0120",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0121",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0122",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0123",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0124",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0125",
+            "first_event_id": "E0098",
+            "first_event_day": 16
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0126",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0127",
+            "first_event_id": "E0101",
+            "first_event_day": 33
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0128",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0129",
+            "first_event_id": "E0103",
+            "first_event_day": 36
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0130",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0131",
+            "first_event_id": "E0105",
+            "first_event_day": 5
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0132",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0133",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0134",
+            "first_event_id": "E0107",
+            "first_event_day": 42
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0135",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0136",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0137",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0138",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0139",
+            "first_event_id": "E0108",
+            "first_event_day": 7
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0140",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0141",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0142",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0143",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0144",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0145",
+            "first_event_id": "E0112",
+            "first_event_day": 38
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0146",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0147",
+            "first_event_id": "E0114",
+            "first_event_day": 14
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0148",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0149",
+            "first_event_id": "E0115",
+            "first_event_day": 36
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0150",
+            "first_event_id": "E0117",
+            "first_event_day": 16
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0151",
+            "first_event_id": "E0118",
+            "first_event_day": 31
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0152",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0153",
+            "first_event_id": "E0119",
+            "first_event_day": 3
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0154",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0155",
+            "first_event_id": "E0122",
+            "first_event_day": 29
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0156",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0157",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0158",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0159",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0160",
+            "first_event_id": "E0126",
+            "first_event_day": 16
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0161",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0162",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0163",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0164",
+            "first_event_id": "E0128",
+            "first_event_day": 31
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0165",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0166",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0167",
+            "first_event_id": "E0130",
+            "first_event_day": 19
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0168",
+            "first_event_id": "E0131",
+            "first_event_day": 31
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0169",
+            "first_event_id": "E0133",
+            "first_event_day": 11
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0170",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0171",
+            "first_event_id": "E0134",
+            "first_event_day": 18
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0172",
+            "first_event_id": "E0137",
+            "first_event_day": 5
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0173",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0174",
+            "first_event_id": "E0139",
+            "first_event_day": 27
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0175",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0176",
+            "first_event_id": "E0142",
+            "first_event_day": 25
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0177",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0178",
+            "first_event_id": "E0144",
+            "first_event_day": 14
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0179",
+            "first_event_id": "E0146",
+            "first_event_day": 7
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0180",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0181",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0182",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0183",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0184",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0185",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0186",
+            "first_event_id": "E0151",
+            "first_event_day": 17
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0187",
+            "first_event_id": "E0152",
+            "first_event_day": 33
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0188",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0189",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0190",
+            "first_event_id": "E0156",
+            "first_event_day": 20
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0191",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0192",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0193",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0194",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0195",
+            "first_event_id": "E0160",
+            "first_event_day": 33
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0196",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0197",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0198",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0199",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0200",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0201",
+            "first_event_id": "E0164",
+            "first_event_day": 41
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0202",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0203",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0204",
+            "first_event_id": "E0167",
+            "first_event_day": 30
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0205",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0206",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0207",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0208",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0209",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0210",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0211",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0212",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0213",
+            "first_event_id": "E0170",
+            "first_event_day": 22
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0214",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0215",
+            "first_event_id": "E0172",
+            "first_event_day": 28
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0216",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0217",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0218",
+            "first_event_id": "E0176",
+            "first_event_day": 26
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0219",
+            "first_event_id": null,
+            "first_event_day": null
+          },
+          {
+            "subject": "PMX-D3-TIERC-088-0220",
+            "first_event_id": "E0177",
+            "first_event_day": 7
+          }
         ]
       }
     ]
