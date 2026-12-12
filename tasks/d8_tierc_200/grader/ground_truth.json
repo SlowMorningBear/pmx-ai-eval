@@ -3994,6 +3994,129 @@
         "exact": true
       },
       {
+        "id": "trial_donors",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "trial_donors",
+        "keys": [
+          "subject"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {},
+        "absolute_tolerance": {},
+        "exact": true
+      },
+      {
+        "id": "trial_support",
+        "dimension": "analysis_population",
+        "weight": 1,
+        "evidence": "trial_support",
+        "keys": [
+          "task"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {},
+        "absolute_tolerance": {},
+        "exact": true
+      },
+      {
+        "id": "trial_validation",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "trial_validation",
+        "keys": [
+          "quantity"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "value": 1e-06
+        },
+        "absolute_tolerance": {
+          "value": 1e-06
+        }
+      },
+      {
+        "id": "trial_exposure",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "trial_exposure",
+        "keys": [
+          "mg"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "mean_auc": 1e-06
+        },
+        "absolute_tolerance": {
+          "mean_auc": 1e-06
+        },
+        "exact": true
+      },
+      {
+        "id": "trial_selection",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "trial_selection",
+        "keys": [
+          "scenario",
+          "endpoint",
+          "choice"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "mcse": 1e-06
+        },
+        "absolute_tolerance": {
+          "mcse": 1e-06
+        },
+        "exact": true,
+        "depends_on": "trial_donors",
+        "trial_comparison": true
+      },
+      {
+        "id": "trial_rates",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "trial_rates",
+        "keys": [
+          "scenario",
+          "mg",
+          "quantity"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "value": 1e-06,
+          "mcse": 1e-06
+        },
+        "absolute_tolerance": {
+          "value": 1e-06,
+          "mcse": 1e-06
+        },
+        "exact": true,
+        "depends_on": "trial_support",
+        "trial_comparison": true
+      },
+      {
+        "id": "trial_sensitivity",
+        "dimension": "diagnostics",
+        "weight": 1,
+        "evidence": "trial_sensitivity",
+        "keys": [
+          "quantity"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "value": 1e-06,
+          "mcse": 1e-06
+        },
+        "absolute_tolerance": {
+          "value": 1e-06,
+          "mcse": 1e-06
+        },
+        "exact": true,
+        "trial_comparison": true
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

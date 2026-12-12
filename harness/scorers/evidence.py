@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections import Counter
 from math import isclose
 
+from harness.scorers.trial import check_stochastic_table
+
 
 WEIGHTS = {
     "execution": 15,
@@ -112,6 +114,19 @@ def score_evidence(rubric, evidence, metric_checks, replayed, qc_points):
         dependency = group.get("depends_on")
         if "evidence" in group:
             fraction, detail = _score_rows(group, evidence.get(group["evidence"]))
+            if group.get("trial_comparison") and detail["status"] != "MISSING":
+                try:
+                    passed = check_stochastic_table(group, evidence)
+                except (KeyError, TypeError, ValueError, OverflowError):
+                    passed = False
+                if passed:
+                    fraction = 1.
+                    detail.update(status="PASS", matched_rows=len(group["rows"]),
+                                  field_mismatch_counts={}, examples=[])
+                else:
+                    fraction = 0.
+                    detail["status"] = "FAIL"
+                detail["trial_comparison"] = "PASS" if passed else "FAIL"
             if "required_metrics" in group:
                 metric_status = {key: metric_checks[key]["status"] for key in group["required_metrics"]}
                 detail["metric_status"] = metric_status

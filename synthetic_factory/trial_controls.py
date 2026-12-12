@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from harness.scorers.trial import rate_matches, selection_matches
+
 
 def revise_trial(folder, change):
     """Modify only a staged copy of the public panel, keeping the historical task fixed."""
@@ -30,45 +32,6 @@ def revise_trial(folder, change):
         rows.to_csv(path, index=False)
     else:
         raise ValueError(change)
-
-
-def trial_exposure(donors, support):
-    """Mean exposure conditional on dosing, with a separate oral support fallback."""
-    def observed(dose, values):
-        n = len(values)
-        return dict(mg=dose, count=n, provenance="EMPIRICAL" if n else "UNSUPPORTED",
-                    mean_auc=math.fsum(values)/n if n else None)
-
-    if "bridge" not in support:
-        return [observed(mg, list(donors.get(mg, {}).values())) for mg in (160, 240, 360)]
-    bridge = support["bridge"]
-    if not bridge["passed"]:
-        return [observed(100, list(donors.get(100, {}).values())), observed(150, [])]
-    ref = observed(100, [donors[100][subject] for subject in bridge["kept"]])
-    ratio = math.exp(bridge["slope"]*math.log(1.5) + .5*bridge["residual_sd"]**2)
-    return [ref, dict(mg=150, count=ref["count"], provenance="HYPOTHETICAL",
-                      mean_auc=ratio*ref["mean_auc"])]
-
-
-def selection_matches(count, se, reference_count):
-    if (type(count) is not int or not 0 <= count <= 20000
-            or type(se) not in (int, float) or not math.isfinite(se) or se < 0):
-        return False
-    p = count / 20000
-    if abs(se - math.sqrt(p*(1-p)/20000)) > .000001:
-        return False
-
-    def angle(value):
-        return math.asin(math.sqrt((value+.375)/20000.75))
-
-    return abs(angle(count) - angle(reference_count)) <= 4.5 / math.sqrt(40000)
-
-
-def rate_matches(value, se, target, target_se, paired=False):
-    return (all(type(x) in (int, float) and math.isfinite(x) for x in (value, se))
-            and (-1 if paired else 0) <= value <= 1 and se >= 0
-            and abs(value-target) <= 4.5*math.sqrt(2)*target_se + .0001
-            and abs(se-target_se) <= .15*target_se + .00001)
 
 
 def compare_trial_runs(reference, submitted, paired):

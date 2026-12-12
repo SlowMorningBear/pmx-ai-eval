@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from synthetic_factory.trial_controls import compare_trial_runs, revise_trial, trial_exposure
+from synthetic_factory.trial_controls import compare_trial_runs, revise_trial
+from synthetic_factory.trial_exposure import trial_exposure
 from synthetic_factory.trial_panels import write_panels
 from synthetic_factory.trial_qualification import qualify_trial
 

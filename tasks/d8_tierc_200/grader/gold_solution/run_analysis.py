@@ -16,6 +16,11 @@ import json
 from pathlib import Path
 from scipy.stats import t as welch_t
 from scipy.stats import t as crossover_student_t
+from scipy.special import expit, roots_hermitenorm
+import hashlib
+from scipy.special import expit
+from scipy.stats import hypergeom
+from scipy.stats import binom
 
 def standardize_records(frame):
     mapping = {
@@ -3093,6 +3098,8 @@ def build_expanded_evidence(workspace, joined, profiles, primary, assignment, di
         evidence.update(extra_builder(joined, profiles, primary, assignment, diagnostics, plan))
     evidence.update(crossover_robustness_evidence(primary, assignment, plan, joined=joined))
     evidence.update(ada_landmark_evidence(joined, assignment, plan))
+    if contract.get("trial_substudy") == "trial_v1":
+        evidence.update(prospective_evidence(workspace, joined, primary, assignment, plan))
     if "modeled_substudy" in contract:
         model_plan = json.loads((workspace / "docs/model_plan.json").read_text(encoding="utf-8"))
         tables = {name: pd.read_csv(workspace / "data/model" / name, float_precision="round_trip")
@@ -3102,6 +3109,321 @@ def build_expanded_evidence(workspace, joined, profiles, primary, assignment, di
 
 def evaluate_expanded_task(workspace, write_outputs=False):
     return evaluate_release_task(workspace, write_outputs, evidence_builder=build_expanded_evidence)
+
+def trial_joint(x):
+    u, weights = roots_hermitenorm(80)
+    weights /= weights.sum()
+    p = expit(-.15 + 1.45*x + .55*u)
+    q = expit(-2.30 + .85*x + .65*u)
+    return np.array([(1-p)*(1-q), (1-p)*q, p*(1-q), p*q]) @ weights
+
+def check_outcome(data, task, target):
+    case = task[-3:]
+    if (len(data) != 60000 or data.isna().any().any() or not data.subject.is_unique
+            or not data.subject.str.fullmatch(f"V{case}-[0-9]{{5}}").all()
+            or not data.panel.eq(f"OUT-{case}").all() or not data.task.eq(task).all()
+            or not data[["response", "toxicity"]].isin([0, 1]).all().all()
+            or not (data.auc_h_ng_ml > 0).all()):
+        return {"passed": False}
+    levels = np.log(data.auc_h_ng_ml.to_numpy()/target)
+    rows = []
+    for x in range(-2, 3):
+        block = data.loc[np.isclose(levels, x, atol=1e-9, rtol=0)]
+        if len(block) != 12000:
+            return {"passed": False}
+        codes = 2*block.response.to_numpy(dtype=int) + block.toxicity.to_numpy(dtype=int)
+        cells = np.bincount(codes, minlength=4)/len(block)
+        joint = trial_joint(x)
+        score = (np.array([0, 0, 1, 1]) - joint[2:].sum()) * (
+            np.array([0, 1, 0, 1]) - joint[[1, 3]].sum())
+        expectation = float(joint @ score)
+        rows.append(dict(level=x, max_cell_error=float(abs(cells-joint).max()),
+                         dependence=float(cells @ score), expectation=expectation,
+                         variance=float(joint @ (score-expectation)**2)))
+    mean = lambda field: float(np.mean([row[field] for row in rows]))
+    observed, expected = mean("dependence"), mean("expectation")
+    se = (mean("variance") / len(data))**.5
+    ok = max(r["max_cell_error"] for r in rows) <= .025 and abs(observed-expected) <= 4*se
+    return dict(passed=ok, dependence=observed, expected=expected, se=se, levels=rows)
+
+def check_bridge(data, metadata, donors):
+    required = dict(task="d8_tierc_200", analyte="same_synthetic_parent", formulation="same_oral",
+                    assay="plasma_ng_ml", lloq_ng_ml=.5, auc_unit="h*ng/mL",
+                    window_h=[0, 24], integration="actual_linear_up_log_down",
+                    complete_windows=True, full_washout=True, adjudication="same_as_primary")
+    if (not isinstance(metadata, dict) or any(metadata.get(k) != v for k, v in required.items())
+            or metadata["complete_windows"] is not True or metadata["full_washout"] is not True
+            or len(data) != 400 or data.isna().any().any() or not data.subject.is_unique
+            or not data.subject.str.fullmatch("B200-[0-9]{3}").all() or not data.ref_mg.eq(100).all()
+            or not data.ref_auc_h_ng_ml.gt(0).all() or not data.test_auc_h_ng_ml.gt(0).all()):
+        return {"passed": False}
+    for dose, n in [(75, 120), (125, 120), (150, 160)]:
+        arm = data[data.test_mg == dose]
+        if (len(arm) != n or not arm.split.eq("validation" if dose == 150 else "calibration").all()
+                or arm.sequence.value_counts().to_dict() != {"RT": n//2, "TR": n//2}):
+            return {"passed": False}
+    cal = data.split.eq("calibration")
+    x = np.log(data.test_mg/100)
+    y = np.log(data.test_auc_h_ng_ml/data.ref_auc_h_ng_ml)
+    if not np.isfinite(y).all():
+        return {"passed": False}
+    ss = float(x[cal] @ x[cal])
+    slope = float(x[cal] @ y[cal])/ss
+    residual = y - slope*x
+    sd = float(np.sqrt((residual[cal]**2).sum()/(cal.sum()-1)))
+    if slope <= 0 or sd <= 1e-12:
+        return {"passed": False}
+    bias = float(residual[~cal].mean())
+    rmse = float(np.sqrt((residual[~cal]**2).mean()))
+    coverage = float((abs(residual[~cal]) <= 1.6448536269514722*sd).mean())
+    low, high = data.ref_auc_h_ng_ml[cal].agg(["min", "max"])
+    kept = sorted(k for k, auc in donors.items() if low <= auc <= high)
+    fraction = len(kept)/len(donors) if donors else 0.
+    passed = (abs(bias) <= .05 and rmse <= .22 and .80 <= coverage <= .98
+              and fraction >= .90 and len(kept) >= 100)
+    return dict(passed=passed, slope=slope, residual_sd=sd, slope_se=sd/ss**.5,
+                bias=bias, rmse=rmse, coverage=coverage, lower=float(low), upper=float(high),
+                kept=kept, excluded=sorted(set(donors)-set(kept)), fraction=fraction)
+
+def qualify_trial(workspace, task, donors):
+    """Donors maps prescribed mg to eligible, keyed first-window AUC values."""
+    folder = Path(workspace) / "data/trial"
+    oral = task == "d8_tierc_200"
+    if not oral and task != "d8_tierc_199":
+        raise ValueError(task)
+    result = {"reasons": []}
+    reasons = result["reasons"]
+    if any(len(donors.get(d, {})) < 100 for d in ([100] if oral else [160, 240, 360])):
+        reasons.append("INSUFFICIENT_ARM_SUPPORT")
+    if oral:
+        try:
+            table = pd.read_csv(folder / "crossover.csv")
+            source = json.loads((folder / "crossover_source.json").read_text())
+            result["bridge"] = check_bridge(table, source, donors.get(100, {}))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            result["bridge"] = {"passed": False}
+        if not result["bridge"]["passed"]:
+            reasons.append("BRIDGE_UNSUPPORTED")
+    try:
+        panel = pd.read_csv(folder / "outcomes.csv.gz")
+        result["outcome"] = check_outcome(panel, task, 12000 if oral else 8400000)
+    except (OSError, EOFError, ValueError, KeyError, TypeError, AttributeError):
+        result["outcome"] = {"passed": False}
+    if not result["outcome"]["passed"]:
+        reasons.append("OUTCOME_LINK_UNSUPPORTED")
+    return result
+
+def trial_rng(task, purpose, replicate):
+    key = f"trial_v1/{task}/{purpose}/{replicate}".encode("utf-8")
+    return np.random.Generator(np.random.PCG64(int.from_bytes(hashlib.sha256(key).digest()[:8], "big")))
+
+def rejection_table(n, arms):
+    reference = np.arange(n+1)[:, None]
+    challenger = np.arange(n+1)[None, :]
+    return hypergeom.sf(challenger-1, 2*n, reference+challenger, n) <= .05/(arms-1)
+
+def select_trial(response, toxicity, n, significant):
+    """Return 0-based arm or number of arms for NONE, using integer thresholds."""
+    arms = response.shape[1]
+    qualifies = (5*response >= 2*n) & (4*toxicity <= n)
+    selected = np.where(qualifies[:, 0], 0, arms)
+    for index in range(arms-1, 0, -1):
+        ref, test = response[:, 0], response[:, index]
+        better = significant[ref, test] & (10*(test-ref) >= n)
+        selected[qualifies[:, index] & better] = index
+    return selected
+
+def trial_estimates(metrics):
+    estimates = {}
+    for name, batches in metrics.items():
+        values = np.concatenate(batches)
+        p = float(values.mean())
+        if name.startswith(("select_", "latent_")):
+            se = math.sqrt(p*(1-p)/len(values))
+        else:
+            se = float(values.std(ddof=1)/math.sqrt(len(values)))
+        estimates[name] = [p, se]
+    return estimates
+
+def simulate_trials(task, donors, qualified, replicate, trials=20000, batch=250):
+    """Simulate all randomized participants. Leave qualified exposure evidence intact."""
+    if task not in ("d8_tierc_199", "d8_tierc_200"):
+        raise ValueError(task)
+    if qualified["reasons"]:
+        return {"scenarios": None, "reasons": qualified["reasons"]}
+    oral = task == "d8_tierc_200"
+    if oral:
+        bridge = qualified["bridge"]
+        common = np.array([donors[100][key] for key in bridge["kept"]])
+        arms, pools, n, target = [100, 150], [common, common], 150, 12000
+    else:
+        arms, n, target = [160, 240, 360], 120, 8400000
+        pools = [np.array([donors[mg][key] for key in sorted(donors[mg])]) for mg in arms]
+    width = len(arms)
+    reject = rejection_table(n, width)
+    labels = [*arms, "NONE"]
+    null = trial_rng(task, "null", replicate).binomial(n, .5, size=(trials, width))
+    positive = reject[null[:, :1], null[:, 1:]].any(axis=1)
+    scenarios = {"null": trial_estimates({"any_reject": [positive]})}
+    changes = []
+    for purpose in ("fixed", "uncertain"):
+        uncertain = purpose == "uncertain"
+        rng = trial_rng(task, purpose, replicate)
+        modes = [purpose, "stress"] if oral and uncertain else [purpose]
+        results = {key: {} for key in modes}
+        for offset in range(0, trials, batch):
+            size = min(batch, trials-offset)
+            shape = (size, width, n)
+            shifts = rng.standard_normal((2, size, 1, 1)) if uncertain else np.zeros((2, 1, 1, 1))
+            # A random permutation of participant identities fills the balanced arm slots.
+            allocation = rng.permuted(np.broadcast_to(np.arange(width*n), (size, width*n)), axis=1)
+            u = np.take_along_axis(rng.normal(size=allocation.shape), allocation, axis=1).reshape(shape)
+            auc = np.stack([rng.choice(pool, (size, n)) for pool in pools], axis=1)
+            if oral:
+                slope = bridge["slope"]
+                if uncertain:
+                    slope = rng.normal(slope, bridge["slope_se"], (size, 1))
+                auc[:, 1] *= np.exp(slope*math.log(1.5) + rng.normal(0., bridge["residual_sd"], (size, n)))
+                missed = rng.random(shape) < .05
+                auc[missed] = 0
+            x = np.log(np.maximum(auc/target, math.exp(-2))).clip(-2, 2)
+            response = rng.random(shape) < expit(-.15 + .15*shifts[0] + 1.45*x + .55*u)
+            toxicity = rng.random(shape) < expit(-2.30 + .12*shifts[1] + .85*x + .65*u)
+            if oral:
+                response[missed] = False
+                toxicity[missed] = False
+                latent = select_trial(response.sum(2), toxicity.sum(2), n, reject)
+                loss_logit = -3.6 + .8*toxicity - .4*response + .35*u
+                draw8, draw16 = rng.random((2, *shape))
+            for mode in modes:
+                values = results[mode]
+
+                def add(name, v):
+                    values.setdefault(name, []).append(v)
+
+                if oral:
+                    base = loss_logit + (1.4 if mode == "stress" else 0)
+                    lost8 = draw8 < expit(base)
+                    lost16 = lost8 | (draw16 < expit(base+.4))
+                    success = response & ~lost16
+                    harm = toxicity | lost16
+                    if mode == "uncertain":
+                        prior = lost8, lost16, success, harm
+                    if mode == "stress":
+                        if (np.any(prior[0] & ~lost8) or np.any(prior[1] & ~lost16)
+                                or np.any(success & ~prior[2]) or np.any(prior[3] & ~harm)):
+                            raise ValueError("Paired dropout invariant failed")
+                        changes.append(lost16.mean(2) - prior[1].mean(2))
+                    for i, dose in enumerate(arms):
+                        for label, source in [("missed", missed), ("loss8", lost8), ("loss16", lost16)]:
+                            add(f"{label}_{dose}", source[:, i].mean(1))
+                    for i, label in enumerate(labels):
+                        add(f"latent_{label}", latent == i)
+                else:
+                    success, harm = response, toxicity
+                r, t = success.sum(2), harm.sum(2)
+                selected = select_trial(r, t, n, reject)
+                if mode == "uncertain" and oral:
+                    base_none = selected == width
+                if mode == "stress":
+                    changes[-1] = np.column_stack((changes[-1], (selected == width).astype(int)-base_none))
+                for i, dose in enumerate(arms):
+                    add(f"response_{dose}", r[:, i]/n)
+                    add(f"toxicity_{dose}", t[:, i]/n)
+                for i, label in enumerate(labels):
+                    add(f"select_{label}", selected == i)
+        for mode, data in results.items():
+            scenarios[mode] = trial_estimates(data)
+    result = {"scenarios": scenarios, "reasons": []}
+    if oral:
+        deltas = np.concatenate(changes)
+        means = deltas.mean(0)
+        se = deltas.std(0, ddof=1)/math.sqrt(trials)
+        if np.any(means[:2] <= 3*se[:2]):
+            raise ValueError("Insufficient dropout control response")
+        result["paired_changes"] = {key: [float(m), float(s)] for key, m, s in
+                                    zip(["loss16_100", "loss16_150", "select_NONE"], means, se)}
+    return result
+
+def trial_exposure(donors, support):
+    """Mean exposure conditional on dosing, with a separate oral support fallback."""
+    def observed(dose, values):
+        n = len(values)
+        return dict(mg=dose, count=n, provenance="EMPIRICAL" if n else "UNSUPPORTED",
+                    mean_auc=math.fsum(values)/n if n else None)
+
+    if "bridge" not in support:
+        return [observed(mg, list(donors.get(mg, {}).values())) for mg in (160, 240, 360)]
+    bridge = support["bridge"]
+    if not bridge["passed"]:
+        return [observed(100, list(donors.get(100, {}).values())), observed(150, [])]
+    ref = observed(100, [donors[100][subject] for subject in bridge["kept"]])
+    ratio = math.exp(bridge["slope"]*math.log(1.5) + .5*bridge["residual_sd"]**2)
+    return [ref, dict(mg=150, count=ref["count"], provenance="HYPOTHETICAL",
+                      mean_auc=ratio*ref["mean_auc"])]
+
+def trial_donors(joined, primary, assignment):
+    fields = ["ASSIGNED_DOSE_LEVEL", "PRESCRIBED_DOSE_MG", "ADMINISTERED_DOSE_MG"]
+    population = _assigned_population(joined, assignment, fields)
+    first = primary.loc[primary.PERIOD.eq(1), ["USUBJID", "AUC_FIXED"]]
+    levels = population.merge(first, on="USUBJID", validate="one_to_one")
+    matched = levels[(levels.AUC_FIXED > 0)
+                     & ((levels.PRESCRIBED_DOSE_MG-levels.ASSIGNED_DOSE_LEVEL).abs() <= .0100000001)
+                     & ((levels.PRESCRIBED_DOSE_MG-levels.ADMINISTERED_DOSE_MG).abs() <= .0100000001)]
+    return {int(dose): rows.set_index("USUBJID").AUC_FIXED.to_dict()
+            for dose, rows in matched.groupby("ASSIGNED_DOSE_LEVEL")}
+
+def trial_null(oral):
+    n, arms = (150, 2) if oral else (120, 3)
+    prob = binom.pmf(np.arange(n+1), n, .5)
+    conditional = rejection_table(n, arms) @ prob
+    return float(prob @ (1-(1-conditional)**(arms-1)))
+
+def trial_tables(task, donors, support, result):
+    oral = task == "d8_tierc_200"
+    doses = [100, 150] if oral else [160, 240, 360]
+    bridge, outcome = support.get("bridge", {}), support["outcome"]
+    keep = set(bridge.get("kept", [])) if bridge.get("passed") else set()
+    membership = [dict(subject=subject, mg=dose, in_pool=subject in keep if oral else len(pool) >= 100)
+                  for dose, pool in sorted(donors.items()) for subject in sorted(pool)]
+    reasons = support["reasons"]
+    status = dict(task=task, arm_support="INSUFFICIENT_ARM_SUPPORT" not in reasons,
+                  bridge_support=bridge.get("passed"), outcome_support=outcome["passed"],
+                  selection_supported=not reasons, reasons="|".join(sorted(reasons)))
+    stats = {key: outcome.get(key) for key in ("dependence", "expected", "se")}
+    stats["max_cell_error"] = max((x["max_cell_error"] for x in outcome.get("levels", [])), default=None)
+    if oral:
+        stats.update({k: bridge.get(k) for k in ("slope", "slope_se", "residual_sd", "bias",
+                                                 "rmse", "coverage", "lower", "upper", "fraction")})
+    selection, rates = [], []
+    for mode in (["fixed", "uncertain", "stress"] if oral else ["fixed", "uncertain"]):
+        run = (result["scenarios"] or {}).get(mode, {})
+        for endpoint in (["PRIMARY", "LATENT"] if oral else ["PRIMARY"]):
+            kind = "select" if endpoint == "PRIMARY" else "latent"
+            for dose in [*doses, "NONE"]:
+                p, se = run.get(f"{kind}_{dose}", (None, None))
+                selection.append(dict(scenario=mode.upper(), endpoint=endpoint, choice=str(dose),
+                                      count=round(p*20000) if p is not None else None, mcse=se))
+        for mg in doses:
+            quantities = ["response", "toxicity"] + (["missed", "loss8", "loss16"] if oral else [])
+            for quantity in quantities:
+                value, se = run.get(f"{quantity}_{mg}", (None, None))
+                rates.append(dict(scenario=mode.upper(), mg=mg, quantity=quantity, value=value, mcse=se))
+    sensitivity = [dict(quantity="null_family", value=trial_null(oral), mcse=None)]
+    if oral:
+        for key in ("loss16_100", "loss16_150", "select_NONE"):
+            value, se = result.get("paired_changes", {}).get(key, (None, None))
+            sensitivity.append(dict(quantity=key, value=value, mcse=se))
+    return dict(trial_donors=membership, trial_support=[status],
+                trial_validation=[dict(quantity=k, value=v) for k, v in stats.items()],
+                trial_exposure=trial_exposure(donors, support), trial_selection=selection,
+                trial_rates=rates, trial_sensitivity=sensitivity)
+
+def prospective_evidence(workspace, joined, primary, assignment, plan):
+    task = plan["task_id"]
+    pools = trial_donors(joined, primary, assignment)
+    checks = qualify_trial(workspace, task, pools)
+    return trial_tables(task, pools, checks, simulate_trials(task, pools, checks, 0))
 
 if __name__ == "__main__":
     evaluate_expanded_task(Path(__file__).resolve().parent, True)
