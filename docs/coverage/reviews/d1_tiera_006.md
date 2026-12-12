@@ -60,3 +60,19 @@ Independent agent review of 9fb5115 confirmed the four new arrays. The reviewer 
 Reproduce with `python -m unittest discover -s tests -p 'test_repeat*.py' -v`. For a candidate use `python -m harness.catalog_transfer prepare --task d1_tiera_006 --out results/006` and provide only the baseline directory. Run `python -m harness.catalog_transfer grade --bundle results/006 --submission PATH --out results/006-grade.json --execute-script` with the frozen initial submission. Keep evaluator files inaccessible to the candidate. This public revision is a regression test. Its subject and modification are discoverable in the repository.
 
 The original score distribution cannot be used for this revision. The first independent reference and the tests supply technical evidence only. No new model runs have been counted.
+
+## Checkpoint 6 · Scope and disposition
+
+The 006 bundle moved from `474c6f63e11bf04b5892609c07299ce7dd5aebfab8b9fcdef7d6cfcaf04fc7c5` to `e3281162ec4819dd2cf6065015c6f86abbea6e5ea15b146a80225a218c3247b5`. The original trial remains the primary work. This adds one separately graded oral substudy in the existing easy slot. Keep the band provisional until new performance data are available.
+
+[Observed profile table](006/profiles.csv) · [Reproduction script](006/profile_summary.py). Between-person sample CVs on days 1 and 7 were 25.08% and 23.09% for Cmax, 42.17% and 47.12% for observed Tmax, and 20.32% and 25.63% for interval AUC. The day-7 predose CV was 47.83%. Among adherent pairs the sample SD of the within-person log AUC change was 0.14466. These two occasions differ in prior dosing, so this does not estimate replicate measurement error. One adjacent increase with both observed times at least eight hours after dose occurred in RC001 on day 7 (1357 to 1433 ng/mL). Retain both values. There is no adjudicated error.
+
+| Review on 12 December 2026 | Evidence and disposition | Review role |
+| --- | --- | --- |
+| Source and population | b04f8fa, first draw and independent ledger. Two incomplete courses retain observed intervals. Pass for the defined cohort. | Codex author and independent analyst agent |
+| Scientific computation | 76cf6a6, both derivations and analytical checks agree. Pass for the stated endpoints. | Independent analyst agent and Codex |
+| Plausibility | 1aaa552, observed dose-normalized peaks and AUC within the existing broad unit checks. Accept for synthetic exercises only. Human domain review remains open. | Codex |
+| Score construct | 9fb5115 reviewed independently, corrected in 1aaa552. Separate dose history and membership. Candidate discrimination is untested. | Independent review agent and Codex |
+| Reproducibility | 1aaa552, deterministic second build and revised-dose replay. [Full reference receipt](../../calibration/v3_full_reference_report.json.gz). | Codex automated checks |
+
+The independent implementation, visual inspection and checks are agent work. No external clinical sign-off, agency acceptance, cross-agent separation or evidence of steady state is claimed.

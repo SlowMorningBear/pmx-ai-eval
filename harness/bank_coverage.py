@@ -12,6 +12,7 @@ from harness.bank_inventory import ROOT
 
 COVERAGE = ROOT / "docs/coverage"
 CALIBRATION = ROOT / "docs/calibration"
+REPEAT_TABLES = {"repeat_windows", "repeat_pairs", "repeat_ratios", "repeat_inference"}
 MODEL_GROUPS = {"model_scope", "model_fit", "model_prediction"}
 # Work products use the master plan's job numbers. A screen gets its own scope.
 PRIMARY = {
@@ -92,7 +93,10 @@ def case_rows(task, report, jobs):
     design = {"D1": plan["route"], "D4": plan.get("population"),
               "D5": plan["dose_comparison"], "D7": metrics.get("identifiability_limit"),
               "D8": plan["regimen"]}.get(domain, "shared")
-    core = [g["id"] for g in groups if g.get("evidence") not in MODEL_GROUPS]
+    repeat_plan = base / "docs/repeat_plan.json"
+    repeat = [g["id"] for g in groups if g.get("evidence") in REPEAT_TABLES]
+    check(tables & REPEAT_TABLES == (REPEAT_TABLES if repeat_plan.exists() else set()), name + " repeat")
+    core = [g["id"] for g in groups if g.get("evidence") not in MODEL_GROUPS | REPEAT_TABLES]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
                   source_tier=task["source_tier"], design_difficulty=task["design_difficulty"],
@@ -102,6 +106,9 @@ def case_rows(task, report, jobs):
                   tail_review="pk_tail_review" in details,
                   scorer_lineage="rubric-3", evidence_commit="350fb2649f83226abb6609dda73287b841286014",
                   evidence_path=f"tasks/{name}/grader/ground_truth.json", public_contract=public, review_record="docs/coverage/gaps.md")
+
+    if repeat:
+        common["evidence_commit"] = "1aaa55235c4cb9eee010e53cabf76c31b2477df4"
 
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
@@ -116,6 +123,18 @@ def case_rows(task, report, jobs):
                  "confirmed exclusions=" + str(len(truth["expected_sample_actions"])))
     yield record(job, "primary", product, domain + "/" + design, sources, "subject/period",
                  core, metric_keys, f"{decision}={metrics[decision]}")
+    if repeat:
+        course = read_json(repeat_plan)
+        files = ["data/repeat/" + f for f in course["source_files"]]
+        check(all((base / f).is_file() for f in files + ["docs/repeat_plan.md"]), name + " repeat sources")
+        check(set(repeat) == REPEAT_TABLES | {"repeat_history"}, name + " repeat groups")
+        summary, = gold["benchmark_evidence"]["repeat_inference"]
+        item = record("02.repeat", "substudy", "paired 24-hour oral NCA", course["version"],
+                      "|".join(files), "subject/day/dose_id/sample_id", repeat, REPEAT_TABLES,
+                      f"n_pairs={summary['n_pairs']}")
+        item.update(public_contract="docs/repeat_plan.md + docs/repeat_plan.json + solution_schema.json",
+                    review_record=f"docs/coverage/reviews/{name}.md")
+        yield item
     if modeled:
         model = read_json(base / "docs/model_plan.json")
         declared = model["family"]

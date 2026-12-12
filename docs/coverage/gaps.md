@@ -1,6 +1,8 @@
-# Phase 1 review of the 200-task bank
+# Scored work in the 200-task bank
 
 **Decision on 12 December 2026.** Accept the inventory of work currently scored on [350fb26](https://github.com/SlowMorningBear/pmx-ai-eval/tree/350fb2649f83226abb6609dda73287b841286014). Keep scientific qualification, validation on fresh agent packages and the new study designs open. A scored field establishes the existence of a check. A correct answer, an adequate clinical design and a sensitive check each require their own evidence.
+
+**Phase 4 revision.** The [006 review](reviews/d1_tiera_006.md) adds a graded seven-day oral comparison to the baseline below. The new register counts one more substudy. All other primary assignments and task counts are unchanged.
 
 ## What an agent actually has to deliver
 
@@ -10,6 +12,7 @@
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 01 Source and cohort accounting | 40 | 64 | 96 | 200 | 4 |
 | 02 Period-one NCA as primary work | 10 | 9 | 9 | 28 | 2 |
+| 02.repeat Observed paired day-7 vs day-1 AUC | 1 | 0 | 0 | 1 | 1 |
 | 03.screen Descriptive exposure screen | 5 | 10 | 17 | 32 | 1 |
 | 03.fit Population PK substudy | 0 | 0 | 6 | 6 | 2 |
 | 04 Sampled longitudinal response | 4 | 8 | 16 | 28 | 1 |
@@ -22,7 +25,7 @@
 | 11 Observed cohort attainment | 3 | 7 | 10 | 20 | 2 |
 | 12 Auditable decision memo with semantic grading | 0 | 0 | 0 | 0 | 0 |
 
-The 418 records cover 200 primary jobs, 200 cross-cutting reconciliation checks and 18 separately graded substudies. Filter to primary rows for task totals. Each subject-marginal fit, QSP calibration and PBPK projection belongs to a hard task. A comparison of easy versus hard therefore mixes scientific work and difficulty. Report task-matched job contrasts separately. There are ten Classic/A hard cases and nine B/C easy cases, including only one C easy case. Tier C accounts for 58 of 96 hard tasks.
+The 419 records cover 200 primary jobs, 200 cross-cutting reconciliation checks, 18 modeling substudies and one repeat-dose NCA substudy. Filter to primary rows for task totals. Each subject-marginal fit, QSP calibration and PBPK projection belongs to a hard task. A comparison of easy versus hard therefore mixes scientific work and difficulty. Report task-matched job contrasts separately. There are ten Classic/A hard cases and nine B/C easy cases, including only one C easy case. Tier C accounts for 58 of 96 hard tasks.
 
 Design groups pool seeds and quality variants. For 01 they use source study design, for 02 route, for 06 population, for 07 comparison purpose, for 09 the structural identifiability constraint and for 11 regimen. Model groups use their specific model ID. Other primary tasks share the indicated analysis template. A group is a candidate for review of common lineage. Independent design qualification remains open, particularly where only route or regimen differs. Do not use the group count as statistical sample size.
 
@@ -37,7 +40,7 @@ Design groups pool seeds and quality variants. For 01 they use source study desi
 
 ## Assigned development queue
 
-The [study commissions](study_briefs.md) specify the work products and independent tests for all 17 slots below. The slots are proposed for versioned extensions. Preserve current primary outputs or document a migration. First address missing decisions with high consequences, then diversify designs and perform independent qualification. Owners are accountable roles for future work. Each row requires a public study brief, a separate answer, a valid alternative, the listed failure test and a source revision under the [review procedure](../BANK_MASTER_PLAN.md). These plans have no credit in the current matrix.
+The [study commissions](study_briefs.md) specify the work products and independent tests for all 17 slots below. One slot, 006, has a technical implementation. The others are proposed for versioned extensions. Preserve current primary outputs or document a migration. First address missing decisions with high consequences, then diversify designs and perform independent qualification. Owners are accountable roles for future work. Each row requires a public study brief, a separate answer, a valid alternative, the listed failure test and a source revision under the [review procedure](../BANK_MASTER_PLAN.md). Only implemented scoring groups enter the current matrix.
 
 | Priority and job | Candidate slots | Owner and study brief | Failure or reversal to demonstrate |
 | --- | --- | --- | --- |
@@ -47,7 +50,7 @@ The [study commissions](study_briefs.md) specify the work products and independe
 | 1 · 09 | d7_tierc_174 | Model evaluation lead. Supply individual dosing, replicates and a misspecified error model. Ask for a repaired fit and simulation diagnostics. | Distinguish improved residual behavior from an apparent gain on reused validation data. |
 | 1 · 03.fit | d2_tierc_054 | PopPK lead. Extend the isolated input to sparse oral repeat dosing with actual changes and held-out participants. | Change a dose record, then require corresponding predictions to move without conditioning on held-out assays. |
 | 1 · 08 | d6_tierc_151 | Biologics lead. Commission IV and SC arms with assay timing, route-specific doses and comparable follow-up. | Remove the route bridge. Preserve descriptive ADA findings and withhold unsupported exposure transfer. |
-| 2 · 02 | d1_tiera_006 | NCA lead. Add a continuous repeat-dose schedule with defined trough and AUC interval. | Omit the last dose. Do not treat the isolated occasions as steady state. |
+| 2 · 02 | d1_tiera_006 | NCA lead. [Implemented and checked](reviews/d1_tiera_006.md). Fresh agent testing pending. | Omit the last dose. Do not treat the isolated occasions as steady state. |
 | 2 · 06 | d4_tierc_105, d4_tierc_107 | Special populations lead. Supply adult target, pediatric strata, comparator and bridge adequacy for oral and IV. | Restore coverage for an age stratum, then assess target support anew. |
 | 2 · 07 | d5_tiera_113 | Crossover lead. Add dedicated fed and fasted periods with meal windows, randomization and formulation controls. | A late meal changes eligibility. Applying a generic BE decision must lose decision credit. |
 | 2 · 01 | d1_tierc_020, d5_tierc_128 | Clinical data lead. Link an assay correction and unresolved late rise to separate endpoint sets. | Withdraw one correction. Preserve the unresolved observation and unrelated periods. |
@@ -58,7 +61,7 @@ For the model-only hard cells, add supported standard-level interpretation tasks
 
 ## Reproduction and review record
 
-Run `python -m harness.bank_inventory` followed by `python -m harness.bank_coverage` from the checkout. The latter checks 47 distinct evidence table names across the bank, public schemas, inline or linked rubric rows, required metric dependencies, replay credit and model source presence. Use `--write` only after reconciling changed contracts, version, receipts and classifications. The evidence commit identifies the scientific baseline reviewed. The contract_version column follows the current bundle hash, including the [subsequent public replay instructions](../calibration/phase2/README.md). Resolve paths relative to the task unless they begin with tasks/ or docs/coverage/. Route, regimen, population and dose basis refer to the primary study. The model plan controls the substudy. The matrix omits empty design/tier rows. Proposed controls and action owners describe future qualification.
+Run `python -m harness.bank_inventory` followed by `python -m harness.bank_coverage` from the checkout. The latter checks 51 distinct evidence table names across the bank, public schemas, inline or linked rubric rows, required metric dependencies, replay credit and model source presence. Use `--write` only after reconciling changed contracts, version, receipts and classifications. The evidence commit identifies the scientific baseline reviewed. The contract_version column follows the current bundle hash, including the [subsequent public replay instructions](../calibration/phase2/README.md). Resolve paths relative to the task unless they begin with tasks/ or docs/coverage/. Route, regimen, population and dose basis refer to the primary study. The model or repeat plan controls the corresponding substudy. The matrix omits empty design/tier rows. Proposed controls and action owners describe future qualification.
 
 | Review responsibility | Recorded decision on 12 December 2026 |
 | --- | --- |
