@@ -13,6 +13,7 @@ from harness.bank_inventory import ROOT
 COVERAGE = ROOT / "docs/coverage"
 CALIBRATION = ROOT / "docs/calibration"
 REPEAT_TABLES = {"repeat_windows", "repeat_pairs", "repeat_ratios", "repeat_inference"}
+DIAGNOSTIC_TABLES = {"diag_support", "diag_fit", "diag_choice", "diag_residual", "diag_vpc"}
 LANDMARK_TABLES = {"landmark_history", "landmark_response", "landmark_safety",
                    "landmark_response_model", "landmark_safety_model", "landmark_arms"}
 TRIAL_TABLES = {"trial_donors", "trial_support", "trial_validation", "trial_exposure",
@@ -104,7 +105,9 @@ def case_rows(task, report, jobs):
     check(tables & TRIAL_TABLES == (TRIAL_TABLES if trial else set()), name + " trial")
     landmark = (base / "docs/landmark_plan.md").is_file()
     check(tables & LANDMARK_TABLES == (LANDMARK_TABLES if landmark else set()), name + " landmark")
-    extras = MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    diagnostic = (base / "docs/diagnostic_plan.md").is_file()
+    check(tables & DIAGNOSTIC_TABLES == (DIAGNOSTIC_TABLES if diagnostic else set()), name + " diagnostics")
+    extras = DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
     core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
@@ -124,6 +127,9 @@ def case_rows(task, report, jobs):
 
     if landmark:
         common["evidence_commit"] = "f11a30e84a1edd9e8bee61660e4424ade1af8472"
+
+    if diagnostic:
+        common["evidence_commit"] = "884433bec5e322e0049fa03a6b5b5ef35057e5ac"
 
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
@@ -178,6 +184,19 @@ def case_rows(task, report, jobs):
                       "|".join(files), "subject/record_id/event_id/day", groups_088, LANDMARK_TABLES, signal)
         item.update(public_contract=public + " + docs/landmark_plan.md",
                     review_record="docs/coverage/reviews/088/README.md")
+        yield item
+    if diagnostic:
+        source = "data/diagnostic/samples.csv"
+        check((base / source).is_file(), name + " diagnostic records")
+        version = "diagnostic_174_v1"
+        check(read_json(contract).get("diagnostic_substudy") == version, name + " diagnostic version")
+        ids = {g["id"] for g in groups if g.get("evidence") in DIAGNOSTIC_TABLES}
+        check(ids == DIAGNOSTIC_TABLES, name + " diagnostic groups")
+        signal = "|".join(r["panel"]+"="+r["selected"] for r in gold["benchmark_evidence"]["diag_choice"])
+        item = record("09.individual", "substudy", "individual residual model qualification", version,
+                      source, "panel/subject/sample_id", ids, DIAGNOSTIC_TABLES, signal)
+        item.update(public_contract=public + " + docs/diagnostic_plan.md",
+                    review_record="docs/coverage/reviews/174/README.md")
         yield item
     if modeled:
         model = read_json(base / "docs/model_plan.json")

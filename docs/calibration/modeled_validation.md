@@ -118,4 +118,8 @@ The [D8 report](https://github.com/SlowMorningBear/pmx-ai-eval/blob/ccdd9216ad20
 
 ### Day-14 landmark update
 
-The [current report](v3_full_reference_report.json.gz) includes the 088 longitudinal cohort. All 200 references passed a fresh execution. The other 199 diagnostics matched the D8 report exactly. Uncompressed SHA-256 is `c2e69f4d7d271e2d9a7c31da94b4698b3de1bf324d3ec431b2b55ac0c19c8bba`. The [independent review](../coverage/reviews/088/README.md) separates single-record corrections from leakage affecting both models.
+The [088 report](https://github.com/SlowMorningBear/pmx-ai-eval/blob/e18b7bff4098c7f18d7aa545313a199ec7e21ea7/docs/calibration/v3_full_reference_report.json.gz) includes the 088 longitudinal cohort. All 200 references passed a fresh execution. The other 199 diagnostics matched the D8 report exactly. Uncompressed SHA-256 is `c2e69f4d7d271e2d9a7c31da94b4698b3de1bf324d3ec431b2b55ac0c19c8bba`. The [independent review](../coverage/reviews/088/README.md) separates single-record corrections from leakage affecting both models.
+
+### Individual residual model qualification
+
+The [current report](v3_full_reference_report.json.gz) includes the separate 174 diagnostic panels. All 200 reference replays passed, with 199 results identical to the 088 report. Uncompressed SHA-256 is `9a6b2c98e77c2123c5ada4e38afa78eb1566d6f21a9580327ca7a0b8c862c586`. See [independent checks and scope](../coverage/reviews/174/README.md).
