@@ -15,3 +15,16 @@ Use six arrays. Give treatment history calculation weight 2, each endpoint popul
 ## Frozen inputs and independent answer
 
 The generator created 8,385 daily records, 21 keys with competing revisions, nine missing interval summaries, 57 holds with residual exposure and 178 event records. The first draw and a second build matched. The independent agent saw the public follow-up package and historical ledgers. The sealed output includes all six tables in the original and both modified sources. Use `python docs/coverage/reviews/088/blind/independent.py tasks/d3_tierc_088 /tmp/088-independent.json` after installation. The historical input hashes in [source.sha256](source.sha256) refer to the isolated analysis workspace in which the new plan was the only document. Use the sealed [analyst receipts](blind/SHA256SUMS) for exact comparison on the originating platform and field tests for numerical reproducibility.
+
+## Profile and independent calculation review
+
+[Linear concentrations](linear.png) · [Log concentrations](log.png) · [Daily interval exposure](intervals.png) · [Plot script](profiles.py). Review covered 220 panels per figure. The first two show the historical plasma series on recorded elapsed hours, labeling the original assignment. Late rises in 0143, 0179 and 0194 remain visible. No new exclusion was applied. The log view omits zero and places BLQ markers at 0.5 ng/mL. The interval plot displays adjudicated exposure summaries, not raw samples or newly measured PK. Notice the late reduction for 0001, residual exposure during the day-7 hold of 0006, and early treatment endings. Individual axes vary. Use the original data for comparisons across panels. Median AUC per administered mg on unmodified days was 81.82 h·ng/mL/mg. The follow-up is scaled to the existing fictional compound. It has no external efficacy or safety calibration.
+
+The author used dictionary joins and logistic Fisher scoring. The independent agent used pandas joins and a least-squares solution of the likelihood score. Both used SciPy for linear programming, so the separation algorithm has shared dependencies. Hand-built complete and quasi-complete separation cases, a rank-deficient fit and insufficient counts returned the intended nulls. All six arrays matched in the baseline and both changed sources (2,016 rows in total, absolute differences below 1e-8). Run `python -m unittest discover -s tests -p 'test_landmark*.py' -v`.
+
+| Outcome | Eligible | Complete | Positive | Adjusted odds ratio per doubling | 95% Wald limits |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Day-42 response | 182 | 163 | 67 | 1.3681 | 1.1743–1.5939 |
+| First qualifying event | 155 | 129 | 41 | 1.3742 | 1.1411–1.6549 |
+
+Of 202 randomized participants, 11 stopped before day 14 and nine lacked complete exposure. A further 11 had inadequate safety history and 16 had an earlier qualifying event. The safety risk set therefore differs from the response set. Four off-window responses are not day-42 results. Moving the reduction changed the treatment audit only. Reassigning E0006 to day 14 reduced complete safety observations to 128 and events to 40. Original arm summaries and eligible-outcome bounds answer different questions from the adjusted complete-case models. Selection, changing treatment and missingness preclude causal dose recommendations.
