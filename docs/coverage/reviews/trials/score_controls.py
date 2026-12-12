@@ -34,14 +34,17 @@ def evaluate_controls():
             pairs = {key: [*row, *reference["paired_changes"][key]] for key, row in differences.items()}
             checks[name] = compare_trial_runs(reference["scenarios"], estimates, pairs)
         donors = {int(mg): m for mg, m in load("blind/independent.json")[task]["donors"].items()}
-        source = load("qualification.json")[task]
-        checks["baseline"] = trial_exposure(donors, source)
         controls = ["break_dependence"]
         if task.endswith("200"):
             controls.append("inflate_validation")
         for control in controls:
             with TemporaryDirectory() as folder:
                 write_panels(folder, task)
+                # Isolate the source change from numerical library differences.
+                source = qualify_trial(folder, task, donors)
+                if source["reasons"]:
+                    raise ValueError("Unmodified panel failed qualification")
+                checks["baseline"] = trial_exposure(donors, source)
                 revise_trial(Path(folder)/"data/trial", control)
                 revised = qualify_trial(folder, task, donors)
                 checks[control] = dict(reasons=revised["reasons"], exposure=trial_exposure(donors, revised))

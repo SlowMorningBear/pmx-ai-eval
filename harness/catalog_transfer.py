@@ -206,8 +206,10 @@ def _prepare_variant(task, target, variant, change):
     holdout = variant == "heldout_assay_rescale"
     modeled = task.name in MODELED_CHANGES
     evaluate = evaluate_modeled_task if modeled else evaluate_expanded_task
-    original = evaluate(task) if modeled or holdout else _read_json_object(task / GOLD / "solution.json")
-    if variant in {"break_dependence", "inflate_validation"}:
+    trial = variant in {"break_dependence", "inflate_validation"}
+    # Exact source-invariance checks must use the same numeric runtime on both sides.
+    original = evaluate(task) if modeled or holdout or trial else _read_json_object(task / GOLD / "solution.json")
+    if trial:
         revise_trial(target / "data/trial", variant)
         revised = evaluate(target)
         reason = "OUTCOME_LINK_UNSUPPORTED" if variant == "break_dependence" else "BRIDGE_UNSUPPORTED"

@@ -134,3 +134,7 @@ The two author-generated reference submissions and one fixed-output fixture per 
 | 200 | Inflate validation test AUC | 65.28 | 34.72 |
 
 These public regression fixtures test the evaluator. Candidates with access to the repository can inspect them. They provide no evidence of discrimination among three real agent configurations. The scientific review and independent simulations are agent work, without human clinical approval. The new scorer files change the suite fingerprint even for selections that omit these cases. Use the original commit for historical scores and a new run directory for this revision.
+
+### Cross-platform source controls
+
+The first CI run for PR 10 found a one-ULP difference in the projected mean AUC (27373.541899241416 versus 27373.541899241412). It compared a newly calculated value with a stored result from another environment. The controlled revision now recomputes the baseline and altered inputs in the same numerical environment before requiring exact equality. The published reference, candidate tolerances and transfer scores did not change.
