@@ -122,7 +122,7 @@
       ],
       "dimension": "analysis_population",
       "weight": 2,
-      "instructions": "Resolve all daily opportunities including holds. Gate subject likelihoods on correct histories.",
+      "instructions": "Resolve all daily opportunities including holds. Include every corrected intake.",
       "properties": {
         "record": {
           "type": "string"
@@ -172,7 +172,7 @@
       ],
       "dimension": "analysis_population",
       "weight": 2,
-      "instructions": "Resolve clocks, exclusions, censoring and prospective records. Gate fits on correct inclusion.",
+      "instructions": "Resolve clocks, exclusions, censoring and prospective records. Preserve all specimen keys.",
       "properties": {
         "record": {
           "type": "string"
@@ -317,8 +317,7 @@
         "se_log_sigma": 1e-05,
         "se_b": 1e-05,
         "shrinkage": 1e-05
-      },
-      "depends_on": "rp_samples"
+      }
     },
     "rp_subject": {
       "keys": [
@@ -355,8 +354,7 @@
       "absolute_tolerance": {
         "loglik": 1e-05,
         "post_eta": 1e-05
-      },
-      "depends_on": "rp_doses"
+      }
     },
     "rp_choice": {
       "keys": [

@@ -155,6 +155,9 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
                                 .rstrip()+"\nlandmark_substudy: landmark_088_v1\n")
     if task_id == "d2_tierc_054":
         install_rp054(target)
+        # Rebuild the companion groups without inheriting obsolete cross-partition gates.
+        truth["evidence_rubric"]["groups"] = [g for g in truth["evidence_rubric"]["groups"]
+                                               if not g["id"].startswith("rp_")]
         sections.update(rp_sections())
         public_contract["repeat_pk_substudy"] = "rp054_v1"
     if task_id == "d7_tierc_174":

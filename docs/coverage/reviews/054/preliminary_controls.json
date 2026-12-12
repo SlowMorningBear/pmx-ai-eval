@@ -1,0 +1,91 @@
+{
+  "manifest": {
+    "format": 1,
+    "rubric_version": 3,
+    "task_id": "d2_tierc_054",
+    "baseline_sha256": "0efd7a092c6bc29d3ab81bfa1ba072cf88f961a21c231190893576535ed1ed71",
+    "variants": {
+      "validation_dose": {
+        "subject": "R054-010",
+        "record": "R054-010-D14",
+        "changed_forecasts": 20,
+        "task_sha256": "5924241e357e9548f645f9b94d39c9f2b7b6af3ee498424c005a51312f318836",
+        "reference_score": 100.0,
+        "changed_scores": 4,
+        "revised_decision": "PASS"
+      },
+      "validation_assay": {
+        "subject": "R054-010",
+        "record": "R054-010-S14-1",
+        "changed_forecasts": 0,
+        "task_sha256": "44f434408f5aa3b57507e34072e5014a39a3e4ae24fb049f48baab413aff901c",
+        "reference_score": 100.0,
+        "changed_scores": 4,
+        "revised_decision": "PASS"
+      }
+    }
+  },
+  "runs": {
+    "reference": {
+      "script_sha256": "69a5821cb03347dd120c74ce9a5b309586c3b7c3cced6a48384a1e4905a43fe3",
+      "scores": {
+        "baseline": {
+          "points": 100.0,
+          "failed_groups": {}
+        },
+        "validation_dose": {
+          "points": 100.0,
+          "failed_groups": {}
+        },
+        "validation_assay": {
+          "points": 100.0,
+          "failed_groups": {}
+        }
+      }
+    },
+    "fixed": {
+      "script_sha256": "05907ee474d9cf9033e905902577c18dc374c25ce7df154adff1254407ad7819",
+      "scores": {
+        "baseline": {
+          "points": 100.0,
+          "failed_groups": {}
+        },
+        "validation_dose": {
+          "points": 85.65,
+          "failed_groups": {
+            "rp_doses": 0.0,
+            "rp_subject": 0.0,
+            "rp_forecast": 0.986072
+          }
+        },
+        "validation_assay": {
+          "points": 100.0,
+          "failed_groups": {}
+        }
+      }
+    },
+    "reset": {
+      "script_sha256": "5d3276c0dcad22defaf3706afa4a3415fe344ac1ded0e4a378df34105befd0e2",
+      "scores": {
+        "baseline": {
+          "points": 95.26,
+          "failed_groups": {
+            "rp_forecast": 0.367688
+          }
+        },
+        "validation_dose": {
+          "points": 95.26,
+          "failed_groups": {
+            "rp_forecast": 0.367688
+          }
+        },
+        "validation_assay": {
+          "points": 95.26,
+          "failed_groups": {
+            "rp_forecast": 0.367688
+          }
+        }
+      }
+    }
+  }
+}

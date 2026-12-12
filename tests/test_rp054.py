@@ -14,6 +14,7 @@ from harness.catalog_transfer import GOLD, ROOT
 from harness.rp054_transfer import confirm_054, revise_054
 from harness.rp054_validation import validate_054
 from harness.scorers.regulatory_grader import copy_public_inputs
+from harness.scorers.evidence import score_evidence
 from synthetic_factory.rp054 import rp_sources
 from synthetic_factory.rp054_sources import REVIEW054
 
@@ -121,5 +122,13 @@ class Oral054(unittest.TestCase):
                     self.assertEqual(self.solution, revised)
                 else:
                     self.assertEqual(edit["changed_forecasts"], 20)
+                    rubric = json.loads((task/"grader/ground_truth.json").read_bytes())["evidence_rubric"]
+                    for group in rubric["groups"]:
+                        if group.get("reference_rows"):
+                            group["rows"] = revised["benchmark_evidence"][group["evidence"]]
+                    metrics = {k: {"status": "PASS"} for k in self.solution["metrics"]}
+                    _, scores = score_evidence(rubric, self.evidence, metrics, True, 30)
+                    self.assertEqual({k for k, v in scores.items() if v["credit"] != 1.},
+                                     {"rp_doses", "rp_forecast"})
                     with self.assertRaisesRegex(ValueError, "evidence failed"):
                         validate_054(task, self.evidence)
