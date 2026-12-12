@@ -110,4 +110,8 @@ The modeled-only report SHA-256 was
 
 ### Phase 4 update
 
-The [current reference report](v3_full_reference_report.json.gz) contains the new 006 scoring groups. The 200-task run passed. The final 006 replay after the scoring review supersedes its earlier entry. The other 199 reports, including all 18 modeled cases, are unchanged. The compact receipt columns remain identical. Uncompressed SHA-256 is `936ab3d84677eb86d10edd95504cd3930f807b66ccfaf412891f0a83823312c8`. See the [review](../coverage/reviews/d1_tiera_006.md) before comparing candidate scores.
+The [006 reference report](https://github.com/SlowMorningBear/pmx-ai-eval/blob/fd18c72598cfd15ea5a35717eaf744d4c1530448/docs/calibration/v3_full_reference_report.json.gz) contains the new 006 scoring groups. The 200-task run passed. The final 006 replay after the scoring review supersedes its earlier entry. The other 199 reports, including all 18 modeled cases, are unchanged. The compact receipt columns remain identical. Uncompressed SHA-256 is `936ab3d84677eb86d10edd95504cd3930f807b66ccfaf412891f0a83823312c8`. See the [review](../coverage/reviews/d1_tiera_006.md) before comparing candidate scores.
+
+### Prospective trial update
+
+The [current report](v3_full_reference_report.json.gz) was regenerated across all 200 tasks with the shared stochastic scoring extension. Only 199 and 200 diagnostics changed relative to 006. The other 198 results, including all 18 modeled cases, matched exactly. All 200 references scored 100. The uncompressed SHA-256 is `1386c7d53c2ef538e45b01de314f9f80053525ac4420054161af4d71c847de76`. See [D8 comparison controls](../coverage/reviews/trials/README.md) and preserve older agent results on their original fingerprint.

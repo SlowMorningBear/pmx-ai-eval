@@ -13,6 +13,8 @@ from harness.bank_inventory import ROOT
 COVERAGE = ROOT / "docs/coverage"
 CALIBRATION = ROOT / "docs/calibration"
 REPEAT_TABLES = {"repeat_windows", "repeat_pairs", "repeat_ratios", "repeat_inference"}
+TRIAL_TABLES = {"trial_donors", "trial_support", "trial_validation", "trial_exposure",
+                "trial_selection", "trial_rates", "trial_sensitivity"}
 MODEL_GROUPS = {"model_scope", "model_fit", "model_prediction"}
 # Work products use the master plan's job numbers. A screen gets its own scope.
 PRIMARY = {
@@ -96,7 +98,9 @@ def case_rows(task, report, jobs):
     repeat_plan = base / "docs/repeat_plan.json"
     repeat = [g["id"] for g in groups if g.get("evidence") in REPEAT_TABLES]
     check(tables & REPEAT_TABLES == (REPEAT_TABLES if repeat_plan.exists() else set()), name + " repeat")
-    core = [g["id"] for g in groups if g.get("evidence") not in MODEL_GROUPS | REPEAT_TABLES]
+    trial = (base / "docs/trial_plan.md").is_file()
+    check(tables & TRIAL_TABLES == (TRIAL_TABLES if trial else set()), name + " trial")
+    core = [g["id"] for g in groups if g.get("evidence") not in MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
                   source_tier=task["source_tier"], design_difficulty=task["design_difficulty"],
@@ -109,6 +113,9 @@ def case_rows(task, report, jobs):
 
     if repeat:
         common["evidence_commit"] = "1aaa55235c4cb9eee010e53cabf76c31b2477df4"
+
+    if trial:
+        common["evidence_commit"] = "12eeb12c758125b5198c1504e2f078bcaf486ec8"
 
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
@@ -134,6 +141,21 @@ def case_rows(task, report, jobs):
                       f"n_pairs={summary['n_pairs']}")
         item.update(public_contract="docs/repeat_plan.md + docs/repeat_plan.json + solution_schema.json",
                     review_record=f"docs/coverage/reviews/{name}.md")
+        yield item
+    if trial:
+        oral = plan["route"] == "ORAL"
+        files = ["data/trial/outcomes.csv.gz"]
+        if oral:
+            files += ["data/trial/crossover.csv", "data/trial/crossover_source.json"]
+        check(all((base / f).is_file() for f in files), name + " trial sources")
+        check(read_json(contract).get("trial_substudy") == "trial_v1", name + " trial version")
+        status, = gold["benchmark_evidence"]["trial_support"]
+        item = record("11.trial", "substudy", "prospective regimen selection",
+                      "trial_v1/" + ("oral_dropout" if oral else "iv_parallel"),
+                      sources + "|" + "|".join(files), "subject/scenario/endpoint/choice",
+                      TRIAL_TABLES, TRIAL_TABLES, f"selection_supported={status['selection_supported']}")
+        item.update(public_contract=public + " + docs/trial_plan.md",
+                    review_record="docs/coverage/reviews/trials/README.md")
         yield item
     if modeled:
         model = read_json(base / "docs/model_plan.json")
