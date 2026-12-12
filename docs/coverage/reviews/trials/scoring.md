@@ -1,0 +1,40 @@
+# D8 prospective scoring specification · v1
+
+Parent 15c485f. Evaluator design only. Preserve all legacy outputs, populations and scoring groups. The [prospective protocol](protocol.md) and the [qualification review](README.md) define the inputs and scientific intent. This specification fixes the controls before implementing candidate scoring. The observed 100 mg and hypothetical 150 mg estimands must stay distinguishable in every revision.
+
+## Decision and evidence
+
+Use the standard 15/25/20/25/15 rubric 3 dimensions. Keep execution and historical data QC unchanged. The following groups use relative weights *within* each dimension in addition to the existing groups. Match keyed arrays independently of order. Disallow duplicate keys and nonfinite numbers. The trial outputs must regenerate from the revised inputs in the same submitted script. No free-text score or model-ranking claim is authorized.
+
+| Array | Dimension, weight | Keys | Required work |
+| --- | --- | --- | --- |
+| trial_donors | analysis_population, 1 | subject | Each directly eligible period-one subject's ID and observed mg, with a boolean in_pool indicating eligibility for the prospective population. Require exact membership. |
+| trial_support | analysis_population, 1 | task | One row with exact arm_support, bridge_support (null for IV), outcome_support and selection_supported booleans and sorted reason codes joined by a vertical bar. Use an empty reason string when all pass. |
+| trial_validation | diagnostics, 2 | quantity | Estimate the within-exposure dependence statistic, design expectation, design SE and maximum cell discrepancy. For 200 also supply bridge slope, slope SE, residual SD, validation log bias, log RMSE, coverage, overlap limits and fraction. |
+| trial_exposure | calculation, 1 | mg | Mean first-window AUC conditional on dosing, with population count and provenance. In 199 average the corresponding empirical donors. In 200 report the common-support 100 mg mean and its 150 mg central-parameter projection, multiplying by exp(slope × ln(1.5) + residual SD²/2). If the bridge fails retain the full eligible 100 mg mean and withhold 150 mg. |
+| trial_selection | calculation, 3 | scenario, endpoint, choice | Integer count among 20,000 trials and binomial Monte Carlo SE for each regimen or NONE. Use endpoint PRIMARY and, for oral, LATENT. Use FIXED and UNCERTAIN plus oral STRESS. |
+| trial_rates | diagnostics, 2 | scenario, mg, quantity | Trial-averaged response and toxicity rates used by the rule. In 200 also give missed dose, cumulative loss at 8 h and at 16 h. Include the sample SD across trial proportions divided by sqrt(20,000). |
+| trial_sensitivity | diagnostics, 1 | quantity | Exact shared-reference null family probability. In 200 include the paired mean changes in loss at hour 16 in both arms and in NONE (stress minus uncertain), with the paired Monte Carlo SE. |
+
+Exact donor membership gates trial_selection. Exact support gates trial_rates. Never withhold trial_exposure on outcome failure alone. Unsupported selection requires all expected selection and rate keys with null numerical values, including NONE. A fabricated estimate on an unsupported source fails that entire affected group. Missing diagnostic inputs leave dependent statistics null. Keep computable validation failures numeric. Nulls are distinct from zero counts and probability zero. Keep the analytic null even when no selection can be simulated.
+
+The seven new groups account for 36.8182 of the 100 possible points (13.3333 population, 16.6667 calculation and 6.8182 diagnostics). This is a proposed scoring allocation for the revised task, pending controls. Historical metrics retain their definitions. Raw totals across versions are not interchangeable.
+
+For IV, in_pool is true for each directly eligible donor in a supported source arm. For oral, it describes inclusion in the hypothetical comparison and is false for every donor if bridge qualification fails, even if overlap was calculable. With only missing outcome evidence, retain qualified exposure pool membership. On bridge failure the 100 mg fallback uses the full historical donor list. The unsupported 150 mg row has count zero, provenance UNSUPPORTED and null AUC. Historical and overlap diagnostics retain their own denominators. Paired changes and their SEs are null if selection is withheld. The analytic null has no Monte Carlo SE. Aggregate submitted counts verify aggregate invariants only. Individual pairing checks in the reference code do not establish the candidate used the same subject-level draws.
+
+## Accuracy and coherence
+
+Use exact IDs, counts outside simulation, provenance, status, key sets and missingness. Deterministic estimates use absolute 0.000001 plus relative 0.000001 tolerance. For simulation use the following prospective rule, distinct from the technical replication check. Declare a seed and regenerate the same values on replay. Equivalent random streams, vectorization, exchangeable balanced slots and equivalent Fisher tail calculations are allowed. A single shared shock for all participants in place of participant-level susceptibility is invalid.
+
+1. For each supported scenario and endpoint require the complete nonnegative integer count vector summing to 20,000. Each SE must match sqrt(p × (1−p)/20,000) within 0.000001 for the submitted count. Compare each count to its reference using the absolute difference of the angles asin(sqrt((count+3/8)/(20,000+3/4))). The limit is 4.5 / sqrt(40,000). This two-run variance-stabilized screen tightens probability tolerance near zero and one. It is an engineering tolerance. It gives no exact family-wise guarantee.
+2. For rates and paired differences require absolute error ≤ 4.5 × sqrt(2) × reference Monte Carlo SE + 0.0001. Require reported SE within 15% of reference plus 0.00001. Use reference precision for the limit so inflated candidate uncertainty cannot buy credit. All rates are fractions. Validate range, cumulative loss, matched missed-dose and latent counts, response nonincrease and toxicity nondecrease from UNCERTAIN to STRESS. Paired contrasts must reproduce differences from submitted values within 0.000001.
+3. Fail only the affected trial group on internal contradictions. Preserve historical credit. Stochastic agreement with a reference is distinct from deterministic agreement with one's own replay. Never use the wider between-run tolerances for self-replay.
+4. Before release require both alternate streams to retain full scientific credit. Exercise direct tolerance boundaries, missing groups, duplicate rows, incorrect populations, unsupported extrapolation and the two source changes below. Any adjustment after inspecting these controls requires a documented revision and a new validation stream.
+
+## Frozen source changes
+
+- Both tasks. Keep each exposure stratum's response and toxicity marginal counts unchanged. Set the number positive for both to the nearest integer to the product of the two counts divided by stratum size. Allocate toxicities within response strata by ascending unique subject ID within each exposure and response stratum. A failed dependence test must suppress all clinical selection and rates without changing historical results or the bridge projection.
+- Oral only. Multiply validation test AUC by 1.5 without changing calibration or validation reference AUC. Keep fitted slope, residual scale and overlap limits. Require failed validation, withheld 150 mg projection, and no selection probabilities. The historical unsupported 150 mg result stays unchanged.
+- A replaying constant baseline must lose trial_support, trial_selection and trial_rates on either changed input. A reversed but correct row order must preserve credit. An incorrect donor ID must lose trial_donors and trial_selection. Incorrect deterministic evidence alone must not change unrelated historical credit.
+
+The [control manifest](controls.sha256) pins the technical references and design. Lock candidate-facing instructions and test the complete harness before shipping. No experimental selection probability is an observed patient outcome.

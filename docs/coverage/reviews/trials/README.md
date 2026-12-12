@@ -105,3 +105,11 @@ python -m unittest discover -s tests -p 'test_trial*.py' -v
 ```
 
 The same-platform replays reproduced both simulation files byte for byte. Cross-platform comparisons should account for floating-point and generator version differences. Before these studies can become graded tasks, define the candidate deliverables and stochastic equivalence policy, review the rubric with valid alternatives and negative controls, then integrate into the release builder and replay the changed sources.
+
+## Checkpoint 7 · Candidate scoring preflight
+
+[Proposed policy](scoring.md) · [Predeclared controls](controls.sha256) · [Results](score_controls.json). Run `python docs/coverage/reviews/trials/score_controls.py` and `python -m unittest discover -s tests -p 'test_trial*.py'`. The empty independent and stability lists mean no failed stochastic comparisons. These comparisons operate on normalized simulation receipts. They are not candidate grading runs.
+
+For both designs, destroying dependence without changing the marginal event counts blocked clinical selection and retained the exposure evidence. Inflating the validation panel alone withheld the 150 mg projection while retaining all 632 observed 100 mg donors. The supported 100 mg conditional mean in this fallback population was 16,048.18 h·ng/mL. The bridge-qualified comparison uses 606 donors in each arm. The correct alternative simulations passed under both seed choices. A one-count imbalance was rejected even though the individual proportion remained within tolerance. A changed paired claim failed without changing the marginal simulation results.
+
+The review does not yet test score loss in an actual submitted analysis. Installation still requires candidate documentation, public schemas, reference integration, score-group dependency checks and replay on altered inputs. Keep the original 200 task contracts active until those checks are complete.
