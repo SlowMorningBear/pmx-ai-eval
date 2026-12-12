@@ -1,0 +1,9 @@
+# Phase 4 checkpoint log
+
+The active queue follows the [commissioned studies](study_briefs.md). The last completed checkpoint in Git determines the resume point. An intermediate branch may contain staged work outside the live bank.
+
+| Case | Checkpoint | Evidence | Resume action |
+| --- | --- | --- | --- |
+| d1_tiera_006 | 1 · Design locked | [Work order](reviews/d1_tiera_006.md), baseline 4114bcc | Generate first draw in a separate namespace and seal the independent analysis before creating the reference. |
+
+At every checkpoint record outstanding issues, commit the inputs and verification evidence, and push the branch. Check the remote commit before proceeding. Archive prior scores under their originating fingerprint. The external Pi/Qwen and Devin pilot packages remain unavailable on this host.
