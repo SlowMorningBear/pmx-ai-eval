@@ -34,6 +34,7 @@ from synthetic_factory.repeat_release import split_pair_credit
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANGES = {
+    "d2_tierc_054": {"validation_dose": None, "validation_assay": None},
     "d3_tierc_088": {"shift_reduction": None, "prior_event": None},
     "d1_tiera_006": {"withdraw_seventh_dose": "RC003"},
     "d5_tierc_128": {"confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
@@ -241,6 +242,14 @@ def _diagnostic_change(task, target, variant, change):
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
+    if variant in {"validation_dose", "validation_assay"}:
+        from harness.rp054_transfer import confirm_054, revise_054
+        original = _read_json_object(task / GOLD / "solution.json")
+        revised, edit = revise_054(task, target, variant, original)
+        truth = _read_json_object(task / "grader/ground_truth.json")
+        receipt = _verify_variant(task, target, variant, edit, truth, revised)
+        confirm_054(task, target, original, revised, receipt)
+        return receipt
     if variant in {"validation_shift", "correct_calibration_dose"}:
         return _diagnostic_change(task, target, variant, change)
     if variant in {"shift_reduction", "prior_event"}:

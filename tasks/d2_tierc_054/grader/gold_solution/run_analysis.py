@@ -3135,16 +3135,19 @@ def rp_sources(root):
         revisions[row.record] = row.date
     d = d.sort_values(["subject", "day"])
     if (not np.array_equal(d.day.values, np.tile(np.arange(1, 15), len(p))) or
-            not d.groupby("subject").size().eq(14).all() or
-            not d.status.isin(["OBSERVED", "HOLD", "REPORTED"]).all() or
-            not (d.status.eq("HOLD") == d.amount_mg.eq(0)).all() or
-            not d.amount_mg.between(0, 200).all() or
-            not (d.clock_h-24*(d.day-1)).between(0, .5).all()):
-        raise ValueError("Unresolved administration history")
+            not d.groupby("subject").size().eq(14).all()):
+        raise ValueError("Incomplete daily event keys")
+    resolved = (d.status.isin(["OBSERVED", "HOLD", "REPORTED"]) &
+                d.status.eq("HOLD").eq(d.amount_mg.eq(0)) & d.amount_mg.between(0, 200) &
+                (d.clock_h-24*(d.day-1)).between(0, .5))
+    cutoff = d[~resolved].groupby("subject").day.min()
+    d.loc[~resolved, "status"] = "UNRESOLVED"
     s = s.join(d.set_index(["subject", "day"]).clock_h.rename("dose_clock"), on=["subject", "day"])
     s["partition"] = s.subject.map(p.partition)
     masked = s.partition == "validation"
-    if (not (s.clock_h.gt(s.dose_clock) & s.clock_h.lt(24*s.day)).all() or
+    affected = s.day.ge(s.subject.map(cutoff))
+    history = ~masked & ~affected & s.subject.isin(cutoff.index)
+    if (not (affected | (s.clock_h.gt(s.dose_clock) & s.clock_h.lt(24*s.day))).all() or
             not s.disposition.isin(["RETAIN", "REJECT"]).all() or
             not s.partition.isin(["calibration", "validation"]).all() or
             not s.lloq.gt(0).all() or not s.blq.isna().equals(masked) or
@@ -3152,20 +3155,28 @@ def rp_sources(root):
             not s.blq[~masked].isin([0, 1]).all() or
             (s.ng_ml < s.lloq).any()):
         raise ValueError("Invalid sample, masking or assay support")
-    doses = [dict(record=r.Index, subject=r.subject, day=int(r.day), clock_h=r.clock_h,
-                  amount_mg=float(r.amount_mg), status=r.status, revision=revisions.get(r.Index))
-             for r in d.itertuples()]
+    doses = [dict(record=r.Index, subject=r.subject, day=int(r.day),
+                  clock_h=r.clock_h if np.isfinite(r.clock_h) else None,
+                  amount_mg=float(r.amount_mg) if np.isfinite(r.amount_mg) else None,
+                  status=r.status, revision=revisions.get(r.Index)) for r in d.itertuples()]
+    s["action"] = np.select([s.disposition.eq("REJECT"), affected, history, masked, s.blq.eq(1)],
+                            ["REJECT", "UNRESOLVED", "HISTORY_ONLY", "FORECAST", "CENSORED"],
+                            default="QUANTIFIED")
     samples = [dict(record=r.Index, subject=r.subject, partition=r.partition,
-                    elapsed_h=r.clock_h-r.dose_clock, revision=revisions.get(r.Index),
-                    action="REJECT" if r.disposition == "REJECT" else "FORECAST" if r.partition == "validation"
-                    else "CENSORED" if r.blq else "QUANTIFIED") for r in s.itertuples()]
-    return (p, d, s[s.disposition == "RETAIN"]), dict(rp_doses=doses, rp_samples=samples)
+                    elapsed_h=None if affected.at[r.Index] else r.clock_h-r.dose_clock,
+                    revision=revisions.get(r.Index), action=r.action) for r in s.itertuples()]
+    use = s[s.action.isin(["FORECAST", "CENSORED", "QUANTIFIED"])]
+    # Only earlier validation windows can remain for an unresolved participant.
+    # Mask the unused suffix to keep vectorized propagation finite.
+    d.loc[~resolved, "amount_mg"] = 0.
+    d.loc[~resolved, "clock_h"] = 24*(d.day[~resolved]-1)
+    return (p, d, use), dict(rp_doses=doses, rp_samples=samples)
 
 class RPPanel:
     """Aligned subjects, dose events and retained records for one partition."""
     def __init__(self, data, part, omit=False):
         people, doses, samples = data
-        self.people = p = people[people.partition == part]
+        self.people = p = people[(people.partition == part) & people.index.isin(samples.subject)]
         d = doses[doses.subject.isin(p.index)]
         self.samples = s = samples[samples.partition == part].sort_values(["day", "record"])
         self.index = p.index.get_indexer(s.subject)

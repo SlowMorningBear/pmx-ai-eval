@@ -50,7 +50,7 @@ def install_rp054(target):
         (target/rel).parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(src, target/rel)
     protocol = (REVIEW054/"design.md").read_text().split("## Pre-generation")[0]
-    protocol = "# Repeated oral study · rp054_v1\n"+protocol.split("\n", 1)[1]
+    protocol = ("# Repeated oral study · rp054_v1\n\nThe sampling frame describes how the supplied data were generated. Analyze the existing records. Do not regenerate them.\n")+protocol.split("\n", 1)[1]
     (target/"docs/repeat_pk.md").write_text(protocol+(REVIEW054/"outputs.md").read_text())
     specification = dict(version="rp054_v1", source_folder="data/repeat_pk", ka_h=1.2, v70_l=75,
                          drive_tau_days=4, calibration=96, validation=48,

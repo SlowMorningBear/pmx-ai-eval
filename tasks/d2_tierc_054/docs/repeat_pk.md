@@ -1,5 +1,7 @@
 # Repeated oral study · rp054_v1
 
+The sampling frame describes how the supplied data were generated. Analyze the existing records. Do not regenerate them.
+
 ## Intended use
 
 A model evaluation team needs forecasts for new adults at observed day 14 schedules. Estimate apparent exposure dynamics under the stated oral input assumptions. The task does not authorize a dosing recommendation, a claim of enzyme induction, or extrapolation to other populations. No primary 054 subjects, results or isolated doses enter this analysis.
@@ -40,7 +42,7 @@ Use a synthetic screening threshold, not a clinical acceptance rule. Require all
 
 ## Candidate deliverables
 
-Keep these subjects separate from the primary study. All records in data/repeat_pk are version rp054_v1. participants.csv fixes partition, schedule, sampling and baseline covariates. In administrations.csv and samples.csv use study hours from clock_h and the unique record keys. Apply authorized Y rows of corrections.csv in ascending ISO date order per subject, record and field. The final disposition controls use. These supplied records resolve completely. Keep reported doses in the main analysis. They alone are omitted in the sensitivity. Treat the lower assay limit and measured values in ng/mL. Blank validation fields are withheld even for BLQ. They are never missing calibration measurements.
+Keep these subjects separate from the primary study. All records in data/repeat_pk are version rp054_v1. participants.csv fixes partition, schedule, sampling and baseline covariates. In administrations.csv and samples.csv use study hours from clock_h and the unique record keys. Apply authorized Y rows of corrections.csv in ascending ISO date order per subject, record and field. The final disposition controls use. These supplied records resolve completely. For a revised record with an unresolved dose amount or dosing clock, label the event UNRESOLVED and retain its source values with blanks as null. From that day onward mark specimens UNRESOLVED with null elapsed_h. Keep earlier validation forecasts. Preserve earlier calibration specimens as HISTORY_ONLY and exclude that entire subject from fitting. Confirmed REJECT overrides these sample labels. Keep reported doses in the main analysis. They alone are omitted in the sensitivity. Treat the lower assay limit and measured values in ng/mL. Blank validation fields are withheld even for BLQ. They are never missing calibration measurements.
 
 Write six arrays inside benchmark_evidence. See docs/evaluation_contract.json for the exact field names and solution_schema.json for types. Use full precision.
 
