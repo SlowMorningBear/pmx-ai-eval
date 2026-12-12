@@ -31,3 +31,16 @@ cp docs/coverage/reviews/006/plan_as_reviewed.md "$scratch/public/docs/repeat_pl
 ```
 
 Exact output hashes may depend on library and platform versions. Use the field comparison tests for numerical reproducibility across platforms. The optional plotting script requires matplotlib.
+
+## Checkpoint 3 · Numerical review
+
+The independent analysis in b04f8fa used grouped source tables, numerical quadrature of linear and exponential interpolants, and a Student interval. The standalone implementation uses CSV ledgers, analytical trapezoids with a logarithmic mean, and explicit t quantiles. Run `python -m unittest discover -s tests -p test_repeat_nca.py`. Keys, types, status, missingness and all other discrete fields agreed. Maximum absolute difference over 361 floating values was 7.28 × 10⁻¹² in this run.
+
+| Input | Evidence rows | Eligible pairs | AUC ratio | Log SE | 90% interval |
+| --- | ---: | ---: | ---: | ---: | --- |
+| First draw | 143 | 34 | 1.338507278 | 0.024808234 | 1.283474111–1.395900172 |
+| Withhold RC003 day 7 | 142 | 33 | 1.349245498 | 0.024208986 | 1.295035641–1.405724565 |
+
+RC009 and RC025 retain both windows but fail adherence. The revised ledger tests response to corrected administration data with unchanged measured concentrations. It is a source correction exercise, not a new simulation of the concentrations after a withheld dose.
+
+For the typical synthetic subject, elimination half-life is 11.78 h and the continuous first peak occurs at 2.49 h. Integrating the superposed noiseless curve for days 1, 7 and 100 reproduced the closed form to seven decimal places. The limiting exposure is 20,000 h·ng/mL per interval. The observed AUC per mg ranges from 103.23 to 356.79 h·ng/mL/mg across both days. The public oral examples provide scale context only. The compound and clearance are fictional, with no product equivalence or clinical validation implied. Independent review here means a separate agent implementation in the same environment. This leaves cross-platform, human clinical and fresh candidate checks open.
