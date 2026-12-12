@@ -1056,7 +1056,6 @@
         "keys": [
           "subject"
         ],
-        "reference_rows": true,
         "relative_tolerance": {
           "day7_predose_ng_ml": 1e-06,
           "prior_gap_h": 1e-06
@@ -1065,7 +1064,189 @@
           "day7_predose_ng_ml": 1e-06,
           "prior_gap_h": 1e-06
         },
-        "exact": true
+        "exact": true,
+        "rows": [
+          {
+            "subject": "RC001",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC002",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC003",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC004",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC005",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC006",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC007",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC008",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC009",
+            "status": "INCOMPLETE_COURSE",
+            "doses_given": 6
+          },
+          {
+            "subject": "RC010",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC011",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC012",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC013",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC014",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC015",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC016",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC017",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC018",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC019",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC020",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC021",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC022",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC023",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC024",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC025",
+            "status": "INCOMPLETE_COURSE",
+            "doses_given": 6
+          },
+          {
+            "subject": "RC026",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC027",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC028",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC029",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC030",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC031",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC032",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC033",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC034",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC035",
+            "status": "PAIRED",
+            "doses_given": 7
+          },
+          {
+            "subject": "RC036",
+            "status": "PAIRED",
+            "doses_given": 7
+          }
+        ]
       },
       {
         "id": "repeat_ratios",
@@ -1105,6 +1286,206 @@
           "ci90_upper": 1e-06
         },
         "depends_on": "repeat_pairs"
+      },
+      {
+        "id": "repeat_history",
+        "dimension": "calculation",
+        "weight": 1,
+        "evidence": "repeat_pairs",
+        "keys": [
+          "subject"
+        ],
+        "relative_tolerance": {
+          "day7_predose_ng_ml": 1e-06,
+          "prior_gap_h": 1e-06
+        },
+        "absolute_tolerance": {
+          "day7_predose_ng_ml": 1e-06,
+          "prior_gap_h": 1e-06
+        },
+        "exact": false,
+        "rows": [
+          {
+            "subject": "RC001",
+            "day7_predose_ng_ml": 914.38103,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC002",
+            "day7_predose_ng_ml": 561.60124,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC003",
+            "day7_predose_ng_ml": 168.0381,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC004",
+            "day7_predose_ng_ml": 513.20904,
+            "prior_gap_h": 23.5
+          },
+          {
+            "subject": "RC005",
+            "day7_predose_ng_ml": 491.672,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC006",
+            "day7_predose_ng_ml": 446.25304,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC007",
+            "day7_predose_ng_ml": 453.28312,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC008",
+            "day7_predose_ng_ml": 434.09012,
+            "prior_gap_h": 23.5
+          },
+          {
+            "subject": "RC009",
+            "day7_predose_ng_ml": 608.81863,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC010",
+            "day7_predose_ng_ml": 549.85735,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC011",
+            "day7_predose_ng_ml": 793.74635,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC012",
+            "day7_predose_ng_ml": 307.77999,
+            "prior_gap_h": 23.5
+          },
+          {
+            "subject": "RC013",
+            "day7_predose_ng_ml": 467.21803,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC014",
+            "day7_predose_ng_ml": 646.56854,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC015",
+            "day7_predose_ng_ml": 516.97974,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC016",
+            "day7_predose_ng_ml": 432.87076,
+            "prior_gap_h": 23.5
+          },
+          {
+            "subject": "RC017",
+            "day7_predose_ng_ml": 337.26371,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC018",
+            "day7_predose_ng_ml": 433.87062,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC019",
+            "day7_predose_ng_ml": 499.66442,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC020",
+            "day7_predose_ng_ml": 597.32952,
+            "prior_gap_h": 23.5
+          },
+          {
+            "subject": "RC021",
+            "day7_predose_ng_ml": 395.36697,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC022",
+            "day7_predose_ng_ml": 340.36503,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC023",
+            "day7_predose_ng_ml": 130.13956,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC024",
+            "day7_predose_ng_ml": 473.24989,
+            "prior_gap_h": 23.5
+          },
+          {
+            "subject": "RC025",
+            "day7_predose_ng_ml": 42.36754,
+            "prior_gap_h": 48.0
+          },
+          {
+            "subject": "RC026",
+            "day7_predose_ng_ml": 259.23155,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC027",
+            "day7_predose_ng_ml": 133.06973,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC028",
+            "day7_predose_ng_ml": 377.31234,
+            "prior_gap_h": 23.5
+          },
+          {
+            "subject": "RC029",
+            "day7_predose_ng_ml": 278.21255,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC030",
+            "day7_predose_ng_ml": 200.3968,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC031",
+            "day7_predose_ng_ml": 162.41956,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC032",
+            "day7_predose_ng_ml": 418.23444,
+            "prior_gap_h": 23.5
+          },
+          {
+            "subject": "RC033",
+            "day7_predose_ng_ml": 346.18373,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC034",
+            "day7_predose_ng_ml": 102.28279,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC035",
+            "day7_predose_ng_ml": 414.02797,
+            "prior_gap_h": 24.0
+          },
+          {
+            "subject": "RC036",
+            "day7_predose_ng_ml": 183.48901,
+            "prior_gap_h": 23.5
+          }
+        ]
       }
     ]
   }

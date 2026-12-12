@@ -8,5 +8,6 @@ The active queue follows the [commissioned studies](study_briefs.md). The last c
 | d1_tiera_006 | 2 · Inputs and independent answers sealed | [Checksums](reviews/006/independent.SHA256), [profile review](reviews/d1_tiera_006.md) | Implement the observed-data reference and compare both cohorts field by field. |
 | d1_tiera_006 | 3 · Numerical reference verified | [Paired results and controls](reviews/d1_tiera_006.md), four unit tests | Stage seven evidence tables, test grading and revised-source replay. |
 | d1_tiera_006 | 4 · Candidate bundle staged | Seven tables, 100/100 reference replay, identical second build, only 006 changed in inventory | Complete transfer and scoring controls, regenerate coverage after full reference replay. Branch only until reviewed. |
+| d1_tiera_006 | 5 · Independent scoring review addressed | [Controls](reviews/d1_tiera_006.md), nine tests, repeatable build and clean revised-source replay | Reconcile coverage, archive updated receipts, complete bank tests and CI. |
 
 At every checkpoint record outstanding issues, commit the inputs and verification evidence, and push the branch. Check the remote commit before proceeding. Archive prior scores under their originating fingerprint. The external Pi/Qwen and Devin pilot packages remain unavailable on this host.

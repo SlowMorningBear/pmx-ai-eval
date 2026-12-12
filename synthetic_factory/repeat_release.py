@@ -29,17 +29,28 @@ def repeat_sections():
 
 def extend_repeat_task(target):
     write_public(target)
+    metadata = target / "task.yaml"
+    text = metadata.read_text()
+    if "repeat_substudy:" not in text:
+        metadata.write_text(text.replace("- docs/protocol_summary.md", """- docs/protocol_summary.md
+- docs/repeat_plan.md
+- docs/repeat_plan.json
+repeat_substudy: repeat_nca_v1"""))
     prompt = target / "prompt.md"
     heading = "## Seven-day substudy"
-    if heading not in prompt.read_text():
-        text = prompt.read_text().replace("with the three arrays", "with the three original arrays")
+    text = prompt.read_text()
+    if heading in text:
+        text = text.split(heading)[0] + "## Analysis replay" + text.split("## Analysis replay")[1]
+    if "## Analysis replay" in text:
+        text = text.replace("with the three arrays", "with the three original arrays")
         prompt.write_text(text.replace("## Analysis replay", heading + """
 
 Also analyze the separate cohort in data/repeat/ using docs/repeat_plan.md and
 docs/repeat_plan.json. Append four arrays to benchmark_evidence. Each record
 uses subject as the participant key except the single inference record.
-Keep the original four summary metrics unchanged in scope. The entire repeat_pairs
-table must pass for inference credit. Numerical tolerance for these four arrays
+Keep the original four summary metrics unchanged in scope. Inference credit requires correct subject IDs,
+dose counts and eligibility statuses in repeat_pairs. Predose concentrations
+and prior dose gaps receive separate credit. Numerical tolerance for these four arrays
 is 0.000001 plus 0.000001 times the absolute reference value, with exact counts,
 IDs, flags, statuses and missingness.
 
@@ -59,3 +70,18 @@ IDs, flags, statuses and missingness.
     program = program.replace(entry, marker + module + end + entry)
     legacy = '"benchmark_evidence": _nca_evidence(assignment, profiles),'
     return program.replace(legacy, legacy[:-1] + " | repeat_evidence(workspace),")
+
+
+def split_pair_credit(truth, solution):
+    """Keep eligibility exact. Score descriptive fields independently per subject."""
+    groups = truth["evidence_rubric"]["groups"]
+    membership = next(group for group in groups if group["id"] == "repeat_pairs")
+    rows = solution["benchmark_evidence"]["repeat_pairs"]
+    membership.pop("reference_rows", None)
+    fields = ("subject", "status", "doses_given")
+    membership["rows"] = [{k: row[k] for k in fields} for row in rows]
+    descriptors = {**membership, "id": "repeat_history", "dimension": "calculation",
+                   "weight": 1, "exact": False,
+                   "rows": [{k: row[k] for k in ("subject", "day7_predose_ng_ml", "prior_gap_h")}
+                            for row in rows]}
+    groups[:] = [g for g in groups if g["id"] != "repeat_history"] + [descriptors]

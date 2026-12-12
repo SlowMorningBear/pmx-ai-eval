@@ -25,10 +25,13 @@ from harness.scorers.regulatory_grader import (
 from synthetic_factory.expanded_workflow import evaluate_expanded_task
 from synthetic_factory.reference_exposure import standardize_records
 from synthetic_factory.release_substudy import evaluate_modeled_task
+from synthetic_factory.repeat_nca import repeat_evidence
+from synthetic_factory.repeat_release import split_pair_credit
 
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANGES = {
+    "d1_tiera_006": {"withdraw_seventh_dose": "RC003"},
     "d5_tierc_128": {"confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
     "d5_tierc_132": {"confirmed_sample_loss": (1, 2), "reconciled_administered_dose": (3,)},
     "d7_tierc_178": {"heldout_assay_rescale": 1.25},
@@ -173,6 +176,27 @@ def _verify_holdout_change(original, revised, multiplier):
     return quantified_bins
 
 
+def _withdraw_seventh_dose(target, original, subject):
+    path = target / "data/repeat/doses.csv"
+    fields, rows = _load_ledger(path)
+    index, = [r for r in rows if r["subject"] == subject and r["day"] == "7" and r["status"] == "GIVEN"]
+    index.update(status="NOT_GIVEN", amount_mg="0", actual_h="")
+    _save_ledger(path, fields, rows)
+    tables = repeat_evidence(target)
+    before = original["benchmark_evidence"]
+    for key, values in tables.items():
+        if key == "repeat_inference":
+            continue
+        if ([r for r in values if r["subject"] != subject] !=
+                [r for r in before[key] if r["subject"] != subject]):
+            raise ValueError("A revised dose changed another participant.")
+    n = tables["repeat_inference"][0]["n_pairs"]
+    if n != before["repeat_inference"][0]["n_pairs"] - 1:
+        raise ValueError("Expected withdrawal of one eligible pair.")
+    revised = {**original, "benchmark_evidence": {**before, **tables}}
+    return revised, {"dose_id": index["dose_id"], "observed_pairs": n}
+
+
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
@@ -180,6 +204,11 @@ def _prepare_variant(task, target, variant, change):
     modeled = task.name in MODELED_CHANGES
     evaluate = evaluate_modeled_task if modeled else evaluate_expanded_task
     original = evaluate(task) if modeled or holdout else _read_json_object(task / GOLD / "solution.json")
+    if variant == "withdraw_seventh_dose":
+        revised, edit = _withdraw_seventh_dose(target, original, change)
+        truth = _read_json_object(task / "grader/ground_truth.json")
+        split_pair_credit(truth, revised)
+        return _verify_variant(task, target, variant, edit, truth, revised)
     if modeled:
         edit = revise_model_sources(target, variant, change)
     elif holdout:
@@ -208,6 +237,10 @@ def _prepare_variant(task, target, variant, change):
         keys = {(row["usubjid"], row["period"]) for row in edit["test_periods"]}
         truth["retained_pk_issues"] = [row for row in truth["retained_pk_issues"]
                                       if (row["usubjid"], row["period"]) not in keys]
+    return _verify_variant(task, target, variant, edit, truth, revised)
+
+
+def _verify_variant(task, target, variant, edit, truth, revised):
     gold = target / GOLD
     gold.mkdir(parents=True)
     _write_json(gold / "solution.json", revised)

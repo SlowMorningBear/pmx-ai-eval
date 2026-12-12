@@ -44,3 +44,19 @@ The independent analysis in b04f8fa used grouped source tables, numerical quadra
 RC009 and RC025 retain both windows but fail adherence. The revised ledger tests response to corrected administration data with unchanged measured concentrations. It is a source correction exercise, not a new simulation of the concentrations after a withheld dose.
 
 For the typical synthetic subject, elimination half-life is 11.78 h and the continuous first peak occurs at 2.49 h. Integrating the superposed noiseless curve for days 1, 7 and 100 reproduced the closed form to seven decimal places. The limiting exposure is 20,000 h·ng/mL per interval. The observed AUC per mg ranges from 103.23 to 356.79 h·ng/mL/mg across both days. The public oral examples provide scale context only. The compound and clearance are fictional, with no product equivalence or clinical validation implied. Independent review here means a separate agent implementation in the same environment. This leaves cross-platform, human clinical and fresh candidate checks open.
+
+## Checkpoint 5 · Grading and source transfer
+
+Independent agent review of 9fb5115 confirmed the four new arrays. The reviewer identified excessive coupling of dose history and inference credit. The final contract scores the subject ID, status and administered count exactly. A separate group checks the recorded trough and dose gap per person. The seven public tables feed nine scoring groups, including the original summary check.
+
+| Control | Observed behavior |
+| --- | --- |
+| Reverse windows and round log ratios to seven decimal places | 100 points |
+| Swap RC001 and RC009 membership with the correct total count | 86 points, no population or inference credit for the substudy |
+| Change only one prior gap | 35/36 history rows pass, membership and inference retain credit |
+| Change the denominator and duplicate a window | Zero inference credit and 71 matched windows |
+| Reuse the same executable on a corrected source | The recalculating reference scores 100 on both inputs. A fixed-answer script scores 100 on baseline and below 86 on the revision. |
+
+Reproduce with `python -m unittest discover -s tests -p 'test_repeat*.py' -v`. For a candidate use `python -m harness.catalog_transfer prepare --task d1_tiera_006 --out results/006` and provide only the baseline directory. Run `python -m harness.catalog_transfer grade --bundle results/006 --submission PATH --out results/006-grade.json --execute-script` with the frozen initial submission. Keep evaluator files inaccessible to the candidate. This public revision is a regression test. Its subject and modification are discoverable in the repository.
+
+The original score distribution cannot be used for this revision. The first independent reference and the tests supply technical evidence only. No new model runs have been counted.

@@ -17,7 +17,7 @@ from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import copy_public_inputs
 from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
-from synthetic_factory.repeat_release import extend_repeat_task, repeat_sections
+from synthetic_factory.repeat_release import extend_repeat_task, repeat_sections, split_pair_credit
 
 
 REPLAY_INSTRUCTIONS = """
@@ -205,6 +205,7 @@ def _build_one(job):
         if result["benchmark_evidence"].keys() != sections.keys():
             raise ValueError(f"{task_id} evidence fields differ from the public plan.")
         if task_id == "d1_tiera_006":
+            split_pair_credit(truth, result)
             for key, rows in original["benchmark_evidence"].items():
                 if key not in extra and not _unchanged(rows, result["benchmark_evidence"][key]):
                     raise ValueError(f"Changed legacy NCA table {key}")

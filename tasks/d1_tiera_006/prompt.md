@@ -21,8 +21,9 @@ Use JSON `null` for unavailable numbers and keep sufficient numeric precision to
 Also analyze the separate cohort in data/repeat/ using docs/repeat_plan.md and
 docs/repeat_plan.json. Append four arrays to benchmark_evidence. Each record
 uses subject as the participant key except the single inference record.
-Keep the original four summary metrics unchanged in scope. The entire repeat_pairs
-table must pass for inference credit. Numerical tolerance for these four arrays
+Keep the original four summary metrics unchanged in scope. Inference credit requires correct subject IDs,
+dose counts and eligibility statuses in repeat_pairs. Predose concentrations
+and prior dose gaps receive separate credit. Numerical tolerance for these four arrays
 is 0.000001 plus 0.000001 times the absolute reference value, with exact counts,
 IDs, flags, statuses and missingness.
 
