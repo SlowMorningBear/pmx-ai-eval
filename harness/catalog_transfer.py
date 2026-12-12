@@ -27,11 +27,14 @@ from synthetic_factory.reference_exposure import standardize_records
 from synthetic_factory.release_substudy import evaluate_modeled_task
 from synthetic_factory.repeat_nca import repeat_evidence
 from synthetic_factory.trial_controls import revise_trial
+from synthetic_factory.landmark_controls import revise_landmark
+from synthetic_factory.landmark_release import split_event_credit
 from synthetic_factory.repeat_release import split_pair_credit
 
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANGES = {
+    "d3_tierc_088": {"shift_reduction": None, "prior_event": None},
     "d1_tiera_006": {"withdraw_seventh_dose": "RC003"},
     "d5_tierc_128": {"confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
     "d5_tierc_132": {"confirmed_sample_loss": (1, 2), "reconciled_administered_dose": (3,)},
@@ -203,6 +206,27 @@ def _withdraw_seventh_dose(target, original, subject):
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
+    if variant in {"shift_reduction", "prior_event"}:
+        original = evaluate_expanded_task(task)
+        subject = revise_landmark(target, variant)
+        revised = evaluate_expanded_task(target)
+        before, after = original["benchmark_evidence"], revised["benchmark_evidence"]
+        changed = {name for name in before if before[name] != after[name]}
+        expected = ({"landmark_history"} if variant == "shift_reduction" else
+                    {"landmark_safety", "landmark_arms", "landmark_safety_model"})
+        if changed != expected or original["metrics"] != revised["metrics"]:
+            raise ValueError(f"Wrong evidence changes for {variant}: {changed}")
+        if variant == "prior_event":
+            if before["landmark_safety_model"][0]["n"] - after["landmark_safety_model"][0]["n"] != 1:
+                raise ValueError("Expected removal of one incident event")
+        else:
+            a, = [r for r in before["landmark_history"] if r["subject"] == subject]
+            b, = [r for r in after["landmark_history"] if r["subject"] == subject]
+            if a["auc14"] != b["auc14"] or b["first_modified_day"] != 22:
+                raise ValueError("A later correction must not change exposure through day 14")
+        truth = _read_json_object(task / "grader/ground_truth.json")
+        split_event_credit(truth, revised)
+        return _verify_variant(task, target, variant, {"subject": subject}, truth, revised)
     holdout = variant == "heldout_assay_rescale"
     modeled = task.name in MODELED_CHANGES
     evaluate = evaluate_modeled_task if modeled else evaluate_expanded_task

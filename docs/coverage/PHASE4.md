@@ -25,5 +25,6 @@ The active queue follows the [commissioned studies](study_briefs.md). The last c
 | d3_tierc_088 | 2 · Sources and blind calculations sealed | [Public hashes](reviews/088/source.sha256), [three independent answers](reviews/088/blind/SHA256SUMS) | Check visual review and compare author results to all independent fields. |
 | d3_tierc_088 | 3 · [Profile and model review](reviews/088/README.md) | 220 participants, 2,016 independently verified rows and four tests. | Install scoring dependencies and check both source changes, including stale submissions. |
 | d3_tierc_088 | 4 · Staged candidate case | Nine arrays and four historical metrics. Standalone replay scored 100 and the second build matched byte for byte. | Run altered-input and blinded scoring controls. Only 088 has a changed inventory hash. |
+| d3_tierc_088 | 5 · [Grading and transfer checks](reviews/088/README.md) | Seven tests, unchanged response under event correction, full-course leakage loses both model groups. | Reconcile full reference archive and coverage. Await green CI before merging. |
 
 At every checkpoint record outstanding issues, commit the inputs and verification evidence, and push the branch. Check the remote commit before proceeding. Archive prior scores under their originating fingerprint. The external Pi/Qwen and Devin pilot packages remain unavailable on this host.

@@ -28,3 +28,18 @@ The author used dictionary joins and logistic Fisher scoring. The independent ag
 | First qualifying event | 155 | 129 | 41 | 1.3742 | 1.1411–1.6549 |
 
 Of 202 randomized participants, 11 stopped before day 14 and nine lacked complete exposure. A further 11 had inadequate safety history and 16 had an earlier qualifying event. The safety risk set therefore differs from the response set. Four off-window responses are not day-42 results. Moving the reduction changed the treatment audit only. Reassigning E0006 to day 14 reduced complete safety observations to 128 and events to 40. Original arm summaries and eligible-outcome bounds answer different questions from the adjusted complete-case models. Selection, changing treatment and missingness preclude causal dose recommendations.
+
+## Grading and transfer controls
+
+The updated case at f11a30e has bundle SHA-256 `8f971b5bd6ac671d844e70d2ef6a6fb2a9c55202a96b9fb57e8cbd235f47350f`. The original three tables and four summary metrics remain unchanged. The six new arrays map to seven scoring groups. The event trace is scored as a separate per-subject diagnostic of weight 1, avoiding loss of association credit for a transcription error in an event identifier. Each model depends on its own exact eligibility and outcome check. This extension does not fit a time-varying hazard or causal model.
+
+| Executable control | Score | Interpretation |
+| --- | ---: | --- |
+| Regenerated reference on baseline and both revisions | 100 on each | Adapts to both source changes |
+| Fixed baseline on changed post-landmark reduction | 99.97 | One incorrect history row among 220, both associations preserved |
+| Fixed baseline on changed onset | 87.01 | Stale safety population and model, response credit preserved |
+| Full-course exposure substituted for day-14 exposure | 83.86 | Both association fits lost credit despite correct outcome populations |
+
+The small 0.03-point loss is deliberate proportional scoring of a single treatment audit row. Check the affected row count when testing sensitivity to a source update. Rounding the total to an integer hides this difference. The three independent answer sets also passed all evidence checks after reversing row order. Those tests supply the unchanged original study components from the reference. They do not constitute an independent full-candidate run.
+
+[Transfer receipts](transfers.json) · [Leakage control](leakage.json). From the installed repo run `python docs/coverage/reviews/088/controls.py` and `python docs/coverage/reviews/088/leakage.py`. Run `python -m harness.catalog_transfer prepare --task d3_tierc_088 --out results/088` to prepare a controlled test. Expose only the baseline directory to the candidate. With the frozen submission run `python -m harness.catalog_transfer grade --bundle results/088 --submission PATH --out results/088-grade.json --execute-script`. Public controls can be inspected in this repository. Fresh blind variants and real-agent calibration remain open.
