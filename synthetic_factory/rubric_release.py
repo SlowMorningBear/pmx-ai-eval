@@ -17,6 +17,7 @@ from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import copy_public_inputs
 from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
+from synthetic_factory.trial_release import TRIAL_MODULES, TRIAL_TASKS, install_trial, trial_sections
 from synthetic_factory.repeat_release import extend_repeat_task, repeat_sections, split_pair_credit
 
 
@@ -117,7 +118,7 @@ def _rubric(sections, metrics, previous=None):
         group = {"id": name, "dimension": section["dimension"], "weight": section.get("weight", prior.get("weight", 1)),
                  "evidence": name, "keys": section["keys"], "reference_rows": True}
         for qualifier in ("relative_tolerance", "absolute_tolerance", "exact", "allow_partial_for_null_fields",
-                          "required_metrics", "depends_on"):
+                          "required_metrics", "depends_on", "trial_comparison"):
             if qualifier in section:
                 group[qualifier] = section[qualifier]
             elif qualifier in prior:
@@ -134,8 +135,13 @@ def _rubric(sections, metrics, previous=None):
 
 
 def _stage_standard(task, target, plan, row, modeled, program, truth):
+    task_id = row["task_id"]
     sections = expanded_sections(plan, row["proposed_difficulty"])
     public_contract = {"difficulty": row["proposed_difficulty"], "sections": sections}
+    if task_id in TRIAL_TASKS:
+        install_trial(target)
+        sections.update(trial_sections())
+        public_contract["trial_substudy"] = "trial_v1"
     if modeled:
         public_contract["modeled_substudy"] = _add_model(target, row, sections)
     _save_json(target / "docs/evaluation_contract.json", public_contract)
@@ -159,6 +165,10 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
             "Use the declared calibration and prediction partitions. Keep supported inference and identify "
             "which parameters or predictions the supplied evidence cannot support.\n"
         )
+    if task_id in TRIAL_TASKS:
+        prompt += ("\nAlso complete the separate prospective trial exercise using docs/trial_plan.md "
+                   "and data/trial/. Add its seven tables to benchmark_evidence. "
+                   "Keep all original metrics and operational counts scoped to the original study.\n")
     prompt += REPLAY_INSTRUCTIONS
     (target / "prompt.md").write_text(prompt, encoding="utf-8")
     truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"], truth.get("evidence_rubric"))
@@ -189,6 +199,8 @@ def _build_one(job):
                                                + _rubric(extra, {})["groups"])
     else:
         sections = _stage_standard(task, target, plan, row, modeled, program, truth)
+        if task_id in TRIAL_TASKS:
+            program = _compose_standalone(COMMON_MODULES + TRIAL_MODULES, "evaluate_expanded_task")
     (target / "grader/gold_solution/run_analysis.py").write_text(program, encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="pmx-rubric-release-") as name:
         workspace = Path(name)
@@ -204,6 +216,10 @@ def _build_one(job):
                 raise ValueError(f"{task_id} legacy {field} differs after migration.")
         if result["benchmark_evidence"].keys() != sections.keys():
             raise ValueError(f"{task_id} evidence fields differ from the public plan.")
+        if task_id in TRIAL_TASKS:
+            for key, rows in original["benchmark_evidence"].items():
+                if key not in trial_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Changed historical trial evidence {key}")
         if task_id == "d1_tiera_006":
             split_pair_credit(truth, result)
             for key, rows in original["benchmark_evidence"].items():

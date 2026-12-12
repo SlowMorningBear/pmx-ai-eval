@@ -12,6 +12,8 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 
 Write `benchmark_evidence` in solution.json. Derive its tables using the definitions, keys and units in docs/evaluation_contract.json. See solution_schema.json for field types and nulls. Apply each analysis population to the corresponding output.
 
+Also complete the separate prospective trial exercise using docs/trial_plan.md and data/trial/. Add its seven tables to benchmark_evidence. Keep all original metrics and operational counts scoped to the original study.
+
 ## Analysis replay
 
 Set `execution_metadata.script_path` to the workspace-relative entry point, for example `run_analysis.py`.

@@ -233,6 +233,241 @@
         }
       },
       "exact": true
+    },
+    "trial_donors": {
+      "keys": [
+        "subject"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "mg": {
+          "type": "integer"
+        },
+        "in_pool": {
+          "type": "boolean"
+        }
+      },
+      "dimension": "analysis_population",
+      "weight": 1,
+      "instructions": "One row per eligible historical donor with USUBJID as subject, observed dose and pool flag.",
+      "relative_tolerance": {},
+      "absolute_tolerance": {},
+      "exact": true
+    },
+    "trial_support": {
+      "keys": [
+        "task"
+      ],
+      "properties": {
+        "task": {
+          "type": "string"
+        },
+        "arm_support": {
+          "type": "boolean"
+        },
+        "bridge_support": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "outcome_support": {
+          "type": "boolean"
+        },
+        "selection_supported": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "string"
+        }
+      },
+      "dimension": "analysis_population",
+      "weight": 1,
+      "instructions": "One row keyed by the full task ID. Report each evidence decision and the sorted reason codes.",
+      "relative_tolerance": {},
+      "absolute_tolerance": {},
+      "exact": true
+    },
+    "trial_validation": {
+      "keys": [
+        "quantity"
+      ],
+      "properties": {
+        "quantity": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "diagnostics",
+      "weight": 2,
+      "instructions": "Report the outcome and applicable bridge diagnostics listed in docs/trial_plan.md.",
+      "relative_tolerance": {
+        "value": 1e-06
+      },
+      "absolute_tolerance": {
+        "value": 1e-06
+      }
+    },
+    "trial_exposure": {
+      "keys": [
+        "mg"
+      ],
+      "properties": {
+        "mg": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "mean_auc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "calculation",
+      "weight": 1,
+      "instructions": "Report each arm's conditional mean AUC in h*ng/mL, support count and provenance.",
+      "relative_tolerance": {
+        "mean_auc": 1e-06
+      },
+      "absolute_tolerance": {
+        "mean_auc": 1e-06
+      },
+      "exact": true
+    },
+    "trial_selection": {
+      "keys": [
+        "scenario",
+        "endpoint",
+        "choice"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "choice": {
+          "type": "string"
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mcse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "calculation",
+      "weight": 3,
+      "instructions": "One count and probability-scale Monte Carlo SE per scenario, endpoint and dose or NONE.",
+      "relative_tolerance": {
+        "mcse": 1e-06
+      },
+      "absolute_tolerance": {
+        "mcse": 1e-06
+      },
+      "exact": true,
+      "depends_on": "trial_donors",
+      "trial_comparison": true
+    },
+    "trial_rates": {
+      "keys": [
+        "scenario",
+        "mg",
+        "quantity"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "mg": {
+          "type": "integer"
+        },
+        "quantity": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mcse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "diagnostics",
+      "weight": 2,
+      "instructions": "Mean proportion and Monte Carlo SE per scenario, dose and named event.",
+      "relative_tolerance": {
+        "value": 1e-06,
+        "mcse": 1e-06
+      },
+      "absolute_tolerance": {
+        "value": 1e-06,
+        "mcse": 1e-06
+      },
+      "exact": true,
+      "depends_on": "trial_support",
+      "trial_comparison": true
+    },
+    "trial_sensitivity": {
+      "keys": [
+        "quantity"
+      ],
+      "properties": {
+        "quantity": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mcse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "diagnostics",
+      "weight": 1,
+      "instructions": "Analytic null probability and applicable stress contrasts, with paired SEs.",
+      "relative_tolerance": {
+        "value": 1e-06,
+        "mcse": 1e-06
+      },
+      "absolute_tolerance": {
+        "value": 1e-06,
+        "mcse": 1e-06
+      },
+      "exact": true,
+      "trial_comparison": true
     }
-  }
+  },
+  "trial_substudy": "trial_v1"
 }

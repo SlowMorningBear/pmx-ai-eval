@@ -26,6 +26,7 @@ from synthetic_factory.expanded_workflow import evaluate_expanded_task
 from synthetic_factory.reference_exposure import standardize_records
 from synthetic_factory.release_substudy import evaluate_modeled_task
 from synthetic_factory.repeat_nca import repeat_evidence
+from synthetic_factory.trial_controls import revise_trial
 from synthetic_factory.repeat_release import split_pair_credit
 
 
@@ -35,6 +36,8 @@ CHANGES = {
     "d5_tierc_128": {"confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
     "d5_tierc_132": {"confirmed_sample_loss": (1, 2), "reconciled_administered_dose": (3,)},
     "d7_tierc_178": {"heldout_assay_rescale": 1.25},
+    "d8_tierc_199": {"break_dependence": None},
+    "d8_tierc_200": {"break_dependence": None, "inflate_validation": None},
     **MODELED_CHANGES,
 }
 MANIFEST = "transfer_manifest.json"
@@ -203,7 +206,24 @@ def _prepare_variant(task, target, variant, change):
     holdout = variant == "heldout_assay_rescale"
     modeled = task.name in MODELED_CHANGES
     evaluate = evaluate_modeled_task if modeled else evaluate_expanded_task
-    original = evaluate(task) if modeled or holdout else _read_json_object(task / GOLD / "solution.json")
+    trial = variant in {"break_dependence", "inflate_validation"}
+    # Exact source-invariance checks must use the same numeric runtime on both sides.
+    original = evaluate(task) if modeled or holdout or trial else _read_json_object(task / GOLD / "solution.json")
+    if trial:
+        revise_trial(target / "data/trial", variant)
+        revised = evaluate(target)
+        reason = "OUTCOME_LINK_UNSUPPORTED" if variant == "break_dependence" else "BRIDGE_UNSUPPORTED"
+        tables = revised["benchmark_evidence"]
+        if (tables["trial_support"][0]["reasons"] != reason
+                or any(row["count"] is not None for row in tables["trial_selection"])
+                or original["metrics"] != revised["metrics"]):
+            raise ValueError("Trial revision violated the observed evidence boundary")
+        if variant == "break_dependence" and tables["trial_exposure"] != original["benchmark_evidence"]["trial_exposure"]:
+            raise ValueError("Outcome revision changed exposure")
+        if variant == "inflate_validation" and tables["trial_exposure"][-1]["mean_auc"] is not None:
+            raise ValueError("Failed bridge did not suppress projection")
+        truth = _read_json_object(task / "grader/ground_truth.json")
+        return _verify_variant(task, target, variant, {"blocked_by": reason}, truth, revised)
     if variant == "withdraw_seventh_dose":
         revised, edit = _withdraw_seventh_dose(target, original, change)
         truth = _read_json_object(task / "grader/ground_truth.json")

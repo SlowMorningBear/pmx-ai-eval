@@ -687,6 +687,222 @@
             ],
             "additionalProperties": false
           }
+        },
+        "trial_donors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "mg": {
+                "type": "integer"
+              },
+              "in_pool": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "subject",
+              "mg",
+              "in_pool"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "trial_support": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string"
+              },
+              "arm_support": {
+                "type": "boolean"
+              },
+              "bridge_support": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "outcome_support": {
+                "type": "boolean"
+              },
+              "selection_supported": {
+                "type": "boolean"
+              },
+              "reasons": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "task",
+              "arm_support",
+              "bridge_support",
+              "outcome_support",
+              "selection_supported",
+              "reasons"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "trial_validation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quantity": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "quantity",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "trial_exposure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mg": {
+                "type": "integer"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "provenance": {
+                "type": "string"
+              },
+              "mean_auc": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "mg",
+              "count",
+              "provenance",
+              "mean_auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "trial_selection": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "type": "string"
+              },
+              "endpoint": {
+                "type": "string"
+              },
+              "choice": {
+                "type": "string"
+              },
+              "count": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "mcse": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scenario",
+              "endpoint",
+              "choice",
+              "count",
+              "mcse"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "trial_rates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario": {
+                "type": "string"
+              },
+              "mg": {
+                "type": "integer"
+              },
+              "quantity": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "mcse": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scenario",
+              "mg",
+              "quantity",
+              "value",
+              "mcse"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "trial_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quantity": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "mcse": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "quantity",
+              "value",
+              "mcse"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -694,7 +910,14 @@
         "scenario_dose_support",
         "dose_match_sensitivity",
         "attainment_joint_bounds",
-        "attainment_decision_stability"
+        "attainment_decision_stability",
+        "trial_donors",
+        "trial_support",
+        "trial_validation",
+        "trial_exposure",
+        "trial_selection",
+        "trial_rates",
+        "trial_sensitivity"
       ],
       "additionalProperties": false
     }
