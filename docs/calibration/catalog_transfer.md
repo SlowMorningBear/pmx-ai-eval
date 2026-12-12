@@ -82,3 +82,17 @@ reasoning-effort differences unresolved. See the
 Use `d7_tierc_174` with the same prepare and grade commands. Alongside the task scores, inspect `diagnostic_qualification.passed` and `diagnostic_qualification.issues`. Qualification requires completed replays without hard gates and full agreement on support, fit, choice, residual and pcVPC tables for baseline, validation shift and calibration dose correction. A missing replay cannot qualify. This extra check leaves benchmark points unchanged. It does not establish why a submission failed or prove independence from validation data.
 
 The [controlled script runs](../coverage/reviews/174/controls.json) include a case with a high overall score and a failed fit check. Use these results when assessing whether a workflow is suitable for this particular job. Keep the full bank's score comparisons separate.
+
+## Repeated oral validation in 054
+
+Use `d2_tierc_054` with the same prepare and grade commands. The public dose correction changes one participant's final dose from 100 to 65 mg. Only that record and its subsequent forecasts should move. The private assay variant increases one day-14 validation concentration by 50%. Exported files and all prospective evidence should stay unchanged. A fixed answer can therefore pass the second test. Use both variants. In each, the evaluator's joint scores change only for that participant.
+
+After normal replay, check the original submission separately from the repository root.
+
+```sh
+python -m harness.rp054_validation --solution path/to/solution.json --out validation-054.json
+```
+
+Supply the same solution file used for successful script replay. The output path must be new. The evaluator hashes the supplied bytes, checks the six tables, recomputes the population forecasts from the fitted parameters and frozen histories, then opens the private assays. Invalid evidence stops the command before the join. A valid run reports participant-level joint predictive scores, day-14 coverage bounds, widths, BLQ counts and the omitted-intake sensitivity. A PASS is limited to these schedules. A WITHHOLD decision can be the correct scientific answer. Keep the detailed report and submission hashes evaluator-side. The official rubric scores the public analysis, separately from the biological prediction decision.
+
+See the [technical review](../coverage/reviews/054/README.md) for the alternate numerical integration, incorrect scripts and transfer receipts. Use isolated public exports for fresh testing. All repository files, including the evaluator data, are publicly accessible.

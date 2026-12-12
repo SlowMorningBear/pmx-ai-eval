@@ -11,7 +11,7 @@ The baseline is commit `b5d43e541da7fa7098fdd3a53932037e08e419f3`. It contains 2
 | Domain | What the shipped cases ask | Easy | Standard | Hard | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
 | D1 | Data assembly, endpoint eligibility and NCA | 10 | 9 | 9 | 28 |
-| D2 | Descriptive exposure screens, with six separately graded PopPK substudies | 5 | 10 | 17 | 32 |
+| D2 | Descriptive exposure screens, with seven separately graded PopPK substudies | 5 | 10 | 17 | 32 |
 | D3 | Longitudinal response and exposure-response summaries, with six QSP substudies | 4 | 8 | 16 | 28 |
 | D4 | Observed exposure comparisons in organ impairment or pediatric strata | 5 | 7 | 10 | 22 |
 | D5 | Paired crossover exposure analysis, including 16 DDI and six BE studies | 5 | 8 | 9 | 22 |
@@ -20,7 +20,7 @@ The baseline is commit `b5d43e541da7fa7098fdd3a53932037e08e419f3`. It contains 2
 | D8 | Attainment under prespecified, directly observed exposure scenarios | 3 | 7 | 10 | 20 |
 | **Total** | **Unique catalog tasks** | **40** | **64** | **96** | **200** |
 
-Easy is foundational. Hard combines 72 advanced and 24 challenge cases. Source quality is a separate axis with 20 Classic, 47 A, 71 B and 62 C. The 125 dev and 75 `heldout_rolling` cases and their references are public. Six model families occur in three source-quality variants each. The 18 substudies are already included in the 200 cases. A task can exercise several capabilities. Count it once in its primary domain and once per applicable capability when reporting secondary coverage.
+Easy is foundational. Hard combines 72 advanced and 24 challenge cases. Source quality is a separate axis with 20 Classic, 47 A, 71 B and 62 C. The 125 dev and 75 `heldout_rolling` cases and their references are public. Six model families occur in three source-quality variants each. These 18 substudies and the separate [054 repeat-dose analysis](coverage/reviews/054/README.md) are already included in the 200 cases. A task can exercise several capabilities. Count it once in its primary domain and once per applicable capability when reporting secondary coverage.
 
 A census of the 200 *primary* analysis plans finds 149 oral, 50 IV and one SC study, 170 isolated and 30 repeat regimens, and 199 mg versus one mg/kg dose-basis labels. Ten pediatric studies with mg labels use capped weight-based prescribing. D2, D3 and D7 primary plans all use isolated oral doses. All 26 D6 primary plans use repeat IV doses. A separate model substudy can have other dosing schedules. These imbalances identify specific work to commission. Study setting, disease labels and number of observations alone cannot establish that a task tests model fitting, extrapolation or a treatment decision.
 
@@ -176,6 +176,6 @@ python -m synthetic_factory.verify_release \
 
 The inventory command verifies per-task hashes and metadata against the shipped CSV. Run `python -m harness.bank_inventory --write` after an intentional case change with the changed set of task paths staged, review the diff and commit the new inventory with the case. The last command checks its documented endpoint scope. Additional independent model and decision checks are required in phase 4.
 
-**Current hand-off.** The [phase 1 review](coverage/gaps.md) records the 200-task census, design gaps, independent scope review and assigned slots. Phase 2 has [a real smoke run and hand-computable fixtures](calibration/phase2/README.md). The public helper-file instructions have been repaired. The [commissioning briefs](coverage/study_briefs.md) assign 17 candidate slots across all twelve jobs. The [phase 4 log](coverage/PHASE4.md) records technical reviews of 006, 088, 174, 199 and 200. Freeze and independently review each remaining protocol before its build. Complete the outstanding package checks on matched exports before claiming comparative evidence. Scientific qualification remains open.
+**Current hand-off.** The [phase 1 review](coverage/gaps.md) records the 200-task census, design gaps, independent scope review and assigned slots. Phase 2 has [a real smoke run and hand-computable fixtures](calibration/phase2/README.md). The public helper-file instructions have been repaired. The [commissioning briefs](coverage/study_briefs.md) assign 17 candidate slots across all twelve jobs. The [phase 4 log](coverage/PHASE4.md) records technical reviews of 006, 054, 088, 174, 199 and 200. Freeze and independently review each remaining protocol before its build. Complete the outstanding package checks on matched exports before claiming comparative evidence. Scientific qualification remains open.
 
 See the [run guide](../RUN_BENCHMARK.md), [calibration checkpoint](calibration/v3_checkpoint.md), [external comparators](calibration/external_v22/README.md), [controlled source revisions](calibration/catalog_transfer.md), [historical design archive](history/README.md), and [historical six-task Devin receipts](calibration/historical_devin/README.md).

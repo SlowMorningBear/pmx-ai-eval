@@ -14,6 +14,8 @@ This research preview ships all 200 case bundles, including the inputs, study in
 
 The development plan identifies twelve clinical pharmacology and PMx jobs and the evidence needed to claim coverage of each. [Task 006](tasks/d1_tiera_006/prompt.md) now tests seven days of oral dosing alongside the original single-dose analysis. The new cohort asks the agent to keep valid individual intervals while excluding incomplete courses from the paired comparison. Rerun this task before comparing agents across the revision. [Review and recovery log](docs/coverage/PHASE4.md)
 
+[Task 054](tasks/d2_tierc_054/prompt.md) adds a separate repeat-dose oral PopPK study. Reconcile daily administrations, compare three models, then freeze forecasts for 48 new participants. Validation assays are withheld from the agent export. [Scientific checks and plots](docs/coverage/reviews/054/README.md)
+
 [Task 088](tasks/d3_tierc_088/prompt.md) asks the agent to reconstruct daily exposure through day 14, distinguish missing follow-up from an observed negative result, and estimate separate associations with response and incident safety events. [Profile review and independent results](docs/coverage/reviews/088/README.md)
 
 [Task 174](tasks/d7_tierc_174/prompt.md) adds three independent panels to the original held-out PK exercise. Compare two residual models, handle censored assays and check prediction bands without refitting on validation outcomes. Rerun 174 before comparing revisions. Inspect [joint diagnostic qualification](docs/calibration/catalog_transfer.md#individual-pk-diagnostics-in-174) alongside the score. [Plots and independent recalculation](docs/coverage/reviews/174/README.md)
@@ -115,6 +117,14 @@ with separate output directories. A sample score describes those selected
 tasks. Other CLIs can use the same selection through
 [the external harness workflow](RUN_BENCHMARK.md#other-headless-harnesses).
 
+For task 054, after normal grading, the evaluator can check the frozen forecasts against held-back assays from the repository root. Supply the submitted solution file and a new report path.
+
+```sh
+python -m harness.rp054_validation --solution path/to/solution.json --out validation-054.json
+```
+
+Keep the checkout and report outside the agent workspace. The command checks all six repeated-dose tables before joining assays and records the submission hash. Its decision describes prediction on these schedules. It does not change the task score or replace script replay. Select 054 by task ID for this exercise. The original model-family sampler still selects its 18 matched variants.
+
 Reuse a crossover or structural PK submission to check whether its script
 recomputes results after changes to sample adjudication, administration,
 or validation concentrations. [Run the catalog transfer check](docs/calibration/catalog_transfer.md).
@@ -146,9 +156,10 @@ Run the audit suite with `python -m unittest discover -s tests -v`. To regenerat
 
 Rubric 3 scores all 200 tasks in five components. The design difficulty
 distribution is 40 foundational, 64 standard, 72 advanced, and 24 challenge.
-Data quality remains a separate attribute. Eighteen tasks also include a
-separately scoped, graded model substudy. The model substudies cover six
-families across PopPK, PBPK, and QSP, with an A, B, and C variant per family.
+Data quality remains a separate attribute. The 19 graded modeling substudies
+include 18 matched cases across six PopPK, PBPK and QSP families, with an A,
+B and C variant per family. Task 054 adds a repeated oral PopPK design.
+Task 174 has a separate model diagnostic exercise.
 See the [rubric 3 calibration and release notes](docs/calibration/v3_checkpoint.md)
 for the evaluation workflow, reference verification, and current agent results.
 The internal trials show an observed score ceiling between the medium and

@@ -107,6 +107,19 @@ class Oral054(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_054(TASK, e)
 
+    def test_conditioning_on_validation_assays_is_detected(self):
+        # Deliberately center each forecast on the very observation it should predict.
+        values = pd.read_csv(TASK/"grader/validation/assays.csv").set_index("record").ng_ml
+        altered = deepcopy(self.evidence)
+        for row in altered["rp_forecast"]:
+            y = values[row["record"]]
+            if pd.notna(y):
+                ratio = y/row["median"]
+                for k in ("lower", "median", "upper"):
+                    row[k] *= ratio
+        with self.assertRaisesRegex(ValueError, "rp_forecast"):
+            validate_054(TASK, altered)
+
     def test_source_controls(self):
         for variant in ("validation_assay", "validation_dose"):
             with TemporaryDirectory() as tmp:

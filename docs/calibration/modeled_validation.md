@@ -122,4 +122,8 @@ The [088 report](https://github.com/SlowMorningBear/pmx-ai-eval/blob/e18b7bff409
 
 ### Individual residual model qualification
 
-The [current report](v3_full_reference_report.json.gz) includes the separate 174 diagnostic panels. All 200 reference replays passed, with 199 results identical to the 088 report. Uncompressed SHA-256 is `9a6b2c98e77c2123c5ada4e38afa78eb1566d6f21a9580327ca7a0b8c862c586`. See [independent checks and scope](../coverage/reviews/174/README.md).
+The [174 report](https://github.com/SlowMorningBear/pmx-ai-eval/blob/e9639edad8131f9a27789043785fdb7ec672685d/docs/calibration/v3_full_reference_report.json.gz) includes the separate 174 diagnostic panels. All 200 reference replays passed, with 199 results identical to the 088 report. Uncompressed SHA-256 is `9a6b2c98e77c2123c5ada4e38afa78eb1566d6f21a9580327ca7a0b8c862c586`. See [independent checks and scope](../coverage/reviews/174/README.md).
+
+### Repeated oral population model
+
+The [current report](v3_full_reference_report.json.gz) includes the repeated oral experiment in 054. All 200 references passed with 199 results unchanged from the 174 report. Replaying 054 after the source guard change reproduced its updated receipt exactly. Uncompressed SHA-256 is `500ba9b851c0d9a708d5a509b1365d4af92332ae4198adcbbd8856fe7234303f`. The [separate prospective evaluation](../coverage/reviews/054/README.md) uses a frozen forecast and withheld assays.

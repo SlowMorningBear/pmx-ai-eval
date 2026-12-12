@@ -47,3 +47,24 @@ After sealing the calibration results and all forecasts, the independent analyst
 Run `python -m docs.coverage.reviews.054.render` with matplotlib after the forecast freeze. The [retained profiles](profiles.png) include early collections and pronounced late excursions, e.g. standard schedule day 7. Do not remove these without confirmed disposition. Separated panels avoid drawing unobserved lines through the interruption. The [day-14 plot](intervals.png) shows both tails of the new-subject distribution and censoring. The lower coverage bounds are 86.25% for standard, 97.5% for reduction and 90% after resumption. No samples were collected during the hold, and the 16 participants per schedule do not establish population calibration. The decision is specific to this synthetic screen.
 
 Independent review flagged three generalization gaps. Dosing records with unresolved amount or time now suppress only the affected calibration likelihood and later forecasts. The unused suffix of a validation history never contributes a scored prediction. Rejected specimens need no private outcome. Invalid forecast bounds are refused even within numerical tolerance. Tests also cover duplicates and outcomes with missing retained keys. An initial source-control test compared NumPy scalar forecasts directly to JSON. Serializing at the transfer boundary restored the same type checks used by submissions, with no change in scientific tolerances.
+
+## Complete script controls and disposition · 2026-12-12
+
+Run `python -m docs.coverage.reviews.054.controls` to replay only trusted local test scripts. Run `python -m unittest discover -s tests -p test_rp054.py` for seven targeted checks. The [frozen evaluator report](validation.json.gz) records the reference solution hash and held-back outcomes summarized by schedule. [Evaluator commands](../../../calibration/catalog_transfer.md#repeated-oral-validation-in-054) distinguish the task score from the predictive decision.
+
+The [preliminary test](preliminary_controls.json) found that an incorrect validation dose also removed credit from correct calibration likelihoods. Commit 822f840 removed cross-partition scoring dependencies. Population and numerical evidence now earn separate points. All six groups must pass for the subsequent evaluator-only check. These [final results](controls.json) come from complete script replays of controlled errors, with the same submitted code on each source revision.
+
+| Script | Original | Validation dose correction | Private assay change |
+| --- | ---: | ---: | ---: |
+| Reference | 100 | 100 | 100 |
+| Copy six baseline arrays | 100 | 91.90 | 100 |
+| Reset carried amounts daily in forecasts | 95.26 | 95.26 | 95.26 |
+
+Changing one validation dose altered 20 subsequent forecasts and four participant-model scores. Changing one private assay altered only four such scores. The copied answers lost dose and forecast credit only on the dose change. The reset script kept 36.77% of forecast credit because first-dose predictions and some later values agreed. Its high overall score obscures this error. Review forecast groups and the separate evidence gate before considering a deployment decision.
+
+| Area | Disposition | Remaining work |
+| --- | --- | --- |
+| Source and history | Verified alongside blinded first-period reconstruction, draw hashes, two source changes and review of unresolved histories | New sources reopen reconciliation |
+| Numerical calculation | Qualified for this fixed model set and design using independent quadrature, state checks, keyed comparisons and holdout scores | Broader structural assumptions require new tests |
+| External plausibility | Restricted to the simulated schedules and conditions documented in [analogs.md](analogs.md) | No human clinical sign-off or prescribing use |
+| Scoring and reproducibility | Original screen preserved. Alternative numerical results accepted. Incorrect scripts lose their corresponding evidence credit | Public data require isolated exports. Verify discrimination with fresh agents |
