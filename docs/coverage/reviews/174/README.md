@@ -17,3 +17,7 @@ Four samples were excluded by adjudication. Eight participants received reduced 
 For the first-order oral model let k = (CL/F)/(V/F). Exchanging k and ka while setting V/F to (CL/F)/ka leaves the curve unchanged at the same apparent clearance. At 480 positive times the maximum absolute log difference was below 2e-14. The alternative fit found V/F around 74.34 L with ka near 1.05/h in the candidate and V/F around 8.84 L with ka near 0.125/h in the unrestricted comparator. Both score about 0.963 log RMSE on holdout. A single isolated occasion cannot identify induction.
 
 Preserve the original split. Use a controlled companion for testing residual model repair. Never grade an unidentifiable parameter branch as unique or condition population predictions for new participants on held-out outcomes.
+
+## Checkpoint 2 · Controlled experiment
+
+The [frozen plan](plan.md) precedes generation. Regenerate via synthetic_factory.diagnostic_sources.write_diagnostic and verify [source hashes](source.sha256) in the resulting task. Three independent panels of 160 each use a typical 74 L volume and 0.12/h elimination rate close to the locally supported oral branch. The source generator sets a 0.32 log-scale subject SD. A uses constant 0.21 measurement SD, B uses 0.12 then 0.40, C has no late support. No subject-level estimate transfers to the historical analysis. These controlled experiments test error handling and qualification, not external clinical calibration.
