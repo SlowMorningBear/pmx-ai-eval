@@ -13,3 +13,7 @@ A second analyst with only public task materials saved [independent calculations
 ## Decision
 
 The fixed 336-hour spacing in the ledger covers isolated occasions by protocol. Elapsed times reset. No continuous dosing history connects these profiles. The benchmark cannot ask for a longitudinal clearance change from this study alone. Keep the entire historical analysis and cohort accounting separate. The controlled extension needs dose-by-dose inputs, explicit holds, prospectively locked participants and identifiable prediction targets.
+
+## Prospective design checkpoint
+
+[Design under review](design.md) and [locked enrollment](enrollment.csv) precede simulation and selection of an outcome seed. Recreate the latter with `python docs/coverage/reviews/054/allocate.py`. A separate tabulation confirmed 24 sparse and eight rich calibration subjects, 12 sparse and four rich validation subjects per schedule. The independent protocol review identified three issues. The revision defines an adaptation process that decays during holds, distinguishes unsupervised intake from unresolved records, and freezes calibration estimates for the adherence sensitivity. The [design hashes](design.sha256) apply only to this checkpoint. Public analog review, source generation, runtime and precision tests and independent model validation remain open.
