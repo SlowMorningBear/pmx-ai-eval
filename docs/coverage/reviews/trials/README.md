@@ -45,3 +45,22 @@ The script checks proportions against the shipped percentages within 0.0000001 p
 The independent design reviewer identified three weaknesses before generation. Independent binary endpoints with the correct marginal risks move any single joint probability by at most 0.00880. The original 0.08 screen could accept this shortcut. The revised protocol includes a pooled, within-exposure dependence statistic with nonoverlapping four-SE design bands. Both hypothetical oral arms now draw from the same supported 100 mg population. Exposure comparability and overlap are required. The dropout control tests cumulative loss and arm-level composite invariants. The probability of selecting no regimen is reported without forcing a particular direction.
 
 Under the analytic exchangeable null, the probability of any significant higher-dose comparison before selection filters is 0.030588 in 199 and 0.036668 in 200. These probabilities account for the shared control. They are separate from the chance of selecting any particular dose. A second check compares every conditional rejection boundary to a direct one-sided Fisher test. External generalizability, prospective outcomes and candidate performance remain unverified.
+
+## Checkpoint 3 · First-draw qualification inputs
+
+The generator uses the frozen replicate 0 streams. Files are staged outside the candidate bank. Generate them in an empty directory and check the [hashes](panels.sha256) on the generation platform (NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0). Compressed bytes may differ across platforms. The [qualification receipt](qualification.json) includes the two hypothetical support lists. Reproduce from the checkout root with the project installed.
+
+```sh
+study=$(mktemp -d)
+python - "$study" <<'PY'
+import sys
+from pathlib import Path
+from synthetic_factory.trial_panels import write_panels
+for task in ("d8_tierc_199", "d8_tierc_200"):
+    write_panels(Path(sys.argv[1])/task, task)
+PY
+(cd "$study" && sha256sum -c -) < docs/coverage/reviews/trials/panels.sha256
+python docs/coverage/reviews/trials/qualify.py "$study"
+```
+
+The first generated crossover panel supports the hypothetical projection on 606 of the 632 historical donors. Keep the other 26 in the observed analysis. Validation mean log error was −0.01043, log RMSE was 0.15099 and nominal 90% residual coverage was 89.375%. The two measured dependence statistics were 0.004025 and 0.005398. These are internal consistency checks against a specified synthetic mechanism. They provide no clinical validation of the hypothetical 150 mg regimen.
