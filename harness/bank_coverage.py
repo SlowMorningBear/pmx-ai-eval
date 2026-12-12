@@ -1,0 +1,176 @@
+"""Reconcile the bank's public contracts with rubric groups and frozen replay receipts."""
+
+import argparse
+import csv
+import gzip
+import io
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from harness.bank_inventory import ROOT
+
+COVERAGE = ROOT / "docs/coverage"
+CALIBRATION = ROOT / "docs/calibration"
+MODEL_GROUPS = {"model_scope", "model_fit", "model_prediction"}
+# Work products use the master plan's job numbers. A screen gets its own scope.
+PRIMARY = {
+    "D1": ("02", "period-1 NCA", "n_reliable_aucinf"),
+    "D2": ("03.screen", "descriptive exposure association", "model_scope"),
+    "D3": ("04", "sampled PD change and lag", "n_paired_baseline_and_postdose"),
+    "D4": ("06", "observed exposure contrast", "dose_decision"),
+    "D5": ("07", "paired crossover inference", "decision"),
+    "D6": ("08", "observed ADA and exposure", "rp2d_status"),
+    "D7": ("09", "aggregate structural PK validation", "identifiability_limit"),
+    "D8": ("11", "direct cohort attainment", "attainment_decision"),
+}
+MODELS = {
+    "poppk": ("03.fit", "subject-marginal PopPK", "subject_id/sample_id"),
+    "qsp": ("05", "QSP schedule calibration", "schedule_id/time/endpoint"),
+    "pbpk": ("10", "reduced PBPK projection", "source_id/scenario_id"),
+}
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def case_rows(task, report, jobs):
+    name = task["task_id"]
+    base = ROOT / "tasks" / name
+    plan = read_json(base / "docs/analysis_plan.json")
+    truth = read_json(base / "grader/ground_truth.json")
+    gold = read_json(base / "grader/gold_solution/solution.json")
+    schema = read_json(base / "solution_schema.json")["properties"]
+    details = report["details"]
+    receipts = details["evidence_checks"]
+    groups = truth["evidence_rubric"]["groups"]
+    sections = schema["benchmark_evidence"]["properties"]
+    tables = {g["evidence"] for g in groups if "evidence" in g}
+    metric_keys = {m for g in groups for m in g.get("metrics", [])}
+    required = {m for g in groups for m in g.get("required_metrics", [])}
+    metric_keys.update(required)
+    metrics = truth["expected_metrics"]
+    check(name == report["task_id"] == plan["task_id"] == truth["task_id"], name)
+    check(report["rubric_version"] == truth["evidence_rubric"]["version"] == 3
+          and report["final_score"] == 100 and details["replay_status"] == "completed", name)
+    check(tables == sections.keys() == gold["benchmark_evidence"].keys(), name + " evidence")
+    check(metric_keys == metrics.keys() == details["metric_checks"].keys(), name + " metrics")
+    check(set(receipts) == {g["id"] for g in groups} and len(groups) == len(receipts), name)
+    for group in groups:
+        receipt = receipts[group["id"]]
+        check(receipt["credit"] == 1 and receipt["dimension"] == group["dimension"]
+              and receipt["weight"] == group["weight"], name + " score group")
+        if "evidence" in group:
+            if group.get("required_metrics"):
+                check(set(group["required_metrics"]) == receipt["metric_status"].keys(), name)
+            rows = gold["benchmark_evidence"][group["evidence"]]
+            check(len(rows) == receipt["matched_rows"] == receipt["expected_rows"], name)
+        else:
+            check(set(group["metrics"]) == receipt["metric_status"].keys(), name)
+    ops = details["operations_review"]["checks"]
+    check(all(ops.values()) and ops.keys() == truth["expected_operations_review"].keys()
+          == schema["operations_review"]["properties"].keys(), name + " operations")
+    public = "prompt.md + solution_schema.json"
+    contract = base / "docs/evaluation_contract.json"
+    if contract.exists():
+        check(read_json(contract)["sections"].keys() == tables, name + " public sections")
+        public = "docs/evaluation_contract.json + solution_schema.json"
+
+    domain = task["domain"]
+    job, product, decision = PRIMARY[domain]
+    family = task["modeled_substudy"]
+    modeled = family != "none"
+    check((tables & MODEL_GROUPS) == (MODEL_GROUPS if modeled else set()), name + " model")
+    # These conservative grouping keys identify reusable analysis designs, not
+    # independent replications. Primary route and regimen never describe the model cohort.
+    design = {"D1": plan["route"], "D4": plan.get("population"),
+              "D5": plan["dose_comparison"], "D7": metrics.get("identifiability_limit"),
+              "D8": plan["regimen"]}.get(domain, "shared")
+    core = [g["id"] for g in groups if g.get("evidence") not in MODEL_GROUPS]
+    sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
+    common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
+                  source_tier=task["source_tier"], design_difficulty=task["design_difficulty"],
+                  reporting_band=task["reporting_band"], split=task["split"],
+                  primary_route=plan["route"], primary_regimen=plan["regimen"],
+                  dose_basis=plan["dose_basis"], primary_population=plan.get("population", "parallel"),
+                  tail_review="pk_tail_review" in details,
+                  scorer_lineage="rubric-3", evidence_commit="350fb2649f83226abb6609dda73287b841286014",
+                  evidence_path=f"tasks/{name}/grader/ground_truth.json", public_contract=public, review_record="docs/coverage/gaps.md")
+
+    def record(code, scope, product, design_id, source, keys, groups, targets, result):
+        return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
+                    work_product=product, design_id=design_id, source_files=source,
+                    source_keys=keys, score_group="|".join(sorted(groups)),
+                    scored_fields="|".join(sorted(targets)), reference_signal=result,
+                    metrics_required_by_table="|".join(sorted(required))
+                    if scope == "primary" else "", coverage_state="graded", **jobs[code])
+
+    yield record("01", "cross-cutting", "ledger reconciliation", plan["dose_comparison"],
+                 sources, "subject/period/nominal time", ["operations_review"], ops,
+                 "confirmed exclusions=" + str(len(truth["expected_sample_actions"])))
+    yield record(job, "primary", product, domain + "/" + design, sources, "subject/period",
+                 core, metric_keys, f"{decision}={metrics[decision]}")
+    if modeled:
+        model = read_json(base / "docs/model_plan.json")
+        declared = model["family"]
+        if declared == "QSP":
+            declared = "qsp_" + model["model_id"]
+        check(declared == family, name + " family")
+        files = ["data/model/" + f for f in model["source_files"]]
+        check(all((base / f).is_file() for f in files), name + " substudy sources")
+        code, label, keys = MODELS[family.split("_")[0]]
+        scope = gold["benchmark_evidence"]["model_scope"]
+        signals = sorted({row.get("code") or row.get("status") or row["profile_assessment"] for row in scope})
+        yield record(code, "substudy", label, family, "|".join(files), keys, MODEL_GROUPS,
+                     MODEL_GROUPS, "|".join(signals))
+
+
+def csv_bytes(rows):
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue().encode()
+
+
+def build():
+    with (CALIBRATION / "bank_inventory.csv").open() as stream:
+        tasks = list(csv.DictReader(stream))
+    with (COVERAGE / "jobs.csv").open() as stream:
+        jobs = {row.pop("job_id"): row for row in csv.DictReader(stream)}
+    with gzip.open(CALIBRATION / "v3_full_reference_report.json.gz") as stream:
+        results = json.load(stream)["results"]
+    reports = {r["task_id"]: r["report"] for r in results}
+    check(len(tasks) == len(reports) == len(results)
+          and {t["task_id"] for t in tasks} == reports.keys(), "Different task rosters")
+    rows = [row for task in tasks for row in case_rows(task, reports[task["task_id"]], jobs)]
+    counts = defaultdict(Counter)
+    for row in rows:
+        counts[row["job_id"], row["design_id"], row["source_tier"]][row["reporting_band"]] += 1
+    matrix = [dict(job_id=job, design_id=design, source_tier=tier,
+                   easy=n["easy"], standard=n["standard"], hard=n["hard"], total=sum(n.values()))
+              for (job, design, tier), n in sorted(counts.items())]
+    return {"register.csv": csv_bytes(rows), "matrix.csv": csv_bytes(matrix)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="Regenerate both coverage tables")
+    args = parser.parse_args()
+    for name, content in build().items():
+        path = COVERAGE / name
+        if args.write:
+            path.write_bytes(content)
+        elif path.read_bytes() != content:
+            parser.error(f"Stale coverage file: {path}")
+        print(f"{name}: {len(content.splitlines()) - 1} rows")
+
+
+if __name__ == "__main__":
+    main()

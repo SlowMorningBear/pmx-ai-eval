@@ -20,6 +20,8 @@ jobs:
         run: pip install -e .
       - name: Verify the published task inventory
         run: python -m harness.bank_inventory
+      - name: Reconcile coverage with scored evidence
+        run: python -m harness.bank_coverage
       - name: Run full 200-project regulatory & harness audit suite
         run: python3 -m unittest discover -s tests -v
       - name: Replay calibration, modeled and revised references
