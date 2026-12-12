@@ -1,0 +1,13 @@
+job_id,scientific_question,intended_use,known_limits,proposed_negative_control,owner,next_action,generator_lineage
+01,Which participants and samples contribute?,Reconcile assigned and observed cohorts,Counts and selected actions only,Delete an unresolved rise,Clinical data lead,Test source precedence,clinical_records
+02,Which exposure endpoints are evaluable?,Summarize period one,No steady-state inference,Use nominal endpoints after early collection,NCA lead,Add actual repeat dosing,reference_exposure
+03.screen,Is exposure associated with renal function?,Screen dose-normalized exposure,Descriptive regression only,Use assigned dose after reduction,PopPK lead,Verify complete cases,reference_workflow
+03.fit,Can the model predict held-back subjects?,Estimate a prespecified population model,Restricted model family,Condition on validation outcomes,PopPK lead,Add sparse repeat schedules,release_poppk
+04,When is the observed response extremum?,Compare response with sampled PK timing,No causal efficacy inference,Ignore baseline eligibility,PKPD lead,Add longitudinal clinical endpoints,reference_workflow
+05,What parameter and schedule predictions have support?,Qualify a synthetic dynamical model,Conditional finite grid,Certify an unsupported trajectory,QSP lead,Check independent calibration and interval limits,release_qsp
+06,How does observed exposure differ across strata?,Assess subgroup exposure,No dose target,Extrapolate across an unsupported age band,Special populations lead,Test transportability,reference_workflow
+07,What paired contrast and decision are supported?,Estimate crossover ratios and intervals,No dedicated food-effect comparison,Use randomized count for the paired SE,Crossover lead,Add meal assignment and time,clinical_crossover
+08,Who has an observed ADA response?,Audit follow-up and biologic exposure,No comparative benefit-risk analysis,Classify missing visits as negative,Biologics lead,Introduce supported SC comparison,reference_workflow
+09,How well does a structural model predict held-out bins?,Check fit and identifiability,Aggregate curves only,Refit using holdout subjects,Model evaluation lead,Develop individual-level diagnostics,diagnostic_challenge
+10,Which physiological scenarios support a projection?,Predict response under specified physiology,Reduced system with conditional inputs,Impute an unsupported partition ratio,PBPK lead,Validate amounts and withholding,release_pbpk
+11,Which observed dose meets the exercise criterion?,Estimate direct cohort attainment,Resampling observed cohorts only,Scale into an unobserved arm,Trial simulation lead,Commission prospective operating characteristics,trial_scenarios
