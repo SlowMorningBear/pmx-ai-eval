@@ -37,7 +37,7 @@ Design groups pool seeds and quality variants. For 01 they use source study desi
 
 ## Assigned development queue
 
-The slots below are proposed for versioned extensions. Preserve current primary outputs or document a migration. First address missing decisions with high consequences, then diversify designs and perform independent qualification. Owners are accountable roles for future work. Each row requires a public study brief, a separate answer, a valid alternative, the listed failure test and a source revision under the [review procedure](../BANK_MASTER_PLAN.md). These plans have no credit in the current matrix.
+The [study commissions](study_briefs.md) specify the work products and independent tests for all 17 slots below. The slots are proposed for versioned extensions. Preserve current primary outputs or document a migration. First address missing decisions with high consequences, then diversify designs and perform independent qualification. Owners are accountable roles for future work. Each row requires a public study brief, a separate answer, a valid alternative, the listed failure test and a source revision under the [review procedure](../BANK_MASTER_PLAN.md). These plans have no credit in the current matrix.
 
 | Priority and job | Candidate slots | Owner and study brief | Failure or reversal to demonstrate |
 | --- | --- | --- | --- |
