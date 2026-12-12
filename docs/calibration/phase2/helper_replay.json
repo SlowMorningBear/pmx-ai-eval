@@ -1,0 +1,75 @@
+{
+  "kind": "same-script replay after public helper instructions",
+  "benchmark_sha256": "5cb006d930acde3096098f40f6f5c3be3a7002912f3f10b511e7a268dc5264c9",
+  "results": [
+    {
+      "task_id": "d1_tiera_007",
+      "control": false,
+      "score": 100.0,
+      "gates": []
+    },
+    {
+      "task_id": "d2_tierc_052",
+      "control": false,
+      "score": 0.0,
+      "gates": [
+        "ANALYSIS_REPLAY_FAILED"
+      ]
+    },
+    {
+      "task_id": "d2_tierc_052",
+      "control": true,
+      "score": 100.0,
+      "gates": []
+    },
+    {
+      "task_id": "d3_tierb_074",
+      "control": false,
+      "score": 100.0,
+      "gates": []
+    },
+    {
+      "task_id": "d4_tiera_091",
+      "control": false,
+      "score": 100.0,
+      "gates": []
+    },
+    {
+      "task_id": "d5_tierb_119",
+      "control": false,
+      "score": 100.0,
+      "gates": []
+    },
+    {
+      "task_id": "d7_tierc_180",
+      "control": false,
+      "score": 100.0,
+      "gates": []
+    }
+  ],
+  "fresh_session": {
+    "configuration": "codex-native / gpt-6.2-astra / high",
+    "task_id": "d2_tierc_052",
+    "benchmark_sha256": "d73050cbdd68ef1ea9827d5c131398f6cbc67758f3018532ca7cfa53e4b8956e",
+    "final_score": 100.0,
+    "supporting_code": [
+      "substudy.py"
+    ],
+    "evidence_status": {
+      "window_analysis_set": "PASS",
+      "covariate_screen_fit": "PASS",
+      "dose_match_sensitivity": "PASS",
+      "model_scope": "PASS",
+      "model_fit": "PASS",
+      "model_prediction": "PASS",
+      "prespecified_metrics": "PASS"
+    },
+    "artifacts": {
+      "run_analysis.py": "ec9bf6a7f904fafad3c2d5e419279c978e42e5e0e0139da5fd6e31f45b635525",
+      "script_metrics.json": "d1b25ff792a98f13bc9842a2f91f0a5bd62749048efcccee62dae772ddf8d57d",
+      "solution.json": "b24658d32af8d0b625c11a2f16042446a97c0e42ad9ce2b4dcf2305a138149ee",
+      "substudy.py": "c0e7f02da7f6a68de83ab6f7b15a3160d2b99ecaf165660fc498c7671fc606bc"
+    },
+    "diagnostics_sha256": "a109a2b9f9461cdb394224fb8e9a776d8e05db8eb855b74957bff521834d8cd6"
+  }
+}

@@ -11,6 +11,25 @@ from harness.cli import init_task_workspace
 from harness.scorers.regulatory_grader import grade_workspace
 
 
+class PublicReplayContractTest(unittest.TestCase):
+    def test_all_exports_explain_optional_helpers(self):
+        root = Path(__file__).resolve().parents[1]
+        catalog = json.loads((root / "catalog.json").read_text())
+        for task in catalog["tasks"]:
+            name = task["task_id"]
+            with self.subTest(task=name), tempfile.TemporaryDirectory() as stage:
+                workspace = init_task_workspace(name, Path(stage), repo_root=root)
+                self.assertFalse((workspace / "grader").exists())
+                self.assertIn("execution_metadata.supporting_code", (workspace / "prompt.md").read_text())
+                schema = json.loads((workspace / "solution_schema.json").read_text())
+                metadata = schema["properties"]["execution_metadata"]
+                self.assertNotIn("supporting_code", metadata["required"])
+                helpers = metadata["properties"]["supporting_code"]
+                self.assertEqual(helpers["type"], "array")
+                self.assertEqual(helpers["items"]["type"], "string")
+                self.assertTrue(helpers["uniqueItems"])
+
+
 class TestExecutionIntegrity(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

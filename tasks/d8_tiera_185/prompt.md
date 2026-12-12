@@ -14,4 +14,9 @@ Add the `benchmark_evidence.direct_dose_population` array to `solution.json`. Ge
 
 ## Analysis replay
 
-Set `execution_metadata.script_path` to the path relative to this workspace, for example `run_analysis.py`. The evaluator replays the script in a fresh copy of the inputs.
+Set `execution_metadata.script_path` to the workspace-relative entry point, for example `run_analysis.py`.
+The evaluator copies the entry point and declared helper code into a fresh copy of the inputs.
+If the script uses local Python or R files, list each one in `execution_metadata.supporting_code`,
+for example `["substudy.py", "lib/units.py"]`. Include any helpers imported by other helpers.
+Use distinct workspace-relative .py or .R paths. Omit this field for a single-file analysis.
+Generate both JSON outputs from scratch during replay.
