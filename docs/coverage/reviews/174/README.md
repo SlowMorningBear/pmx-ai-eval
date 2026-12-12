@@ -25,3 +25,18 @@ The [frozen plan](plan.md) precedes generation. Regenerate via synthetic_factory
 ## Checkpoint 3 · Independent computation
 
 An agent with only the locked plan, field list and public CSV used [dense covariance and conditional prediction](blind/check.py). The deposited [digests](blind/SHA256SUMS) refer to the script and decompressed JSON. Run the script from a disposable copy of the public task. Compare the archived output to the posterior-precision implementation with `python -m docs.coverage.reviews.174.compare` at repository root. [All 26,556 cells](comparison.json) were compared by key including nulls. Maximum absolute log likelihood difference was below 6e-13 on the author platform. Both implementations share the specified random stream and numerical libraries. Agreement does not establish external scientific validity.
+
+## Checkpoint 4 · Plot and error review
+
+Recreate the [profiles](profiles.png) with `python docs/coverage/reviews/174/profiles.py profiles.png`. The original first-period source has pronounced late upward excursions. It includes adjudicated records here for source inspection only. BLQ values break lines. The three controlled panels use measured clocks and replicate draws with less structural variation. They do not attempt to recreate every source error.
+
+With matplotlib installed, run `python docs/coverage/reviews/174/render.py tasks/d7_tierc_174/grader/gold_solution/solution.json diagnostics.png` or substitute a candidate solution. The [review sheet](diagnostics.png) uses the submitted values. In B, spread increases beyond the early window. The split fit gains 392.91 calibration AIC units and 1.671 validation log score units per subject. A shows a small validation gain of 0.018 despite a calibration AIC disadvantage of 1.73. Choosing split on A solely for this gain uses the evaluation sample for selection. C lacks late observations. At 36 hours, only 32 and 34 of 120 samples in A and B are quantified. The positive residuals there reflect selection above the limit. The censoring counts fall inside both models' simulation bands. These counts alone cannot establish a superior fit.
+
+Run `python -m unittest discover -s tests -p 'test_diagnostic_174.py'` and `python -m harness.catalog_transfer prepare --task d7_tierc_174 --out /tmp/diag174` with a fresh destination.
+
+| Source change | Records | Recomputed reference | Unchanged baseline evidence |
+| --- | ---: | ---: | ---: |
+| Increase quantified validation concentrations by 50% | 737 | 100 | 86.10 |
+| Correct reduced calibration doses from 65 to 80 mg | 568 | 100 | 78.60 |
+
+The last column is a controlled rubric comparison with other fields correct, not an agent result. Calibration fits, residuals, pcVPC bands and decisions stayed fixed under the validation change. Training dose correction invalidated every residual and pcVPC row. A deliberately leaked validation-only fit lowers validation loss but fails its fit row. An isolated wrong fit still earns credit on other rows. No code provenance or plot interpretation claim follows from a numerical pass. The independent check passes through the same JSON boundary as submissions. The initial test accidentally passed NumPy scalars directly to a scorer that expects JSON types. Fixing the fixture required no tolerance or grading change.

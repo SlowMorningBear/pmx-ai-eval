@@ -38,6 +38,7 @@ CHANGES = {
     "d1_tiera_006": {"withdraw_seventh_dose": "RC003"},
     "d5_tierc_128": {"confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
     "d5_tierc_132": {"confirmed_sample_loss": (1, 2), "reconciled_administered_dose": (3,)},
+    "d7_tierc_174": {"validation_shift": 1.5, "correct_calibration_dose": 80},
     "d7_tierc_178": {"heldout_assay_rescale": 1.25},
     "d8_tierc_199": {"break_dependence": None},
     "d8_tierc_200": {"break_dependence": None, "inflate_validation": None},
@@ -203,9 +204,45 @@ def _withdraw_seventh_dose(target, original, subject):
     return revised, {"dose_id": index["dose_id"], "observed_pairs": n}
 
 
+def _diagnostic_change(task, target, variant, change):
+    path = target / "data/diagnostic/samples.csv"
+    columns, rows = _load_ledger(path)
+    validation = variant == "validation_shift"
+    edited = 0
+    for row in rows:
+        if validation and row["partition"] == "validation" and row["blq"] == "0":
+            row["concentration"] = str(float(row["concentration"])*change)
+        elif not validation and row["partition"] == "calibration" and row["actual_mg"] == "65":
+            row["actual_mg"] = str(change)
+        else:
+            continue
+        edited += 1
+    _save_ledger(path, columns, rows)
+    original = evaluate_expanded_task(task)
+    revised = evaluate_expanded_task(target)
+    before, after = [x["benchmark_evidence"] for x in (original, revised)]
+    changed = {key for key in before if before[key] != after[key]}
+    expected = {"diag_fit", "diag_choice"}
+    if not validation:
+        expected.update(["diag_vpc", "diag_residual"])
+    if not edited or changed != expected or original["metrics"] != revised["metrics"]:
+        raise ValueError(f"Unexpected changes in {variant} {changed}")
+    if validation:
+        for table, field in (("diag_fit", "validation_nll"), ("diag_choice", "validation_gain")):
+            for a, b in zip(before[table], after[table], strict=True):
+                if any(b[k] != v for k, v in a.items() if k != field):
+                    raise ValueError("Validation outcomes leaked into calibration")
+                if a[field] is not None and a[field] == b[field]:
+                    raise ValueError("Revised outcomes did not affect validation")
+    truth = _read_json_object(task / "grader/ground_truth.json")
+    return _verify_variant(task, target, variant, dict(records_changed=edited, change=change), truth, revised)
+
+
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
+    if variant in {"validation_shift", "correct_calibration_dose"}:
+        return _diagnostic_change(task, target, variant, change)
     if variant in {"shift_reduction", "prior_event"}:
         original = evaluate_expanded_task(task)
         subject = revise_landmark(target, variant)

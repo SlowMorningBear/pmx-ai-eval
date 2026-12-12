@@ -31,5 +31,6 @@ The active queue follows the [commissioned studies](study_briefs.md). The last c
 | d7_tierc_174 | 2 · [Frozen diagnostic plan](reviews/174/plan.md) | Independent panels, two-start ML, conditional censoring, unsupported late band, fixed simulations and locked validation. | Generate inputs and seal alternate calculations before fitting author model. |
 | d7_tierc_174 | 3 · [Blind numerical comparison](reviews/174/comparison.json) | 26,556 cells agree within tolerance. Independent dense covariance fit and posterior reduction. | Check plots and grade original and altered inputs. |
 | d7_tierc_174 | 4 · Candidate task | Standalone replay passed, repeat build identical, historical metrics and six previous tables preserved. | Verify grading controls, plots, coverage and full-bank replay. |
+| d7_tierc_174 | 5 · [Visual and scoring controls](reviews/174/README.md) | Five tests, two changed sources, deliberate validation leakage and an unsupported split. | Reconcile bank inventory, replay archive and CI. |
 
 At every checkpoint record outstanding issues, commit the inputs and verification evidence, and push the branch. Check the remote commit before proceeding. Archive prior scores under their originating fingerprint. The external Pi/Qwen and Devin pilot packages remain unavailable on this host.
