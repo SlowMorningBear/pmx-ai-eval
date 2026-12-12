@@ -76,3 +76,9 @@ All six baseline and nine revised replays scored 100. The observations
 verify the selected source-handling skills in these sessions and leave
 reasoning-effort differences unresolved. See the
 [fingerprints and per-run scores](v3_catalog_transfer_runs.json).
+
+## Individual PK diagnostics in 174
+
+Use `d7_tierc_174` with the same prepare and grade commands. Alongside the task scores, inspect `diagnostic_qualification.passed` and `diagnostic_qualification.issues`. Qualification requires completed replays without hard gates and full agreement on support, fit, choice, residual and pcVPC tables for baseline, validation shift and calibration dose correction. A missing replay cannot qualify. This extra check leaves benchmark points unchanged. It does not establish why a submission failed or prove independence from validation data.
+
+The [controlled script runs](../coverage/reviews/174/controls.json) include a case with a high overall score and a failed fit check. Use these results when assessing whether a workflow is suitable for this particular job. Keep the full bank's score comparisons separate.

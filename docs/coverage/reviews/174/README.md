@@ -40,3 +40,16 @@ Run `python -m unittest discover -s tests -p 'test_diagnostic_174.py'` and `pyth
 | Correct reduced calibration doses from 65 to 80 mg | 568 | 100 | 78.60 |
 
 The last column is a controlled rubric comparison with other fields correct, not an agent result. Calibration fits, residuals, pcVPC bands and decisions stayed fixed under the validation change. Training dose correction invalidated every residual and pcVPC row. A deliberately leaked validation-only fit lowers validation loss but fails its fit row. An isolated wrong fit still earns credit on other rows. No code provenance or plot interpretation claim follows from a numerical pass. The independent check passes through the same JSON boundary as submissions. The initial test accidentally passed NumPy scalars directly to a scorer that expects JSON types. Fixing the fixture required no tolerance or grading change.
+
+## Checkpoint 5 · End-to-end controls and independent review
+
+Run `python -m docs.coverage.reviews.174.controls` from the repository root. [Recorded scripts, source fingerprints, scores and group failures](controls.json) cover all three complete workflows. The leakage mutation uses validation data for the B split fit including its fit objective. It retains 94.95 overall, despite losing credit on fit, choice, residuals and bands. The constant-output mutation copies only the five new arrays. It passes baseline but fails both transfers. The joint diagnostic check in [catalog transfer](../../../calibration/catalog_transfer.md) distinguishes these failures while leaving the whole-task score intact. It is a numerical check and carries no claim about the behavior of any actual agent.
+
+An independent premerge reviewer found one untested direction of missing support. The original panels include a missing late band. The complement, an entirely late calibration panel, must also suppress the split. Commit de01640 adds this guard and a specific test, with no change in the data or expected answers. The [original blind input hashes](blind/public.sha256) preserve the earlier wording at 41c76e2. Seven targeted tests include both missing-band directions and the joint check.
+
+| Review on 2026-12-12 | Evidence | Decision |
+| --- | --- | --- |
+| Inputs and support | bfb4485, 41c76e2, de01640 | Verified for the published split, common replicate grid and at most one censored sample per subject |
+| Calculation | 92c0029, separate blinded analyst | Agreement on published panels within specified tolerances |
+| External applicability | Oral branch equivalence and profile review | Restricted to a synthetic diagnostic exercise with fixed shape. External qualification remains open |
+| Scoring and replay | cce6c5e and linked controls | Verified for stated mutations. Require new candidate evidence before claims of discrimination |

@@ -1,0 +1,88 @@
+{
+  "manifest": {
+    "format": 1,
+    "rubric_version": 3,
+    "task_id": "d7_tierc_174",
+    "baseline_sha256": "2596eea94c90fe5011fba719208b596f498d6c56be3de645917b36335e330966",
+    "variants": {
+      "validation_shift": {
+        "records_changed": 737,
+        "change": 1.5,
+        "task_sha256": "ecbf1ff9bb2f25107979ebbdfd0678df31ddca4b14cb6b1cfa4ab662937d2176",
+        "reference_score": 100.0
+      },
+      "correct_calibration_dose": {
+        "records_changed": 568,
+        "change": 80,
+        "task_sha256": "aac26cca9e493e86784ba9d8a312eacd67f788afd7546cca761d26b1304f564c",
+        "reference_score": 100.0
+      }
+    }
+  },
+  "correct": {
+    "scores": {
+      "baseline": 100.0,
+      "validation_shift": 100.0,
+      "correct_calibration_dose": 100.0
+    },
+    "qualification": {
+      "passed": true,
+      "issues": {}
+    },
+    "script_sha256": "39e3fbeb2acea2676ae24ea9daf0d6ad8b32edb72ea1bdad33b620347abd14bf"
+  },
+  "leak": {
+    "scores": {
+      "baseline": 94.95,
+      "validation_shift": 94.95,
+      "correct_calibration_dose": 94.95
+    },
+    "qualification": {
+      "passed": false,
+      "issues": {
+        "baseline": [
+          "diag_fit",
+          "diag_choice",
+          "diag_residual",
+          "diag_vpc"
+        ],
+        "validation_shift": [
+          "diag_fit",
+          "diag_choice",
+          "diag_residual",
+          "diag_vpc"
+        ],
+        "correct_calibration_dose": [
+          "diag_fit",
+          "diag_choice",
+          "diag_residual",
+          "diag_vpc"
+        ]
+      }
+    },
+    "script_sha256": "9221f222fea166712325a48154b6800c2c2bb8857c3e6b2efd575cdae299d1cd"
+  },
+  "fixed": {
+    "scores": {
+      "baseline": 100.0,
+      "validation_shift": 86.1,
+      "correct_calibration_dose": 78.6
+    },
+    "qualification": {
+      "passed": false,
+      "issues": {
+        "validation_shift": [
+          "diag_fit",
+          "diag_choice"
+        ],
+        "correct_calibration_dose": [
+          "diag_fit",
+          "diag_choice",
+          "diag_residual",
+          "diag_vpc"
+        ]
+      }
+    },
+    "script_sha256": "bfe9e5a4484357884513184dca4c3f851ee6c9d98635619ac95378f48b86a781"
+  }
+}

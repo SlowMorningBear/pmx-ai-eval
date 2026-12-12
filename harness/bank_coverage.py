@@ -129,7 +129,7 @@ def case_rows(task, report, jobs):
         common["evidence_commit"] = "f11a30e84a1edd9e8bee61660e4424ade1af8472"
 
     if diagnostic:
-        common["evidence_commit"] = "884433bec5e322e0049fa03a6b5b5ef35057e5ac"
+        common["evidence_commit"] = "de0164044309611b648a26c4838e3e5b33804ca2"
 
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,

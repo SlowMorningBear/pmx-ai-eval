@@ -16,7 +16,7 @@ The development plan identifies twelve clinical pharmacology and PMx jobs and th
 
 [Task 088](tasks/d3_tierc_088/prompt.md) asks the agent to reconstruct daily exposure through day 14, distinguish missing follow-up from an observed negative result, and estimate separate associations with response and incident safety events. [Profile review and independent results](docs/coverage/reviews/088/README.md)
 
-[Task 174](tasks/d7_tierc_174/prompt.md) adds three independent panels to the original held-out PK exercise. Compare two residual models, handle censored assays and check prediction bands without refitting on validation outcomes. Rerun 174 before comparing revisions. [Plots and independent recalculation](docs/coverage/reviews/174/README.md)
+[Task 174](tasks/d7_tierc_174/prompt.md) adds three independent panels to the original held-out PK exercise. Compare two residual models, handle censored assays and check prediction bands without refitting on validation outcomes. Rerun 174 before comparing revisions. Inspect [joint diagnostic qualification](docs/calibration/catalog_transfer.md#individual-pk-diagnostics-in-174) alongside the score. [Plots and independent recalculation](docs/coverage/reviews/174/README.md)
 
 [Task 199](tasks/d8_tierc_199/prompt.md) and [task 200](tasks/d8_tierc_200/prompt.md) add hypothetical randomized trial simulations to the original observed exposure decisions. Task 200 tests whether an agent can separate an unsupported observed dose from a conditional projection and explain the effect of missing outcomes through numerical evidence. [Validation and controls](docs/coverage/reviews/trials/README.md)
 

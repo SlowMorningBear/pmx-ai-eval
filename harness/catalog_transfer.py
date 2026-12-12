@@ -353,6 +353,24 @@ def prepare(repo, task_id, destination):
     return manifest
 
 
+def _diagnostic_qualification(result):
+    """Report joint evidence completeness without changing official task points."""
+    required = ("diag_support", "diag_fit", "diag_choice", "diag_residual", "diag_vpc")
+    issues = {}
+    reports = {"baseline": result["baseline"], **result["variants"]}
+    for source in ("baseline", *CHANGES["d7_tierc_174"]):
+        report = reports.get(source, {})
+        detail = report.get("details", {})
+        checks = detail.get("evidence_checks", {})
+        if detail.get("replay_status") != "completed" or report.get("hard_gates_triggered"):
+            issues[source] = ["REPLAY_NOT_CLEAN"]
+            continue
+        failed = [name for name in required if checks.get(name, {}).get("status") != "PASS"]
+        if failed:
+            issues[source] = failed
+    return {"passed": not issues, "issues": issues}
+
+
 def grade(repo, bundle, submission):
     manifest = _read_json_object(bundle / MANIFEST)
     task_id = manifest["task_id"]
@@ -391,9 +409,13 @@ def grade(repo, bundle, submission):
             baseline["details"]["error"] = declared_issue
         result["baseline"] = baseline
         if baseline["hard_gates_triggered"] or baseline["details"].get("replay_status") != "completed":
+            if task_id == "d7_tierc_174":
+                result["diagnostic_qualification"] = _diagnostic_qualification(result)
             return {**result, "status": "BASELINE_FAILED"}
         for name in variants:
             result["variants"][name] = grade_transferred_workspace(bundle / "evaluator" / name, workspace)
+    if task_id == "d7_tierc_174":
+        result["diagnostic_qualification"] = _diagnostic_qualification(result)
     complete = all(report["details"].get("replay_status") == "completed" for report in result["variants"].values())
     return {**result, "status": "COMPLETED" if complete else "REVISED_REPLAY_FAILED"}
 

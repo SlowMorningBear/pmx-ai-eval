@@ -10,7 +10,7 @@ import unittest
 
 import pandas as pd
 
-from harness.catalog_transfer import GOLD, ROOT, prepare
+from harness.catalog_transfer import GOLD, ROOT, _diagnostic_qualification, prepare
 from harness.scorers.evidence import score_evidence
 from synthetic_factory.diagnostic import _diag_data, _diag_fit, diagnostic_evidence
 from synthetic_factory.diagnostic_sources import write_diagnostic
@@ -98,6 +98,17 @@ class IndividualDiagnostics(unittest.TestCase):
         points, checks = score(TASK, {"diag_fit": rows})
         self.assertLess(points, 100)
         self.assertEqual(checks["diag_fit"]["matched_rows"], 5)
+
+    def test_joint_qualification_requires_clean_evidence_on_all_sources(self):
+        report = {"details": {"replay_status": "completed",
+                  "evidence_checks": {k: {"status": "PASS"} for k in self.results}}}
+        data = {"baseline": report, "variants": {"validation_shift": deepcopy(report),
+                                                "correct_calibration_dose": deepcopy(report)}}
+        self.assertTrue(_diagnostic_qualification(data)["passed"])
+        data["variants"]["validation_shift"]["details"]["evidence_checks"]["diag_fit"]["status"] = "PARTIAL"
+        self.assertEqual(_diagnostic_qualification(data)["issues"], {"validation_shift": ["diag_fit"]})
+        data["variants"].clear()
+        self.assertFalse(_diagnostic_qualification(data)["passed"])
 
     def test_two_changed_source_replays(self):
         with TemporaryDirectory() as tmp:
