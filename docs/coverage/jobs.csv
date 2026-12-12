@@ -1,6 +1,7 @@
 job_id,scientific_question,intended_use,known_limits,proposed_negative_control,owner,next_action,generator_lineage
 01,Which participants and samples contribute?,Reconcile assigned and observed cohorts,Counts and selected actions only,Delete an unresolved rise,Clinical data lead,Test source precedence,clinical_records
-02,Which exposure endpoints are evaluable?,Summarize period one,No steady-state inference,Use nominal endpoints after early collection,NCA lead,Add actual repeat dosing,reference_exposure
+02,Which exposure endpoints are evaluable?,Summarize period one,No steady-state inference,Use nominal endpoints after early collection,NCA lead,Test interval support across input qualities,reference_exposure
+02.repeat,How does day-7 AUC compare with day 1?,Compare adherent pairs,One clean course without steady-state inference,Withhold the seventh administration,NCA lead,Test fresh submissions and more complex regimens,repeat_course
 03.screen,Is exposure associated with renal function?,Screen dose-normalized exposure,Descriptive regression only,Use assigned dose after reduction,PopPK lead,Verify complete cases,reference_workflow
 03.fit,Can the model predict held-back subjects?,Estimate a prespecified population model,Restricted model family,Condition on validation outcomes,PopPK lead,Add sparse repeat schedules,release_poppk
 04,When is the observed response extremum?,Compare response with sampled PK timing,No causal efficacy inference,Ignore baseline eligibility,PKPD lead,Add longitudinal clinical endpoints,reference_workflow

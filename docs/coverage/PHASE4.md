@@ -1,0 +1,14 @@
+# Phase 4 checkpoint log
+
+The active queue follows the [commissioned studies](study_briefs.md). The last completed checkpoint in Git determines the resume point. An intermediate branch may contain staged work outside the live bank.
+
+| Case | Checkpoint | Evidence | Resume action |
+| --- | --- | --- | --- |
+| d1_tiera_006 | 1 · Design locked | [Work order](reviews/d1_tiera_006.md), baseline 4114bcc | Generate first draw in a separate namespace and seal the independent analysis before creating the reference. |
+| d1_tiera_006 | 2 · Inputs and independent answers sealed | [Checksums](reviews/006/independent.SHA256), [profile review](reviews/d1_tiera_006.md) | Implement the observed-data reference and compare both cohorts field by field. |
+| d1_tiera_006 | 3 · Numerical reference verified | [Paired results and controls](reviews/d1_tiera_006.md), four unit tests | Stage seven evidence tables, test grading and revised-source replay. |
+| d1_tiera_006 | 4 · Candidate bundle staged | Seven tables, 100/100 reference replay, identical second build, only 006 changed in inventory | Complete transfer and scoring controls, regenerate coverage after full reference replay. Branch only until reviewed. |
+| d1_tiera_006 | 5 · Independent scoring review addressed | [Controls](reviews/d1_tiera_006.md), nine tests, repeatable build and clean revised-source replay | Reconcile coverage, archive updated receipts, complete bank tests and CI. |
+| d1_tiera_006 | 6 · Coverage and replay receipts reconciled | [Disposition](reviews/d1_tiera_006.md), [419 work products](register.csv), 200 successful references | Confirm full tests and CI before merging. Next design review is the trial simulation pair 199 and 200. Keep scientific sign-off and fresh agent trials open. |
+
+At every checkpoint record outstanding issues, commit the inputs and verification evidence, and push the branch. Check the remote commit before proceeding. Archive prior scores under their originating fingerprint. The external Pi/Qwen and Devin pilot packages remain unavailable on this host.

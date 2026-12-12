@@ -193,7 +193,11 @@
       "required": [
         "population",
         "subject_exposure",
-        "terminal_diagnostics"
+        "terminal_diagnostics",
+        "repeat_windows",
+        "repeat_pairs",
+        "repeat_ratios",
+        "repeat_inference"
       ],
       "additionalProperties": false,
       "properties": {
@@ -341,6 +345,162 @@
                 ]
               }
             }
+          }
+        },
+        "repeat_windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "dose_id": {
+                "type": "string"
+              },
+              "start_id": {
+                "type": "string"
+              },
+              "end_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "day": {
+                "type": "integer"
+              },
+              "auc_0_24": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "bridged_blq": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "subject",
+              "dose_id",
+              "start_id",
+              "end_id",
+              "status",
+              "day",
+              "auc_0_24",
+              "bridged_blq"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "repeat_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "doses_given": {
+                "type": "integer"
+              },
+              "day7_predose_ng_ml": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "prior_gap_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "subject",
+              "status",
+              "doses_given",
+              "day7_predose_ng_ml",
+              "prior_gap_h"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "repeat_ratios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "log_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "subject",
+              "log_ratio"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "repeat_inference": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "analysis": {
+                "type": "string"
+              },
+              "interpretation": {
+                "type": "string"
+              },
+              "n_pairs": {
+                "type": "integer"
+              },
+              "gmr": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "log_se": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci90_lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci90_upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "analysis",
+              "interpretation",
+              "n_pairs",
+              "gmr",
+              "log_se",
+              "ci90_lower",
+              "ci90_upper"
+            ],
+            "additionalProperties": false
           }
         }
       }

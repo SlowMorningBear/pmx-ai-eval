@@ -102,7 +102,12 @@ To repeat the full reference check, run
 For the modeled subset, add
 `--selection docs/calibration/v3_modeled_validation_selection.json --include-modeled`
 and choose a separate output file. This starts with the three matched cases
-and adds all remaining modeled tasks. A fresh 200-case replay at the plan checkpoint reproduced the original report byte for byte. The [complete reference diagnostics](v3_full_reference_report.json.gz) are distributed as gzip JSON. The uncompressed report SHA-256 was
+and adds all remaining modeled tasks. A fresh 200-case replay at the plan checkpoint reproduced the original report byte for byte. The [historical reference diagnostics](https://github.com/SlowMorningBear/pmx-ai-eval/blob/4114bcc9a9d6c0ce6ed2a47f27a835bb2307a91e/docs/calibration/v3_full_reference_report.json.gz) are distributed as gzip JSON. The uncompressed report SHA-256 was
 `9794e3c9ddef9cfa6148ab05020e1d6ef9ddfc189e4c114e5725dec9b28d302c`.
 The modeled-only report SHA-256 was
 `e8c7a0de4c7adaee4f3fe621f6c8923829a833e517c6258813634e653a2bcfa6`.
+
+
+### Phase 4 update
+
+The [current reference report](v3_full_reference_report.json.gz) contains the new 006 scoring groups. The 200-task run passed. The final 006 replay after the scoring review supersedes its earlier entry. The other 199 reports, including all 18 modeled cases, are unchanged. The compact receipt columns remain identical. Uncompressed SHA-256 is `936ab3d84677eb86d10edd95504cd3930f807b66ccfaf412891f0a83823312c8`. See the [review](../coverage/reviews/d1_tiera_006.md) before comparing candidate scores.
