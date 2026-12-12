@@ -2,7 +2,7 @@
 
 **Decision on 12 December 2026.** Accept the inventory of work currently scored on [350fb26](https://github.com/SlowMorningBear/pmx-ai-eval/tree/350fb2649f83226abb6609dda73287b841286014). Keep scientific qualification, validation on fresh agent packages and the new study designs open. A scored field establishes the existence of a check. A correct answer, an adequate clinical design and a sensitive check each require their own evidence.
 
-**Phase 4 revision.** The [006 review](reviews/d1_tiera_006.md) adds a graded seven-day oral comparison to the baseline below. The [trial review](reviews/trials/README.md) adds two prospective substudies in 199 and 200. All other primary assignments and task counts are unchanged.
+**Phase 4 revision.** The [006 review](reviews/d1_tiera_006.md) adds a graded seven-day oral comparison to the baseline below. The [trial review](reviews/trials/README.md) adds two prospective substudies in 199 and 200. The [088 review](reviews/088/README.md) adds a separate longitudinal cohort analysis. All primary assignments and task counts are unchanged.
 
 ## What an agent actually has to deliver
 
@@ -16,6 +16,7 @@
 | 03.screen Descriptive exposure screen | 5 | 10 | 17 | 32 | 1 |
 | 03.fit Population PK substudy | 0 | 0 | 6 | 6 | 2 |
 | 04 Sampled longitudinal response | 4 | 8 | 16 | 28 | 1 |
+| 04.landmark Adjusted response and incident safety | 0 | 1 | 0 | 1 | 1 |
 | 05 QSP substudy | 0 | 0 | 6 | 6 | 2 |
 | 06 Observed special-population contrast | 5 | 7 | 10 | 22 | 3 |
 | 07 Paired BE or DDI | 5 | 8 | 9 | 22 | 2 |
@@ -26,7 +27,7 @@
 | 11.trial Synthetic prospective regimen selection | 0 | 0 | 2 | 2 | 2 |
 | 12 Auditable decision memo with semantic grading | 0 | 0 | 0 | 0 | 0 |
 
-The 421 records cover 200 primary jobs, 200 cross-cutting reconciliation checks, 18 modeling substudies, one repeat-dose NCA substudy and two prospective trial exercises. Filter to primary rows for task totals. Each subject-marginal fit, QSP calibration and PBPK projection belongs to a hard task. A comparison of easy versus hard therefore mixes scientific work and difficulty. Report task-matched job contrasts separately. There are ten Classic/A hard cases and nine B/C easy cases, including only one C easy case. Tier C accounts for 58 of 96 hard tasks.
+The 422 records cover 200 primary jobs, 200 cross-cutting reconciliation checks, 18 modeling substudies, one repeat-dose NCA substudy, one longitudinal landmark study and two prospective trial exercises. Filter to primary rows for task totals. Each subject-marginal fit, QSP calibration and PBPK projection belongs to a hard task. A comparison of easy versus hard therefore mixes scientific work and difficulty. Report task-matched job contrasts separately. There are ten Classic/A hard cases and nine B/C easy cases, including only one C easy case. Tier C accounts for 58 of 96 hard tasks.
 
 Design groups pool seeds and quality variants. For 01 they use source study design, for 02 route, for 06 population, for 07 comparison purpose, for 09 the structural identifiability constraint and for 11 regimen. Model groups use their specific model ID. Other primary tasks share the indicated analysis template. A group is a candidate for review of common lineage. Independent design qualification remains open, particularly where only route or regimen differs. Do not use the group count as statistical sample size.
 
@@ -41,13 +42,13 @@ Design groups pool seeds and quality variants. For 01 they use source study desi
 
 ## Assigned development queue
 
-The [study commissions](study_briefs.md) specify the work products and independent tests for all 17 slots below. Three slots, 006, 199 and 200, have technical implementations. The decision memo for 200 remains open. The others are proposed for versioned extensions. Preserve current primary outputs or document a migration. First address missing decisions with high consequences, then diversify designs and perform independent qualification. Owners are accountable roles for future work. Each row requires a public study brief, a separate answer, a valid alternative, the listed failure test and a source revision under the [review procedure](../BANK_MASTER_PLAN.md). Only implemented scoring groups enter the current matrix.
+The [study commissions](study_briefs.md) specify the work products and independent tests for all 17 slots below. Four slots, 006, 088, 199 and 200, have technical implementations. The decision memo for 200 remains open. The others are proposed for versioned extensions. Preserve current primary outputs or document a migration. First address missing decisions with high consequences, then diversify designs and perform independent qualification. Owners are accountable roles for future work. Each row requires a public study brief, a separate answer, a valid alternative, the listed failure test and a source revision under the [review procedure](../BANK_MASTER_PLAN.md). Only implemented scoring groups enter the current matrix.
 
 | Priority and job | Candidate slots | Owner and study brief | Failure or reversal to demonstrate |
 | --- | --- | --- | --- |
 | 1 · 12 | d4_tierc_110, d8_tierc_200 | Clinical review lead. Grade two memos with row-linked numbers and uncertainty, one on a renal comparison and one on an unsupported dose. | Contradict a correct table in prose. Penalize the claim and retain the table credit. |
 | 1 · 11 | d8_tierc_199, d8_tierc_200 | Trial simulation lead. [Two synthetic trial designs](reviews/trials/README.md) installed. Fresh agent tests pending. | Remove outcome dependence or invalidate oral extrapolation. Preserve observed results. |
-| 1 · 04 | d3_tierc_088 | PKPD lead. Add dose modifications and efficacy/safety follow-up to the five-arm setting. Specify a landmark and time-varying exposure. | Detect future exposure leakage and compare with an appropriate pre-landmark analysis. |
+| 1 · 04 | d3_tierc_088 | PKPD lead. [Landmark exercise implemented](reviews/088/README.md). Time-varying models and candidate testing remain open. | Detect future exposure leakage and compare with an appropriate pre-landmark analysis. |
 | 1 · 09 | d7_tierc_174 | Model evaluation lead. Supply individual dosing, replicates and a misspecified error model. Ask for a repaired fit and simulation diagnostics. | Distinguish improved residual behavior from an apparent gain on reused validation data. |
 | 1 · 03.fit | d2_tierc_054 | PopPK lead. Extend the isolated input to sparse oral repeat dosing with actual changes and held-out participants. | Change a dose record, then require corresponding predictions to move without conditioning on held-out assays. |
 | 1 · 08 | d6_tierc_151 | Biologics lead. Commission IV and SC arms with assay timing, route-specific doses and comparable follow-up. | Remove the route bridge. Preserve descriptive ADA findings and withhold unsupported exposure transfer. |
@@ -62,7 +63,7 @@ For the model-only hard cells, add supported standard-level interpretation tasks
 
 ## Reproduction and review record
 
-Run `python -m harness.bank_inventory` followed by `python -m harness.bank_coverage` from the checkout. The latter checks 58 distinct evidence table names across the bank, public schemas, inline or linked rubric rows, required metric dependencies, replay credit and model source presence. Use `--write` only after reconciling changed contracts, version, receipts and classifications. The evidence commit identifies the scientific baseline reviewed. The contract_version column follows the current bundle hash, including the [subsequent public replay instructions](../calibration/phase2/README.md). Resolve paths relative to the task unless they begin with tasks/ or docs/coverage/. Route, regimen, population and dose basis refer to the primary study. The model, trial or repeat plan controls the corresponding substudy. The matrix omits empty design/tier rows. Proposed controls and action owners describe future qualification.
+Run `python -m harness.bank_inventory` followed by `python -m harness.bank_coverage` from the checkout. The latter checks 64 distinct evidence table names across the bank, public schemas, inline or linked rubric rows, required metric dependencies, replay credit and model source presence. Use `--write` only after reconciling changed contracts, version, receipts and classifications. The evidence commit identifies the scientific baseline reviewed. The contract_version column follows the current bundle hash, including the [subsequent public replay instructions](../calibration/phase2/README.md). Resolve paths relative to the task unless they begin with tasks/ or docs/coverage/. Route, regimen, population and dose basis refer to the primary study. The model, trial, landmark or repeat plan controls the corresponding substudy. The matrix omits empty design/tier rows. Proposed controls and action owners describe future qualification.
 
 | Review responsibility | Recorded decision on 12 December 2026 |
 | --- | --- |
