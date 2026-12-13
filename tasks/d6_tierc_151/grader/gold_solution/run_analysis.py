@@ -3128,28 +3128,34 @@ def _route_bridge(qualification, pairs):
     if len(qualification) != 1 or qualification[0]["status"] != "RELEASED":
         return out
     release = qualification[0]
-    if not any(row["panel"] == release["panel"] for row in pairs):
+    if not release["panel"].strip() or not any(row["panel"] == release["panel"] for row in pairs):
         return out
     out["pairs"] = len(pairs)
     levels = {"LOW": [], "MID": [], "HIGH": []}
     seen = set()
     try:
         factor = float(release["factor"])
+        if not isfinite(factor) or factor <= 0:
+            return out
+        out["factor"] = factor
         for row in pairs:
-            iv, sc = float(row["iv"]), factor*float(row["sc"])
-            if (not row["pair"] or row["pair"] in seen or row["panel"] != release["panel"]
-                    or not all(isfinite(x) and x > 0 for x in (iv, sc))):
+            iv, raw = float(row["iv"]), float(row["sc"])
+            sc = factor*raw
+            if (not row["pair"].strip() or row["pair"] in seen or row["panel"] != release["panel"]
+                    or not all(isfinite(x) and x > 0 for x in (iv, raw, sc))):
                 return out
             seen.add(row["pair"])
             levels[row["level"]].append(200*abs(sc-iv)/(sc+iv))
     except (KeyError, TypeError, ValueError):
         return out
-    passed = len(pairs) >= 30
+    if len(pairs) < 30 or any(len(values) < 10 for values in levels.values()):
+        return out
+    passed = True
     for level, values in levels.items():
         n = sum(x <= 20+1e-12 for x in values)
         out[level.lower()+"_pass"] = n
         out["passing"] += n
-        passed &= len(values) >= 10 and n >= .70*len(values)
+        passed &= n >= .70*len(values)
     out.update(factor=factor, max_pct=max(max(values) for values in levels.values() if values))
     if passed and out["passing"] >= .8*len(pairs):
         out["status"] = "QUALIFIED"

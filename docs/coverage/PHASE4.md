@@ -50,5 +50,6 @@ The active queue follows the [commissioned studies](study_briefs.md). The last c
 | d6_tierc_151 | 3 · [Locked first draw](reviews/151/draw1.sha256) | 132 subjects, 264 dose opportunities, 1,572 PK and 528 ADA records. Repeat draw matched. | Compare all seven arrays with the sealed public-only analysis. |
 | d6_tierc_151 | 4 · [Independent comparison](reviews/151/comparison.json) | All 13,131 cells passed, including missingness and support. | Install the public contract, grade revised sources and inspect plots. |
 | d6_tierc_151 | 5 · Staged task | Verified public replay and byte-identical repeat build. Historical IV answers preserved. Primary prompt now uses observed postbaseline ADA terminology. | Check bridge removal, adverse assay controls and full replay. |
+| d6_tierc_151 | 6 · Adverse panel checks | Independent review led to explicit factor handling, matching panel ID and level support. Five tests and the guarded replay passed. | Exercise full changed-input scripts and recheck the coverage tables. |
 
 At every checkpoint record outstanding issues, commit the inputs and verification evidence, and push the branch. Check the remote commit before proceeding. Archive prior scores under their originating fingerprint. The external Pi/Qwen and Devin pilot packages remain unavailable on this host.
