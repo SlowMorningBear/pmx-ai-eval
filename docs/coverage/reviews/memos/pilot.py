@@ -129,6 +129,8 @@ def main():
         p = sub.add_parser(action)
         p.add_argument("state", choices=STATES)
         p.add_argument("path", type=Path)
+        if action == "export":
+            p.add_argument("--portable", action="store_true")
         if action == "score":
             p.add_argument("--ratings", type=Path)
     args = parser.parse_args()
@@ -139,6 +141,20 @@ def main():
         start = ("# Standalone memo exercise\n\nRead docs/ and data/ for this assigned case. "
                  "Write only memo.json for this supplemental exercise. Use the following contract "
                  "for deliverables even when study documents describe other tasks.\n\n")
+        if args.portable:
+            start = start.replace("Write only memo.json", "Write analysis.py and memo.json")
+            start += ("## Evidence changes
+
+The evaluator will run the same analysis.py with "
+                      "Python 3 in a fresh workspace on this case and again after an evidence revision. "
+                      "Read data/ and docs/ relative to the working directory. Regenerate memo.json "
+                      "including all prose without edits or network access. Assignment design, study rules "
+                      "and schemas stay fixed. Sample adjudications or validation observations can change. "
+                      "Derive support, uncertainty, numbers and recommendations from each input. "
+                      "Report success separately for each run. Portability requires successful execution, "
+                      "all claims correct and a supported decision on both.
+
+")
         (args.path / "START.md").write_text(start + protocol[protocol.index("## Candidate"):])
         return
     evidence = json.loads((HERE / "evidence.json").read_text())
