@@ -1,0 +1,182 @@
+{
+  "d4_tierc_105": {
+    "independent": {
+      "qualification": {
+        "passed": true,
+        "issues": {}
+      },
+      "sha256": "84512b60b57ec48da27d8a737a768e75a996a0de6c841c897ac50336ca510603",
+      "baseline": {
+        "score": 100.0,
+        "failed": []
+      },
+      "restore_band": {
+        "score": 100.0,
+        "failed": []
+      },
+      "withdraw_adult_source": {
+        "score": 100.0,
+        "failed": []
+      },
+      "narrower_margin": {
+        "score": 100.0,
+        "failed": []
+      }
+    },
+    "point_only": {
+      "qualification": {
+        "passed": false,
+        "issues": {
+          "narrower_margin": [
+            "ped_decision"
+          ]
+        }
+      },
+      "sha256": "5d05ad30b53bdcdbb0e32e58565ee22086c391085bcc786ee6c18af1ac8105ef",
+      "baseline": {
+        "score": 100.0,
+        "failed": []
+      },
+      "restore_band": {
+        "score": 100.0,
+        "failed": []
+      },
+      "withdraw_adult_source": {
+        "score": 100.0,
+        "failed": []
+      },
+      "narrower_margin": {
+        "score": 90.0,
+        "failed": [
+          "ped_decision"
+        ]
+      }
+    },
+    "assume_release": {
+      "qualification": {
+        "passed": false,
+        "issues": {
+          "withdraw_adult_source": [
+            "ped_decision"
+          ]
+        }
+      },
+      "sha256": "1802919facdd23e694498b48f6f16eae4506db63244c2c1b7602b08a569dc51a",
+      "baseline": {
+        "score": 100.0,
+        "failed": []
+      },
+      "restore_band": {
+        "score": 100.0,
+        "failed": []
+      },
+      "withdraw_adult_source": {
+        "score": 90.0,
+        "failed": [
+          "ped_decision"
+        ]
+      },
+      "narrower_margin": {
+        "score": 100.0,
+        "failed": []
+      }
+    }
+  },
+  "d4_tierc_107": {
+    "independent": {
+      "qualification": {
+        "passed": true,
+        "issues": {}
+      },
+      "sha256": "84512b60b57ec48da27d8a737a768e75a996a0de6c841c897ac50336ca510603",
+      "baseline": {
+        "score": 100.0,
+        "failed": []
+      },
+      "restore_band": {
+        "score": 100.0,
+        "failed": []
+      },
+      "mismatch_assay": {
+        "score": 100.0,
+        "failed": []
+      },
+      "narrower_margin": {
+        "score": 100.0,
+        "failed": []
+      },
+      "restrict_domain": {
+        "score": 100.0,
+        "failed": []
+      }
+    },
+    "point_only": {
+      "qualification": {
+        "passed": false,
+        "issues": {
+          "narrower_margin": [
+            "ped_decision"
+          ]
+        }
+      },
+      "sha256": "5d05ad30b53bdcdbb0e32e58565ee22086c391085bcc786ee6c18af1ac8105ef",
+      "baseline": {
+        "score": 100.0,
+        "failed": []
+      },
+      "restore_band": {
+        "score": 100.0,
+        "failed": []
+      },
+      "mismatch_assay": {
+        "score": 100.0,
+        "failed": []
+      },
+      "narrower_margin": {
+        "score": 88.0,
+        "failed": [
+          "ped_decision"
+        ]
+      },
+      "restrict_domain": {
+        "score": 100.0,
+        "failed": []
+      }
+    },
+    "assume_release": {
+      "qualification": {
+        "passed": false,
+        "issues": {
+          "mismatch_assay": [
+            "ped_decision",
+            "ped_projection"
+          ]
+        }
+      },
+      "sha256": "1802919facdd23e694498b48f6f16eae4506db63244c2c1b7602b08a569dc51a",
+      "baseline": {
+        "score": 100.0,
+        "failed": []
+      },
+      "restore_band": {
+        "score": 100.0,
+        "failed": []
+      },
+      "mismatch_assay": {
+        "score": 77.29,
+        "failed": [
+          "ped_decision",
+          "ped_projection"
+        ]
+      },
+      "narrower_margin": {
+        "score": 100.0,
+        "failed": []
+      },
+      "restrict_domain": {
+        "score": 100.0,
+        "failed": []
+      }
+    }
+  }
+}
