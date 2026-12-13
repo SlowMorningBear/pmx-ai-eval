@@ -17,6 +17,7 @@ from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import copy_public_inputs
 from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
+from synthetic_factory.source_release import SOURCE_CASES, install_source_review, source_sections
 from synthetic_factory.route151_release import install_route151, route151_sections
 from synthetic_factory.rp054_release import install_rp054, rp_sections
 from synthetic_factory.diagnostic_sources import write_diagnostic
@@ -144,6 +145,10 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
     task_id = row["task_id"]
     sections = expanded_sections(plan, row["proposed_difficulty"])
     public_contract = {"difficulty": row["proposed_difficulty"], "sections": sections}
+    if task_id in SOURCE_CASES:
+        install_source_review(target)
+        sections.update(source_sections())
+        public_contract["source_review"] = "source_review_v1"
     if task_id == "d3_tierc_088":
         write_landmark(target)
         sections.update(landmark_sections())
@@ -229,6 +234,11 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
         prompt += ("\nAlso analyze the separate IV and SC cohort using data/route151/ and docs/route151.md. "
                    "Add its seven route_ tables. Keep the original metrics, ledger counts and exclusion log "
                    "scoped to the original IV study. Its observed ADA flags have a different definition.\n")
+    if task_id in SOURCE_CASES:
+        prompt += ("\nReconstruct the dated specimen decisions in docs/source_review.md using "
+                   "docs/source_plan.json and data/source/history.csv. Add all five source_ tables. "
+                   "Use period-one SEQUENCE for D1. Keep the original answers on the original adjudications. "
+                   "Your unchanged analysis may be rerun with reordered or withdrawn source events.\n")
     prompt += REPLAY_INSTRUCTIONS
     (target / "prompt.md").write_text(prompt, encoding="utf-8")
     truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"], truth.get("evidence_rubric"))
@@ -259,6 +269,8 @@ def _build_one(job):
                                                + _rubric(extra, {})["groups"])
     else:
         sections = _stage_standard(task, target, plan, row, modeled, program, truth)
+        if task_id in SOURCE_CASES:
+            program = _compose_standalone(COMMON_MODULES + ["source_review"], "evaluate_expanded_task")
         if task_id == "d3_tierc_088":
             program = _compose_standalone(COMMON_MODULES + ["landmark"], "evaluate_expanded_task")
         if task_id == "d6_tierc_151":
@@ -284,6 +296,10 @@ def _build_one(job):
                 raise ValueError(f"{task_id} legacy {field} differs after migration.")
         if result["benchmark_evidence"].keys() != sections.keys():
             raise ValueError(f"{task_id} evidence fields differ from the public plan.")
+        if task_id in SOURCE_CASES:
+            for key, rows in original["benchmark_evidence"].items():
+                if key not in source_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Changed historical study evidence {key}")
         if task_id == "d3_tierc_088":
             split_event_credit(truth, result)
             for key, rows in original["benchmark_evidence"].items():

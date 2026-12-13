@@ -49,6 +49,8 @@ def install_source_review(target):
             raise ValueError("Review inputs changed")
         (target/dest).parent.mkdir(exist_ok=True)
         shutil.copyfile(origin, target/dest)
+    with (target/"docs/source_review.md").open("a") as stream:
+        stream.write((REVIEW/"clarifications.md").read_text())
     meta = target/"task.yaml"
     text = meta.read_text()
     if "source_review:" not in text:

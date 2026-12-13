@@ -12,6 +12,8 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 
 Write `benchmark_evidence` in solution.json. Derive its tables using the definitions, keys and units in docs/evaluation_contract.json. See solution_schema.json for field types and nulls. Apply each analysis population to the corresponding output.
 
+Reconstruct the dated specimen decisions in docs/source_review.md using docs/source_plan.json and data/source/history.csv. Add all five source_ tables. Use period-one SEQUENCE for D1. Keep the original answers on the original adjudications. Your unchanged analysis may be rerun with reordered or withdrawn source events.
+
 ## Analysis replay
 
 Set `execution_metadata.script_path` to the workspace-relative entry point, for example `run_analysis.py`.
