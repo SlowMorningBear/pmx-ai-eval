@@ -654,6 +654,90 @@
         }
       },
       {
+        "id": "source_samples",
+        "dimension": "analysis_population",
+        "weight": 2,
+        "evidence": "source_samples",
+        "keys": [
+          "subject",
+          "period",
+          "nominal"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "nominal": 1e-06,
+          "actual": 1e-06,
+          "concentration": 1e-06
+        },
+        "exact": true
+      },
+      {
+        "id": "source_decisions",
+        "dimension": "analysis_population",
+        "weight": 4,
+        "evidence": "source_decisions",
+        "keys": [
+          "view",
+          "subject",
+          "period",
+          "nominal"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "nominal": 1e-06
+        },
+        "exact": true
+      },
+      {
+        "id": "source_periods",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "source_periods",
+        "keys": [
+          "view",
+          "subject",
+          "period"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "dose": 1e-06,
+          "cmax": 1e-06,
+          "last": 1e-06,
+          "window": 1e-06
+        },
+        "exact": false
+      },
+      {
+        "id": "source_population",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "source_population",
+        "keys": [
+          "view",
+          "subject"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {},
+        "exact": true
+      },
+      {
+        "id": "source_summary",
+        "dimension": "diagnostics",
+        "weight": 4,
+        "evidence": "source_summary",
+        "keys": [
+          "view",
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "estimate": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06
+        },
+        "exact": true
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

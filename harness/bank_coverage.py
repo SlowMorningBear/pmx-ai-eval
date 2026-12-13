@@ -13,6 +13,7 @@ from harness.bank_inventory import ROOT
 COVERAGE = ROOT / "docs/coverage"
 CALIBRATION = ROOT / "docs/calibration"
 REPEAT_TABLES = {"repeat_windows", "repeat_pairs", "repeat_ratios", "repeat_inference"}
+SOURCE_TABLES = {"source_samples", "source_decisions", "source_periods", "source_population", "source_summary"}
 ROUTE_TABLES = {"route_samples", "route_profiles", "route_summary", "route_bridge",
                 "route_compare", "route_ada", "route_risk"}
 RP_TABLES = {"rp_doses", "rp_samples", "rp_fit", "rp_subject", "rp_choice", "rp_forecast"}
@@ -114,7 +115,9 @@ def case_rows(task, report, jobs):
     check(tables & RP_TABLES == (RP_TABLES if repeated_pk else set()), name + " repeat PK")
     route_study = (base/"docs/route151.md").is_file()
     check(tables & ROUTE_TABLES == (ROUTE_TABLES if route_study else set()), name + " route tables")
-    extras = ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    versioned = (base/"docs/source_plan.json").is_file()
+    check(tables & SOURCE_TABLES == (SOURCE_TABLES if versioned else set()), name + " source tables")
+    extras = SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
     core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
@@ -144,6 +147,9 @@ def case_rows(task, report, jobs):
     if route_study:
         common["evidence_commit"] = "14b1fbbc30b0696a2f256d063fc06ee2d9079b25"
 
+    if versioned:
+        common["evidence_commit"] = "230dce9976254f566f03f24aa82c0a91072a34b7"
+
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
                     work_product=product, design_id=design_id, source_files=source,
@@ -157,6 +163,22 @@ def case_rows(task, report, jobs):
                  "confirmed exclusions=" + str(len(truth["expected_sample_actions"])))
     yield record(job, "primary", product, domain + "/" + design, sources, "subject/period",
                  core, metric_keys, f"{decision}={metrics[decision]}")
+    if versioned:
+        source_plan = read_json(base/"docs/source_plan.json")
+        check((base/source_plan["history"]).is_file() and (base/"docs/source_review.md").is_file(),
+              name + " source files")
+        check(read_json(contract).get("source_review") == source_plan["version"] == "source_review_v1",
+              name + " source version")
+        ids = {g["id"] for g in groups if g.get("evidence") in SOURCE_TABLES}
+        check(ids == SOURCE_TABLES, name + " source groups")
+        flow = {r["view"]: r["excluded"] for r in gold["benchmark_evidence"]["source_summary"]}
+        signal = "|".join(f"{key}={flow[key]}" for key in ("A", "B", "S"))
+        item = record("01.history", "cross-cutting", "dated specimen adjudication",
+                      domain + "/" + design, sources+"|"+source_plan["history"],
+                      "subject/period/nominal time/field/source ID", ids, SOURCE_TABLES, signal)
+        item.update(public_contract=public + " + docs/source_review.md + docs/source_plan.json",
+                    review_record="docs/coverage/reviews/source/README.md")
+        yield item
     if repeat:
         course = read_json(repeat_plan)
         files = ["data/repeat/" + f for f in course["source_files"]]

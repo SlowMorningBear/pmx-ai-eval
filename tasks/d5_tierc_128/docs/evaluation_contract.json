@@ -417,6 +417,256 @@
       "instructions": "Report one row per subject assigned to the RANDOMIZED cohort in period 1. Check both periods for a retained SAMPLE_ORDER_INVERSION as defined in retained_pk_review.md, after applying source-confirmed sample adjudications. Check both period profiles for finite predose above 5% of the same period's positive finite Cmax. A flag means at least one period met its observed screening definition. Mark OBSERVED membership using the prespecified pair eligibility in crossover_sequence_summary. NO_ORDER_INVERSIONS keeps only OBSERVED pairs without the order flag, NO_ELEVATED_PREDOSE keeps only OBSERVED pairs without the predose flag, and NEITHER_FLAG keeps only OBSERVED pairs without either flag. Apply each restriction to the whole subject pair as a sensitivity comparison. Use the same concentrations and recorded times for the retained pairs.",
       "relative_tolerance": {},
       "absolute_tolerance": {}
+    },
+    "source_samples": {
+      "keys": [
+        "subject",
+        "period",
+        "nominal"
+      ],
+      "dimension": "analysis_population",
+      "weight": 2,
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "keep_a": {
+          "type": "boolean"
+        },
+        "keep_b": {
+          "type": "boolean"
+        },
+        "keep_s": {
+          "type": "boolean"
+        },
+        "mismatch": {
+          "type": "boolean"
+        },
+        "inverted": {
+          "type": "boolean"
+        },
+        "nominal": {
+          "type": "number"
+        },
+        "actual": {
+          "type": "number"
+        },
+        "concentration": {
+          "type": "number"
+        }
+      },
+      "instructions": "Link each raw observation to its input status for each analysis. See docs/source_review.md.",
+      "exact": true,
+      "absolute_tolerance": {
+        "nominal": 1e-06,
+        "actual": 1e-06,
+        "concentration": 1e-06
+      }
+    },
+    "source_decisions": {
+      "keys": [
+        "view",
+        "subject",
+        "period",
+        "nominal"
+      ],
+      "dimension": "analysis_population",
+      "weight": 4,
+      "properties": {
+        "view": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nominal": {
+          "type": "number"
+        }
+      },
+      "instructions": "Trace signed decisions and resolve open queries independently at each cutoff. See docs/source_review.md.",
+      "exact": true,
+      "absolute_tolerance": {
+        "nominal": 1e-06
+      }
+    },
+    "source_periods": {
+      "keys": [
+        "view",
+        "subject",
+        "period"
+      ],
+      "dimension": "calculation",
+      "weight": 3,
+      "properties": {
+        "view": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "cohort": {
+          "type": "string"
+        },
+        "arm": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_raw": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modified": {
+          "type": "boolean"
+        },
+        "dose": {
+          "type": "number"
+        },
+        "cmax": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "last": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "window": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "instructions": "Reconstruct exposure and source provenance for all assigned periods. See docs/source_review.md.",
+      "exact": false,
+      "absolute_tolerance": {
+        "dose": 1e-06,
+        "cmax": 1e-06,
+        "last": 1e-06,
+        "window": 1e-06
+      }
+    },
+    "source_population": {
+      "keys": [
+        "view",
+        "subject"
+      ],
+      "dimension": "analysis_population",
+      "weight": 3,
+      "properties": {
+        "view": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "included": {
+          "type": "boolean"
+        }
+      },
+      "instructions": "Separate specimen use, period evaluability and primary membership. See docs/source_review.md.",
+      "exact": true,
+      "absolute_tolerance": {}
+    },
+    "source_summary": {
+      "keys": [
+        "view",
+        "endpoint"
+      ],
+      "dimension": "diagnostics",
+      "weight": 4,
+      "properties": {
+        "view": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "assigned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "instructions": "Report effects and uncertainty with traceable denominator flow. See docs/source_review.md.",
+      "exact": true,
+      "absolute_tolerance": {
+        "estimate": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06
+      }
     }
-  }
+  },
+  "source_review": "source_review_v1"
 }

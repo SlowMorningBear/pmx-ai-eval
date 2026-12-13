@@ -37,6 +37,17 @@ class CatalogTransferTest(unittest.TestCase):
                 removed = {period["usubjid"] for period in variant["test_periods"]}
                 ids = sorted(observed - removed)
                 result = _observed_evidence(self.bundle / "evaluator" / name)
+                self.assertEqual(len(result["source_decisions"]), 9)
+                self.assertEqual({r["n"] for r in result["source_summary"]}, {len(ids)})
+                counts = {r["view"]: r["excluded"] for r in result["source_summary"]}
+                self.assertEqual(counts, {
+                    "confirmed_sample_loss": dict(A=30, B=29, S=30),
+                    "reconciled_administered_dose": dict(A=2, B=1, S=2),
+                    "withdraw_retraction": dict(A=2, B=2, S=2),
+                    "advance_retraction": dict(A=1, B=1, S=2),
+                }[name])
+                if name == "reconciled_administered_dose":
+                    self.assertEqual(result["source_samples"], original["source_samples"])
                 scope = {row["usubjid"] for row in result["population"] if row["included_in_primary_pairs"]}
                 self.assertEqual(scope, set(ids))
                 rows = [row for row in original["subject_exposure"] if row["usubjid"] in scope]
@@ -89,7 +100,12 @@ if answer['metrics']['n_primary_pairs'] != EXPECTED_PAIRS:
         self.assertEqual(report["baseline"]["final_score"], 100)
         self.assertEqual(report["status"], "COMPLETED")
         self.assertEqual(set(report["supporting_code_sha256"]), {"denominator.py"})
-        for revised in report["variants"].values():
+        for name, revised in report["variants"].items():
+            if name in {"advance_retraction", "withdraw_retraction"}:
+                # This control mutates the interval only when the primary pair count changes.
+                self.assertEqual(revised["final_score"], 100)
+                self.assertFalse(revised["hard_gates_triggered"])
+                continue
             self.assertFalse(revised["hard_gates_triggered"])
             self.assertLess(revised["final_score"], 100)
             checks = revised["details"]["evidence_checks"]
