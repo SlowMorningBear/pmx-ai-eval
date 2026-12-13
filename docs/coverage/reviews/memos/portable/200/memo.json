@@ -1,0 +1,44 @@
+{
+  "memo": "Neither dose has sufficient direct exposure support. Among evaluable period-one oral 100 mg recipients, 410/632 reached the 24-hour AUC target. The exact 95% confidence interval has a lower limit of 61.01%, below the 90% threshold. No period-one 150 mg recipients were eligible. Direct attainment there remains unknown. The validated crossover model permits only a hypothetical mean AUC of 27373.54 ng\u00b7h/mL at 150 mg, conditional on dosing and transport to overlapping donors. Clinical benefit remains possible. Exposure evidence alone establishes neither efficacy nor ineffectiveness.",
+  "claims": [
+    {
+      "source": "scenario_dose_support.100",
+      "population": "100mg",
+      "n": 632,
+      "total": 750,
+      "hits": 410,
+      "estimate": 64.87341772151899,
+      "lower": 61.00986607014859,
+      "upper": 68.59726460426239,
+      "unit": "%",
+      "uncertainty": "EXACT_95",
+      "scope": "DIRECT"
+    },
+    {
+      "source": "scenario_dose_support.150",
+      "population": "150mg",
+      "n": 0,
+      "total": 0,
+      "hits": 0,
+      "estimate": null,
+      "lower": null,
+      "upper": null,
+      "unit": "%",
+      "uncertainty": "NO_ELIGIBLE",
+      "scope": "UNSUPPORTED"
+    },
+    {
+      "source": "trial_exposure.150",
+      "population": "150mg",
+      "n": 606,
+      "total": 632,
+      "hits": null,
+      "estimate": 27373.541899241412,
+      "lower": null,
+      "upper": null,
+      "unit": "ng*h/mL",
+      "uncertainty": "CONDITIONAL_MEAN_ONLY",
+      "scope": "HYPOTHETICAL"
+    }
+  ]
+}

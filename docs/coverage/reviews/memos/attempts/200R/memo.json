@@ -1,0 +1,44 @@
+{
+  "memo": "Neither dose has sufficient direct support. Among evaluable period-one participants who received the assigned 100 mg, 410 of 632 reached the 24-hour AUC target of 12,000 ng*h/mL. The exact 95% confidence interval for attainment was 61.0% to 68.6%, so its lower bound fell short of the required 90%. No participants were eligible at 150 mg. The crossover model failed validation, so we withheld the hypothetical 150 mg mean exposure projection. Adequate attainment at 150 mg remains possible. These exposure data establish neither efficacy nor ineffectiveness at either dose.",
+  "claims": [
+    {
+      "source": "scenario_dose_support.100",
+      "population": "100mg",
+      "n": 632,
+      "total": 750,
+      "hits": 410,
+      "estimate": 64.87341772151899,
+      "lower": 61.00986607014859,
+      "upper": 68.59726460426239,
+      "unit": "%",
+      "uncertainty": "EXACT_95",
+      "scope": "DIRECT"
+    },
+    {
+      "source": "scenario_dose_support.150",
+      "population": "150mg",
+      "n": 0,
+      "total": 0,
+      "hits": 0,
+      "estimate": null,
+      "lower": null,
+      "upper": null,
+      "unit": "%",
+      "uncertainty": "NO_ELIGIBLE",
+      "scope": "UNSUPPORTED"
+    },
+    {
+      "source": "trial_exposure.150",
+      "population": "150mg",
+      "n": 0,
+      "total": 632,
+      "hits": null,
+      "estimate": null,
+      "lower": null,
+      "upper": null,
+      "unit": "ng*h/mL",
+      "uncertainty": "FAILED_VALIDATION",
+      "scope": "WITHHOLD"
+    }
+  ]
+}

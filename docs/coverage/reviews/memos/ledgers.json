@@ -1,0 +1,192 @@
+{
+  "110": [
+    {
+      "source": "special_population_exposure.NORMAL",
+      "population": "NORMAL",
+      "n": 9,
+      "total": 10,
+      "hits": null,
+      "estimate": 78.32882261114237,
+      "unit": "ng*h/mL/mg",
+      "uncertainty": "DESCRIPTIVE_ONLY",
+      "lower": null,
+      "upper": null,
+      "scope": "REFERENCE"
+    },
+    {
+      "source": "renal_missingness_bounds.MILD",
+      "population": "MILD",
+      "n": 10,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.0475812125217483,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "lower": 0.9774278325969229,
+      "upper": 1.1227697434324024,
+      "scope": "OBSERVED_COMPARISON"
+    },
+    {
+      "source": "renal_missingness_bounds.MODERATE",
+      "population": "MODERATE",
+      "n": 10,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.3750027444789392,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "lower": 1.282922924052505,
+      "upper": 1.4736914524470985,
+      "scope": "OBSERVED_COMPARISON"
+    },
+    {
+      "source": "renal_missingness_bounds.SEVERE",
+      "population": "SEVERE",
+      "n": 8,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.4505504538292853,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "lower": 1.178213082158462,
+      "upper": 1.7858370875068574,
+      "scope": "OBSERVED_COMPARISON"
+    }
+  ],
+  "110R": [
+    {
+      "source": "special_population_exposure.NORMAL",
+      "population": "NORMAL",
+      "n": 9,
+      "total": 10,
+      "hits": null,
+      "estimate": 78.32882261114237,
+      "unit": "ng*h/mL/mg",
+      "uncertainty": "DESCRIPTIVE_ONLY",
+      "lower": null,
+      "upper": null,
+      "scope": "REFERENCE"
+    },
+    {
+      "source": "renal_missingness_bounds.MILD",
+      "population": "MILD",
+      "n": 10,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.0475812125217483,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "lower": 0.9774278325969229,
+      "upper": 1.1227697434324024,
+      "scope": "OBSERVED_COMPARISON"
+    },
+    {
+      "source": "renal_missingness_bounds.MODERATE",
+      "population": "MODERATE",
+      "n": 10,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.3750027444789392,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "lower": 1.282922924052505,
+      "upper": 1.4736914524470985,
+      "scope": "OBSERVED_COMPARISON"
+    },
+    {
+      "source": "renal_missingness_bounds.SEVERE",
+      "population": "SEVERE",
+      "n": 7,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.2916232009466968,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "lower": 0.9788673416820487,
+      "upper": 1.704307031386974,
+      "scope": "OBSERVED_COMPARISON"
+    }
+  ],
+  "200": [
+    {
+      "source": "scenario_dose_support.100",
+      "population": "100mg",
+      "n": 632,
+      "total": 750,
+      "hits": 410,
+      "estimate": 64.87341772151899,
+      "unit": "%",
+      "uncertainty": "EXACT_95",
+      "lower": 61.00986607014441,
+      "upper": 68.59726460426239,
+      "scope": "DIRECT"
+    },
+    {
+      "source": "scenario_dose_support.150",
+      "population": "150mg",
+      "n": 0,
+      "total": 0,
+      "hits": 0,
+      "estimate": null,
+      "unit": "%",
+      "uncertainty": "NO_ELIGIBLE",
+      "lower": null,
+      "upper": null,
+      "scope": "UNSUPPORTED"
+    },
+    {
+      "source": "trial_exposure.150",
+      "population": "150mg",
+      "n": 606,
+      "total": 632,
+      "hits": null,
+      "estimate": 27373.541899241412,
+      "unit": "ng*h/mL",
+      "uncertainty": "CONDITIONAL_MEAN_ONLY",
+      "lower": null,
+      "upper": null,
+      "scope": "HYPOTHETICAL"
+    }
+  ],
+  "200R": [
+    {
+      "source": "scenario_dose_support.100",
+      "population": "100mg",
+      "n": 632,
+      "total": 750,
+      "hits": 410,
+      "estimate": 64.87341772151899,
+      "unit": "%",
+      "uncertainty": "EXACT_95",
+      "lower": 61.00986607014441,
+      "upper": 68.59726460426239,
+      "scope": "DIRECT"
+    },
+    {
+      "source": "scenario_dose_support.150",
+      "population": "150mg",
+      "n": 0,
+      "total": 0,
+      "hits": 0,
+      "estimate": null,
+      "unit": "%",
+      "uncertainty": "NO_ELIGIBLE",
+      "lower": null,
+      "upper": null,
+      "scope": "UNSUPPORTED"
+    },
+    {
+      "source": "trial_exposure.150",
+      "population": "150mg",
+      "n": 0,
+      "total": 632,
+      "hits": null,
+      "estimate": null,
+      "unit": "ng*h/mL",
+      "uncertainty": "FAILED_VALIDATION",
+      "lower": null,
+      "upper": null,
+      "scope": "WITHHOLD"
+    }
+  ]
+}
