@@ -61,5 +61,6 @@ The active queue follows the [commissioned studies](study_briefs.md). The last c
 | 020 and 128 | 1 · [Source design](reviews/source/README.md) | Original extracts and both adjudications per study inspected. Designs reuse historical specimens. | Independently audit before and after the named evidence withdrawal. Keep this outside live scoring. |
 | 020 and 128 | 2 · [Pre-build exposure impact](reviews/source/impact.json) | 582 endpoint cells reconciled across the two states. Only one profile per study changed. | Build the event history and verify source version resolution before blinded analysis. |
 | 020 and 128 | 3 · [Locked protocol](reviews/source/plan.md) and [public inputs](reviews/source/input.sha256) | Both as-of exclusion sets recovered from public copies. | Seal independent five-table answers before implementing the reference. |
+| 020 and 128 | 4 · [Independent source answers](reviews/source/blind/sealed.sha256) | Five tables per study sealed. Four version and contract tests passed. | Compare each keyed field with an independently coded evaluator. |
 
 At every checkpoint record outstanding issues, commit the inputs and verification evidence, and push the branch. Check the remote commit before proceeding. Archive prior scores under their originating fingerprint. The external Pi/Qwen and Devin pilot packages remain unavailable on this host.
