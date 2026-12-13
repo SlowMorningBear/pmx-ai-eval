@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from docs.coverage.reviews.memos.audit import HERE, stage
-from docs.coverage.reviews.memos.pilot import decide, ledger, score, STATES, unique
+from docs.coverage.reviews.memos.pilot import check_inputs, decide, ledger, score, STATES, unique
 from docs.coverage.reviews.memos.replay import report
 
 EVIDENCE = json.loads((HERE / "evidence.json").read_text())
@@ -89,6 +89,7 @@ class MemoTests(unittest.TestCase):
     def test_public_exports(self):
         with TemporaryDirectory() as tmp:
             for state in STATES:
+                check_inputs(state)
                 path = Path(tmp) / state
                 change = stage(path, state)
                 self.assertEqual({p.name for p in path.iterdir()}, {"data", "docs"})

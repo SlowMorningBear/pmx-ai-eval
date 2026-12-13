@@ -5,10 +5,27 @@ import json
 import math
 from pathlib import Path
 
-from .audit import HERE, stage
+from .audit import HERE, stage, CASES, TASKS
 from .packets import packet
 
 STATES = ("110", "110R", "200", "200R")
+
+
+def source_digest(task):
+    digest = sha256()
+    for part in ("docs", "data"):
+        for path in sorted((task / part).rglob("*")):
+            if path.is_file() and not path.name.startswith("."):
+                digest.update(path.relative_to(task).as_posix().encode()+b"\0")
+                digest.update(sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def check_inputs(state):
+    locked = json.loads((HERE / "sources.json").read_text())
+    task = next(name for name in CASES if name.endswith(state[:3]))
+    if source_digest(TASKS / task) != locked[task]:
+        raise ValueError("Study inputs changed. Re-audit before using the memo exercise.")
 
 
 def ledger(state, evidence):
@@ -115,6 +132,7 @@ def main():
         if action == "score":
             p.add_argument("--ratings", type=Path)
     args = parser.parse_args()
+    check_inputs(args.state)
     if args.action == "export":
         stage(args.path, args.state)
         protocol = (HERE / "PROTOCOL.md").read_text().split("## Predeclared")[0]

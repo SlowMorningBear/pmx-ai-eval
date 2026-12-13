@@ -1,0 +1,57 @@
+{
+  "memo": "No dose change can be justified from this comparison because the study prespecified no clinical exposure target. Among evaluable period-one participants, the observed geometric mean AUC0\u201324 per administered mg was 1.29 times as high with severe renal impairment as with normal function. Three severe and one normal profile lacked evaluable exposure. Assigning missing values half or twice their own group's observed geometric mean yielded a ratio range of 0.98\u20131.70. This sensitivity range includes equality and a possible reversal. It does not quantify sampling uncertainty or establish a causal effect.",
+  "claims": [
+    {
+      "source": "special_population_exposure.NORMAL",
+      "population": "NORMAL",
+      "n": 9,
+      "total": 10,
+      "hits": null,
+      "estimate": 78.32882261114244,
+      "lower": null,
+      "upper": null,
+      "unit": "ng*h/mL/mg",
+      "uncertainty": "DESCRIPTIVE_ONLY",
+      "scope": "REFERENCE"
+    },
+    {
+      "source": "renal_missingness_bounds.MILD",
+      "population": "MILD",
+      "n": 10,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.0475812125217474,
+      "lower": 0.977427832596922,
+      "upper": 1.1227697434324015,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "scope": "OBSERVED_COMPARISON"
+    },
+    {
+      "source": "renal_missingness_bounds.MODERATE",
+      "population": "MODERATE",
+      "n": 10,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.3750027444789379,
+      "lower": 1.282922924052504,
+      "upper": 1.4736914524470972,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "scope": "OBSERVED_COMPARISON"
+    },
+    {
+      "source": "renal_missingness_bounds.SEVERE",
+      "population": "SEVERE",
+      "n": 7,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.2916232009466955,
+      "lower": 0.9788673416820477,
+      "upper": 1.7043070313869721,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "scope": "OBSERVED_COMPARISON"
+    }
+  ]
+}
