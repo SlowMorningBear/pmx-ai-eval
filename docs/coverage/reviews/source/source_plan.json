@@ -1,0 +1,14 @@
+{
+  "version": "source_review_v1",
+  "history": "data/source/history.csv",
+  "keys": ["USUBJID", "PERIOD", "NOMTIME"],
+  "views": {
+    "A": {"through": "2026-11-19T23:59:00Z", "exclude_unresolved": false},
+    "B": {"through": "2026-11-22T23:59:00Z", "exclude_unresolved": false},
+    "S": {"through": "2026-11-22T23:59:00Z", "exclude_unresolved": true}
+  },
+  "window_h": 24,
+  "confidence": 0.9,
+  "min_per_sequence": 2,
+  "absolute_tolerance": 0.000001
+}
