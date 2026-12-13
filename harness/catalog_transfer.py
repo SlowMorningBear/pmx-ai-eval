@@ -23,6 +23,7 @@ from harness.scorers.regulatory_grader import (
     grade_transferred_workspace, grade_workspace,
 )
 from synthetic_factory.expanded_workflow import evaluate_expanded_task
+from synthetic_factory.source_release import SOURCE_CASES, source_sections
 from synthetic_factory.reference_exposure import standardize_records
 from synthetic_factory.release_substudy import evaluate_modeled_task
 from synthetic_factory.repeat_nca import repeat_evidence
@@ -33,12 +34,14 @@ from synthetic_factory.repeat_release import split_pair_credit
 
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCE_CHANGES = {"withdraw_retraction": None, "advance_retraction": None}
 CHANGES = {
+    "d1_tierc_020": SOURCE_CHANGES,
     "d6_tierc_151": {"withdraw_panel": None, "high_level_failure": None, "ada_interference": None},
     "d2_tierc_054": {"validation_dose": None, "validation_assay": None},
     "d3_tierc_088": {"shift_reduction": None, "prior_event": None},
     "d1_tiera_006": {"withdraw_seventh_dose": "RC003"},
-    "d5_tierc_128": {"confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
+    "d5_tierc_128": {**SOURCE_CHANGES, "confirmed_sample_loss": (2, 3), "reconciled_administered_dose": (4,)},
     "d5_tierc_132": {"confirmed_sample_loss": (1, 2), "reconciled_administered_dose": (3,)},
     "d7_tierc_174": {"validation_shift": 1.5, "correct_calibration_dose": 80},
     "d7_tierc_178": {"heldout_assay_rescale": 1.25},
@@ -292,9 +295,66 @@ def _route_revision(task, target, variant):
     return _verify_variant(task, target, variant, edit, truth, revised)
 
 
+def _source_revision(task, target, variant):
+    """Change the presence or effective time of a signed retraction in a staged copy."""
+    path = target/"data/source/history.csv"
+    fields, rows = _load_ledger(path)
+    retraction, = [r for r in rows if r["status"] == "UNRESOLVED"]
+    change = {"source": "data/source/history.csv", "event": retraction["source_id"],
+              "test_periods": [], "ledger_rows_edited": 1}
+    if variant == "withdraw_retraction":
+        rows.remove(retraction)
+        view = "B"
+    else:
+        cfg = _read_json_object(target/"docs/source_plan.json")
+        retraction["effective_utc"] = cfg["views"]["A"]["through"]
+        view = "A"
+    _save_ledger(path, fields, rows[::-1])
+    original = _read_json_object(task/GOLD/"solution.json")
+    revised = evaluate_expanded_task(target)
+    a, b = original["benchmark_evidence"], revised["benchmark_evidence"]
+    changed = {k for k in a if a[k] != b[k]}
+    if changed != {"source_samples", "source_decisions", "source_periods", "source_summary"}:
+        raise ValueError(f"Unexpected source transfer changes {changed}")
+    if any(original[k] != revised[k] for k in ("metrics", "operations_review", "data_exclusion_log")):
+        raise ValueError("Source review affected historical decisions")
+    for table in changed:
+        pairs = [(x, y) for x, y in zip(a[table], b[table], strict=True) if x != y]
+        if table == "source_summary":
+            if any(x["view"] != view or x["n"] != y["n"] for x, y in pairs):
+                raise ValueError("Unrelated estimate or denominator changed")
+            if not any(x["estimate"] != y["estimate"] for x, y in pairs):
+                raise ValueError("No changed exposure")
+            continue
+        for old, new in pairs:
+            if (old["subject"] != retraction["USUBJID"] or old["period"] != int(retraction["PERIOD"])
+                    or old["subject"] != new["subject"] or old["period"] != new["period"]):
+                raise ValueError("Unrelated profile changed")
+            if table == "source_samples":
+                field = "keep_"+view.lower()
+                if (old["nominal"] != float(retraction["NOMTIME"]) or
+                        dict(old, **{field: view == "A"}) != new):
+                    raise ValueError("Withdrawal affected other samples or views")
+            elif table == "source_periods" and old["view"] != view:
+                # S excludes the specimen under both decisions but must cite the active event.
+                if old["view"] != "S" or dict(old, sources=new["sources"]) != new:
+                    raise ValueError("Unrelated endpoint changed")
+        if table != "source_samples":
+            views = [view, "S"] if view == "B" else [view]
+            if sorted(x["view"] for x, _ in pairs) != views:
+                raise ValueError("Unexpected views in "+table)
+        elif len(pairs) != 1:
+            raise ValueError("Unexpected change count in "+table)
+    change.update(view=view, observed_pairs=revised["metrics"].get("n_primary_pairs"))
+    truth = _read_json_object(task/"grader/ground_truth.json")
+    return _verify_variant(task, target, variant, change, truth, revised)
+
+
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
+    if variant in SOURCE_CHANGES:
+        return _source_revision(task, target, variant)
     if variant in {"withdraw_panel", "high_level_failure", "ada_interference"}:
         return _route_revision(task, target, variant)
     if variant in {"validation_dose", "validation_assay"}:
@@ -441,6 +501,8 @@ def _diagnostic_qualification(result):
 
 def _qualify_transfer(result):
     task_id = result["task_id"]
+    if task_id in SOURCE_CASES:
+        result["source_qualification"] = _joint_evidence(result, task_id, tuple(source_sections()))
     if task_id == "d7_tierc_174":
         result["diagnostic_qualification"] = _diagnostic_qualification(result)
     if task_id == "d6_tierc_151":

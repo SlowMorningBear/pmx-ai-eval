@@ -11,6 +11,10 @@ the original catalog score as a separate report.
 | Laboratory reconciliation confirms loss of usable observations from two test periods | 22 | 21 |
 | Administration reconciliation records a positive dose of 80% of the prescribed amount in one test period | 23 | 22 |
 
+For [020 and 128](../coverage/reviews/source/README.md) the dated source review adds two revisions per study. One removes the retraction. One advances it to the early cutoff, testing inclusive timing. Both reorder history rows. The five supplemental tables must track changes through estimates and uncertainty. Historical answers remain fixed for these two variants. In 128 both preserve the 24 primary pairs. The two original 128 revisions in the table above remain active and affect the supplemental exercise too.
+
+Read `source_qualification` alongside point scores. It requires clean replay and full credit on all five tables on baseline and every revision. A high overall score can coexist with failed transfer. The same prepare and grade commands work for `d1_tierc_020` and `d5_tierc_128`. Regenerate older 128 bundles for this contract and retain prior results under their original fingerprints.
+
 The assignments remain fixed. Sample loss is recorded in
 `sample_adjudication.csv`, with all raw observations still delivered. The
 dose correction changes the administration ledger. Its PK samples remain
@@ -56,7 +60,7 @@ fingerprints, gate results, five component scores, and detailed evidence
 checks. Baseline claim consistency and revised analytical accuracy are
 evaluated separately.
 
-## Verification
+## Historical verification before the dated review
 
 Reference scripts scored 100 on both revisions of both tasks. A separate
 subject fixed-effect regression reproduced the log-scale standard errors,
