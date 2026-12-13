@@ -126,4 +126,8 @@ The [174 report](https://github.com/SlowMorningBear/pmx-ai-eval/blob/e9639edad81
 
 ### Repeated oral population model
 
-The [current report](v3_full_reference_report.json.gz) includes the repeated oral experiment in 054. All 200 references passed with 199 results unchanged from the 174 report. Replaying 054 after the source guard change reproduced its updated receipt exactly. Uncompressed SHA-256 is `500ba9b851c0d9a708d5a509b1365d4af92332ae4198adcbbd8856fe7234303f`. The [separate prospective evaluation](../coverage/reviews/054/README.md) uses a frozen forecast and withheld assays.
+The [054 report](https://github.com/SlowMorningBear/pmx-ai-eval/blob/cee0f66bd4955a3b87b2f2619502cd3e791947ef/docs/calibration/v3_full_reference_report.json.gz) includes the repeated oral experiment in 054. All 200 references passed with 199 results unchanged from the 174 report. Replaying 054 after the source guard change reproduced its updated receipt exactly. Uncompressed SHA-256 is `500ba9b851c0d9a708d5a509b1365d4af92332ae4198adcbbd8856fe7234303f`. The [separate prospective evaluation](../coverage/reviews/054/README.md) uses a frozen forecast and withheld assays.
+
+### IV and SC exposure and timed ADA
+
+The [current report](v3_full_reference_report.json.gz) includes the new comparison in 151. All 200 references passed. Only 151 changed from the 054 report, with identical results after the adverse-panel guards. Uncompressed SHA-256 is `52d590c1c6f35017c2523339e583962e6ba5866cad9c7ea9d9eaa0f3a3e9e10f`. See the [individual checks](../coverage/reviews/151/README.md).

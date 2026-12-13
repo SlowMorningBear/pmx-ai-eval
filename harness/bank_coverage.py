@@ -13,6 +13,8 @@ from harness.bank_inventory import ROOT
 COVERAGE = ROOT / "docs/coverage"
 CALIBRATION = ROOT / "docs/calibration"
 REPEAT_TABLES = {"repeat_windows", "repeat_pairs", "repeat_ratios", "repeat_inference"}
+ROUTE_TABLES = {"route_samples", "route_profiles", "route_summary", "route_bridge",
+                "route_compare", "route_ada", "route_risk"}
 RP_TABLES = {"rp_doses", "rp_samples", "rp_fit", "rp_subject", "rp_choice", "rp_forecast"}
 DIAGNOSTIC_TABLES = {"diag_support", "diag_fit", "diag_choice", "diag_residual", "diag_vpc"}
 LANDMARK_TABLES = {"landmark_history", "landmark_response", "landmark_safety",
@@ -110,7 +112,9 @@ def case_rows(task, report, jobs):
     check(tables & DIAGNOSTIC_TABLES == (DIAGNOSTIC_TABLES if diagnostic else set()), name + " diagnostics")
     repeated_pk = (base/"docs/repeat_pk.json").is_file()
     check(tables & RP_TABLES == (RP_TABLES if repeated_pk else set()), name + " repeat PK")
-    extras = RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    route_study = (base/"docs/route151.md").is_file()
+    check(tables & ROUTE_TABLES == (ROUTE_TABLES if route_study else set()), name + " route tables")
+    extras = ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
     core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
@@ -136,6 +140,9 @@ def case_rows(task, report, jobs):
 
     if repeated_pk:
         common["evidence_commit"] = "822f8408ae366748f41ae2408d36aef073683746"
+
+    if route_study:
+        common["evidence_commit"] = "14b1fbbc30b0696a2f256d063fc06ee2d9079b25"
 
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
@@ -219,6 +226,20 @@ def case_rows(task, report, jobs):
         item.update(public_contract=public + " + docs/repeat_pk.md + docs/repeat_pk.json",
                     generator_lineage="rp054_sources", review_record="docs/coverage/reviews/054/README.md",
                     next_action="Test fresh agents and separate adaptation from changing bioavailability")
+        yield item
+    if route_study:
+        files = ["data/route151/"+key+".csv" for key in (
+            "participants", "administrations", "pk", "corrections", "ada", "bridge", "qualification")]
+        check(all((base/f).is_file() for f in files), name + " route sources")
+        check(read_json(contract).get("route_substudy") == "route151_v1", name + " route version")
+        ids = {g["id"] for g in groups if g.get("evidence") in ROUTE_TABLES}
+        check(ids == ROUTE_TABLES, name + " route groups")
+        bridge, = gold["benchmark_evidence"]["route_bridge"]
+        signal = f'{bridge["status"]}|pairs={bridge["passing"]}/{bridge["pairs"]}'
+        item = record("08.route", "substudy", "IV and SC exposure and timed ADA", "route151_v1",
+                      "|".join(files), "subject/record/visit/pair", ids, ROUTE_TABLES, signal)
+        item.update(public_contract=public + " + docs/route151.md",
+                    review_record="docs/coverage/reviews/151/README.md")
         yield item
     if modeled:
         model = read_json(base / "docs/model_plan.json")

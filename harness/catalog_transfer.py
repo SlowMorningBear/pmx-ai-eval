@@ -34,6 +34,7 @@ from synthetic_factory.repeat_release import split_pair_credit
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANGES = {
+    "d6_tierc_151": {"withdraw_panel": None, "high_level_failure": None, "ada_interference": None},
     "d2_tierc_054": {"validation_dose": None, "validation_assay": None},
     "d3_tierc_088": {"shift_reduction": None, "prior_event": None},
     "d1_tiera_006": {"withdraw_seventh_dose": "RC003"},
@@ -239,9 +240,63 @@ def _diagnostic_change(task, target, variant, change):
     return _verify_variant(task, target, variant, dict(records_changed=edited, change=change), truth, revised)
 
 
+def _route_revision(task, target, variant):
+    root = target/"data/route151"
+    edit = {}
+    if variant == "withdraw_panel":
+        for name in ("bridge", "qualification"):
+            (root/(name+".csv")).unlink()
+        edit["removed_panel"] = "CV7"
+    elif variant == "high_level_failure":
+        path = root/"bridge.csv"
+        columns, rows = _load_ledger(path)
+        edit["pairs"] = ["HIGH-1", "HIGH-2", "HIGH-3"]
+        for row in rows:
+            if row["pair"] in edit["pairs"]:
+                row["sc"] = str(2*float(row["iv"]))
+        _save_ledger(path, columns, rows)
+    else:
+        path = root/"ada.csv"
+        columns, rows = _load_ledger(path)
+        edit["record"] = "B060-W12"
+        row, = [r for r in rows if r["record"] == edit["record"]]
+        if (row["result"], row["drug_interference"]) != ("POS", "0"):
+            raise ValueError("Expected an interpretable positive")
+        row["drug_interference"] = "1"
+        _save_ledger(path, columns, rows)
+    original = evaluate_expanded_task(task)
+    revised = evaluate_expanded_task(target)
+    before, after = [result["benchmark_evidence"] for result in (original, revised)]
+    changed = {key for key in before if before[key] != after[key]}
+    if variant == "ada_interference":
+        expected = {"route_ada", "route_risk"}
+        affected = [(x, y) for x, y in zip(before["route_risk"], after["route_risk"], strict=True) if x != y]
+        if (len(affected) != 2 or {r["visit"] for r, _ in affected} != {"W12", "ANY"} or
+                any(x["positives"]-y["positives"] != 1 or y["unknown"]-x["unknown"] != 1
+                    or x["upper"] != y["upper"] for x, y in affected)):
+            raise ValueError("ADA revision must move one positive into the unknown set")
+    else:
+        expected = {"route_bridge", "route_compare"}
+        bridge, = after["route_bridge"]
+        if variant == "high_level_failure":
+            if (bridge["status"], bridge["passing"], bridge["high_pass"]) != ("FAILED", 30, 8):
+                raise ValueError("High stratum must fail despite overall passing percentage")
+        elif bridge["status"] != "MISSING":
+            raise ValueError("Missing assay bridge")
+        for x, y in zip(before["route_compare"], after["route_compare"], strict=True):
+            if y != dict(x, status="NO_BRIDGE", ratio=None, lower=None, upper=None, df=None):
+                raise ValueError("Unsupported comparison or changed endpoint population")
+    if changed != expected or original["metrics"] != revised["metrics"]:
+        raise ValueError(f"Unexpected changes {changed}")
+    truth = _read_json_object(task/"grader/ground_truth.json")
+    return _verify_variant(task, target, variant, edit, truth, revised)
+
+
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
+    if variant in {"withdraw_panel", "high_level_failure", "ada_interference"}:
+        return _route_revision(task, target, variant)
     if variant in {"validation_dose", "validation_assay"}:
         from harness.rp054_transfer import confirm_054, revise_054
         original = _read_json_object(task / GOLD / "solution.json")
@@ -362,12 +417,11 @@ def prepare(repo, task_id, destination):
     return manifest
 
 
-def _diagnostic_qualification(result):
+def _joint_evidence(result, task_id, required):
     """Report joint evidence completeness without changing official task points."""
-    required = ("diag_support", "diag_fit", "diag_choice", "diag_residual", "diag_vpc")
     issues = {}
     reports = {"baseline": result["baseline"], **result["variants"]}
-    for source in ("baseline", *CHANGES["d7_tierc_174"]):
+    for source in ("baseline", *CHANGES[task_id]):
         report = reports.get(source, {})
         detail = report.get("details", {})
         checks = detail.get("evidence_checks", {})
@@ -378,6 +432,21 @@ def _diagnostic_qualification(result):
         if failed:
             issues[source] = failed
     return {"passed": not issues, "issues": issues}
+
+
+def _diagnostic_qualification(result):
+    return _joint_evidence(result, "d7_tierc_174",
+                           ("diag_support", "diag_fit", "diag_choice", "diag_residual", "diag_vpc"))
+
+
+def _qualify_transfer(result):
+    task_id = result["task_id"]
+    if task_id == "d7_tierc_174":
+        result["diagnostic_qualification"] = _diagnostic_qualification(result)
+    if task_id == "d6_tierc_151":
+        result["route_qualification"] = _joint_evidence(result, task_id, (
+            "route_samples", "route_profiles", "route_summary", "route_bridge",
+            "route_compare", "route_ada", "route_risk"))
 
 
 def grade(repo, bundle, submission):
@@ -418,13 +487,11 @@ def grade(repo, bundle, submission):
             baseline["details"]["error"] = declared_issue
         result["baseline"] = baseline
         if baseline["hard_gates_triggered"] or baseline["details"].get("replay_status") != "completed":
-            if task_id == "d7_tierc_174":
-                result["diagnostic_qualification"] = _diagnostic_qualification(result)
+            _qualify_transfer(result)
             return {**result, "status": "BASELINE_FAILED"}
         for name in variants:
             result["variants"][name] = grade_transferred_workspace(bundle / "evaluator" / name, workspace)
-    if task_id == "d7_tierc_174":
-        result["diagnostic_qualification"] = _diagnostic_qualification(result)
+    _qualify_transfer(result)
     complete = all(report["details"].get("replay_status") == "completed" for report in result["variants"].values())
     return {**result, "status": "COMPLETED" if complete else "REVISED_REPLAY_FAILED"}
 

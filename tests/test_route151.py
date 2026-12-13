@@ -4,9 +4,11 @@ import csv
 import gzip
 from hashlib import sha256
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from harness.catalog_transfer import ROOT, GOLD
+from harness.catalog_transfer import ROOT, GOLD, prepare
 from harness.scorers.evidence import score_evidence
 from synthetic_factory.route151 import _route_bridge, _route_exposure, route151_evidence
 
@@ -82,3 +84,29 @@ class Route151(unittest.TestCase):
         wrong = deepcopy(self.evidence["route_compare"])
         wrong[0]["absolute_f"] = "IDENTIFIED"
         self.assertEqual(score({"route_compare": wrong})[1], {"route_compare": 0})
+
+
+    def test_full_transfer_and_scoping(self):
+        with TemporaryDirectory() as tmp:
+            bundle = Path(tmp)/"transfer"
+            report = prepare(ROOT, TASK.name, bundle)
+            self.assertEqual(len(report["variants"]), 3)
+            for variant, record in report["variants"].items():
+                self.assertEqual(record["reference_score"], 100)
+                revised = bundle/"evaluator"/variant
+                _, errors = score(self.evidence, revised)
+                if variant == "ada_interference":
+                    self.assertEqual(set(errors), {"route_risk", "route_ada"})
+                else:
+                    self.assertEqual(errors, {"route_compare": 0., "route_bridge": 0.})
+
+    def test_isolated_bridge_thresholds(self):
+        cases = deepcopy(self.rows)
+        for row in cases:
+            if row["pair"] in {"HIGH-1", "HIGH-2", "HIGH-3"}:
+                row["sc"] = str(2*float(row["iv"]))
+        result = _route_bridge(self.release, cases)
+        self.assertEqual((result["passing"], result["high_pass"], result["status"]), (30, 8, "FAILED"))
+        short = [r for r in self.rows if r["pair"] not in {"LOW-1", "LOW-2", "LOW-3"}]
+        result = _route_bridge(self.release, short)
+        self.assertEqual((result["pairs"], result["passing"], result["max_pct"]), (33, 0, None))

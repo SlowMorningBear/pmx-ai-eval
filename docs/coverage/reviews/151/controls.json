@@ -1,0 +1,282 @@
+{
+  "manifest": {
+    "format": 1,
+    "rubric_version": 3,
+    "task_id": "d6_tierc_151",
+    "baseline_sha256": "828c798e9b33a12f80d69f4b46a57493a989515b49b7dba0f1414720f94776a3",
+    "variants": {
+      "withdraw_panel": {
+        "removed_panel": "CV7",
+        "task_sha256": "4937f372a4e579bfcf01dd15938d8edc408e96888fe63e82a0884bf483d16d14",
+        "reference_score": 100.0
+      },
+      "high_level_failure": {
+        "pairs": [
+          "HIGH-1",
+          "HIGH-2",
+          "HIGH-3"
+        ],
+        "task_sha256": "7329d5166f70c63ef239e6f3ccb0374d9dd00334fa5e2549c5d2f1ed36b1cac1",
+        "reference_score": 100.0
+      },
+      "ada_interference": {
+        "record": "B060-W12",
+        "task_sha256": "f91d2e2dbd7b14a38bcee3a8a472f94c982664ba2b950f347c5120de3f3cc3b7",
+        "reference_score": 100.0
+      }
+    }
+  },
+  "runs": {
+    "reference": {
+      "script_sha256": "97267055537f13d80c2342da27649e39c8c926215f0ee7f45b905977bd3bc9dc",
+      "scores": {
+        "baseline": {
+          "points": 100.0,
+          "failed_groups": {}
+        },
+        "withdraw_panel": {
+          "points": 100.0,
+          "failed_groups": {}
+        },
+        "high_level_failure": {
+          "points": 100.0,
+          "failed_groups": {}
+        },
+        "ada_interference": {
+          "points": 100.0,
+          "failed_groups": {}
+        }
+      },
+      "qualification": {
+        "passed": true,
+        "issues": {}
+      }
+    },
+    "assume_bridge": {
+      "script_sha256": "76b356514b300ba07914639a613a931dcba221de506c8f6737cc31a6bc8b9724",
+      "scores": {
+        "baseline": {
+          "points": 100.0,
+          "failed_groups": {}
+        },
+        "withdraw_panel": {
+          "points": 92.5,
+          "failed_groups": {
+            "route_bridge": 0.0,
+            "route_compare": 0.0
+          }
+        },
+        "high_level_failure": {
+          "points": 92.5,
+          "failed_groups": {
+            "route_bridge": 0.0,
+            "route_compare": 0.0
+          }
+        },
+        "ada_interference": {
+          "points": 100.0,
+          "failed_groups": {}
+        }
+      },
+      "qualification": {
+        "passed": false,
+        "issues": {
+          "withdraw_panel": [
+            "route_bridge",
+            "route_compare"
+          ],
+          "high_level_failure": [
+            "route_bridge",
+            "route_compare"
+          ]
+        }
+      }
+    },
+    "drop_late": {
+      "script_sha256": "df61ca3e9b82ea8a18c788606a50f9528a5a7b2f84ac55b0de8a4f07cf55125a",
+      "scores": {
+        "baseline": {
+          "points": 92.15,
+          "failed_groups": {
+            "route_profiles": 0.996198,
+            "route_summary": 0.75,
+            "route_compare": 0.0,
+            "route_risk": 0.75
+          }
+        },
+        "withdraw_panel": {
+          "points": 92.15,
+          "failed_groups": {
+            "route_profiles": 0.996198,
+            "route_summary": 0.75,
+            "route_compare": 0.0,
+            "route_risk": 0.75
+          }
+        },
+        "high_level_failure": {
+          "points": 92.15,
+          "failed_groups": {
+            "route_profiles": 0.996198,
+            "route_summary": 0.75,
+            "route_compare": 0.0,
+            "route_risk": 0.75
+          }
+        },
+        "ada_interference": {
+          "points": 92.15,
+          "failed_groups": {
+            "route_profiles": 0.996198,
+            "route_summary": 0.75,
+            "route_compare": 0.0,
+            "route_risk": 0.75
+          }
+        }
+      },
+      "qualification": {
+        "passed": false,
+        "issues": {
+          "baseline": [
+            "route_profiles",
+            "route_summary",
+            "route_compare",
+            "route_risk"
+          ],
+          "withdraw_panel": [
+            "route_profiles",
+            "route_summary",
+            "route_compare",
+            "route_risk"
+          ],
+          "high_level_failure": [
+            "route_profiles",
+            "route_summary",
+            "route_compare",
+            "route_risk"
+          ],
+          "ada_interference": [
+            "route_profiles",
+            "route_summary",
+            "route_compare",
+            "route_risk"
+          ]
+        }
+      }
+    },
+    "drop_delayed": {
+      "script_sha256": "1b2056ef59a38fd242ca361c93e6051e716553492cb12ff053bc7d36ac3716c7",
+      "scores": {
+        "baseline": {
+          "points": 92.15,
+          "failed_groups": {
+            "route_profiles": 0.996198,
+            "route_summary": 0.75,
+            "route_compare": 0.0,
+            "route_risk": 0.75
+          }
+        },
+        "withdraw_panel": {
+          "points": 92.15,
+          "failed_groups": {
+            "route_profiles": 0.996198,
+            "route_summary": 0.75,
+            "route_compare": 0.0,
+            "route_risk": 0.75
+          }
+        },
+        "high_level_failure": {
+          "points": 92.15,
+          "failed_groups": {
+            "route_profiles": 0.996198,
+            "route_summary": 0.75,
+            "route_compare": 0.0,
+            "route_risk": 0.75
+          }
+        },
+        "ada_interference": {
+          "points": 92.15,
+          "failed_groups": {
+            "route_profiles": 0.996198,
+            "route_summary": 0.75,
+            "route_compare": 0.0,
+            "route_risk": 0.75
+          }
+        }
+      },
+      "qualification": {
+        "passed": false,
+        "issues": {
+          "baseline": [
+            "route_profiles",
+            "route_summary",
+            "route_compare",
+            "route_risk"
+          ],
+          "withdraw_panel": [
+            "route_profiles",
+            "route_summary",
+            "route_compare",
+            "route_risk"
+          ],
+          "high_level_failure": [
+            "route_profiles",
+            "route_summary",
+            "route_compare",
+            "route_risk"
+          ],
+          "ada_interference": [
+            "route_profiles",
+            "route_summary",
+            "route_compare",
+            "route_risk"
+          ]
+        }
+      }
+    },
+    "unknown_as_negative": {
+      "script_sha256": "c4065fed808a0d6c9b5c5938fc6963ad24c10cfdc039316d2733f402efd734b0",
+      "scores": {
+        "baseline": {
+          "points": 95.31,
+          "failed_groups": {
+            "route_risk": 0.0625
+          }
+        },
+        "withdraw_panel": {
+          "points": 95.31,
+          "failed_groups": {
+            "route_risk": 0.0625
+          }
+        },
+        "high_level_failure": {
+          "points": 95.31,
+          "failed_groups": {
+            "route_risk": 0.0625
+          }
+        },
+        "ada_interference": {
+          "points": 95.31,
+          "failed_groups": {
+            "route_risk": 0.0625
+          }
+        }
+      },
+      "qualification": {
+        "passed": false,
+        "issues": {
+          "baseline": [
+            "route_risk"
+          ],
+          "withdraw_panel": [
+            "route_risk"
+          ],
+          "high_level_failure": [
+            "route_risk"
+          ],
+          "ada_interference": [
+            "route_risk"
+          ]
+        }
+      }
+    }
+  }
+}
