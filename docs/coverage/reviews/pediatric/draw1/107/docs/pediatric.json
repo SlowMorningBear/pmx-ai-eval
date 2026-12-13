@@ -1,0 +1,57 @@
+{
+  "version": "ped_bridge_v1",
+  "early": [
+    0.75,
+    2
+  ],
+  "late": [
+    8,
+    24
+  ],
+  "cap_mg": 100,
+  "kg_reference": 70,
+  "min_count": 8,
+  "min_fraction": 0.8,
+  "matching_limits": [
+    0.7,
+    1.4
+  ],
+  "confidence": 0.9,
+  "missing_multipliers": [
+    0.5,
+    2
+  ],
+  "expected_source": {
+    "study": "N107",
+    "analyte": "parent",
+    "route": "IV",
+    "formulation": "INF1",
+    "assay": "LCMS_A",
+    "reference_mg": 100,
+    "window_h": 24
+  },
+  "iv_model": {
+    "CL70": 8,
+    "Q70": 6,
+    "Vc70": 27,
+    "Vp70": 35,
+    "hill": 3,
+    "tm50_weeks": [
+      40,
+      52,
+      64
+    ],
+    "age_y": [
+      0.5,
+      18
+    ],
+    "kg": [
+      7,
+      70
+    ],
+    "pma_weeks": [
+      65,
+      980
+    ]
+  }
+}
