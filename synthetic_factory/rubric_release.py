@@ -17,6 +17,7 @@ from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import copy_public_inputs
 from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
+from synthetic_factory.route151_release import install_route151, route151_sections
 from synthetic_factory.rp054_release import install_rp054, rp_sections
 from synthetic_factory.diagnostic_sources import write_diagnostic
 from synthetic_factory.diagnostic_release import diagnostic_sections
@@ -153,6 +154,16 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
             metadata.write_text(text.replace("- docs/evaluation_contract.json",
                                              "- docs/evaluation_contract.json\n- docs/landmark_plan.md")
                                 .rstrip()+"\nlandmark_substudy: landmark_088_v1\n")
+    if task_id == "d6_tierc_151":
+        install_route151(target)
+        sections.update(route151_sections())
+        public_contract["route_substudy"] = "route151_v1"
+        public_contract["route_plan"] = dict(
+            folder="data/route151", window_h=336, dose_mg=200, predose_h=[-12, 0],
+            alpha=.10, contrast="SC/IV", method="parallel_log_Welch",
+            panel_min_pairs=30, level_min_pairs=10, max_pair_pct=20, min_fraction=.80,
+            min_level_fraction=.70, late_after_h=168, baseline_h=[-48, 0], baseline_end_inclusive=False,
+            visit_windows_h={"W3": [456, 552], "W6": [936, 1080], "W12": [1920, 2112]})
     if task_id == "d2_tierc_054":
         install_rp054(target)
         # Rebuild the companion groups without inheriting obsolete cross-partition gates.
@@ -213,6 +224,11 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
         prompt += ("\nAlso analyze the separate repeated-dose cohort using docs/repeat_pk.md, docs/repeat_pk.json "
                    "and data/repeat_pk/. Supply all six rp_ tables. Keep original metrics, operations and "
                    "exclusion accounting scoped to the isolated occasions. Validation outcomes are withheld.\n")
+    if task_id == "d6_tierc_151":
+        prompt = prompt.replace("treatment-emergent ADA counts", "observed postbaseline ADA counts")
+        prompt += ("\nAlso analyze the separate IV and SC cohort using data/route151/ and docs/route151.md. "
+                   "Add its seven route_ tables. Keep the original metrics, ledger counts and exclusion log "
+                   "scoped to the original IV study. Its observed ADA flags have a different definition.\n")
     prompt += REPLAY_INSTRUCTIONS
     (target / "prompt.md").write_text(prompt, encoding="utf-8")
     truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"], truth.get("evidence_rubric"))
@@ -245,6 +261,8 @@ def _build_one(job):
         sections = _stage_standard(task, target, plan, row, modeled, program, truth)
         if task_id == "d3_tierc_088":
             program = _compose_standalone(COMMON_MODULES + ["landmark"], "evaluate_expanded_task")
+        if task_id == "d6_tierc_151":
+            program = _compose_standalone(COMMON_MODULES + ["route151"], "evaluate_expanded_task")
         if task_id == "d2_tierc_054":
             program = _compose_standalone(COMMON_MODULES + ["rp054"], "evaluate_expanded_task")
         if task_id == "d7_tierc_174":
@@ -271,6 +289,10 @@ def _build_one(job):
             for key, rows in original["benchmark_evidence"].items():
                 if key not in landmark_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):
                     raise ValueError(f"Changed historical PD evidence {key}")
+        if task_id == "d6_tierc_151":
+            for key, rows in original["benchmark_evidence"].items():
+                if key not in route151_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Changed historical D6 evidence {key}")
         if task_id == "d2_tierc_054":
             for key, rows in original["benchmark_evidence"].items():
                 if key not in rp_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):

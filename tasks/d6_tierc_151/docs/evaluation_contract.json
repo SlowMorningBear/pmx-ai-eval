@@ -165,6 +165,447 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "route_samples": {
+      "keys": [
+        "record"
+      ],
+      "dimension": "analysis_population",
+      "weight": 2,
+      "instructions": "Audit every source specimen under docs/route151.md. Report native scale even for rejected results.",
+      "properties": {
+        "record": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clock_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "native": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "clock_h": 1e-06,
+        "native": 1e-06
+      },
+      "absolute_tolerance": {
+        "clock_h": 1e-06,
+        "native": 1e-06
+      }
+    },
+    "route_profiles": {
+      "keys": [
+        "subject"
+      ],
+      "dimension": "calculation",
+      "weight": 3,
+      "instructions": "Separate first-dose exposure, uptake time, second predose and endpoint eligibility.",
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "cohort": {
+          "type": "string"
+        },
+        "route": {
+          "type": "string"
+        },
+        "auc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cmax": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tmax": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "predose2": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "full": {
+          "type": "boolean"
+        },
+        "auc_eligible": {
+          "type": "boolean"
+        },
+        "peak_eligible": {
+          "type": "boolean"
+        }
+      },
+      "relative_tolerance": {
+        "auc": 1e-06,
+        "cmax": 1e-06,
+        "tmax": 1e-06,
+        "predose2": 1e-06
+      },
+      "absolute_tolerance": {
+        "auc": 1e-06,
+        "cmax": 1e-06,
+        "tmax": 1e-06,
+        "predose2": 1e-06
+      }
+    },
+    "route_summary": {
+      "keys": [
+        "cohort",
+        "route"
+      ],
+      "dimension": "calculation",
+      "weight": 2,
+      "instructions": "Use observed route-specific exposure, retaining incomplete-dose participants.",
+      "properties": {
+        "cohort": {
+          "type": "string"
+        },
+        "route": {
+          "type": "string"
+        },
+        "assigned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fully_dosed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_auc": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_cmax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_predose2": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "late": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gm_auc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gm_cmax": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gm_predose2": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_tmax": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "gm_auc": 1e-06,
+        "gm_cmax": 1e-06,
+        "gm_predose2": 1e-06,
+        "median_tmax": 1e-06
+      },
+      "absolute_tolerance": {
+        "gm_auc": 1e-06,
+        "gm_cmax": 1e-06,
+        "gm_predose2": 1e-06,
+        "median_tmax": 1e-06
+      }
+    },
+    "route_bridge": {
+      "keys": [
+        "analyte"
+      ],
+      "dimension": "diagnostics",
+      "weight": 2,
+      "instructions": "Check each concentration stratum and the panel release independently of clinical outcomes.",
+      "properties": {
+        "analyte": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low_pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mid_pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "high_pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "factor": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "factor": 1e-06,
+        "max_pct": 1e-06
+      },
+      "absolute_tolerance": {
+        "factor": 1e-06,
+        "max_pct": 1e-06
+      }
+    },
+    "route_compare": {
+      "keys": [
+        "endpoint"
+      ],
+      "dimension": "diagnostics",
+      "weight": 4,
+      "instructions": "Report the supported contrasts and identification limits. Both rows must be correct.",
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "absolute_f": {
+          "type": "string"
+        },
+        "n_iv": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_sc": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "df": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "ratio": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06,
+        "df": 1e-06
+      },
+      "absolute_tolerance": {
+        "ratio": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06,
+        "df": 1e-06
+      },
+      "exact": true
+    },
+    "route_ada": {
+      "keys": [
+        "record"
+      ],
+      "dimension": "analysis_population",
+      "weight": 2,
+      "instructions": "Classify each assay according to eligibility, timing and drug interference.",
+      "properties": {
+        "record": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "visit": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "relative_tolerance": {},
+      "absolute_tolerance": {}
+    },
+    "route_risk": {
+      "keys": [
+        "cohort",
+        "route",
+        "visit"
+      ],
+      "dimension": "diagnostics",
+      "weight": 4,
+      "instructions": "Reconcile each at-risk denominator including ANY and bound unknown status.",
+      "properties": {
+        "cohort": {
+          "type": "string"
+        },
+        "route": {
+          "type": "string"
+        },
+        "visit": {
+          "type": "string"
+        },
+        "baseline_pos": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baseline_unknown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "relative_tolerance": {
+        "observed": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06
+      },
+      "absolute_tolerance": {
+        "observed": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06
+      }
+    }
+  },
+  "route_substudy": "route151_v1",
+  "route_plan": {
+    "folder": "data/route151",
+    "window_h": 336,
+    "dose_mg": 200,
+    "predose_h": [
+      -12,
+      0
+    ],
+    "alpha": 0.1,
+    "contrast": "SC/IV",
+    "method": "parallel_log_Welch",
+    "panel_min_pairs": 30,
+    "level_min_pairs": 10,
+    "max_pair_pct": 20,
+    "min_fraction": 0.8,
+    "min_level_fraction": 0.7,
+    "late_after_h": 168,
+    "baseline_h": [
+      -48,
+      0
+    ],
+    "baseline_end_inclusive": false,
+    "visit_windows_h": {
+      "W3": [
+        456,
+        552
+      ],
+      "W6": [
+        936,
+        1080
+      ],
+      "W12": [
+        1920,
+        2112
+      ]
     }
   }
 }

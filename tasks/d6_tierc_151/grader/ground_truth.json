@@ -863,6 +863,144 @@
         }
       },
       {
+        "id": "route_samples",
+        "dimension": "analysis_population",
+        "weight": 2,
+        "evidence": "route_samples",
+        "keys": [
+          "record"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "clock_h": 1e-06,
+          "native": 1e-06
+        },
+        "absolute_tolerance": {
+          "clock_h": 1e-06,
+          "native": 1e-06
+        }
+      },
+      {
+        "id": "route_profiles",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "route_profiles",
+        "keys": [
+          "subject"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "auc": 1e-06,
+          "cmax": 1e-06,
+          "tmax": 1e-06,
+          "predose2": 1e-06
+        },
+        "absolute_tolerance": {
+          "auc": 1e-06,
+          "cmax": 1e-06,
+          "tmax": 1e-06,
+          "predose2": 1e-06
+        }
+      },
+      {
+        "id": "route_summary",
+        "dimension": "calculation",
+        "weight": 2,
+        "evidence": "route_summary",
+        "keys": [
+          "cohort",
+          "route"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "gm_auc": 1e-06,
+          "gm_cmax": 1e-06,
+          "gm_predose2": 1e-06,
+          "median_tmax": 1e-06
+        },
+        "absolute_tolerance": {
+          "gm_auc": 1e-06,
+          "gm_cmax": 1e-06,
+          "gm_predose2": 1e-06,
+          "median_tmax": 1e-06
+        }
+      },
+      {
+        "id": "route_bridge",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "route_bridge",
+        "keys": [
+          "analyte"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "factor": 1e-06,
+          "max_pct": 1e-06
+        },
+        "absolute_tolerance": {
+          "factor": 1e-06,
+          "max_pct": 1e-06
+        }
+      },
+      {
+        "id": "route_compare",
+        "dimension": "diagnostics",
+        "weight": 4,
+        "evidence": "route_compare",
+        "keys": [
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "ratio": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06,
+          "df": 1e-06
+        },
+        "absolute_tolerance": {
+          "ratio": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06,
+          "df": 1e-06
+        },
+        "exact": true
+      },
+      {
+        "id": "route_ada",
+        "dimension": "analysis_population",
+        "weight": 2,
+        "evidence": "route_ada",
+        "keys": [
+          "record"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {},
+        "absolute_tolerance": {}
+      },
+      {
+        "id": "route_risk",
+        "dimension": "diagnostics",
+        "weight": 4,
+        "evidence": "route_risk",
+        "keys": [
+          "cohort",
+          "route",
+          "visit"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "observed": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06
+        },
+        "absolute_tolerance": {
+          "observed": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,
