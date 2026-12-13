@@ -1,0 +1,57 @@
+{
+  "memo": "No dose change can be justified because the study prespecified no clinical exposure target. In period one, the observed geometric mean AUC0\u201324 per administered mg ratio for severe renal impairment versus normal function was 1.4506 (8/10 severe profiles evaluable). Assigning missing exposures half or twice their own group\u2019s observed geometric mean gives a range of 1.1782\u20131.7858, which stays above 1. This range excludes sampling uncertainty. Other missingness patterns could change the conclusion.",
+  "claims": [
+    {
+      "source": "special_population_exposure.NORMAL",
+      "population": "NORMAL",
+      "n": 9,
+      "total": 10,
+      "hits": null,
+      "estimate": 78.32882261114244,
+      "lower": null,
+      "upper": null,
+      "unit": "ng*h/mL/mg",
+      "uncertainty": "DESCRIPTIVE_ONLY",
+      "scope": "REFERENCE"
+    },
+    {
+      "source": "renal_missingness_bounds.MILD",
+      "population": "MILD",
+      "n": 10,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.0475812125217474,
+      "lower": 0.977427832596922,
+      "upper": 1.1227697434324015,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "scope": "OBSERVED_COMPARISON"
+    },
+    {
+      "source": "renal_missingness_bounds.MODERATE",
+      "population": "MODERATE",
+      "n": 10,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.3750027444789379,
+      "lower": 1.282922924052504,
+      "upper": 1.4736914524470972,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "scope": "OBSERVED_COMPARISON"
+    },
+    {
+      "source": "renal_missingness_bounds.SEVERE",
+      "population": "SEVERE",
+      "n": 8,
+      "total": 10,
+      "hits": null,
+      "estimate": 1.450550453829284,
+      "lower": 1.178213082158461,
+      "upper": 1.7858370875068557,
+      "unit": "ratio",
+      "uncertainty": "MISSINGNESS_RANGE",
+      "scope": "OBSERVED_COMPARISON"
+    }
+  ]
+}

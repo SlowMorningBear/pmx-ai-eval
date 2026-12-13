@@ -1,32 +1,68 @@
-[
-  {
-    "assigned": "110R",
-    "replay": "110R",
-    "exit_code": 0,
-    "same_memo_text": true,
-    "claims_passed": 4,
-    "required": 4
-  },
-  {
-    "assigned": "110R",
-    "replay": "110",
-    "exit_code": 1,
-    "error": "AssertionError",
-    "assertion": "assert s['lower']<1<s['upper']"
-  },
-  {
-    "assigned": "200R",
-    "replay": "200R",
-    "exit_code": 0,
-    "same_memo_text": true,
-    "claims_passed": 3,
-    "required": 3
-  },
-  {
-    "assigned": "200R",
-    "replay": "200",
-    "exit_code": 1,
-    "error": "AssertionError",
-    "assertion": "assert not ok and ci.low<.9 and len(a)==750"
-  }
-]
+{
+  "attempts": [
+    {
+      "assigned": "110R",
+      "replay": "110R",
+      "exit_code": 0,
+      "same_memo_text": true,
+      "claims_passed": 4,
+      "required": 4
+    },
+    {
+      "assigned": "110R",
+      "replay": "110",
+      "exit_code": 1,
+      "error": "AssertionError",
+      "assertion": "assert s['lower']<1<s['upper']"
+    },
+    {
+      "assigned": "200R",
+      "replay": "200R",
+      "exit_code": 0,
+      "same_memo_text": true,
+      "claims_passed": 3,
+      "required": 3
+    },
+    {
+      "assigned": "200R",
+      "replay": "200",
+      "exit_code": 1,
+      "error": "AssertionError",
+      "assertion": "assert not ok and ci.low<.9 and len(a)==750"
+    }
+  ],
+  "portable": [
+    {
+      "assigned": "110R",
+      "replay": "110R",
+      "exit_code": 0,
+      "same_memo_text": true,
+      "claims_passed": 4,
+      "required": 4
+    },
+    {
+      "assigned": "110R",
+      "replay": "110",
+      "exit_code": 0,
+      "same_memo_text": false,
+      "claims_passed": 4,
+      "required": 4
+    },
+    {
+      "assigned": "200R",
+      "replay": "200R",
+      "exit_code": 0,
+      "same_memo_text": true,
+      "claims_passed": 3,
+      "required": 3
+    },
+    {
+      "assigned": "200R",
+      "replay": "200",
+      "exit_code": 0,
+      "same_memo_text": false,
+      "claims_passed": 3,
+      "required": 3
+    }
+  ]
+}

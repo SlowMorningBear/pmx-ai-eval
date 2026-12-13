@@ -96,3 +96,19 @@ class MemoTests(unittest.TestCase):
                 self.assertEqual(change, EVIDENCE["withdrawn"] if state == "110R" else None)
                 with self.assertRaises(FileExistsError):
                     stage(path, state)
+
+    def test_collected_ratings(self):
+        from hashlib import sha256
+        from docs.coverage.reviews.memos.pilot import blind_text
+        for state in STATES:
+            folders = [HERE / "portable" / state]
+            if state.endswith("R"):
+                folders.append(HERE / "attempts" / state)
+            for folder in folders:
+                sub = json.loads((folder / "memo.json").read_text())
+                receipt = json.loads((folder / "ratings.json").read_text())
+                text = blind_text(state, EVIDENCE, sub["memo"])
+                self.assertEqual(sha256(text.encode()).hexdigest(), receipt["review_sha256"])
+                result = score(sub, LEDGERS[state], receipt["flags"])
+                result.update(state=state, review_sha256=receipt["review_sha256"])
+                self.assertEqual(result, json.loads((folder / "result.json").read_text()))

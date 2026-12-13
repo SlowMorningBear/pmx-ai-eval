@@ -20,6 +20,8 @@ The development plan identifies twelve clinical pharmacology and PMx jobs and th
 
 [Task 151](tasks/d6_tierc_151/prompt.md) adds a randomized IV and SC comparison. Check whether the assays can be compared, retain unexplained late peaks and bound ADA incidence when follow-up is incomplete. [Review and independent results](docs/coverage/reviews/151/README.md) · [Test the same script after the assay evidence changes](docs/calibration/catalog_transfer.md#iv-and-sc-assay-comparison-in-151)
 
+[Optional decision memo pilot](docs/coverage/reviews/memos/README.md) · Test whether an agent updates a renal comparison or withdraws an unsupported exposure projection. This exercise reports separate reviewer judgments outside the 200 catalog scores.
+
 [Task 174](tasks/d7_tierc_174/prompt.md) adds three independent panels to the original held-out PK exercise. Compare two residual models, handle censored assays and check prediction bands without refitting on validation outcomes. Rerun 174 before comparing revisions. Inspect [joint diagnostic qualification](docs/calibration/catalog_transfer.md#individual-pk-diagnostics-in-174) alongside the score. [Plots and independent recalculation](docs/coverage/reviews/174/README.md)
 
 [Task 199](tasks/d8_tierc_199/prompt.md) and [task 200](tasks/d8_tierc_200/prompt.md) add hypothetical randomized trial simulations to the original observed exposure decisions. Task 200 tests whether an agent can separate an unsupported observed dose from a conditional projection and explain the effect of missing outcomes through numerical evidence. [Validation and controls](docs/coverage/reviews/trials/README.md)
