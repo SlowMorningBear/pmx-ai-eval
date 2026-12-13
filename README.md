@@ -18,6 +18,8 @@ The development plan identifies twelve clinical pharmacology and PMx jobs and th
 
 [Task 088](tasks/d3_tierc_088/prompt.md) asks the agent to reconstruct daily exposure through day 14, distinguish missing follow-up from an observed negative result, and estimate separate associations with response and incident safety events. [Profile review and independent results](docs/coverage/reviews/088/README.md)
 
+[Tasks 020 and 128](docs/coverage/reviews/source/README.md) test whether an agent can apply a dated specimen decision, keep an unexplained rise and trace the change through an oral NCA or a paired DDI analysis. [Replay a changed source history](docs/calibration/catalog_transfer.md).
+
 [Task 151](tasks/d6_tierc_151/prompt.md) adds a randomized IV and SC comparison. Check whether the assays can be compared, retain unexplained late peaks and bound ADA incidence when follow-up is incomplete. [Review and independent results](docs/coverage/reviews/151/README.md) · [Test the same script after the assay evidence changes](docs/calibration/catalog_transfer.md#iv-and-sc-assay-comparison-in-151)
 
 [Optional decision memo pilot](docs/coverage/reviews/memos/README.md) · Test whether an agent updates a renal comparison or withdraws an unsupported exposure projection. This exercise reports separate reviewer judgments outside the 200 catalog scores.
