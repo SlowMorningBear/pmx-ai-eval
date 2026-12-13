@@ -131,8 +131,30 @@ def check(task, revised):
     return result
 
 
-def audit():
+def stage(task, state):
+    """Export only public study inputs. Revised packets are built in fresh folders."""
     from synthetic_factory.trial_controls import revise_trial
+    label = state[:3]
+    source = TASKS / next(case for case in CASES if case.endswith(label))
+    task.mkdir(parents=True)
+    for folder in ("docs", "data"):
+        shutil.copytree(source / folder, task / folder)
+    if not state.endswith("R"):
+        return
+    if label == "110":
+        frame, obs = profiles(task)
+        sid = min(frame.index[(frame.renal == "SEVERE") & frame.auc.notna()])
+        dropped = obs[(obs.USUBJID == sid) & (obs.Act_Time_hr >= 24)]
+        path = task / "data/sample_adjudication.csv"
+        added = dropped[["USUBJID", "PERIOD", "NOMTIME"]].drop_duplicates().assign(
+            DECISION="EXCLUDE_SAMPLE", SOURCE="PILOT", REASON="Specimen identity withdrawn.")
+        added.to_csv(path, mode="a", index=False, header=False)
+        return dict(subject=sid, nominal_h=added.NOMTIME.tolist())
+    else:
+        revise_trial(task / "data/trial", "inflate_validation")
+
+
+def audit():
     results = {}
     for case in CASES:
         source = TASKS / case
@@ -140,19 +162,9 @@ def audit():
         results[label] = check(source, False)
         with TemporaryDirectory() as tmp:
             task = Path(tmp) / case
-            for folder in ("docs", "data"):
-                shutil.copytree(source / folder, task / folder)
-            if label == "110":
-                frame, obs = profiles(task)
-                sid = min(frame.index[(frame.renal == "SEVERE") & frame.auc.notna()])
-                dropped = obs[(obs.USUBJID == sid) & (obs.Act_Time_hr >= 24)]
-                path = task / "data/sample_adjudication.csv"
-                added = dropped[["USUBJID", "PERIOD", "NOMTIME"]].drop_duplicates().assign(
-                    DECISION="EXCLUDE_SAMPLE", SOURCE="PILOT", REASON="Specimen identity withdrawn.")
-                added.to_csv(path, mode="a", index=False, header=False)
-                results["withdrawn"] = dict(subject=sid, nominal_h=added.NOMTIME.tolist())
-            else:
-                revise_trial(task / "data/trial", "inflate_validation")
+            change = stage(task, label+"R")
+            if change:
+                results["withdrawn"] = change
             results[label+"R"] = check(task, True)
     assert results["110R"]["SEVERE"]["n"] == results["110"]["SEVERE"]["n"]-1
     assert results["200"]["bridge"]["passed"] and not results["200R"]["bridge"]["passed"]
