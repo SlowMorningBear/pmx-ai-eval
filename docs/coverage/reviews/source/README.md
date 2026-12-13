@@ -14,3 +14,21 @@ Status is pre-build. Cases d1_tierc_020 and d5_tierc_128 stay at their [publishe
 ## Falsification and release
 
 An updated sample can change exposure without changing the eligible denominator. Check the set of identities as well as counts. Predict a Cmax change for 020 and unchanged Cmax for 128 from the recorded 4 h values. Independently recompute affected exposures and aggregate estimates before constructing any new answers. Require the sensitivity to recover A without modifying the late query. Reject dropping the participant, swapping actual and nominal times, reinstating both exclusions, relabeling a sequence, applying a retraction too early or discarding unexplained peaks. Accept equivalent sorted ledgers. Test shuffled source order and retraction withdrawal on the same candidate program. Freeze the submission schema, field tolerances, group credit and clean export tests before promotion. Human scientific review and real cross-package trials remain open.
+
+## Pre-build numerical result
+
+Run `python -m docs.coverage.reviews.source.baseline` from the repository root. The [impact report](impact.json) compares two states before any public ledger or new grader exists. For the second state a temporary copy removes only the selected decision. No original source file is overwritten.
+
+| Check | 020 | 128 |
+| --- | --- | --- |
+| Assigned periods / observed profiles / specimens | 108 / 102 / 1,098 | 64 / 61 / 835 |
+| Restored period-one nominal 4 h sample | 0006 | 0001 |
+| Other adjudication remains active | 0025 | 0029 |
+| Unresolved rise, retained | 0008 at actual 25.234 h, nominal 12 h, order inversion | 0010 at actual 24.642 h, nominal 24 h, no inversion |
+| Denominator | 36 period-one profiles | 24 primary pairs |
+| Cmax change | GM 1368.88214 to 1400.80988 ng/mL | GMR unchanged at 1.084191 |
+| AUClast change | GM 14648.94277 to 14732.51112 ng·h/mL | GMR 1.475477 to 1.471414 |
+
+All 163 observed profile keys persisted. Only the two named profiles changed across inputs. The independent integration and period-adjusted regression matched the stored A and recomputed B outputs for the scoped aggregate metrics and 582 profile endpoint cells (36 first-period and 61 crossover profiles, three endpoints, two snapshots). The comparison uses the existing evaluator as a second implementation. A separately blinded analyst has yet to qualify the future ledger. No test of temporal precedence, clinical approval, candidate transfer or new scoring is implied by this arithmetic check.
+
+Next build the isolated event history and review instructions for each study. Verify its as-of views reproduce these inputs. Have the blinded analyst return keyed dispositions and exposure results before creating the official extension answers. Keep the registered outputs unchanged through those steps.
