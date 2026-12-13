@@ -1,0 +1,10 @@
+# External scale review · 13 December 2026
+
+The companion represents a fictional antibody, with IV and SC measurement through different assay pipelines. Choose a matched 200 mg dose and a 504 h nominal interval to isolate route and measurement effects in the benchmark. These choices do not reproduce a marketed SC regimen.
+
+* [KEYTRUDA US prescribing information](https://www.merck.com/product/usa/pi_circulars/k/keytruda/keytruda_pi.pdf), October 2026, section 12.3. IV pembrolizumab has a 6 L steady-state distribution volume, approximately 252 mL/day first-dose clearance (CV 37%), 195 mL/day at steady state and 22-day terminal half-life. The [existing EMA comparison](../../../calibration/biologic_anchors.csv) places the 200 mg IV first-dose model peak near 64 µg/mL and interval trough near 14 µg/mL. Its 504 h interval AUC must not be equated with a 336 h partial AUC.
+* [KEYTRUDA QLEX US prescribing information](https://www.merck.com/product/usa/pi_circulars/k/keytruda_qlex/keytruda_qlex_pi.pdf), October 2026, sections 2 and 12.3. The SC formulation uses hyaluronidase with 395 mg pembrolizumab every three weeks or 790 mg every six weeks. Bioavailability is approximately 60% (CV 14%) and peaks occur by approximately four days. These formulations share a molecule. They provide route context, not two independent mechanism validations.
+
+The synthetic generator uses two-compartment first-dose disposition with central and peripheral volumes near 3.3 and 2.9 L, clearance 0.010 L/h, exchange 0.018 L/h and a first-order SC depot with variable availability and lag. A flexible distribution of assay error, late absorption and collection clocks is intentional. No claim of clinical dosing equivalence, product-specific ADA incidence or regulatory validation follows. The frequency of disruptions, qualification thresholds and assay interference flags are benchmark choices.
+
+Retrieved label SHA-256 digests in the order listed above are `2a9028a8eb03206c2cc3b94cfbfb289e4998bf511aa931f129d1e9357d6f1882` and `a2d0e86b285dcf8effeca0bfc0aac41e4695c0d3a2ebdc5bf56f422628549c30`.
