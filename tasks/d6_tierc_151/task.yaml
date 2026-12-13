@@ -18,14 +18,16 @@ clinical_design:
   route: IV
   regimen: repeat_dose
 regulatory_metadata:
-  context_of_use: Summarize first-dose exposure, second-cycle predose, and treatment-emergent
+  context_of_use: Summarize first-dose exposure, second-cycle predose, and observed postbaseline
     ADA counts. Evaluate what the available endpoints support.
   model_risk: SYNTHETIC_EDUCATIONAL
 docs_present:
 - docs/analysis_plan.json
 - docs/analysis_plan.md
 - docs/evaluation_contract.json
+- docs/route151.md
 - docs/protocol_summary.md
 - docs/retained_pk_review.md
 design_difficulty: advanced
 evidence_rubric_version: 3
+route_substudy: route151_v1

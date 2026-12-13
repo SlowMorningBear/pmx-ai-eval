@@ -470,13 +470,424 @@
             ],
             "additionalProperties": false
           }
+        },
+        "route_samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "revision": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "clock_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "native": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "record",
+              "subject",
+              "action",
+              "revision",
+              "clock_h",
+              "native"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "route_profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "cohort": {
+                "type": "string"
+              },
+              "route": {
+                "type": "string"
+              },
+              "auc": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cmax": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "tmax": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "predose2": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "full": {
+                "type": "boolean"
+              },
+              "auc_eligible": {
+                "type": "boolean"
+              },
+              "peak_eligible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "subject",
+              "cohort",
+              "route",
+              "auc",
+              "cmax",
+              "tmax",
+              "predose2",
+              "full",
+              "auc_eligible",
+              "peak_eligible"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "route_summary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cohort": {
+                "type": "string"
+              },
+              "route": {
+                "type": "string"
+              },
+              "assigned": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fully_dosed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_auc": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_cmax": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_predose2": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "late": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "gm_auc": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "gm_cmax": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "gm_predose2": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "median_tmax": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "cohort",
+              "route",
+              "assigned",
+              "fully_dosed",
+              "n_auc",
+              "n_cmax",
+              "n_predose2",
+              "late",
+              "gm_auc",
+              "gm_cmax",
+              "gm_predose2",
+              "median_tmax"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "route_bridge": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "analyte": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "pairs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "passing": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "low_pass": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mid_pass": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "high_pass": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "factor": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "analyte",
+              "status",
+              "pairs",
+              "passing",
+              "low_pass",
+              "mid_pass",
+              "high_pass",
+              "factor",
+              "max_pct"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "route_compare": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "absolute_f": {
+                "type": "string"
+              },
+              "n_iv": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_sc": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "df": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "endpoint",
+              "status",
+              "absolute_f",
+              "n_iv",
+              "n_sc",
+              "ratio",
+              "lower",
+              "upper",
+              "df"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "route_ada": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "visit": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record",
+              "subject",
+              "visit",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "route_risk": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cohort": {
+                "type": "string"
+              },
+              "route": {
+                "type": "string"
+              },
+              "visit": {
+                "type": "string"
+              },
+              "baseline_pos": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "baseline_unknown": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "eligible": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "valid": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "positives": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unknown": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "cohort",
+              "route",
+              "visit",
+              "baseline_pos",
+              "baseline_unknown",
+              "eligible",
+              "valid",
+              "positives",
+              "unknown",
+              "observed",
+              "lower",
+              "upper"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "onco_cohort_exposure",
         "postbaseline_ada_subjects",
-        "dose_match_sensitivity"
+        "dose_match_sensitivity",
+        "route_samples",
+        "route_profiles",
+        "route_summary",
+        "route_bridge",
+        "route_compare",
+        "route_ada",
+        "route_risk"
       ],
       "additionalProperties": false
     }

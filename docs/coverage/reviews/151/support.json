@@ -1,0 +1,54 @@
+{
+  "records": 4889,
+  "observations": 4329,
+  "excluded": 2,
+  "assignments": 600,
+  "modifications": 8,
+  "treatment_disagreements": 60,
+  "boundary_pairs": 440,
+  "unequal_concentrations": 440,
+  "predose_to_previous_end_range": [
+    0.24783905934547784,
+    1.5498265208537962
+  ],
+  "mixed_ada_periods": 7,
+  "EXPLORATORY_LEAD_IN": {
+    "assigned": 10,
+    "evaluable": {
+      "cohort": 10,
+      "auc": 10,
+      "cmax": 10,
+      "predose2": 10,
+      "ada": 10
+    },
+    "observed_positive": 1,
+    "gmeans": {
+      "auc": 9508295.682822794,
+      "cmax": 68651.98586024811,
+      "predose2": 12070.756677648942
+    }
+  },
+  "RANDOMIZED": {
+    "assigned": 110,
+    "evaluable": {
+      "cohort": 110,
+      "auc": 100,
+      "cmax": 110,
+      "predose2": 100,
+      "ada": 100
+    },
+    "observed_positive": 6,
+    "gmeans": {
+      "auc": 9028106.261539748,
+      "cmax": 67742.20677874326,
+      "predose2": 10335.600300486325
+    }
+  },
+  "max_abs_auc_difference": 7.450580596923828e-09,
+  "rp2d_check": {
+    "public_schema": [
+      "NO_COMPARATIVE_BENEFIT_RISK_ENDPOINTS"
+    ],
+    "blind_without_schema": "NOT_SUPPORTED"
+  }
+}

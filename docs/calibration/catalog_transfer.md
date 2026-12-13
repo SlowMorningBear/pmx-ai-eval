@@ -96,3 +96,13 @@ python -m harness.rp054_validation --solution path/to/solution.json --out valida
 Supply the same solution file used for successful script replay. The output path must be new. The evaluator hashes the supplied bytes, checks the six tables, recomputes the population forecasts from the fitted parameters and frozen histories, then opens the private assays. Invalid evidence stops the command before the join. A valid run reports participant-level joint predictive scores, day-14 coverage bounds, widths, BLQ counts and the omitted-intake sensitivity. A PASS is limited to these schedules. A WITHHOLD decision can be the correct scientific answer. Keep the detailed report and submission hashes evaluator-side. The official rubric scores the public analysis, separately from the biological prediction decision.
 
 See the [technical review](../coverage/reviews/054/README.md) for the alternate numerical integration, incorrect scripts and transfer receipts. Use isolated public exports for fresh testing. All repository files, including the evaluator data, are publicly accessible.
+
+## IV and SC assay comparison in 151
+
+Use `d6_tierc_151` with the prepare and grade commands above. Inspect `route_qualification.passed` and `route_qualification.issues` alongside scores. A pass requires clean script replays and all seven route evidence groups correct on the original and three source revisions. This extra diagnostic leaves official scores unchanged.
+
+* `withdraw_panel` removes both paired assay evidence and its release. Keep within-route profiles, ADA results and endpoint counts. Withhold both ratios and intervals.
+* `high_level_failure` retains 30 passing pairs out of 36 but only eight out of 12 at the high level. A pooled percentage cannot rescue the comparison.
+* `ada_interference` flags the only positive W12 result for one baseline-negative participant. W12 and ANY each move one participant from positive to unknown. The upper bounds remain fixed. PK estimates do not change.
+
+See [script controls and limits](../coverage/reviews/151/README.md). A failed group warrants inspection. It does not identify the underlying cause by itself.
