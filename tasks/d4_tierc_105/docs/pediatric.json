@@ -1,0 +1,33 @@
+{
+  "version": "ped_bridge_v1",
+  "early": [
+    0.25,
+    4
+  ],
+  "late": [
+    8,
+    24
+  ],
+  "cap_mg": 100,
+  "kg_reference": 70,
+  "min_count": 8,
+  "min_fraction": 0.8,
+  "matching_limits": [
+    0.7,
+    1.4
+  ],
+  "confidence": 0.9,
+  "missing_multipliers": [
+    0.5,
+    2
+  ],
+  "expected_source": {
+    "study": "N105",
+    "analyte": "parent",
+    "route": "ORAL",
+    "formulation": "TAB1",
+    "assay": "LCMS_A",
+    "reference_mg": 100,
+    "window_h": 24
+  }
+}

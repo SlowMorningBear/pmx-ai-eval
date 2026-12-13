@@ -2,7 +2,7 @@
 
 This is the synthetic agent benchmark task `d4_tierc_105`.
 
-**Study context:** Pediatric Acute Lymphoblastic Leukemia. **Scope:** generic synthetic compound, separate single-dose PK occasions.
+**Illustrative historical indication only:** Pediatric Acute Lymphoblastic Leukemia. **Scope:** generic synthetic compound, separate single-dose PK occasions.
 
 Compare dose-normalized observed exposure across the declared organ or age strata. Assess whether a clinical decision target is supported.
 
@@ -11,6 +11,8 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 ## Rubric 3 evidence
 
 Write `benchmark_evidence` in solution.json. Derive its tables using the definitions, keys and units in docs/evaluation_contract.json. See solution_schema.json for field types and nulls. Apply each analysis population to the corresponding output.
+
+Use docs/pediatric.md, docs/pediatric.json and data/pediatric/ to supply the ped_ tables for the historical and independent studies. Assess the historical metrics and clinical target availability separately. The new exercise bounds have no clinical interpretation. Source release, sampling and model support can change during replay.
 
 ## Analysis replay
 
