@@ -1,6 +1,6 @@
 # Source version exercise v1 • commissioning record
 
-Status is pre-build. Cases d1_tierc_020 and d5_tierc_128 stay at their [published fingerprints](../../../calibration/bank_inventory.csv) on a4a5bb9. Job 01 is clinical data reconciliation for the PK reviewer. Secondary jobs are NCA and crossover assessment. Reuse each historical assay extract, participant namespace, regimen and independent design ID. This exercise adds no clinical population, mechanism, external extrapolation or random draw. It contributes no new independent study family. The clinical data lead owns the design. Independent calculations, scoring review and release sign-off need separate evidence. No human approval has been obtained.
+At design freeze, cases d1_tierc_020 and d5_tierc_128 stay at their [published fingerprints](../../../calibration/bank_inventory.csv) on a4a5bb9. Job 01 is clinical data reconciliation for the PK reviewer. Secondary jobs are NCA and crossover assessment. Reuse each historical assay extract, participant namespace, regimen and independent design ID. This exercise adds no clinical population, mechanism, external extrapolation or random draw. It contributes no new independent study family. The clinical data lead owns the design. Independent calculations, scoring review and release sign-off need separate evidence. No human approval has been obtained.
 
 ## Lock before building
 
@@ -32,3 +32,39 @@ Run `python -m docs.coverage.reviews.source.baseline` from the repository root. 
 All 163 observed profile keys persisted. Only the two named profiles changed across inputs. The independent integration and period-adjusted regression matched the stored A and recomputed B outputs for the scoped aggregate metrics and 582 profile endpoint cells (36 first-period and 61 crossover profiles, three endpoints, two snapshots). The comparison uses the existing evaluator as a second implementation. A separately blinded analyst has yet to qualify the future ledger. No test of temporal precedence, clinical approval, candidate transfer or new scoring is implied by this arithmetic check.
 
 Next build the isolated event history and review instructions for each study. Verify its as-of views reproduce these inputs. Have the blinded analyst return keyed dispositions and exposure results before creating the official extension answers. Keep the registered outputs unchanged through those steps.
+
+## Implementation and reproducibility
+
+The records above describe the design stage. The public review is now built for both tasks. Each original answer remains intact alongside five new scored tables. Read the [public rules](plan.md), [export details](clarifications.md) and [machine-readable settings](source_plan.json). The dated work reuses its parent study. Count two additional work products and zero additional independent studies. No new clinical claims, assay performance or population assumptions have been introduced.
+
+From the root of the pinned checkout with the project dependencies installed, use fresh output locations.
+
+```bash
+python -m docs.coverage.reviews.source.baseline
+python -m docs.coverage.reviews.source.stage /tmp/source-views
+python -m docs.coverage.reviews.source.compare /tmp/source-views
+python -m synthetic_factory.rubric_release --refresh-existing --task d1_tierc_020 --task d5_tierc_128 --out /tmp/source-build
+python -m unittest discover -s tests -p test_source_review.py
+python -m unittest discover -s tests -p test_catalog_transfer.py
+```
+
+The first analyst inspected the existing answers. A separate blinded analyst then saw only the source data and study documents for both cases. [Sealed outputs](blind/sealed.sha256) were pushed at 9d415e4 before the new numerical reference. Run [solve.py](blind/solve.py) from /tmp/source-views to reproduce them. An independent implementation checked [all 27,850 fields](comparison.json) including the 33 evaluable D1 windows among 36 primary participants. A separate scoring review clarified the role of exclusions outside history, sequence naming and dimension weights. As-of transitions, future events and unchanged sensitivity values with updated provenance now have explicit tests. Clinical sign-off is still outstanding.
+
+### Detection controls
+
+The [script controls](controls.py) reuse the historical pipeline and replace only the new calculations. These are deliberate interventions in trusted code. Run `python -m docs.coverage.reviews.source.controls` to regenerate [32 receipts](controls.json). All ordinary answer groups retained credit. Replaying the independent implementation earned 100 on both baselines and all six revisions. Freezing the event history also scored 100 on both baselines, then fell to 80.46–80.49 on 020 and 82.07–82.13 on 128 after changing that history. Applying future evidence too early failed on baseline but passed when the future decision was removed or advanced. Deleting the unexplained rise always lost credit. All six defective scripts failed joint source qualification across the set.
+
+Use the [catalog transfer guide](../../../calibration/catalog_transfer.md) to prepare public workspaces. Revisions remove the retraction or advance it to exactly the early UTC cutoff. In 128 separately test complete specimen loss and a revised administration. These remove two and one eligible pairs respectively. Only keys in the dated history receive explicit source decision rows. The 28 extra exclusions in the loss scenario still affect input flags, usable periods, paired membership and estimates. A post-cutoff event must never affect the earlier analysis.
+
+### Fresh scoped attempts
+
+Two separate low reasoning effort sessions of the same model each received a single public export. The instruction was to read the source protocol, applicable plan and schema, then implement only the five new tables in a standalone analysis.py writing review.json. Both were told the script would run unchanged on revisions. Access was limited by instruction in a shared filesystem. This was not an enforced sandbox or an independent external harness.
+
+| Fresh script | Original | Retraction removed | Advanced to early cutoff | Complete sample loss | Dose revision |
+| --- | --- | --- | --- | --- | --- |
+| [020](attempts/d1_tierc_020.py) | 5/5 | 5/5 | 5/5 | Outside scope | Outside scope |
+| [128](attempts/d5_tierc_128.py) | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+
+[All eight runs](attempts.json) met the scoped schema and all five table checks. No total task points were assigned. Each row uses one fixed script. There is a ceiling on this tiny sample. This is evidence of solvability, with no demonstrated separation between packages. Preserve the results and locked thresholds. Evaluate the complete tasks on matched packages, including delivery failures and unseen correction patterns, before drawing comparative conclusions.
+
+Run `python -m docs.coverage.reviews.source.attempts` only on the two trusted archived programs. The replay utility uses temporary working directories and has no isolation for arbitrary code. The two receipt generators overwrite their own reports. Use a separate checkout for fresh evidence.
