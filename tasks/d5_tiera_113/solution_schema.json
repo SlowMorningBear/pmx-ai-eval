@@ -433,13 +433,380 @@
             ],
             "additionalProperties": false
           }
+        },
+        "meal_periods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "dose_id": {
+                "type": "string"
+              },
+              "sequence": {
+                "type": "string"
+              },
+              "condition": {
+                "type": "string"
+              },
+              "assignment_id": {
+                "type": "string"
+              },
+              "meal_id": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "period": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "eligible": {
+                "type": "boolean"
+              },
+              "lead_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "duration_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "subject",
+              "dose_id",
+              "sequence",
+              "condition",
+              "assignment_id",
+              "meal_id",
+              "reason",
+              "period",
+              "eligible",
+              "lead_s",
+              "duration_s"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meal_pk": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dose_id": {
+                "type": "string"
+              },
+              "tail": {
+                "type": "string"
+              },
+              "common_window": {
+                "type": "boolean"
+              },
+              "AUClast": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "Cmax": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "Tmax": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "adj_r2": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "fraction": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "half_life": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "AUCinf": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "CL_F": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "Vz_F": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "dose_id",
+              "tail",
+              "common_window",
+              "AUClast",
+              "Cmax",
+              "Tmax",
+              "rate",
+              "adj_r2",
+              "fraction",
+              "half_life",
+              "AUCinf",
+              "CL_F",
+              "Vz_F"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meal_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "endpoint": {
+                "type": "string"
+              },
+              "sequence": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "included": {
+                "type": "boolean"
+              },
+              "log_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "subject",
+              "endpoint",
+              "sequence",
+              "reason",
+              "included",
+              "log_ratio"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meal_summary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "condition": {
+                "type": "string"
+              },
+              "endpoint": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "mean": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "median": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "sd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cv_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "condition",
+              "endpoint",
+              "n",
+              "min",
+              "max",
+              "mean",
+              "median",
+              "sd",
+              "cv_pct"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meal_effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "FC": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "CF": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "estimate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "se": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "df": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "contained": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "endpoint",
+              "n",
+              "FC",
+              "CF",
+              "estimate",
+              "se",
+              "ratio",
+              "lower",
+              "upper",
+              "df",
+              "contained"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meal_decision": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "direction": {
+                "type": "string"
+              },
+              "joint": {
+                "type": "string"
+              },
+              "clinical": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "direction",
+              "joint",
+              "clinical"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "window_analysis_set",
         "window_exposure_diagnostic",
         "crossover_sequence_summary",
-        "crossover_interval_audit"
+        "crossover_interval_audit",
+        "meal_periods",
+        "meal_pk",
+        "meal_pairs",
+        "meal_summary",
+        "meal_effects",
+        "meal_decision"
       ],
       "additionalProperties": false
     }

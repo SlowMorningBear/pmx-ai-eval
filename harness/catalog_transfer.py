@@ -16,6 +16,7 @@ from tempfile import TemporaryDirectory
 import pandas as pd
 
 from harness.pediatric_transfer import PED_CHANGES, revise_pediatric
+from synthetic_factory.meal_release import meal_sections
 from synthetic_factory.pediatric_release import pediatric_sections
 from harness.model_transfers import MODELED_CHANGES, revise_model_sources, verify_model_revision
 from harness.regression import suite_fingerprint
@@ -50,6 +51,7 @@ CHANGES = {
     "d7_tierc_178": {"heldout_assay_rescale": 1.25},
     "d8_tierc_199": {"break_dependence": None},
     "d8_tierc_200": {"break_dependence": None, "inflate_validation": None},
+    "d5_tiera_113": {"late_meal": None},
     **PED_CHANGES,
     **MODELED_CHANGES,
 }
@@ -354,9 +356,41 @@ def _source_revision(task, target, variant):
     return _verify_variant(task, target, variant, change, truth, revised)
 
 
+def _meal_revision(task, target, variant):
+    """Change only meal start. Preserve the observed endpoints and the original DDI."""
+    original = transfer_baseline(task)
+    path = target/"data/meal/meal.csv"
+    fields, rows = _load_ledger(path)
+    affected, = [r for r in rows if r["subject"]=="MEAL001" and r["observed"]=="FED"]
+    if affected["start_utc"]!="2026-01-12T07:30:00Z":
+        raise ValueError("Unexpected starting meal record")
+    affected["start_utc"] = "2026-01-12T07:40:00Z"
+    _save_ledger(path, fields, rows)
+    revised = evaluate_expanded_task(target)
+    a, b = original["benchmark_evidence"], revised["benchmark_evidence"]
+    if any(original[k]!=revised[k] for k in original if k!="benchmark_evidence"):
+        raise ValueError("The meal edit affected the original DDI")
+    changed = {k for k in a if a[k]!=b[k]}
+    if changed!={"meal_periods","meal_pairs","meal_summary","meal_effects"}:
+        raise ValueError(f"Unexpected meal changes {changed}")
+    period, = [y for x,y in zip(a["meal_periods"], b["meal_periods"], strict=True) if x!=y]
+    if period["dose_id"]!=affected["dose_id"] or period["reason"]!="FED_LEAD":
+        raise ValueError("Wrong meal exclusion")
+    for old, new in zip(a["meal_pairs"], b["meal_pairs"], strict=True):
+        if (old!=new)!=(new["subject"]=="MEAL001") or new["included"]!=(new["subject"]!="MEAL001"):
+            raise ValueError("Unexpected paired membership")
+    if any((r["FC"],r["CF"],r["df"])!=(12,11,21) for r in b["meal_effects"]):
+        raise ValueError("Incorrect sequence adjustment")
+    edit = dict(source="data/meal/meal.csv", meal_id=affected["meal_id"], ledger_rows_edited=1,
+                changed_field="start_utc", paired_subjects=23)
+    return _verify_variant(task, target, variant, edit, _read_json_object(task/"grader/ground_truth.json"), revised)
+
+
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
+    if variant == "late_meal":
+        return _meal_revision(task, target, variant)
     if task.name in PED_CHANGES:
         revised, edit = revise_pediatric(task, target, variant)
         truth = _read_json_object(task/"grader/ground_truth.json")
@@ -512,6 +546,8 @@ def _qualify_transfer(result):
     if task_id in {"d3_tierc_082", "d3_tierc_085"}:
         result["qsp_qualification"] = _joint_evidence(result, task_id, (
             "model_scope", "model_fit", "model_prediction", "model_profile", "model_envelope", "model_release"))
+    if task_id == "d5_tiera_113":
+        result["meal_qualification"] = _joint_evidence(result, task_id, tuple(meal_sections()))
     if task_id in PED_CHANGES:
         result["pediatric_qualification"] = _joint_evidence(
             result, task_id, tuple(pediatric_sections(task_id.endswith("107"))))

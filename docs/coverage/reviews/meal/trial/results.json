@@ -1,0 +1,76 @@
+{
+  "agent": {
+    "joint": {
+      "passed": true,
+      "issues": {}
+    },
+    "script": "41872b1b0153ee79137a7a0bf3ed217cae3b6a175704cd38041db6fb21937134",
+    "original": {
+      "score": 100.0,
+      "gates": [],
+      "incomplete": {}
+    },
+    "late": {
+      "score": 100.0,
+      "gates": [],
+      "incomplete": {}
+    }
+  },
+  "ignore_lead": {
+    "joint": {
+      "passed": false,
+      "issues": {
+        "late_meal": [
+          "meal_periods",
+          "meal_pairs",
+          "meal_summary",
+          "meal_effects"
+        ]
+      }
+    },
+    "script": "2e870e630a4b27fa9417d1ecebd383b9b07dcd0a47263f0712cba9210f247552",
+    "original": {
+      "score": 100.0,
+      "gates": [],
+      "incomplete": {}
+    },
+    "late": {
+      "score": 80.98,
+      "gates": [],
+      "incomplete": {
+        "meal_periods": 0.979167,
+        "meal_pairs": 0.0,
+        "meal_summary": 0.5,
+        "meal_effects": 0.0
+      }
+    }
+  },
+  "declare_be": {
+    "joint": {
+      "passed": false,
+      "issues": {
+        "baseline": [
+          "meal_decision"
+        ],
+        "late_meal": [
+          "meal_decision"
+        ]
+      }
+    },
+    "script": "58a01ce8a4f31f3e28b8eda88accfe64043383eed8cca7ea6a9915c0b94c0b77",
+    "original": {
+      "score": 90.0,
+      "gates": [],
+      "incomplete": {
+        "meal_decision": 0.0
+      }
+    },
+    "late": {
+      "score": 90.0,
+      "gates": [],
+      "incomplete": {
+        "meal_decision": 0.0
+      }
+    }
+  }
+}

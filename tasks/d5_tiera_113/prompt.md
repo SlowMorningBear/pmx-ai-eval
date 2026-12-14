@@ -12,6 +12,8 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 
 Write `benchmark_evidence` in solution.json. Derive its tables using the definitions, keys and units in docs/evaluation_contract.json. See solution_schema.json for field types and nulls. Apply each analysis population to the corresponding output.
 
+Also analyze the separate randomized food-effect crossover in data/meal using docs/meal.md and docs/meal.json. Report all six meal_ tables. Your unchanged code may be replayed after a meal timestamp correction. Keep the original DDI separate.
+
 ## Analysis replay
 
 Set `execution_metadata.script_path` to the workspace-relative entry point, for example `run_analysis.py`.

@@ -13,6 +13,7 @@ from harness.bank_inventory import ROOT
 COVERAGE = ROOT / "docs/coverage"
 CALIBRATION = ROOT / "docs/calibration"
 REPEAT_TABLES = {"repeat_windows", "repeat_pairs", "repeat_ratios", "repeat_inference"}
+MEAL_TABLES = {"meal_periods","meal_pk","meal_pairs","meal_summary","meal_effects","meal_decision"}
 PED_TABLES = {"ped_subjects", "ped_flow", "ped_contrast", "ped_decision"}
 SOURCE_TABLES = {"source_samples", "source_decisions", "source_periods", "source_population", "source_summary"}
 ROUTE_TABLES = {"route_samples", "route_profiles", "route_summary", "route_bridge",
@@ -125,7 +126,9 @@ def case_rows(task, report, jobs):
     ped_tables = PED_TABLES | ({"ped_projection"} if plan["route"] == "IV" else set())
     check(tables & (PED_TABLES | {"ped_projection"}) == (ped_tables if pediatric else set()),
           name + " pediatric tables")
-    extras = ped_tables | SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | FORECAST_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    meal = name == "d5_tiera_113"
+    check(tables & MEAL_TABLES == (MEAL_TABLES if meal else set()), name + " meal tables")
+    extras = MEAL_TABLES | ped_tables | SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | FORECAST_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
     core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
@@ -161,6 +164,12 @@ def case_rows(task, report, jobs):
     if pediatric:
         common["evidence_commit"] = "0962df1482d582dc5f12caf4750f96f425767823"
 
+    if audit:
+        common["evidence_commit"] = "f41dc8f8d2dc5d6267b6cc66f51f1b9e548119ee"
+        common["review_record"] = "docs/coverage/reviews/qsp/README.md"
+    if meal:
+        common["evidence_commit"] = "349c524c0572063e1d530e58bb7457f4b8bc9f89"
+
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
                     work_product=product, design_id=design_id, source_files=source,
@@ -174,6 +183,19 @@ def case_rows(task, report, jobs):
                  "confirmed exclusions=" + str(len(truth["expected_sample_actions"])))
     yield record(job, "primary", product, domain + "/" + design, sources, "subject/period",
                  core, metric_keys, f"{decision}={metrics[decision]}")
+    if meal:
+        cfg = read_json(base/"docs/meal.json")
+        check(cfg["version"] == read_json(contract).get("meal_substudy") == "meal_113_v1", name + " meal version")
+        files = ["data/meal/"+f for f in cfg["sources"]]
+        check(all((base/f).is_file() for f in files+["docs/meal.md"]), name + " meal sources")
+        ids = {g["id"] for g in groups if g.get("evidence") in MEAL_TABLES}
+        check(ids == MEAL_TABLES, name + " meal groups")
+        signal = gold["benchmark_evidence"]["meal_decision"][0]["joint"]
+        item = record("07.food", "substudy", "fed vs fasted exposure", cfg["version"],
+                      "|".join(files), "subject/period/dose_id/specimen", ids, MEAL_TABLES, signal)
+        item.update(public_contract=public+" + docs/meal.md + docs/meal.json",
+                    review_record="docs/coverage/reviews/meal/README.md")
+        yield item
     if pediatric:
         files = ["data/pediatric/"+f for f in ("subjects.csv", "administration.csv", "samples.csv",
                                                 "adjudication.csv", "adult_source.json")]
