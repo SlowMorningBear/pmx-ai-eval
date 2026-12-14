@@ -23,6 +23,7 @@ LANDMARK_TABLES = {"landmark_history", "landmark_response", "landmark_safety",
                    "landmark_response_model", "landmark_safety_model", "landmark_arms"}
 TRIAL_TABLES = {"trial_donors", "trial_support", "trial_validation", "trial_exposure",
                 "trial_selection", "trial_rates", "trial_sensitivity"}
+FORECAST_GROUPS = {"model_profile", "model_envelope", "model_release"}
 MODEL_GROUPS = {"model_scope", "model_fit", "model_prediction"}
 # Work products use the master plan's job numbers. A screen gets its own scope.
 PRIMARY = {
@@ -98,6 +99,8 @@ def case_rows(task, report, jobs):
     family = task["modeled_substudy"]
     modeled = family != "none"
     check((tables & MODEL_GROUPS) == (MODEL_GROUPS if modeled else set()), name + " model")
+    audit = name in {"d3_tierc_082", "d3_tierc_085"}
+    check((tables & FORECAST_GROUPS) == (FORECAST_GROUPS if audit else set()), name + " QSP audit")
     # These conservative grouping keys identify reusable analysis designs, not
     # independent replications. Primary route and regimen never describe the model cohort.
     design = {"D1": plan["route"], "D4": plan.get("population"),
@@ -122,7 +125,7 @@ def case_rows(task, report, jobs):
     ped_tables = PED_TABLES | ({"ped_projection"} if plan["route"] == "IV" else set())
     check(tables & (PED_TABLES | {"ped_projection"}) == (ped_tables if pediatric else set()),
           name + " pediatric tables")
-    extras = ped_tables | SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    extras = ped_tables | SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | FORECAST_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
     core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
@@ -297,8 +300,13 @@ def case_rows(task, report, jobs):
         code, label, keys = MODELS[family.split("_")[0]]
         scope = gold["benchmark_evidence"]["model_scope"]
         signals = sorted({row.get("code") or row.get("status") or row["profile_assessment"] for row in scope})
-        yield record(code, "substudy", label, family, "|".join(files), keys, MODEL_GROUPS,
-                     MODEL_GROUPS, "|".join(signals))
+        groups = MODEL_GROUPS
+        if audit:
+            groups = groups | FORECAST_GROUPS
+            keys += " and profile grid"
+            signals.extend(sorted({r["decision"] for r in gold["benchmark_evidence"]["model_release"]}))
+        yield record(code, "substudy", label, family, "|".join(files), keys, groups,
+                     groups, "|".join(signals))
 
 
 def csv_bytes(rows):

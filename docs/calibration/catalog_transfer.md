@@ -121,3 +121,17 @@ Use task IDs `d4_tierc_105` and `d4_tierc_107` with the same prepare and grade c
 - For both, a post hoc check halves the comparison margin on the log scale. The observed intervals stay fixed. A decision based on the point estimate alone can now fail. Keep this stress test separate from any prospective validation claim.
 
 Inspect `pediatric_qualification` alongside total scores. Every applicable ped_ group must pass on the original and all replays. This joint check has no additional point weight. See [calculations, caveats and results](../coverage/reviews/pediatric/README.md).
+
+## QSP conditional forecasts in 082 and 085
+
+Prepare `d3_tierc_082` and `d3_tierc_085` separately. Supply only the baseline to a candidate and keep all evaluator material private. Example for one task, using a fresh directory for each bundle and the candidate's completed submission directory for grading.
+
+```bash
+python -m harness.catalog_transfer prepare --task d3_tierc_085 --out ./results/transfer085
+python -m harness.catalog_transfer grade --bundle ./results/transfer085 \
+  --submission ./submissions/d3_tierc_085 --out ./results/grade085.json --execute-script
+```
+
+Both tasks lose seven late observations in the partial-loss revision. The fit remains possible. Reassess every scheduled endpoint, time and joint grid witness. In 085 the same total number of estimates is reportable, but four individual decisions change. In the separate severe-loss version of 082 one calibration endpoint has only one positive quantified time. Preserve counts and keys, mark decisions unavailable and suppress the other results.
+
+Inspect `qsp_qualification`. A pass requires clean replay and full evidence credit in all six model tables on baseline and every revision. This diagnostic does not add points. See the [calculation review and limitations](../coverage/reviews/qsp/README.md).

@@ -1,5 +1,7 @@
 # Matched PopPK, QSP, and PBPK validation
 
+The matched results below use the historical contract. The current [082 and 085 protocol](../coverage/reviews/qsp/README.md) adds two schedules per model, three evidence tables and a partial calibration loss replay. Re-run the current task before comparing scores.
+
 The [fixed selection](v3_modeled_validation_selection.json) covers three
 challenge tasks and three different modeling decisions. Each case was
 selected before authoring. It has a revised input bundle that reuses the

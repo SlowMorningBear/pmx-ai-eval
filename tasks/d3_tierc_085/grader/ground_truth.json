@@ -1106,6 +1106,52 @@
         }
       },
       {
+        "id": "model_profile",
+        "dimension": "calculation",
+        "weight": 4,
+        "evidence": "model_profile",
+        "keys": [
+          "grid"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "first": 5e-05,
+          "second": 5e-05,
+          "deviance": 0.0001
+        }
+      },
+      {
+        "id": "model_envelope",
+        "dimension": "diagnostics",
+        "weight": 4,
+        "evidence": "model_envelope",
+        "keys": [
+          "schedule_id",
+          "time",
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "low": 5e-05,
+          "high": 5e-05
+        }
+      },
+      {
+        "id": "model_release",
+        "dimension": "diagnostics",
+        "weight": 5,
+        "evidence": "model_release",
+        "keys": [
+          "schedule_id",
+          "time",
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "estimate": 5e-05
+        }
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

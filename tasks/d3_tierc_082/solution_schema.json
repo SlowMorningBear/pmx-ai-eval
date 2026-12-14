@@ -559,6 +559,138 @@
             ],
             "additionalProperties": false
           }
+        },
+        "model_profile": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "grid": {
+                "type": "number"
+              },
+              "first": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "second": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "deviance": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "retained": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "grid",
+              "first",
+              "second",
+              "deviance",
+              "retained"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_envelope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schedule_id": {
+                "type": "string"
+              },
+              "time": {
+                "type": "number"
+              },
+              "endpoint": {
+                "type": "string"
+              },
+              "low": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "high": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "low_grid": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "high_grid": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "schedule_id",
+              "time",
+              "endpoint",
+              "low",
+              "high",
+              "low_grid",
+              "high_grid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_release": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schedule_id": {
+                "type": "string"
+              },
+              "time": {
+                "type": "number"
+              },
+              "endpoint": {
+                "type": "string"
+              },
+              "decision": {
+                "enum": [
+                  "QUALIFIED",
+                  "WITHHOLD",
+                  "UNAVAILABLE"
+                ]
+              },
+              "estimate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "schedule_id",
+              "time",
+              "endpoint",
+              "decision",
+              "estimate"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -568,7 +700,10 @@
         "dose_match_sensitivity",
         "model_scope",
         "model_fit",
-        "model_prediction"
+        "model_prediction",
+        "model_profile",
+        "model_envelope",
+        "model_release"
       ],
       "additionalProperties": false
     }

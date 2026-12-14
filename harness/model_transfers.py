@@ -9,7 +9,8 @@ import pandas as pd
 
 MODELED_CHANGES = {
     "d2_tierc_056": {"poppk_holdout_quantified_rescale": 1.30},
-    "d3_tierc_082": {"qsp_calibration_sample_loss": "downstream_ratio"},
+    "d3_tierc_082": {"qsp_calibration_sample_loss": "downstream_ratio", "qsp_late_loss": 10},
+    "d3_tierc_085": {"qsp_late_loss": 13},
     "d7_tierc_179": {"pbpk_partition_result_received": 1.90},
 }
 
@@ -30,6 +31,10 @@ def revise_model_sources(task, variant, change):
         mask = (assays.subject_id.isin(eligible) & ~assays.sample_id.isin(exclusions) & assays.assay_status.eq("Q"))
         assays.loc[mask, "concentration_value"] = (assays.loc[mask, "concentration_value"].astype(float)
                                                     .mul(change).map(repr))
+    elif variant == "qsp_late_loss":
+        path, assays = _table(task, "qsp_calibration.csv")
+        mask = assays.time.astype(float).gt(change) & assays.status.isin(["QUANTIFIED", "BELOW_LIMIT"])
+        assays.loc[mask, ["status", "reported_value", "assay_limit"]] = ["NOT_COLLECTED", "", ""]
     elif variant == "qsp_calibration_sample_loss":
         path, assays = _table(task, "qsp_calibration.csv")
         plan = json.loads((task / "docs/model_plan.json").read_text(encoding="utf-8"))
@@ -57,7 +62,10 @@ def revise_model_sources(task, variant, change):
 
 def verify_model_revision(original, revised, variant, edited):
     before, after = (solution["benchmark_evidence"] for solution in (original, revised))
-    nonmodel_keys = before.keys() - {"model_scope", "model_fit", "model_prediction"}
+    model_keys = {"model_scope", "model_fit", "model_prediction"}
+    if variant.startswith("qsp_"):
+        model_keys.update({"model_profile", "model_envelope", "model_release"})
+    nonmodel_keys = before.keys() - model_keys
     if any(original[field] != revised[field] for field in ("metrics", "operations_review", "data_exclusion_log")) or any(
         before[key] != after[key] for key in nonmodel_keys
     ):
@@ -78,6 +86,25 @@ def verify_model_revision(original, revised, variant, edited):
         if {row["scenario"] for row in strata} != {"primary", "alternate"}:
             raise ValueError("PopPK validation loss must respond in both clock scenarios.")
         return {"holdout_loss_rows_changed": len(strata)}
+    if variant == "qsp_late_loss":
+        counts = {row["statistic"]: row["estimate"] for row in after["model_fit"]}
+        previous = {row["statistic"]: row["estimate"] for row in before["model_fit"]}
+        if sum(previous[k]-counts[k] for k in ("quantified_rows", "censored_rows")) != edited:
+            raise ValueError("Unexpected QSP calibration counts")
+        if after["model_profile"] == before["model_profile"] or after["model_envelope"] == before["model_envelope"]:
+            raise ValueError("Stale QSP results")
+        def decisions(evidence):
+            return {(r["schedule_id"], r["time"], r["endpoint"]): r["decision"]
+                    for r in evidence["model_release"]}
+        old, new = decisions(before), decisions(after)
+        if old.keys() != new.keys() or len(new) != len(after["model_release"]):
+            raise ValueError("QSP release keys changed")
+        lost = sum(old[k] == "QUALIFIED" and new[k] == "WITHHOLD" for k in old)
+        gained = sum(old[k] == "WITHHOLD" and new[k] == "QUALIFIED" for k in old)
+        expected = (7, 0) if after["model_scope"][0]["model_id"] == "signaling_feedback" else (2, 2)
+        if (lost, gained) != expected or set(new.values()) != {"QUALIFIED", "WITHHOLD"}:
+            raise ValueError("Unexpected QSP support changes")
+        return {"lost": lost, "gained": gained, "preserved": len(new)-lost-gained}
     if variant == "qsp_calibration_sample_loss":
         if after["model_scope"][0]["profile_assessment"] != "INSUFFICIENT_CALIBRATION":
             raise ValueError("The QSP transfer must trip the prespecified minimum calibration support.")
@@ -92,6 +119,12 @@ def verify_model_revision(original, revised, variant, edited):
                 new[key] is not None for key in ("estimate", "support_min", "support_max")
             ):
                 raise ValueError("The QSP prediction grid must be retained with unestimated values.")
+        for table in ("model_profile", "model_envelope", "model_release"):
+            for a, b in zip(before[table], after[table], strict=True):
+                expected = {k: v if k in {"grid", "schedule_id", "time", "endpoint"} else
+                            "UNAVAILABLE" if k == "decision" else None for k, v in a.items()}
+                if b != expected:
+                    raise ValueError("An unavailable profile must suppress all forecast results.")
         return {"prediction_rows_withheld": len(after["model_prediction"])}
     if variant == "pbpk_partition_result_received":
         scenario = "HOLDOUT_02"

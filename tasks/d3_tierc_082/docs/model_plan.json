@@ -126,7 +126,12 @@
     "Report model_fit rows keyed by each parameter name and by objective_deviance, supported_grid_points, quantified_rows, and censored_rows. Use estimate for the best grid fit and support_min and support_max for the range over retained conditional fits. Leave the support fields null for the four objective and count rows.",
     "Report model_prediction at each prediction_targets schedule and time for all prediction_endpoints. Use estimate for the best fit and support_min and support_max for the pointwise range over retained conditional fits. Prediction targets include late times and a schedule excluded from calibration.",
     "The support ranges describe conditional fits and their mean trajectories on the finite candidate grid, with fixed model constants. The profile assessment describes what this grid can resolve in the supplied study.",
-    "If the calibration is insufficient or a fit fails, retain the quantified and censored counts. Report null for all other estimates and both support fields."
+    "If the calibration is insufficient or a fit fails, retain the quantified and censored counts. Report null for all other estimates and both support fields.",
+    "Audit two additional exposure schedules using forecast_audit. Keep them outside calibration and model_prediction. The exposure integrals match. Account for the timing of exposure and any overlap.",
+    "In model_profile report every grid value, including rejected fits. Use grid for the last named parameter, first and second for the other two fitted values in plan order, deviance for the minimized objective and retained for the Boolean grid support decision.",
+    "For every audit schedule, time and prediction endpoint report model_envelope and model_release. In model_envelope use low and high for the smallest and largest conditional mean among retained joint fits. Identify their grid values as low_grid and high_grid. Resolve exact ties toward the smaller grid. Do not mix coefficients from different fits. Preserve these diagnostic bounds even when withholding.",
+    "In model_release set decision to QUALIFIED and estimate to the best fit mean if high minus low is at most maximum_width for that endpoint. Use unrounded values. Otherwise use WITHHOLD and null. A grid boundary alone never rules out a forecast. These synthetic width budgets apply to both schedules. They describe conditional mean sensitivity only and give no individual prediction coverage guarantee.",
+    "For insufficient calibration or fit failure retain all audit keys. Use UNAVAILABLE in decision and null for every remaining non-key field in all three audit tables, including retained. Your program may be rerun after losing calibration samples. Refit on each available data set."
   ],
   "source_files": [
     "qsp_schedule.csv",
@@ -238,6 +243,144 @@
         "support_min": 0.01,
         "support_max": 0.01
       }
+    },
+    "model_profile": {
+      "keys": [
+        "grid"
+      ],
+      "properties": {
+        "grid": {
+          "type": "number"
+        },
+        "first": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "second": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "deviance": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "retained": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "first": 5e-05,
+        "second": 5e-05,
+        "deviance": 0.0001
+      }
+    },
+    "model_envelope": {
+      "keys": [
+        "schedule_id",
+        "time",
+        "endpoint"
+      ],
+      "properties": {
+        "schedule_id": {
+          "type": "string"
+        },
+        "time": {
+          "type": "number"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "low": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "high": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "low_grid": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "high_grid": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "low": 5e-05,
+        "high": 5e-05
+      }
+    },
+    "model_release": {
+      "keys": [
+        "schedule_id",
+        "time",
+        "endpoint"
+      ],
+      "properties": {
+        "schedule_id": {
+          "type": "string"
+        },
+        "time": {
+          "type": "number"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "QUALIFIED",
+            "WITHHOLD",
+            "UNAVAILABLE"
+          ]
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "estimate": 5e-05
+      }
+    }
+  },
+  "forecast_audit": {
+    "schedules": [
+      "EXTENDED",
+      "RECHALLENGE"
+    ],
+    "times": [
+      3,
+      6,
+      12,
+      18,
+      21,
+      30,
+      48
+    ],
+    "maximum_width": {
+      "upstream_ratio": 0.07,
+      "downstream_ratio": 0.078
     }
   },
   "model_kind": "qsp"
