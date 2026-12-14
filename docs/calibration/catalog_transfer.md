@@ -147,3 +147,15 @@ python -m harness.catalog_transfer grade --bundle ./results/transfer113 \
 ```
 
 The late meal revision changes one source field. Check `meal_qualification` alongside the whole-task results. It requires clean execution and full credit in all six meal tables on the baseline and revision. An identical final food-effect classification can conceal stale pairs or uncertainty. Check the paired estimates, local descriptive summaries and DDI invariance separately. The [work order](../coverage/reviews/meal/README.md) documents the prespecified controls and independent calculations.
+
+## Reduced PBPK in 179 and 180
+
+Use separate fresh bundles for the two cases. Export only the baseline to the candidate. Use an isolated grading environment for trusted code. For example, for the recycling study run
+
+```bash
+python -m harness.catalog_transfer prepare --task d7_tierc_180 --out ./results/transfer180
+python -m harness.catalog_transfer grade --bundle ./results/transfer180 \
+  --submission ./submissions/d7_tierc_180 --out ./results/grade180.json --execute-script
+```
+
+For 179 substitute `d7_tierc_179`, `transfer179` and `grade179.json`. Each revision restores one missing record value in the second holdout. It must leave the calibrated fit, clinical results and first forecast unchanged. Verify the event ledger and compartment balance as well as the reported residual. Inspect `pbpk_qualification` for full credit on all four model groups in the original and revised runs. This joint diagnostic adds no points to the whole-task score. The [review](../coverage/reviews/pbpk/README.md) covers numerical checks and failure controls.

@@ -2364,7 +2364,34 @@
           "hepatic_upper_mg_l": 0.002,
           "flow_auc_effect_mg_h_l": 0.002,
           "partition_auc_effect_mg_h_l": 0.002
-        }
+        },
+        "pbpk_balance_mg": 0.0002
+      },
+      {
+        "id": "model_events",
+        "dimension": "calculation",
+        "weight": 4,
+        "evidence": "model_events",
+        "keys": [
+          "scenario_id",
+          "source_id"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "gut_delta_mg": 0.0001,
+          "bile_delta_mg": 0.0001,
+          "fecal_delta_mg": 0.0001,
+          "liver_mg": 0.0001,
+          "plasma_mg_l": 0.0001
+        },
+        "absolute_tolerance": {
+          "gut_delta_mg": 0.0002,
+          "bile_delta_mg": 0.0002,
+          "fecal_delta_mg": 0.0002,
+          "liver_mg": 0.0002,
+          "plasma_mg_l": 0.0002
+        },
+        "exact": true
       },
       {
         "id": "prespecified_metrics",

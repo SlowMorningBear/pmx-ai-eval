@@ -543,6 +543,9 @@ def _diagnostic_qualification(result):
 
 def _qualify_transfer(result):
     task_id = result["task_id"]
+    if task_id in {"d7_tierc_179", "d7_tierc_180"}:
+        result["pbpk_qualification"] = _joint_evidence(result, task_id, (
+            "model_scope", "model_fit", "model_prediction", "model_events"))
     if task_id in {"d3_tierc_082", "d3_tierc_085"}:
         result["qsp_qualification"] = _joint_evidence(result, task_id, (
             "model_scope", "model_fit", "model_prediction", "model_profile", "model_envelope", "model_release"))

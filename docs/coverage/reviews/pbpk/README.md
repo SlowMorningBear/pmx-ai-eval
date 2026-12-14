@@ -31,3 +31,13 @@ python "$review/independent/ensemble.py"
 python "$review/review.py"
 python "$review/control.py"
 ```
+
+## Scoring and event evidence
+
+The [same control after revision](control_after.json) receives zero prediction group credit on each case. A percentage tolerance alone allowed a reported zero residual beside a nonzero deficit. The revised rule sums dose-adjusted mass with compensated summation. It tests the sum, reported residual, difference between them and cumulative dose. The historical per-field comparisons still apply. The upper mass bound is cumulative dose plus the allowed residual. Bile counts only in recycling. Neither integrated exposure nor the induction enzyme state is a drug amount.
+
+An independent reviewer found that duplicate keys could skip the physical check and that ordinary subtraction at exactly 0.0002 mg could reject a valid answer. Prediction keys now have to be complete and unique. The two calculated comparisons allow four units in the last place of the dose for roundoff. The submitted residual must meet the unchanged 0.0002 mg limit directly. Tests exercise the exact limit, just above it, duplicated, missing and extra rows, six-decimal solutions and false doses. These checks apply only to the two versioned tier C PBPK prediction tables.
+
+The design was extended after a diagnostic substitution of 16 for 16.25 elapsed hours on the second meal. Only one of 44 prediction rows fell outside the former numerical tolerances. A separate event table now checks exact clocks and amounts transferred, including meals between forecast grid times. The independent computation supplies ten events for 179 and twelve for 180 after source restoration. Maximum absolute event differences were below 0.000005 mg in liver amount and 0.000116 mg in meal transfers. All accepted actual timestamps agreed. The first holdout and fitted parameters remain invariant. The new tests preserve null dispositions for the original unsupported forecast.
+
+The physical check does not detect every possible wrong program. Compensating errors can conserve total mass. A missing or wrong event, an inconsistent amount or a failed holdout fit appears in the separate joint qualification even when the parent clinical workflow earns substantial credit. The 180 actual time correction is a synthetic scenario, distinct from the food crossover in 113.
