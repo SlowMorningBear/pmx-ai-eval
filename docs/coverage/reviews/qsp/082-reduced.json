@@ -1,0 +1,573 @@
+{
+  "model_profile": [
+    {
+      "grid": 0.025,
+      "first": 0.24285625379174208,
+      "second": 0.14403427450741965,
+      "deviance": 8.517969804093022,
+      "retained": true
+    },
+    {
+      "grid": 0.038,
+      "first": 0.24155783683609927,
+      "second": 0.14547309970095573,
+      "deviance": 8.521182034602402,
+      "retained": true
+    },
+    {
+      "grid": 0.052,
+      "first": 0.24001585189060193,
+      "second": 0.1470829340774037,
+      "deviance": 8.558277266458251,
+      "retained": true
+    },
+    {
+      "grid": 0.071,
+      "first": 0.2379130594995999,
+      "second": 0.1492632581730478,
+      "deviance": 8.64531359371618,
+      "retained": true
+    },
+    {
+      "grid": 0.088,
+      "first": 0.23617321348568376,
+      "second": 0.1511348139489533,
+      "deviance": 8.743770959037512,
+      "retained": true
+    },
+    {
+      "grid": 0.1,
+      "first": 0.23507330007475388,
+      "second": 0.1523843650957772,
+      "deviance": 8.81890295309291,
+      "retained": true
+    },
+    {
+      "grid": 0.11,
+      "first": 0.23425058045481242,
+      "second": 0.15337224271801725,
+      "deviance": 8.882817897222807,
+      "retained": true
+    },
+    {
+      "grid": 0.122,
+      "first": 0.23338211787864632,
+      "second": 0.15448822734342132,
+      "deviance": 8.95934219943858,
+      "retained": true
+    },
+    {
+      "grid": 0.135,
+      "first": 0.23258950774744006,
+      "second": 0.15560848075451686,
+      "deviance": 9.040394769603392,
+      "retained": true
+    },
+    {
+      "grid": 0.152,
+      "first": 0.23178121219977868,
+      "second": 0.1569325489101062,
+      "deviance": 9.141330417242251,
+      "retained": true
+    },
+    {
+      "grid": 0.175,
+      "first": 0.23107519620776484,
+      "second": 0.15847584761219602,
+      "deviance": 9.26580674401062,
+      "retained": true
+    },
+    {
+      "grid": 0.215,
+      "first": 0.23077150000720056,
+      "second": 0.16053825056146367,
+      "deviance": 9.444387646710467,
+      "retained": true
+    },
+    {
+      "grid": 0.285,
+      "first": 0.23232284636938752,
+      "second": 0.16264077362406262,
+      "deviance": 9.647202797498842,
+      "retained": true
+    },
+    {
+      "grid": 0.38,
+      "first": 0.23673422134842373,
+      "second": 0.16359446320409343,
+      "deviance": 9.762019533909905,
+      "retained": true
+    },
+    {
+      "grid": 0.5,
+      "first": 0.24325312207852,
+      "second": 0.16349350133631269,
+      "deviance": 9.774902248420835,
+      "retained": true
+    }
+  ],
+  "model_envelope": [
+    {
+      "schedule_id": "EXTENDED",
+      "time": 3,
+      "endpoint": "upstream_ratio",
+      "low": 0.7228025072534235,
+      "high": 0.7384108404001456,
+      "low_grid": 0.025,
+      "high_grid": 0.285
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 3,
+      "endpoint": "downstream_ratio",
+      "low": 0.9369174387070233,
+      "high": 0.9419827652805477,
+      "low_grid": 0.5,
+      "high_grid": 0.025
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 6,
+      "endpoint": "upstream_ratio",
+      "low": 0.5928607145522369,
+      "high": 0.6479528912544539,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 6,
+      "endpoint": "downstream_ratio",
+      "low": 0.8365086222783705,
+      "high": 0.8377306476701385,
+      "low_grid": 0.38,
+      "high_grid": 0.025
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 12,
+      "endpoint": "upstream_ratio",
+      "low": 0.5144362546567588,
+      "high": 0.639421308201593,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 12,
+      "endpoint": "downstream_ratio",
+      "low": 0.6633809202745252,
+      "high": 0.712187769270597,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 18,
+      "endpoint": "upstream_ratio",
+      "low": 0.5151550781757618,
+      "high": 0.6439608450567507,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 18,
+      "endpoint": "downstream_ratio",
+      "low": 0.5758699825998441,
+      "high": 0.6688118787621827,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 21,
+      "endpoint": "upstream_ratio",
+      "low": 0.8399099554592584,
+      "high": 0.9877238219609076,
+      "low_grid": 0.025,
+      "high_grid": 0.175
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 21,
+      "endpoint": "downstream_ratio",
+      "low": 0.622209906423595,
+      "high": 0.7411610063623815,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 30,
+      "endpoint": "upstream_ratio",
+      "low": 1.0028905151748064,
+      "high": 1.1238411118250051,
+      "low_grid": 0.5,
+      "high_grid": 0.052
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 30,
+      "endpoint": "downstream_ratio",
+      "low": 0.9247581543835461,
+      "high": 0.9994341534430724,
+      "low_grid": 0.025,
+      "high_grid": 0.1
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 48,
+      "endpoint": "upstream_ratio",
+      "low": 0.9977848259660297,
+      "high": 1.053393537031859,
+      "low_grid": 0.122,
+      "high_grid": 0.025
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 48,
+      "endpoint": "downstream_ratio",
+      "low": 0.9972704541139205,
+      "high": 1.0589846295134557,
+      "low_grid": 0.5,
+      "high_grid": 0.025
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 3,
+      "endpoint": "upstream_ratio",
+      "low": 0.6830319367601787,
+      "high": 0.6995624981506774,
+      "low_grid": 0.025,
+      "high_grid": 0.285
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 3,
+      "endpoint": "downstream_ratio",
+      "low": 0.927597299087766,
+      "high": 0.9336763745662968,
+      "low_grid": 0.5,
+      "high_grid": 0.025
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 6,
+      "endpoint": "upstream_ratio",
+      "low": 0.5337334681229067,
+      "high": 0.5888373738996848,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 6,
+      "endpoint": "downstream_ratio",
+      "low": 0.810846068910403,
+      "high": 0.8143479483509634,
+      "low_grid": 0.5,
+      "high_grid": 0.025
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 12,
+      "endpoint": "upstream_ratio",
+      "low": 0.9304499319302313,
+      "high": 1.0320924398326417,
+      "low_grid": 0.025,
+      "high_grid": 0.285
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 12,
+      "endpoint": "downstream_ratio",
+      "low": 0.8079469915436336,
+      "high": 0.8861472437448731,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 18,
+      "endpoint": "upstream_ratio",
+      "low": 0.533628950139102,
+      "high": 0.5927862001739246,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 18,
+      "endpoint": "downstream_ratio",
+      "low": 0.7207277940472562,
+      "high": 0.7795238945901755,
+      "low_grid": 0.025,
+      "high_grid": 0.285
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 21,
+      "endpoint": "upstream_ratio",
+      "low": 0.8249630114424291,
+      "high": 0.9498114481505595,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 21,
+      "endpoint": "downstream_ratio",
+      "low": 0.7156867962357878,
+      "high": 0.7918590053611116,
+      "low_grid": 0.025,
+      "high_grid": 0.5
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 30,
+      "endpoint": "upstream_ratio",
+      "low": 1.003543695621336,
+      "high": 1.083906656351132,
+      "low_grid": 0.5,
+      "high_grid": 0.052
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 30,
+      "endpoint": "downstream_ratio",
+      "low": 0.9283030035011669,
+      "high": 0.980618450022561,
+      "low_grid": 0.025,
+      "high_grid": 0.11
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 48,
+      "endpoint": "upstream_ratio",
+      "low": 0.9985206557484518,
+      "high": 1.0406377537897469,
+      "low_grid": 0.135,
+      "high_grid": 0.025
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 48,
+      "endpoint": "downstream_ratio",
+      "low": 0.9978450689243223,
+      "high": 1.0427198933693789,
+      "low_grid": 0.5,
+      "high_grid": 0.025
+    }
+  ],
+  "model_release": [
+    {
+      "schedule_id": "EXTENDED",
+      "time": 3,
+      "endpoint": "upstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.7228025072534235
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 3,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.9419827652805477
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 6,
+      "endpoint": "upstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.5928607145522369
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 6,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.8377306476701385
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 12,
+      "endpoint": "upstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 12,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.6633809202745252
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 18,
+      "endpoint": "upstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 18,
+      "endpoint": "downstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 21,
+      "endpoint": "upstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 21,
+      "endpoint": "downstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 30,
+      "endpoint": "upstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 30,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.9247581543835461
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 48,
+      "endpoint": "upstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 1.053393537031859
+    },
+    {
+      "schedule_id": "EXTENDED",
+      "time": 48,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 1.0589846295134557
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 3,
+      "endpoint": "upstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.6830319367601787
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 3,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.9336763745662968
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 6,
+      "endpoint": "upstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.5337334681229067
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 6,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.8143479483509634
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 12,
+      "endpoint": "upstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 12,
+      "endpoint": "downstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 18,
+      "endpoint": "upstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.533628950139102
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 18,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.7207277940472562
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 21,
+      "endpoint": "upstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 21,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.7156867962357878
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 30,
+      "endpoint": "upstream_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 30,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.9283030035011669
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 48,
+      "endpoint": "upstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 1.0406377537897469
+    },
+    {
+      "schedule_id": "RECHALLENGE",
+      "time": 48,
+      "endpoint": "downstream_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 1.0427198933693789
+    }
+  ],
+  "diagnostics": {
+    "best_grid": 0.025,
+    "accepted": 15,
+    "start_gap": 2.824407374646398e-13,
+    "quantified": 11,
+    "censored": 2,
+    "min_threshold_margin": 0.00020025220123949528,
+    "box_decision_errors": 4,
+    "box_range_errors": 25,
+    "always_withhold_errors": 18,
+    "best_only_errors": 10
+  }
+}

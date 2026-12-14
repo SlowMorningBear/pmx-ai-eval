@@ -1,0 +1,769 @@
+{
+  "model_profile": [
+    {
+      "grid": 0.02,
+      "first": 0.2545498271616356,
+      "second": 0.19286981481197835,
+      "deviance": 16.964712736064374,
+      "retained": true
+    },
+    {
+      "grid": 0.045,
+      "first": 0.26158784107523986,
+      "second": 0.18627851342589982,
+      "deviance": 16.795715917402745,
+      "retained": true
+    },
+    {
+      "grid": 0.07,
+      "first": 0.26933950141139823,
+      "second": 0.17703349855287048,
+      "deviance": 16.70226912515709,
+      "retained": true
+    },
+    {
+      "grid": 0.095,
+      "first": 0.2779729133427625,
+      "second": 0.16501408612453025,
+      "deviance": 16.679545119341654,
+      "retained": true
+    },
+    {
+      "grid": 0.12,
+      "first": 0.2877099115972786,
+      "second": 0.15054572936712074,
+      "deviance": 16.718233632803205,
+      "retained": true
+    },
+    {
+      "grid": 0.15,
+      "first": 0.3012030921992128,
+      "second": 0.1315900001809264,
+      "deviance": 16.826470376731542,
+      "retained": true
+    },
+    {
+      "grid": 0.185,
+      "first": 0.319865730133348,
+      "second": 0.11104648591121793,
+      "deviance": 17.007781591996956,
+      "retained": true
+    },
+    {
+      "grid": 0.225,
+      "first": 0.3454470799253501,
+      "second": 0.09287454203182265,
+      "deviance": 17.26509226313151,
+      "retained": true
+    },
+    {
+      "grid": 0.275,
+      "first": 0.3846405710516464,
+      "second": 0.07747156857292238,
+      "deviance": 17.67281107499952,
+      "retained": true
+    },
+    {
+      "grid": 0.335,
+      "first": 0.44440078360401014,
+      "second": 0.0660487148298151,
+      "deviance": 18.309668639393728,
+      "retained": true
+    },
+    {
+      "grid": 0.41,
+      "first": 0.5427594822843168,
+      "second": 0.058247134500769245,
+      "deviance": 19.115204946072808,
+      "retained": true
+    }
+  ],
+  "model_envelope": [
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 6,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.6019162305099803,
+      "high": 0.6926266656213104,
+      "low_grid": 0.41,
+      "high_grid": 0.02
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 6,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.8625567107830272,
+      "high": 0.8969111412974015,
+      "low_grid": 0.07,
+      "high_grid": 0.335
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 6,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.03719004635253163,
+      "high": 0.7680435857341312,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 12,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.49763597673045784,
+      "high": 0.5605233328832139,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 12,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.6521378368513739,
+      "high": 0.7457574387945229,
+      "low_grid": 0.07,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 12,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.0676736000792919,
+      "high": 0.9401032094113424,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 18,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.3718616401269082,
+      "high": 0.6082472471036514,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 18,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.4802296265554115,
+      "high": 0.6323474308004428,
+      "low_grid": 0.045,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 18,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.11954365732796117,
+      "high": 0.9867419474216927,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 24,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.29220450153107846,
+      "high": 0.6828853963168333,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 24,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.3546775105026147,
+      "high": 0.5611510374162463,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 24,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.20205770430177647,
+      "high": 0.9971797043609641,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 30,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.5108889115894153,
+      "high": 0.9946115401441658,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 30,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.36967556744605373,
+      "high": 0.5448279292944077,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 30,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.17277826031790447,
+      "high": 0.9966260344647644,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 36,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.8761781153792465,
+      "high": 1.4199332732805627,
+      "low_grid": 0.02,
+      "high_grid": 0.335
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 36,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.5314950956259532,
+      "high": 0.5990056204542349,
+      "low_grid": 0.185,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 36,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.14801129020498363,
+      "high": 0.9960067063712162,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 42,
+      "endpoint": "tumor_burden_ratio",
+      "low": 1.4497818514631082,
+      "high": 1.968627305866908,
+      "low_grid": 0.02,
+      "high_grid": 0.335
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 42,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.7084448935114992,
+      "high": 0.9497982886264195,
+      "low_grid": 0.275,
+      "high_grid": 0.02
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 42,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.12775413282622064,
+      "high": 0.9953399169625977,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 6,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.601916230509389,
+      "high": 0.6926266656174949,
+      "low_grid": 0.41,
+      "high_grid": 0.02
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 6,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.8625567107841198,
+      "high": 0.8969111412974455,
+      "low_grid": 0.07,
+      "high_grid": 0.335
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 6,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.037190046352689646,
+      "high": 0.7680435857348632,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 12,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.4055690095996716,
+      "high": 0.5169541934203772,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 12,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.611320059385439,
+      "high": 0.7383415010851538,
+      "low_grid": 0.045,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 12,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.08092227353735137,
+      "high": 0.9596006169154657,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 18,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.3083905948018255,
+      "high": 0.5713903924533724,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 18,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.4167623663719408,
+      "high": 0.6189375448523262,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 18,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.14113562466467325,
+      "high": 0.9911898417257717,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 24,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.5440303626260434,
+      "high": 0.8399716915354644,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 24,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.41127962962994596,
+      "high": 0.5627711605174293,
+      "low_grid": 0.07,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 24,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.11943666798437017,
+      "high": 0.989432442259999,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 30,
+      "endpoint": "tumor_burden_ratio",
+      "low": 0.9378508777614369,
+      "high": 1.2114001871321922,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 30,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.5272823940007135,
+      "high": 0.6283582075451133,
+      "low_grid": 0.225,
+      "high_grid": 0.02
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 30,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.10150194619669733,
+      "high": 0.9874444788205308,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 36,
+      "endpoint": "tumor_burden_ratio",
+      "low": 1.5523530967562302,
+      "high": 1.702247659619939,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 36,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.6624512348204366,
+      "high": 1.043198014296867,
+      "low_grid": 0.335,
+      "high_grid": 0.02
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 36,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.08714864625908267,
+      "high": 0.9852712451184629,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 42,
+      "endpoint": "tumor_burden_ratio",
+      "low": 2.292046709159953,
+      "high": 2.4135395831563504,
+      "low_grid": 0.225,
+      "high_grid": 0.02
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 42,
+      "endpoint": "response_biomarker_ratio",
+      "low": 0.8376127437290795,
+      "high": 1.685154934917871,
+      "low_grid": 0.41,
+      "high_grid": 0.02
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 42,
+      "endpoint": "less_responsive_fraction",
+      "low": 0.07615751962426011,
+      "high": 0.9829992716913735,
+      "low_grid": 0.02,
+      "high_grid": 0.41
+    }
+  ],
+  "model_release": [
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 6,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.6861944749192881
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 6,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.8641360578108418
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 6,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 12,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.5169054260912537
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 12,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.6548207061490988
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 12,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 18,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 18,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 18,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 24,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 24,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 24,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 30,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 30,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 30,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 36,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 36,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.5468650482815581
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 36,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 42,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 42,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "MAINTENANCE",
+      "time": 42,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 6,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.6861944749159457
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 6,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.8641360578097693
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 6,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 12,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 12,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 12,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 18,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 18,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 18,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 24,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 24,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 24,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 30,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 30,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "QUALIFIED",
+      "estimate": 0.5753803283766437
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 30,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 36,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 36,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 36,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 42,
+      "endpoint": "tumor_burden_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 42,
+      "endpoint": "response_biomarker_ratio",
+      "decision": "WITHHOLD",
+      "estimate": null
+    },
+    {
+      "schedule_id": "BOOST",
+      "time": 42,
+      "endpoint": "less_responsive_fraction",
+      "decision": "WITHHOLD",
+      "estimate": null
+    }
+  ],
+  "diagnostics": {
+    "best_grid": 0.095,
+    "accepted": 11,
+    "start_gap": 1.0789946713885001e-10,
+    "quantified": 17,
+    "censored": 3,
+    "min_threshold_margin": 0.004021441699714856,
+    "box_decision_errors": 8,
+    "box_range_errors": 28,
+    "always_withhold_errors": 8,
+    "best_only_errors": 34
+  }
+}

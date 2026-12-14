@@ -16,3 +16,16 @@ From the repository root run `OPENBLAS_NUM_THREADS=1 python docs/coverage/review
 The error columns round up LSODA differences across best estimates and both range endpoints for three parameters and 22 or 33 forecast rows. Both profiles reach a search boundary. The retained grid spans 0.088 to 0.5 for feedback and 0.02 to 0.41 for the initial less-responsive fraction. The latter spans the entire grid. A precise estimate of that baseline fraction would overstate what this exercise resolves.
 
 The new designs test pointwise decisions within these conditional fits. They cannot establish patient-level uncertainty, structural identifiability, real-world tumor response or any treatment choice.
+
+## Independent challenge receipts
+
+Frozen at 3371ef2 before the four runs. Regenerate with `OPENBLAS_NUM_THREADS=1 python docs/coverage/reviews/qsp/prospective.py`. The receipt names below refer to original and truncated calibration. All times and outputs of the new schedules remain present.
+
+| Run | Accepted grid | Best grid | Qualified | Withheld | Decisions changed by adding marginal box corners |
+| --- | --- | --- | --- | --- | --- |
+| [082 full](082-full.json) | 11/15 | 0.285 | 25 | 3 | 2 |
+| [082 reduced](082-reduced.json) | 15/15 | 0.025 | 18 | 10 | 4 |
+| [085 full](085-full.json) | 11/11 | 0.095 | 8 | 34 | 8 |
+| [085 reduced](085-reduced.json) | 11/11 | 0.225 | 8 | 34 | 8 |
+
+On 082 seven newly wide mean envelopes lose qualification. On 085 the count stays at eight, but two entries lose qualification and two others gain it. A count-only check would miss all four. The two refitted coefficients change for each fixed grid point. A conditional envelope can shrink after deletion because the evaluated points move. This does not establish improved information or a narrower confidence interval. Even the closest width is more than 0.0002 from the threshold. Requiring joint witnesses guards against combining unrelated marginal extremes.
