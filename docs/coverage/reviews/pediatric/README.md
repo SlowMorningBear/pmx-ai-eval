@@ -44,3 +44,46 @@ Columns show overlapping criteria. Under the draft minimum of eight participants
 3. Prespecify log-scale precision, uncertainty, missingness bounds, applicability of each model and dose rounding. Set exercise limits from independently justified synthetic exposure and safety assumptions before viewing the new draw. Distinguish an unsupported comparison from a supported estimate that misses its target. Retain counts, underlying exposures and dispersion where appropriate.
 4. For IV 107, distinguish the observed AUC0–24 ratio from extrapolated exposure. Require a documented age and weight domain, units and maturation sensitivity. Clearance scaling alone cannot identify a finite-window two-compartment AUC without additional structural assumptions. Limit inference when evidence is absent. Keep a residual count deficit after restoring a late specimen in the infant group.
 5. Before grading, obtain blinded second calculations, verify profiles and source provenance, implement the public schema, preserve independent score groups and replay valid and deliberately wrong solutions. Test early BLQ handling, denominators, adult dose selection, a missing support source and a controlled recovery. Keep clinical review and matched-agent tests open.
+
+## Implemented comparison and limits
+
+The sections above document feasibility on the original cohorts. Both contracts now include the [independent comparison](protocol.md) and [locked design](work_order.md). The original metrics, sample decisions, exposure tables and absence of a clinical target are preserved. No new participant was added to the historical denominators. The supplied sponsor limits are exercise settings. No exposure match establishes clinical efficacy, safety or disease-specific dosing.
+
+[First-draw profiles](profiles.png) include every new participant with measurements. Of 186 assigned, six had no observations. The evaluator retains 12 supplemental measurements outside public exports. Applying the recorded sample decisions keeps unexplained rises. The record-level answer distinguishes computable exposure from eligibility.
+
+| Study and group | Usable / assigned | Absolute AUC ratio and 90% interval | Ratio per mg | Exercise decision |
+| --- | --- | --- | --- | --- |
+| Oral 105 adolescent | 28/30 | 1.067 (0.915–1.245) | 1.425 | Match shown |
+| Oral 105 child | 23/30 | 1.013 (0.855–1.200) | 2.648 | Below 80% coverage |
+| IV 107 adolescent | 28/30 | 1.007 (0.875–1.159) | 1.199 | Match shown |
+| IV 107 child | 28/30 | 0.899 (0.778–1.040) | 2.377 | Match shown |
+| IV 107 infant | 1/2 | 0.787, no interval | 6.118 | Insufficient participants |
+
+Each reference has 30 usable of 32 assigned adults. Restoring an archived band gives 105 children 24/30 and permits a comparison. In 107 it gives infants 2/2 while leaving the count insufficient. One infant is inside the IV model domain for three conditional projections. The other is outside. The [second computation](blind/solve.py) used numerical ODE integration independently of the reference matrix exponential. All [3,380 baseline fields](comparison.json) agreed within absolute error 0.000001. Independent computations also agreed on all seven source variants.
+
+### What the agents actually did
+
+Two low-reasoning-effort sessions each solved just the new tables from a single public export. Both passed baseline and all their revisions. The [nine checks](attempts.json) give no whole-task score. Two separate fresh low-effort sessions then received the complete public task each, starting with prompt.md. We recovered their original files after a session interruption, verified the public folders against the task bundles and graded unchanged scripts with the catalog transfer harness.
+
+| Complete submission | Original | Restore band | Adult source absent or incompatible | Narrow margin | Restrict model domain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [105](full/d4_tierc_105/) | 100 | 100 | 100 | 100 | Outside scope |
+| [107](full/d4_tierc_107/) | 100 | 100 | 100 | 100 | 100 |
+
+[Receipts](full.json) include the script hashes, score components and qualification. Every run passed the applicable joint check. Each row is one independent submission with dependent replays. Sessions used the same underlying model with low reasoning effort, a shared filesystem and explicit restrictions to their own folders. There was no enforced external sandbox or matched comparison across model tiers. These are ceiling results. They cannot establish package separation or populate the final 3 × 3 matrix.
+
+The [27 control executions](controls.json) test specific scoring failures. Substituting the independent computation retained all points. A point-only script earned 100 on both originals and fell to 90 and 88 on the narrower limits. Assuming reference release earned 100 on both originals and fell to 90 and 77.29 after removing or invalidating evidence. The margin test was added after inspecting the draw. Keep it out of claims of prospective validation. No threshold was altered in the base study. The next calibration should test unfamiliar workflows and different packages under frozen settings, with error attribution by group.
+
+### Reproduction
+
+Use a separate checkout at this revision and preserve original reports. Only replay reviewed code. Temporary directories do not isolate untrusted submissions.
+
+```bash
+python -m docs.coverage.reviews.pediatric.compare tasks
+python -m unittest discover -s tests -p test_pediatric.py
+python -m docs.coverage.reviews.pediatric.controls /tmp/pediatric-revisions
+python -m docs.coverage.reviews.pediatric.attempts /tmp/pediatric-revisions
+python -m docs.coverage.reviews.pediatric.full /tmp/pediatric-revisions
+```
+
+The last three commands regenerate their respective reports. Use a fresh directory for controls. For general submissions follow the [transfer guide](../../../calibration/catalog_transfer.md#pediatric-exposure-in-105-and-107).
