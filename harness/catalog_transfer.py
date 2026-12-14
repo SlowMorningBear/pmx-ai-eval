@@ -24,6 +24,7 @@ from harness.scorers.regulatory_grader import (
     _ReplayError, _declared_analysis_files, _read_json_object, copy_public_inputs,
     grade_transferred_workspace, grade_workspace,
 )
+from harness.transfer_baseline import transfer_baseline
 from synthetic_factory.expanded_workflow import evaluate_expanded_task
 from synthetic_factory.source_release import SOURCE_CASES, source_sections
 from synthetic_factory.reference_exposure import standardize_records
@@ -313,7 +314,7 @@ def _source_revision(task, target, variant):
         retraction["effective_utc"] = cfg["views"]["A"]["through"]
         view = "A"
     _save_ledger(path, fields, rows[::-1])
-    original = _read_json_object(task/GOLD/"solution.json")
+    original = transfer_baseline(task)
     revised = evaluate_expanded_task(target)
     a, b = original["benchmark_evidence"], revised["benchmark_evidence"]
     changed = {k for k in a if a[k] != b[k]}

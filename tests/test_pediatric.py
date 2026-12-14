@@ -10,6 +10,7 @@ import pandas as pd
 from docs.coverage.reviews.pediatric.compare import compare
 from docs.coverage.reviews.pediatric.blind.solve import solve
 from harness.catalog_transfer import ROOT, GOLD, _qualify_transfer
+from harness.transfer_baseline import transfer_baseline
 from harness.pediatric_transfer import PED_CHANGES, revise_pediatric
 from harness.scorers.regulatory_grader import copy_public_inputs
 from harness.scorers.evidence import _score_rows
@@ -44,7 +45,7 @@ class PediatricTests(unittest.TestCase):
     def test_every_revision_against_independent_implementation(self):
         for case, variants in PED_CHANGES.items():
             task = ROOT/"tasks"/case
-            old = reference(task)
+            old = transfer_baseline(task)["benchmark_evidence"]
             for variant in variants:
                 with self.subTest(case=case, variant=variant), TemporaryDirectory() as tmp:
                     target = Path(tmp)

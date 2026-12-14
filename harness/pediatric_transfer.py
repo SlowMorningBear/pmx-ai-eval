@@ -5,6 +5,7 @@ from math import sqrt
 
 import pandas as pd
 
+from harness.transfer_baseline import transfer_baseline
 from synthetic_factory.expanded_workflow import evaluate_expanded_task
 from synthetic_factory.pediatric_release import PED_REVIEW
 
@@ -15,7 +16,7 @@ PED_CHANGES = {
 
 
 def revise_pediatric(task, target, variant):
-    before = json.loads((task/"grader/gold_solution/solution.json").read_text())
+    before = transfer_baseline(task)
     folder = target/"data/pediatric"
     iv = task.name.endswith("107")
     path = target/"docs/pediatric.json"
