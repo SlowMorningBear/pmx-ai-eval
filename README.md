@@ -22,6 +22,8 @@ The development plan identifies twelve clinical pharmacology and PMx jobs and th
 
 [Tasks 082 and 085](docs/coverage/reviews/qsp/README.md) test QSP forecasts under parameter uncertainty. Trace each forecast range to actual fitted parameter sets and decide which estimates remain reportable after [losing calibration samples](docs/calibration/catalog_transfer.md#qsp-conditional-forecasts-in-082-and-085).
 
+[Task 113](docs/coverage/reviews/meal/README.md) separates a drug interaction from a randomized food-effect crossover. [Replay a changed meal time](docs/calibration/catalog_transfer.md#food-effect-study-in-113) to test whether the paired estimates update while observed PK stays intact.
+
 [Tasks 105 and 107](docs/coverage/reviews/pediatric/README.md) test pediatric exposure comparisons. Distinguish missing evidence from a missed comparison criterion, then check which infants are within the supplied IV model domain. [Replay changed sources](docs/calibration/catalog_transfer.md#pediatric-exposure-in-105-and-107).
 
 [Task 151](tasks/d6_tierc_151/prompt.md) adds a randomized IV and SC comparison. Check whether the assays can be compared, retain unexplained late peaks and bound ADA incidence when follow-up is incomplete. [Review and independent results](docs/coverage/reviews/151/README.md) · [Test the same script after the assay evidence changes](docs/calibration/catalog_transfer.md#iv-and-sc-assay-comparison-in-151)

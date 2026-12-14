@@ -135,3 +135,15 @@ python -m harness.catalog_transfer grade --bundle ./results/transfer085 \
 Both tasks lose seven late observations in the partial-loss revision. The fit remains possible. Reassess every scheduled endpoint, time and joint grid witness. In 085 the same total number of estimates is reportable, but four individual decisions change. In the separate severe-loss version of 082 one calibration endpoint has only one positive quantified time. Preserve counts and keys, mark decisions unavailable and suppress the other results.
 
 Inspect `qsp_qualification`. A pass requires clean replay and full evidence credit in all six model tables on baseline and every revision. This diagnostic does not add points. See the [calculation review and limitations](../coverage/reviews/qsp/README.md).
+
+## Food-effect study in 113
+
+Use the full public baseline including the original DDI. Keep the transfer manifest and evaluator directory separate from the submission. Grade a trusted script in an isolated environment.
+
+```bash
+python -m harness.catalog_transfer prepare --task d5_tiera_113 --out ./results/transfer113
+python -m harness.catalog_transfer grade --bundle ./results/transfer113 \
+  --submission ./submissions/d5_tiera_113 --out ./results/grade113.json --execute-script
+```
+
+The late meal revision changes one source field. Check `meal_qualification` alongside the whole-task results. It requires clean execution and full credit in all six meal tables on the baseline and revision. An identical final food-effect classification can conceal stale pairs or uncertainty. Check the paired estimates, local descriptive summaries and DDI invariance separately. The [work order](../coverage/reviews/meal/README.md) documents the prespecified controls and independent calculations.

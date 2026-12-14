@@ -41,3 +41,17 @@ An independent analyst received the five observed ledgers and analysis rules. Th
 | Cmax | 1.021700 (0.985943–1.058754) | 1.017313 (0.980804–1.055182) |
 
 The [reconciliation](comparison.json) compared 1,571 fields per condition including period eligibility, observed endpoints, paired IDs, summaries, effects and interpretation. Maximum absolute numerical disagreement was below 2e-12. The release implementation pools within-sequence variation. The other implementation fits the subject and period model. The meal-start revision preserves every measured PK quantity, removes only MEAL001 from all paired estimates, and changes residual df from 22 to 21. The fasted descriptive set retains 24 people. With 12 FC and 11 CF pairs the naive pooled mean misses every adjusted log contrast by at least 0.00014. Both joint results meet the exercise criterion. Clinical relevance remains unresolved.
+
+## Whole-task trial and negative controls
+
+One low-reasoning-effort subagent saw a clean export with the full DDI and meal task, schema and public ledgers. It used a shared filesystem under read restrictions by instruction. No grader, solution or evaluator variants were supplied. The agent reports testing its own timestamp change and reordered records. The preserved [script](trial/run_analysis.py) and [submission](trial/solution.json) were graded unchanged, with a separate revised-source replay. The evaluator then made two deliberate single-expression changes to copies of that program as controls.
+
+| Run | Original task | Late start | All six meal groups across both |
+| --- | ---: | ---: | --- |
+| Actual submission | 100 | 100 | Pass |
+| Constructed control ignoring meal lead | 100 | 80.98 | Fail |
+| Constructed formulation BE claim | 90 | 90 | Fail |
+
+Reproduce the [results](trial/results.json) using `OPENBLAS_NUM_THREADS=1 python docs/coverage/reviews/meal/trial/controls.py` from a trusted checkout with the package installed. The variants apply the same scoring contract. Missing the lead-time violation loses complete-pair and effect credit despite an unchanged final classification. The incorrect BE claim loses all decision credit. Neither control trips a whole-task hard gate. Report the separate meal qualification to expose these errors.
+
+This is one successful submission and two synthetic mistakes. The observed ceiling remains a limitation for assessing relative agent ability. A controlled comparison across packages and independent clinical review are still open.
