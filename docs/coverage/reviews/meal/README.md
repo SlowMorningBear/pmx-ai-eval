@@ -29,3 +29,15 @@ The first draw under [draw1](draw1/) is staged evaluator material. Never export 
 All 24 participants have two periods and all 816 records are linked. Forty-eight predose zeros precede 768 quantified samples. The base absorption bound was active for two participants, four periods. No final absorption or availability bound was active. An ODE solver independently checked gut, central and eliminated mass balance and integrated concentration against analytic total exposure for all periods. By 48 hours the model captures 98.02% to 99.81% of each noiseless AUC. The observed natural-log error SD is 0.04443.
 
 Across the 24 panels peaks frequently overlap despite the slower fed absorption. The late profiles are roughly parallel within participants, consistent with the shared elimination rate. MEAL016 and MEAL021 illustrate close overlap. This clean tier intentionally has no uncertain dosing or random assay excursions. Use the paired timing revision and separate negative controls to test interpretation. There is no claim of empirical agent difficulty.
+
+## Independent numerical check
+
+An independent analyst received the five observed ledgers and analysis rules. The instruction excluded the repository, latent trajectories and answer files. This was directory separation on shared storage. The [subject fixed effects analysis](independent/independent.py) and [both receipts](independent/SHA256SUMS) were sealed at fbc66df before implementing the release calculation. Run `python docs/coverage/reviews/meal/compare.py` with the package installed. From the independent directory run `python checks.py` for the analyst's additional controls.
+
+| Endpoint | Fed / fasted, original 90% interval | Revised 90% interval |
+| --- | --- | --- |
+| AUClast | 1.140269 (1.107283–1.174237) | 1.135102 (1.101908–1.169296) |
+| AUCinf | 1.141045 (1.108077–1.174994) | 1.135891 (1.102710–1.170070) |
+| Cmax | 1.021700 (0.985943–1.058754) | 1.017313 (0.980804–1.055182) |
+
+The [reconciliation](comparison.json) compared 1,571 fields per condition including period eligibility, observed endpoints, paired IDs, summaries, effects and interpretation. Maximum absolute numerical disagreement was below 2e-12. The release implementation pools within-sequence variation. The other implementation fits the subject and period model. The meal-start revision preserves every measured PK quantity, removes only MEAL001 from all paired estimates, and changes residual df from 22 to 21. The fasted descriptive set retains 24 people. With 12 FC and 11 CF pairs the naive pooled mean misses every adjusted log contrast by at least 0.00014. Both joint results meet the exercise criterion. Clinical relevance remains unresolved.
