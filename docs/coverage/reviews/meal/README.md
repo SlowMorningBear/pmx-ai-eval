@@ -21,3 +21,11 @@ Four people are always fed, and 28 are always fasted. The subject, period and in
 ## Status
 
 The first review used the FDA source cited in the protocol. A second agent checked scientific scope, timing, dose conversion and interval logic before generation. Its requests on missing-interval precedence, endpoint-specific denominators, tail failure and imbalance controls are incorporated. Neither review substitutes for human clinical or regulatory review. No original observation or reference was changed by this preflight. Keep new work outside the scored bank until independent numerical, grading and source-replay checks are complete.
+
+## Locked first draw
+
+The first draw under [draw1](draw1/) is staged evaluator material. Never export latent.csv to the candidate. Rebuild with `python docs/coverage/reviews/meal/draw.py /tmp/new-meal-draw` to a fresh destination. Two generations produced identical ledgers and [hashes](draw1/SHA256SUMS). Run `python docs/coverage/reviews/meal/inspect_draw.py` for the [source check](draw_review.json) or pass an output PNG path to regenerate the paired [panels](meal.png).
+
+All 24 participants have two periods and all 816 records are linked. Forty-eight predose zeros precede 768 quantified samples. The base absorption bound was active for two participants, four periods. No final absorption or availability bound was active. An ODE solver independently checked gut, central and eliminated mass balance and integrated concentration against analytic total exposure for all periods. By 48 hours the model captures 98.02% to 99.81% of each noiseless AUC. The observed natural-log error SD is 0.04443.
+
+Across the 24 panels peaks frequently overlap despite the slower fed absorption. The late profiles are roughly parallel within participants, consistent with the shared elimination rate. MEAL016 and MEAL021 illustrate close overlap. This clean tier intentionally has no uncertain dosing or random assay excursions. Use the paired timing revision and separate negative controls to test interpretation. There is no claim of empirical agent difficulty.
