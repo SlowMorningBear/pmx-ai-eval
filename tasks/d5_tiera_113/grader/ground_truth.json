@@ -112,6 +112,105 @@
         }
       },
       {
+        "id": "meal_periods",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "meal_periods",
+        "keys": [
+          "dose_id"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {},
+        "exact": false
+      },
+      {
+        "id": "meal_pk",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "meal_pk",
+        "keys": [
+          "dose_id"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "AUClast": 5e-05,
+          "Cmax": 5e-05,
+          "rate": 5e-07,
+          "adj_r2": 5e-05,
+          "fraction": 5e-05,
+          "half_life": 5e-05,
+          "AUCinf": 5e-05,
+          "CL_F": 5e-05,
+          "Vz_F": 5e-05
+        },
+        "exact": false
+      },
+      {
+        "id": "meal_pairs",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "meal_pairs",
+        "keys": [
+          "subject",
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "log_ratio": 5e-07
+        },
+        "exact": true
+      },
+      {
+        "id": "meal_summary",
+        "dimension": "calculation",
+        "weight": 2,
+        "evidence": "meal_summary",
+        "keys": [
+          "condition",
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "min": 5e-05,
+          "max": 5e-05,
+          "mean": 5e-05,
+          "median": 5e-05,
+          "sd": 5e-05,
+          "cv_pct": 5e-05
+        },
+        "exact": false
+      },
+      {
+        "id": "meal_effects",
+        "dimension": "calculation",
+        "weight": 4,
+        "evidence": "meal_effects",
+        "keys": [
+          "endpoint"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "estimate": 5e-07,
+          "se": 5e-07,
+          "ratio": 5e-07,
+          "lower": 5e-07,
+          "upper": 5e-07
+        },
+        "exact": true
+      },
+      {
+        "id": "meal_decision",
+        "dimension": "diagnostics",
+        "weight": 4,
+        "evidence": "meal_decision",
+        "keys": [
+          "direction"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {},
+        "exact": true
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

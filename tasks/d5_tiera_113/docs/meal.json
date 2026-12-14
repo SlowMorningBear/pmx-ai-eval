@@ -1,0 +1,49 @@
+{
+  "version": "meal_113_v1",
+  "sources": [
+    "assignment.csv",
+    "dose.csv",
+    "meal.csv",
+    "samples.csv",
+    "adjudication.csv"
+  ],
+  "sequence": {
+    "F": "FED",
+    "C": "FASTED"
+  },
+  "formulation": "IR-A",
+  "mg": 100,
+  "min_washout_h": 120,
+  "min_fast_h": 10,
+  "lead_s": [
+    1500,
+    2100
+  ],
+  "max_duration_s": 1800,
+  "water_ml": 240,
+  "min_postdose_fast_h": 4,
+  "tail_h": [
+    24,
+    32,
+    40,
+    48
+  ],
+  "min_adj_r2": 0.9,
+  "max_fraction": 0.2,
+  "window_h": 48,
+  "direction": "FED/FASTED",
+  "min_per_sequence": 2,
+  "confidence": 0.9,
+  "interval_limits": [
+    0.8,
+    1.25
+  ],
+  "joint_endpoints": [
+    "AUCinf",
+    "Cmax"
+  ],
+  "period_conditions": [
+    "FED",
+    "FASTED"
+  ]
+}

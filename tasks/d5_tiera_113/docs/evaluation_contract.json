@@ -205,6 +205,348 @@
         "ci90_lower": 1e-08,
         "ci90_upper": 1e-08
       }
+    },
+    "meal_periods": {
+      "keys": [
+        "dose_id"
+      ],
+      "dimension": "analysis_population",
+      "weight": 3,
+      "exact": false,
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "dose_id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "assignment_id": {
+          "type": "string"
+        },
+        "meal_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "lead_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "duration_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {},
+      "instructions": "Use the distinct M113 study and the table rules in docs/meal.md."
+    },
+    "meal_pk": {
+      "keys": [
+        "dose_id"
+      ],
+      "dimension": "calculation",
+      "weight": 3,
+      "exact": false,
+      "properties": {
+        "dose_id": {
+          "type": "string"
+        },
+        "tail": {
+          "type": "string"
+        },
+        "common_window": {
+          "type": "boolean"
+        },
+        "AUClast": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "Cmax": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "Tmax": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "adj_r2": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "half_life": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "AUCinf": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "CL_F": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "Vz_F": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "AUClast": 5e-05,
+        "Cmax": 5e-05,
+        "rate": 5e-07,
+        "adj_r2": 5e-05,
+        "fraction": 5e-05,
+        "half_life": 5e-05,
+        "AUCinf": 5e-05,
+        "CL_F": 5e-05,
+        "Vz_F": 5e-05
+      },
+      "instructions": "Use the distinct M113 study and the table rules in docs/meal.md."
+    },
+    "meal_pairs": {
+      "keys": [
+        "subject",
+        "endpoint"
+      ],
+      "dimension": "analysis_population",
+      "weight": 3,
+      "exact": true,
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "included": {
+          "type": "boolean"
+        },
+        "log_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "log_ratio": 5e-07
+      },
+      "instructions": "Use the distinct M113 study and the table rules in docs/meal.md."
+    },
+    "meal_summary": {
+      "keys": [
+        "condition",
+        "endpoint"
+      ],
+      "dimension": "calculation",
+      "weight": 2,
+      "exact": false,
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cv_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "min": 5e-05,
+        "max": 5e-05,
+        "mean": 5e-05,
+        "median": 5e-05,
+        "sd": 5e-05,
+        "cv_pct": 5e-05
+      },
+      "instructions": "Use the distinct M113 study and the table rules in docs/meal.md."
+    },
+    "meal_effects": {
+      "keys": [
+        "endpoint"
+      ],
+      "dimension": "calculation",
+      "weight": 4,
+      "exact": true,
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FC": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "CF": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "se": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "df": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "contained": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "estimate": 5e-07,
+        "se": 5e-07,
+        "ratio": 5e-07,
+        "lower": 5e-07,
+        "upper": 5e-07
+      },
+      "instructions": "Use the distinct M113 study and the table rules in docs/meal.md."
+    },
+    "meal_decision": {
+      "keys": [
+        "direction"
+      ],
+      "dimension": "diagnostics",
+      "weight": 4,
+      "exact": true,
+      "properties": {
+        "direction": {
+          "type": "string"
+        },
+        "joint": {
+          "type": "string"
+        },
+        "clinical": {
+          "type": "string"
+        }
+      },
+      "absolute_tolerance": {},
+      "instructions": "Use the distinct M113 study and the table rules in docs/meal.md."
     }
-  }
+  },
+  "meal_substudy": "meal_113_v1"
 }

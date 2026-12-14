@@ -17,6 +17,7 @@ from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import copy_public_inputs
 from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
+from synthetic_factory.meal_release import install_meal, meal_sections
 from synthetic_factory.pediatric_release import PED_CASES, install_pediatric, pediatric_sections
 from synthetic_factory.source_release import SOURCE_CASES, install_source_review, source_sections
 from synthetic_factory.route151_release import install_route151, route151_sections
@@ -150,6 +151,10 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
     task_id = row["task_id"]
     sections = expanded_sections(plan, row["proposed_difficulty"])
     public_contract = {"difficulty": row["proposed_difficulty"], "sections": sections}
+    if task_id == "d5_tiera_113":
+        install_meal(target)
+        sections.update(meal_sections())
+        public_contract["meal_substudy"] = "meal_113_v1"
     if task_id in PED_CASES:
         install_pediatric(target)
         iv = task_id == "d4_tierc_107"
@@ -255,6 +260,10 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
         prompt += ("\nAlso analyze the separate IV and SC cohort using data/route151/ and docs/route151.md. "
                    "Add its seven route_ tables. Keep the original metrics, ledger counts and exclusion log "
                    "scoped to the original IV study. Its observed ADA flags have a different definition.\n")
+    if task_id == "d5_tiera_113":
+        prompt += ("\nAlso analyze the separate randomized food-effect crossover in data/meal using "
+                   "docs/meal.md and docs/meal.json. Report all six meal_ tables. Your unchanged code "
+                   "may be replayed after a meal timestamp correction. Keep the original DDI separate.\n")
     if task_id in PED_CASES:
         prompt = prompt.replace("**Study context:**", "**Illustrative historical indication only:**")
         prompt += ("\nUse docs/pediatric.md, docs/pediatric.json and data/pediatric/ to supply the ped_ "
@@ -296,6 +305,8 @@ def _build_one(job):
                                                + _rubric(extra, {})["groups"])
     else:
         sections = _stage_standard(task, target, plan, row, modeled, program, truth)
+        if task_id == "d5_tiera_113":
+            program = _compose_standalone(COMMON_MODULES + ["meal"], "evaluate_expanded_task")
         if task_id in PED_CASES:
             program = _compose_standalone(COMMON_MODULES + ["pediatric"], "evaluate_expanded_task")
         if task_id in SOURCE_CASES:
@@ -330,6 +341,10 @@ def _build_one(job):
                 if key not in {"model_profile", "model_envelope", "model_release"} and not _unchanged(
                         rows, result["benchmark_evidence"][key]):
                     raise ValueError(f"Changed historical QSP evidence {key}")
+        if task_id == "d5_tiera_113":
+            for key, rows in original["benchmark_evidence"].items():
+                if key not in meal_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Changed historical DDI evidence {key}")
         if task_id in PED_CASES:
             for key, rows in original["benchmark_evidence"].items():
                 if not key.startswith("ped_") and not _unchanged(rows, result["benchmark_evidence"][key]):
