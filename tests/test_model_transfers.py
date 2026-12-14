@@ -20,12 +20,14 @@ def _read_json(path):
 
 
 class ModeledTransferTest(unittest.TestCase):
-    def prepare(self, task_id):
+    def prepare(self, task_id, variant=None):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         bundle = Path(directory.name) / "bundle"
         manifest = prepare(ROOT, task_id, bundle)
-        (variant, detail), = manifest["variants"].items()
+        if variant is None:
+            variant, = manifest["variants"]
+        detail = manifest["variants"][variant]
         self.assertEqual(detail["reference_score"], 100.)
         revised = bundle / "evaluator" / variant
         result = _read_json(revised / GOLD / "solution.json")["benchmark_evidence"]
@@ -64,7 +66,7 @@ class ModeledTransferTest(unittest.TestCase):
             self.assertAlmostEqual(expected, actual, places=11)
 
     def test_qsp_revised_calibration_leaves_one_quantified_time_for_downstream_endpoint(self):
-        _, revised, evidence = self.prepare("d3_tierc_082")
+        _, revised, evidence = self.prepare("d3_tierc_082", "qsp_calibration_sample_loss")
         plan = _read_json(revised / "docs/model_plan.json")
         holdout = {(row["schedule_id"], row["time"]) for row in plan["prediction_targets"]}
         times = {float(row["time"]) for row in _read_csv(revised / "data/model/qsp_calibration.csv")
@@ -78,6 +80,15 @@ class ModeledTransferTest(unittest.TestCase):
         self.assertEqual(len(predictions), len(holdout) * len(plan["prediction_endpoints"]))
         for row in predictions:
             self.assertTrue(all(row[field] is None for field in ("estimate", "support_min", "support_max")))
+
+    def test_partial_loss_matches_the_sealed_decisions_by_key(self):
+        from docs.coverage.reviews.qsp.compare import HERE, reconcile
+        for code in ("082", "085"):
+            _, revised, evidence = self.prepare("d3_tierc_" + code, "qsp_late_loss")
+            cutoff = 10 if code == "082" else 13
+            self.assertTrue(all(float(r["time"]) <= cutoff or r["status"] == "NOT_COLLECTED"
+                                for r in _read_csv(revised / "data/model/qsp_calibration.csv")))
+            reconcile(evidence, _read_json(HERE / (code + "-reduced.json")))
 
     def test_pbpk_restored_projection_accounts_for_dose_and_conserves_mass(self):
         _, revised, evidence = self.prepare("d7_tierc_179")

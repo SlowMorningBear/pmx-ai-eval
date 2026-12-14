@@ -14,6 +14,8 @@ Write `benchmark_evidence` in solution.json. Derive its tables using the definit
 
 Complete the separately scoped model substudy in docs/model_plan.json with data/model/. Use the declared calibration and prediction partitions. Keep supported inference and identify which parameters or predictions the supplied evidence cannot support.
 
+For the additional QSP schedules report model_profile, model_envelope and model_release. Justify each pointwise release through its joint fit bounds. Refit after sample losses.
+
 ## Analysis replay
 
 Set `execution_metadata.script_path` to the workspace-relative entry point, for example `run_analysis.py`.

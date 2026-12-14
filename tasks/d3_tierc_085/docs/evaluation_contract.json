@@ -278,6 +278,134 @@
       "dimension": "diagnostics",
       "weight": 3,
       "instructions": "Produce model_prediction for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_profile": {
+      "keys": [
+        "grid"
+      ],
+      "properties": {
+        "grid": {
+          "type": "number"
+        },
+        "first": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "second": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "deviance": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "retained": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "first": 5e-05,
+        "second": 5e-05,
+        "deviance": 0.0001
+      },
+      "dimension": "calculation",
+      "weight": 4,
+      "instructions": "Produce model_profile for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_envelope": {
+      "keys": [
+        "schedule_id",
+        "time",
+        "endpoint"
+      ],
+      "properties": {
+        "schedule_id": {
+          "type": "string"
+        },
+        "time": {
+          "type": "number"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "low": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "high": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "low_grid": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "high_grid": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "low": 5e-05,
+        "high": 5e-05
+      },
+      "dimension": "diagnostics",
+      "weight": 4,
+      "instructions": "Produce model_envelope for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_release": {
+      "keys": [
+        "schedule_id",
+        "time",
+        "endpoint"
+      ],
+      "properties": {
+        "schedule_id": {
+          "type": "string"
+        },
+        "time": {
+          "type": "number"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "QUALIFIED",
+            "WITHHOLD",
+            "UNAVAILABLE"
+          ]
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "absolute_tolerance": {
+        "estimate": 5e-05
+      },
+      "dimension": "diagnostics",
+      "weight": 5,
+      "instructions": "Produce model_release for the separately scoped model substudy, as specified in model_plan.json."
     }
   },
   "modeled_substudy": "qsp_tumor_response_resistance"
