@@ -2,7 +2,7 @@
 
 This is the synthetic agent benchmark task `d4_tierc_107`.
 
-**Study context:** Duchenne Muscular Dystrophy (DMD). **Scope:** generic synthetic compound, separate single-dose PK occasions.
+**Illustrative historical indication only:** Duchenne Muscular Dystrophy (DMD). **Scope:** generic synthetic compound, separate single-dose PK occasions.
 
 Compare dose-normalized observed exposure across the declared organ or age strata. Assess whether a clinical decision target is supported.
 
@@ -10,7 +10,9 @@ Use the exported study records, protocol, and prespecified analysis plan. Produc
 
 ## Rubric 3 evidence
 
-Add the `benchmark_evidence.stratified_exposure_population` array to `solution.json`. Generate it from the same analysis as the reported metrics. Include one row per subject with evaluable first-period fixed-window AUC normalized by actual dose. Use `usubjid` and `stratum`, with `ADULT` for the adult reference and `PEDIATRIC` for the pooled pediatric strata.
+Write `benchmark_evidence` in solution.json. Derive its tables using the definitions, keys and units in docs/evaluation_contract.json. See solution_schema.json for field types and nulls. Apply each analysis population to the corresponding output.
+
+Use docs/pediatric.md, docs/pediatric.json and data/pediatric/ to supply the ped_ tables for the historical and independent studies. Assess the historical metrics and clinical target availability separately. The new exercise bounds have no clinical interpretation. Source release, sampling and model support can change during replay.
 
 ## Analysis replay
 

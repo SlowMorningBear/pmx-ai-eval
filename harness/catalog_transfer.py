@@ -15,6 +15,8 @@ from tempfile import TemporaryDirectory
 
 import pandas as pd
 
+from harness.pediatric_transfer import PED_CHANGES, revise_pediatric
+from synthetic_factory.pediatric_release import pediatric_sections
 from harness.model_transfers import MODELED_CHANGES, revise_model_sources, verify_model_revision
 from harness.regression import suite_fingerprint
 from harness.replay_references import replay_reference
@@ -22,6 +24,7 @@ from harness.scorers.regulatory_grader import (
     _ReplayError, _declared_analysis_files, _read_json_object, copy_public_inputs,
     grade_transferred_workspace, grade_workspace,
 )
+from harness.transfer_baseline import transfer_baseline
 from synthetic_factory.expanded_workflow import evaluate_expanded_task
 from synthetic_factory.source_release import SOURCE_CASES, source_sections
 from synthetic_factory.reference_exposure import standardize_records
@@ -47,6 +50,7 @@ CHANGES = {
     "d7_tierc_178": {"heldout_assay_rescale": 1.25},
     "d8_tierc_199": {"break_dependence": None},
     "d8_tierc_200": {"break_dependence": None, "inflate_validation": None},
+    **PED_CHANGES,
     **MODELED_CHANGES,
 }
 MANIFEST = "transfer_manifest.json"
@@ -310,7 +314,7 @@ def _source_revision(task, target, variant):
         retraction["effective_utc"] = cfg["views"]["A"]["through"]
         view = "A"
     _save_ledger(path, fields, rows[::-1])
-    original = _read_json_object(task/GOLD/"solution.json")
+    original = transfer_baseline(task)
     revised = evaluate_expanded_task(target)
     a, b = original["benchmark_evidence"], revised["benchmark_evidence"]
     changed = {k for k in a if a[k] != b[k]}
@@ -353,6 +357,10 @@ def _source_revision(task, target, variant):
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
+    if task.name in PED_CHANGES:
+        revised, edit = revise_pediatric(task, target, variant)
+        truth = _read_json_object(task/"grader/ground_truth.json")
+        return _verify_variant(task, target, variant, edit, truth, revised)
     if variant in SOURCE_CHANGES:
         return _source_revision(task, target, variant)
     if variant in {"withdraw_panel", "high_level_failure", "ada_interference"}:
@@ -501,6 +509,9 @@ def _diagnostic_qualification(result):
 
 def _qualify_transfer(result):
     task_id = result["task_id"]
+    if task_id in PED_CHANGES:
+        result["pediatric_qualification"] = _joint_evidence(
+            result, task_id, tuple(pediatric_sections(task_id.endswith("107"))))
     if task_id in SOURCE_CASES:
         result["source_qualification"] = _joint_evidence(result, task_id, tuple(source_sections()))
     if task_id == "d7_tierc_174":

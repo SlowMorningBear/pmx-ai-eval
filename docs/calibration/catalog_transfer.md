@@ -110,3 +110,14 @@ Use `d6_tierc_151` with the prepare and grade commands above. Inspect `route_qua
 * `ada_interference` flags the only positive W12 result for one baseline-negative participant. W12 and ANY each move one participant from positive to unknown. The upper bounds remain fixed. PK estimates do not change.
 
 See [script controls and limits](../coverage/reviews/151/README.md). A failed group warrants inspection. It does not identify the underlying cause by itself.
+
+## Pediatric exposure in 105 and 107
+
+Use task IDs `d4_tierc_105` and `d4_tierc_107` with the same prepare and grade commands. Keep the evaluator side separate. Each study has a new, independent pediatric panel. Neither changes the historical clinical target or original answers.
+
+- Restore the archived late band. In 105 the observed pediatric denominator remains 30 and the eligible count increases from 23 to 24. In 107 the infant count increases from one to two. The support conclusions must differ.
+- In 105 remove the adult reference document. In 107 substitute an incompatible assay in that document. Keep the observed contrasts and suppress unsupported target and model claims.
+- Restrict the model domain in 107. The conditional projections are suppressed without changing observed group comparisons.
+- For both, a post hoc check halves the comparison margin on the log scale. The observed intervals stay fixed. A decision based on the point estimate alone can now fail. Keep this stress test separate from any prospective validation claim.
+
+Inspect `pediatric_qualification` alongside total scores. Every applicable ped_ group must pass on the original and all replays. This joint check has no additional point weight. See [calculations, caveats and results](../coverage/reviews/pediatric/README.md).

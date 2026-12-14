@@ -20,6 +20,8 @@ The development plan identifies twelve clinical pharmacology and PMx jobs and th
 
 [Tasks 020 and 128](docs/coverage/reviews/source/README.md) test whether an agent can apply a dated specimen decision, keep an unexplained rise and trace the change through an oral NCA or a paired DDI analysis. [Replay a changed source history](docs/calibration/catalog_transfer.md).
 
+[Tasks 105 and 107](docs/coverage/reviews/pediatric/README.md) test pediatric exposure comparisons. Distinguish missing evidence from a missed comparison criterion, then check which infants are within the supplied IV model domain. [Replay changed sources](docs/calibration/catalog_transfer.md#pediatric-exposure-in-105-and-107).
+
 [Task 151](tasks/d6_tierc_151/prompt.md) adds a randomized IV and SC comparison. Check whether the assays can be compared, retain unexplained late peaks and bound ADA incidence when follow-up is incomplete. [Review and independent results](docs/coverage/reviews/151/README.md) · [Test the same script after the assay evidence changes](docs/calibration/catalog_transfer.md#iv-and-sc-assay-comparison-in-151)
 
 [Optional decision memo pilot](docs/coverage/reviews/memos/README.md) · Test whether an agent updates a renal comparison or withdraws an unsupported exposure projection. This exercise reports separate reviewer judgments outside the 200 catalog scores.

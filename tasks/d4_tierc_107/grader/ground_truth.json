@@ -404,209 +404,158 @@
       "capped_tail_auc_gmean_h_ng_ml": 8879.1534
     }
   },
-    "evidence_rubric": {
-      "version": 3,
-      "groups": [
-        {
-          "id": "stratified_exposure_population",
-          "dimension": "analysis_population",
-          "evidence": "stratified_exposure_population",
-          "keys": [
-            "usubjid"
-          ],
-          "weight": 3,
-          "rows": [
-            {
-              "usubjid": "PMX-D4-TIERC-107-0001",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0002",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0003",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0004",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0005",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0006",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0007",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0008",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0009",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0010",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0013",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0015",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0016",
-              "stratum": "ADULT"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0017",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0018",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0019",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0020",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0021",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0022",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0023",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0024",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0026",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0027",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0028",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0029",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0030",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0031",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0032",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0034",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0035",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0037",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0038",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0039",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0040",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0041",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0043",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0044",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0045",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0046",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0047",
-              "stratum": "PEDIATRIC"
-            },
-            {
-              "usubjid": "PMX-D4-TIERC-107-0048",
-              "stratum": "PEDIATRIC"
-            }
-          ]
+  "evidence_rubric": {
+    "version": 3,
+    "groups": [
+      {
+        "id": "stratified_exposure_population",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "stratified_exposure_population",
+        "keys": [
+          "usubjid"
+        ],
+        "reference_rows": true
+      },
+      {
+        "id": "ped_subjects",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "ped_subjects",
+        "keys": [
+          "study",
+          "subject"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "kg": 1e-06,
+          "prescribed": 1e-06,
+          "actual": 1e-06,
+          "auc": 1e-06
         },
-        {
-          "id": "stratum_counts",
-          "dimension": "analysis_population",
-          "metrics": [
-            "n_adult_evaluable",
-            "n_pediatric_evaluable"
-          ],
-          "weight": 1
+        "absolute_tolerance": {
+          "kg": 1e-06,
+          "prescribed": 1e-06,
+          "actual": 1e-06,
+          "auc": 1e-06
         },
-        {
-          "id": "stratum_exposure_contrast",
-          "dimension": "calculation",
-          "metrics": [
-            "pediatric_to_adult_auc_window_per_mg_ratio"
-          ],
-          "weight": 1
+        "exact": false
+      },
+      {
+        "id": "ped_flow",
+        "dimension": "analysis_population",
+        "weight": 3,
+        "evidence": "ped_flow",
+        "keys": [
+          "study",
+          "stratum"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "coverage": 1e-06,
+          "gm_auc": 1e-06,
+          "gm_per_mg": 1e-06
         },
-        {
-          "id": "target_availability",
-          "dimension": "diagnostics",
-          "metrics": [
-            "dose_decision"
-          ],
-          "weight": 1
-        }
-      ]
-    }
+        "absolute_tolerance": {
+          "coverage": 1e-06,
+          "gm_auc": 1e-06,
+          "gm_per_mg": 1e-06
+        },
+        "exact": true
+      },
+      {
+        "id": "ped_contrast",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "ped_contrast",
+        "keys": [
+          "study",
+          "stratum"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "ratio": 1e-06,
+          "per_mg": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06,
+          "stress_low": 1e-06,
+          "stress_high": 1e-06
+        },
+        "absolute_tolerance": {
+          "ratio": 1e-06,
+          "per_mg": 1e-06,
+          "lower": 1e-06,
+          "upper": 1e-06,
+          "stress_low": 1e-06,
+          "stress_high": 1e-06
+        },
+        "exact": false
+      },
+      {
+        "id": "ped_decision",
+        "dimension": "diagnostics",
+        "weight": 4,
+        "evidence": "ped_decision",
+        "keys": [
+          "study",
+          "stratum"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "target_ratio": 1e-06
+        },
+        "absolute_tolerance": {
+          "target_ratio": 1e-06
+        },
+        "exact": true
+      },
+      {
+        "id": "ped_projection",
+        "dimension": "calculation",
+        "weight": 3,
+        "evidence": "ped_projection",
+        "keys": [
+          "subject",
+          "tm50"
+        ],
+        "reference_rows": true,
+        "relative_tolerance": {
+          "maturation": 1e-06,
+          "auc": 1e-06,
+          "ratio": 1e-06
+        },
+        "absolute_tolerance": {
+          "maturation": 1e-06,
+          "auc": 1e-06,
+          "ratio": 1e-06
+        },
+        "exact": false
+      },
+      {
+        "id": "stratum_counts",
+        "dimension": "analysis_population",
+        "metrics": [
+          "n_adult_evaluable",
+          "n_pediatric_evaluable"
+        ],
+        "weight": 1
+      },
+      {
+        "id": "stratum_exposure_contrast",
+        "dimension": "calculation",
+        "metrics": [
+          "pediatric_to_adult_auc_window_per_mg_ratio"
+        ],
+        "weight": 1
+      },
+      {
+        "id": "target_availability",
+        "dimension": "diagnostics",
+        "metrics": [
+          "dose_decision"
+        ],
+        "weight": 1
+      }
+    ]
+  }
 }

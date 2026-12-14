@@ -137,6 +137,227 @@
         "dose_matched_gmean_auc_per_mg": 0.01,
         "dose_match_ratio": 0.01
       }
+    },
+    "ped_subjects": {
+      "keys": [
+        "study",
+        "subject"
+      ],
+      "dimension": "analysis_population",
+      "weight": 3,
+      "properties": {
+        "study": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "stratum": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "early": {
+          "type": "boolean"
+        },
+        "late": {
+          "type": "boolean"
+        },
+        "usable": {
+          "type": "boolean"
+        },
+        "kg": {
+          "type": "number"
+        },
+        "prescribed": {
+          "type": "number"
+        },
+        "actual": {
+          "type": "number"
+        },
+        "auc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "instructions": "Retain every assignment including modifications, other adults and missing profiles. See docs/pediatric.md.",
+      "exact": false,
+      "absolute_tolerance": {
+        "kg": 1e-06,
+        "prescribed": 1e-06,
+        "actual": 1e-06,
+        "auc": 1e-06
+      },
+      "relative_tolerance": {
+        "kg": 1e-06,
+        "prescribed": 1e-06,
+        "actual": 1e-06,
+        "auc": 1e-06
+      }
+    },
+    "ped_flow": {
+      "keys": [
+        "study",
+        "stratum"
+      ],
+      "dimension": "analysis_population",
+      "weight": 3,
+      "properties": {
+        "study": {
+          "type": "string"
+        },
+        "stratum": {
+          "type": "string"
+        },
+        "assigned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supported": {
+          "type": "boolean"
+        },
+        "coverage": {
+          "type": "number"
+        },
+        "gm_auc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gm_per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "instructions": "Use the full assigned denominator by stratum for the capped regimen. See docs/pediatric.md.",
+      "exact": true,
+      "absolute_tolerance": {
+        "coverage": 1e-06,
+        "gm_auc": 1e-06,
+        "gm_per_mg": 1e-06
+      },
+      "relative_tolerance": {
+        "coverage": 1e-06,
+        "gm_auc": 1e-06,
+        "gm_per_mg": 1e-06
+      }
+    },
+    "ped_contrast": {
+      "keys": [
+        "study",
+        "stratum"
+      ],
+      "dimension": "calculation",
+      "weight": 3,
+      "properties": {
+        "study": {
+          "type": "string"
+        },
+        "stratum": {
+          "type": "string"
+        },
+        "ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "per_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "stress_low": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "stress_high": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "instructions": "Keep absolute and dose-normalized contrasts separate from missingness stress bounds. See docs/pediatric.md.",
+      "exact": false,
+      "absolute_tolerance": {
+        "ratio": 1e-06,
+        "per_mg": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06,
+        "stress_low": 1e-06,
+        "stress_high": 1e-06
+      },
+      "relative_tolerance": {
+        "ratio": 1e-06,
+        "per_mg": 1e-06,
+        "lower": 1e-06,
+        "upper": 1e-06,
+        "stress_low": 1e-06,
+        "stress_high": 1e-06
+      }
+    },
+    "ped_decision": {
+      "keys": [
+        "study",
+        "stratum"
+      ],
+      "dimension": "diagnostics",
+      "weight": 4,
+      "properties": {
+        "study": {
+          "type": "string"
+        },
+        "stratum": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "advice": {
+          "type": "string"
+        },
+        "target_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "instructions": "Distinguish absent support from failure to demonstrate an exposure match. See docs/pediatric.md.",
+      "exact": true,
+      "absolute_tolerance": {
+        "target_ratio": 1e-06
+      },
+      "relative_tolerance": {
+        "target_ratio": 1e-06
+      }
     }
-  }
+  },
+  "pediatric_review": "ped_bridge_v1"
 }

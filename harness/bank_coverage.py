@@ -13,6 +13,7 @@ from harness.bank_inventory import ROOT
 COVERAGE = ROOT / "docs/coverage"
 CALIBRATION = ROOT / "docs/calibration"
 REPEAT_TABLES = {"repeat_windows", "repeat_pairs", "repeat_ratios", "repeat_inference"}
+PED_TABLES = {"ped_subjects", "ped_flow", "ped_contrast", "ped_decision"}
 SOURCE_TABLES = {"source_samples", "source_decisions", "source_periods", "source_population", "source_summary"}
 ROUTE_TABLES = {"route_samples", "route_profiles", "route_summary", "route_bridge",
                 "route_compare", "route_ada", "route_risk"}
@@ -117,7 +118,11 @@ def case_rows(task, report, jobs):
     check(tables & ROUTE_TABLES == (ROUTE_TABLES if route_study else set()), name + " route tables")
     versioned = (base/"docs/source_plan.json").is_file()
     check(tables & SOURCE_TABLES == (SOURCE_TABLES if versioned else set()), name + " source tables")
-    extras = SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    pediatric = (base/"docs/pediatric.json").is_file()
+    ped_tables = PED_TABLES | ({"ped_projection"} if plan["route"] == "IV" else set())
+    check(tables & (PED_TABLES | {"ped_projection"}) == (ped_tables if pediatric else set()),
+          name + " pediatric tables")
+    extras = ped_tables | SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
     core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
@@ -150,6 +155,9 @@ def case_rows(task, report, jobs):
     if versioned:
         common["evidence_commit"] = "230dce9976254f566f03f24aa82c0a91072a34b7"
 
+    if pediatric:
+        common["evidence_commit"] = "0962df1482d582dc5f12caf4750f96f425767823"
+
     def record(code, scope, product, design_id, source, keys, groups, targets, result):
         return dict(common, job_id=code, primary_job=scope == "primary", scope=scope,
                     work_product=product, design_id=design_id, source_files=source,
@@ -163,6 +171,21 @@ def case_rows(task, report, jobs):
                  "confirmed exclusions=" + str(len(truth["expected_sample_actions"])))
     yield record(job, "primary", product, domain + "/" + design, sources, "subject/period",
                  core, metric_keys, f"{decision}={metrics[decision]}")
+    if pediatric:
+        files = ["data/pediatric/"+f for f in ("subjects.csv", "administration.csv", "samples.csv",
+                                                "adjudication.csv", "adult_source.json")]
+        check(all((base/f).is_file() for f in files+["docs/pediatric.md"]), name + " pediatric files")
+        check(read_json(contract).get("pediatric_review") == read_json(base/"docs/pediatric.json")["version"]
+              == "ped_bridge_v1", name + " pediatric version")
+        ids = {g["id"] for g in groups if g.get("evidence") in ped_tables}
+        check(ids == ped_tables, name + " pediatric scoring")
+        signal = "|".join(r["stratum"]+"="+r["status"] for r in gold["benchmark_evidence"]["ped_decision"]
+                          if r["study"]=="NEW")
+        item = record("06.bridge", "substudy", "pediatric exposure support", "ped_bridge_v1/"+plan["route"],
+                      sources+"|"+"|".join(files), "study/subject/stratum/specimen", ids, ped_tables, signal)
+        item.update(public_contract=public+" + docs/pediatric.md + docs/pediatric.json",
+                    review_record="docs/coverage/reviews/pediatric/README.md")
+        yield item
     if versioned:
         source_plan = read_json(base/"docs/source_plan.json")
         check((base/source_plan["history"]).is_file() and (base/"docs/source_review.md").is_file(),

@@ -272,35 +272,285 @@
     },
     "benchmark_evidence": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "stratified_exposure_population"
-      ],
       "properties": {
         "stratified_exposure_population": {
           "type": "array",
           "items": {
             "type": "object",
+            "properties": {
+              "usubjid": {
+                "type": "string"
+              },
+              "stratum": {
+                "type": "string"
+              }
+            },
             "required": [
               "usubjid",
               "stratum"
             ],
+            "additionalProperties": false
+          }
+        },
+        "ped_subjects": {
+          "type": "array",
+          "items": {
+            "type": "object",
             "properties": {
-              "usubjid": {
-                "type": "string",
-                "minLength": 1
+              "study": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
               },
               "stratum": {
-                "enum": [
-                  "ADULT",
-                  "PEDIATRIC"
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "early": {
+                "type": "boolean"
+              },
+              "late": {
+                "type": "boolean"
+              },
+              "usable": {
+                "type": "boolean"
+              },
+              "kg": {
+                "type": "number"
+              },
+              "prescribed": {
+                "type": "number"
+              },
+              "actual": {
+                "type": "number"
+              },
+              "auc": {
+                "type": [
+                  "number",
+                  "null"
                 ]
               }
             },
+            "required": [
+              "study",
+              "subject",
+              "stratum",
+              "reason",
+              "early",
+              "late",
+              "usable",
+              "kg",
+              "prescribed",
+              "actual",
+              "auc"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "ped_flow": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "study": {
+                "type": "string"
+              },
+              "stratum": {
+                "type": "string"
+              },
+              "assigned": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "supported": {
+                "type": "boolean"
+              },
+              "coverage": {
+                "type": "number"
+              },
+              "gm_auc": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "gm_per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "study",
+              "stratum",
+              "assigned",
+              "n",
+              "supported",
+              "coverage",
+              "gm_auc",
+              "gm_per_mg"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "ped_contrast": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "study": {
+                "type": "string"
+              },
+              "stratum": {
+                "type": "string"
+              },
+              "ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "per_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "stress_low": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "stress_high": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "study",
+              "stratum",
+              "ratio",
+              "per_mg",
+              "lower",
+              "upper",
+              "stress_low",
+              "stress_high"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "ped_decision": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "study": {
+                "type": "string"
+              },
+              "stratum": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "advice": {
+                "type": "string"
+              },
+              "target_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "study",
+              "stratum",
+              "status",
+              "advice",
+              "target_ratio"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "ped_projection": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "tm50": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maturation": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "auc": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "subject",
+              "status",
+              "tm50",
+              "maturation",
+              "auc",
+              "ratio"
+            ],
             "additionalProperties": false
           }
         }
-      }
+      },
+      "required": [
+        "stratified_exposure_population",
+        "ped_subjects",
+        "ped_flow",
+        "ped_contrast",
+        "ped_decision",
+        "ped_projection"
+      ],
+      "additionalProperties": false
     }
   }
 }

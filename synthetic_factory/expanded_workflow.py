@@ -18,6 +18,7 @@ from synthetic_factory.nca_sensitivity import nca_sensitivity_contract, nca_sens
 from synthetic_factory.pk_domain_evidence import pk_evidence, pk_evidence_contract
 from synthetic_factory.reference_exposure import gmean
 from synthetic_factory.trial_delivery import prospective_evidence
+from synthetic_factory.pediatric import pediatric_evidence
 from synthetic_factory.source_review import source_evidence
 from synthetic_factory.route151 import route151_evidence
 from synthetic_factory.rp054 import rp_evidence
@@ -124,6 +125,11 @@ def _expanded_exposure_evidence(primary, assignment, difficulty, diagnostic_need
 
 def build_expanded_evidence(workspace, joined, profiles, primary, assignment, diagnostics, plan, *, model_evaluator=None):
     contract = json.loads((workspace / "docs/evaluation_contract.json").read_text(encoding="utf-8"))
+    if contract.get("pediatric_review") == "ped_bridge_v1" and plan["task_id"] == "d4_tierc_107":
+        first = primary.loc[primary.PERIOD.eq(1) & primary.AMT.gt(0) & primary.AUC_FIXED.notna()]
+        original = [dict(usubjid=str(r.USUBJID), stratum="ADULT" if r.PED_COHORT=="ADULT_REF"
+                         else "PEDIATRIC") for r in first.itertuples(index=False)]
+        return {"stratified_exposure_population": original, **pediatric_evidence(workspace, plan)}
     difficulty = contract["difficulty"]
     evidence = _expanded_exposure_evidence(
         primary, assignment, difficulty, "window_exposure_diagnostic" in contract["sections"]
@@ -136,6 +142,8 @@ def build_expanded_evidence(workspace, joined, profiles, primary, assignment, di
         evidence.update(extra_builder(joined, profiles, primary, assignment, diagnostics, plan))
     evidence.update(crossover_robustness_evidence(primary, assignment, plan, joined=joined))
     evidence.update(ada_landmark_evidence(joined, assignment, plan))
+    if contract.get("pediatric_review") == "ped_bridge_v1":
+        evidence.update(pediatric_evidence(workspace, plan))
     if contract.get("source_review") == "source_review_v1":
         evidence.update(source_evidence(workspace, plan))
     if contract.get("route_substudy") == "route151_v1":
