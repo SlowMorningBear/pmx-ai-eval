@@ -10,6 +10,7 @@ import unittest
 from docs.coverage.reviews.meal.compare import compare
 from harness.catalog_transfer import ROOT, GOLD, prepare
 from harness.scorers.evidence import _score_rows
+from harness.transfer_baseline import transfer_baseline
 from synthetic_factory.meal import _meal_decision, _meal_effect, _meal_pk, _meal_screen
 
 
@@ -18,7 +19,8 @@ class TestMeal(unittest.TestCase):
     def setUpClass(cls):
         cls.task = ROOT/"tasks/d5_tiera_113"
         cls.data = cls.task/"data/meal"
-        cls.old = json.loads((cls.task/GOLD/"solution.json").read_text())["benchmark_evidence"]
+        # Validate the archived answer, then compare both ledgers in the same runtime.
+        cls.old = transfer_baseline(cls.task)["benchmark_evidence"]
         with TemporaryDirectory() as tmp:
             out = Path(tmp)/"bundle"
             manifest = prepare(ROOT,cls.task.name,out)
@@ -70,7 +72,7 @@ class TestMeal(unittest.TestCase):
             target = self.new[k]
             check = dict(group,rows=target)
             self.assertEqual(_score_rows(check, target)[0], 1)
-            if self.old[k]!=target:
+            if k in {"meal_periods", "meal_pairs", "meal_summary", "meal_effects"}:
                 self.assertLess(_score_rows(check,self.old[k])[0],1)
             wrong = deepcopy(target)
             if k=="meal_decision":
