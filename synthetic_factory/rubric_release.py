@@ -97,7 +97,11 @@ def _add_model(target, row, sections):
             raise ValueError(f"Invalid model input filename {name!r}.")
         frame.to_csv(destination / name, index=False, float_format="%.17g")
     _save_json(target / "docs/model_plan.json", plan)
-    for name, (dimension, weight) in MODEL_DIMENSIONS.items():
+    dimensions = dict(MODEL_DIMENSIONS)
+    if "forecast_audit" in plan:
+        dimensions.update(model_profile=("calculation", 4), model_envelope=("diagnostics", 4),
+                          model_release=("diagnostics", 5))
+    for name, (dimension, weight) in dimensions.items():
         sections[name] = {
             **plan["model_sections"][name], "dimension": dimension, "weight": weight,
             "instructions": f"Produce {name} for the separately scoped model substudy, as specified in model_plan.json.",
@@ -227,6 +231,9 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
             "Use the declared calibration and prediction partitions. Keep supported inference and identify "
             "which parameters or predictions the supplied evidence cannot support.\n"
         )
+    if task_id in {"d3_tierc_082", "d3_tierc_085"}:
+        prompt += ("\nFor the additional QSP schedules report model_profile, model_envelope and model_release. "
+                   "Justify each pointwise release through its joint fit bounds. Refit after sample losses.\n")
     if task_id in TRIAL_TASKS:
         prompt += ("\nAlso complete the separate prospective trial exercise using docs/trial_plan.md "
                    "and data/trial/. Add its seven tables to benchmark_evidence. "
@@ -318,6 +325,11 @@ def _build_one(job):
                 raise ValueError(f"{task_id} legacy {field} differs after migration.")
         if result["benchmark_evidence"].keys() != sections.keys():
             raise ValueError(f"{task_id} evidence fields differ from the public plan.")
+        if task_id in {"d3_tierc_082", "d3_tierc_085"}:
+            for key, rows in original["benchmark_evidence"].items():
+                if key not in {"model_profile", "model_envelope", "model_release"} and not _unchanged(
+                        rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Changed historical QSP evidence {key}")
         if task_id in PED_CASES:
             for key, rows in original["benchmark_evidence"].items():
                 if not key.startswith("ped_") and not _unchanged(rows, result["benchmark_evidence"][key]):

@@ -218,6 +218,91 @@ def _release_qsp_source(plan, windows, tier):
     return pd.DataFrame(records)
 
 
+def _qsp_forecast_plan(plan, windows):
+    """Extend the two commissioned tier C cases without adding fitting data."""
+    if plan["model_id"] == "signaling_feedback":
+        challenges = {"EXTENDED": [(0, 18, 1.2)], "RECHALLENGE": [(0, 6, 1.8), (12, 18, 1.8)]}
+        times = [3, 6, 12, 18, 21, 30, 48]
+        widths = {"upstream_ratio": .07, "downstream_ratio": .078}
+    else:
+        challenges = {"MAINTENANCE": [(0, 24, 1.2)], "BOOST": [(0, 18, 1.2), (6, 12, 1.2)]}
+        times = [6, 12, 18, 24, 30, 36, 42]
+        widths = {"tumor_burden_ratio": .102, "response_biomarker_ratio": .123,
+                  "less_responsive_fraction": .10}
+    windows.update(challenges)
+    plan["forecast_audit"] = {"schedules": list(challenges), "times": times, "maximum_width": widths}
+    plan["instructions"].extend([
+        "Audit two additional exposure schedules using forecast_audit. Keep them outside calibration and "
+        "model_prediction. The exposure integrals match. Account for the timing of exposure and any overlap.",
+        "In model_profile report every grid value, including rejected fits. Use grid for the last named parameter, "
+        "first and second for the other two fitted values in plan order, deviance for the minimized objective "
+        "and retained for the Boolean grid support decision.",
+        "For every audit schedule, time and prediction endpoint report model_envelope and model_release. "
+        "In model_envelope use low and high for the smallest and largest conditional mean among retained joint "
+        "fits. Identify their grid values as low_grid and high_grid. Resolve exact ties toward the smaller grid. "
+        "Do not mix coefficients from different fits. Preserve these diagnostic bounds even when withholding.",
+        "In model_release set decision to QUALIFIED and estimate to the best fit mean if high minus low is "
+        "at most maximum_width for that endpoint. Use unrounded values. Otherwise use WITHHOLD and null. "
+        "A grid boundary alone never rules out a forecast. These synthetic width budgets apply to both schedules. "
+        "They describe conditional mean sensitivity only and give no individual prediction coverage guarantee.",
+        "For insufficient calibration or fit failure retain all audit keys. Use UNAVAILABLE in decision and "
+        "null for every remaining non-key field in all three audit tables, including retained. "
+        "Your program may be rerun after losing calibration samples. Refit on each available data set.",
+    ])
+    number = {"type": ["number", "null"]}
+    target = {"schedule_id": {"type": "string"}, "time": {"type": "number"}, "endpoint": {"type": "string"}}
+    plan["model_sections"].update({
+        "model_profile": {
+            "keys": ["grid"],
+            "properties": {"grid": {"type": "number"}, "first": number, "second": number, "deviance": number,
+                           "retained": {"type": ["boolean", "null"]}},
+            "absolute_tolerance": {"first": .00005, "second": .00005, "deviance": .0001},
+        },
+        "model_envelope": {
+            "keys": list(target),
+            "properties": {**target, "low": number, "high": number, "low_grid": number, "high_grid": number},
+            "absolute_tolerance": {"low": .00005, "high": .00005},
+        },
+        "model_release": {
+            "keys": list(target),
+            "properties": {**target, "decision": {"enum": ["QUALIFIED", "WITHHOLD", "UNAVAILABLE"]},
+                           "estimate": number},
+            "absolute_tolerance": {"estimate": .00005},
+        },
+    })
+
+
+def _qsp_forecast_evidence(plan, windows, fitted, retained, best):
+    audit = plan["forecast_audit"]
+    fits = {p[-1]: (objective, p) for objective, p in fitted}
+    profiles, envelopes, releases = [], [], []
+    for g in plan["profile_grid"]:
+        objective, params = fits.get(g, (None, (None, None)))
+        profiles.append({"grid": g, "first": params[0], "second": params[1], "deviance": objective,
+                         "retained": params in retained if fitted else None})
+    for schedule in audit["schedules"]:
+        if retained:
+            curves = np.stack([_release_qsp_trajectory(plan, windows[schedule], audit["times"], p)
+                               for p in retained])
+            optimum = retained.index(best)
+        for i, time in enumerate(audit["times"]):
+            for j, name in enumerate(plan["prediction_endpoints"]):
+                key = {"schedule_id": schedule, "time": time, "endpoint": name}
+                low = high = low_grid = high_grid = estimate = None
+                decision = "UNAVAILABLE"
+                if retained:
+                    values = curves[:, i, j]
+                    low, high = _release_qsp_range(values)
+                    low_grid = retained[np.argmin(values)][-1]
+                    high_grid = retained[np.argmax(values)][-1]
+                    decision = "WITHHOLD"
+                    if high - low <= audit["maximum_width"][name]:
+                        estimate, decision = float(values[optimum]), "QUALIFIED"
+                envelopes.append({**key, "low": low, "high": high, "low_grid": low_grid, "high_grid": high_grid})
+                releases.append({**key, "decision": decision, "estimate": estimate})
+    return {"model_profile": profiles, "model_envelope": envelopes, "model_release": releases}
+
+
 def build_qsp_substudy(task_id, tier):
     """Build a public analysis plan, intervention ledger, and calibration source."""
     expected_tier, model_id = _QSP_RELEASE_SLOTS[task_id]
@@ -241,6 +326,8 @@ def build_qsp_substudy(task_id, tier):
         "instructions": instructions, "source_files": list(_QSP_RELEASE_SOURCES), "profile_delta": 3.84,
         "model_sections": _release_qsp_sections(model_id, model["context"]),
     }
+    if tier == "C":
+        _qsp_forecast_plan(plan, windows)
     schedule = pd.DataFrame([
         {"schedule_id": name, "start": start, "end": stop, "level": level}
         for name, slots in windows.items() for start, stop, level in slots
@@ -302,7 +389,7 @@ def evaluate_qsp_substudy(plan, tables):
             fitted.append((float(fit.fun @ fit.fun), (*np.exp(fit.x), fixed_profile)))
 
     estimates = [(None, None, None)] * len(plan["parameter_names"])
-    retained = []
+    retained, best = [], None
     if fitted:
         best_objective, best = min(fitted, key=lambda point: point[0])
         retained = [p for objective, p in fitted if objective <= best_objective + plan["profile_delta"]]
@@ -325,7 +412,7 @@ def evaluate_qsp_substudy(plan, tables):
                     low, high = _release_qsp_range(supported_predictions[:, i, j])
                 predictions.append({"schedule_id": name, "time": float(time), "endpoint": endpoint,
                                     "estimate": estimate, "support_min": low, "support_max": high})
-    return {
+    result = {
         "model_scope": [{"model_id": plan["model_id"], "context": plan["context"], "profile_assessment": profile_status}],
         "model_fit": [
             {"statistic": name, "estimate": estimate, "support_min": low, "support_max": high}
@@ -334,3 +421,6 @@ def evaluate_qsp_substudy(plan, tables):
              for name, value in statistics.items()],
         "model_prediction": predictions,
     }
+    if "forecast_audit" in plan:
+        result.update(_qsp_forecast_evidence(plan, windows, fitted, retained, best))
+    return result
