@@ -13,6 +13,7 @@ REMEDIATION_HINTS: Dict[str, str] = {
     "REGULATORY_METHOD_VIOLATION": "Check the documented estimand, endpoint-specific population, integration window, and BLQ handling.",
     "HALLUCINATED_METRIC": "Bind solution.json fields programmatically to executed script outputs; forbid manual transcription of unexecuted numbers.",
     "EVIDENCE_DISAGREEMENT": "Review the keyed evidence groups, affected analysis population, and independent checks in the score report.",
+    "SUBMITTED_QC_ERROR": "Compare the delivered and regenerated QC records. Check cohort counts, exclusions and tail findings before submitting solution.json.",
     "REPLAY_EVIDENCE_MISMATCH": "Generate the same evidence from the submitted script and the exported public inputs.",
     "LABELING_DECISION_ERROR": "Check the task's decision rule, its uncertainty interval, and the limits of the evidence for the requested conclusion.",
 }
