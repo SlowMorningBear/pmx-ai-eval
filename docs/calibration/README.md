@@ -10,6 +10,8 @@ clinical exposure targets or a replication of a marketed product.
 
 ## Evidence and changes
 
+- [Current effort comparison](local_pi/README.md) with original submissions, replay receipts and separate historical evidence. [Local Qwen and Pi instructions](../../RUN_LOCAL_QWEN.md).
+
 - **Small molecules.** The [anchor table](small_molecule_anchors.csv) records
   public warning ranges and limitations in source-specific units. Examples
   include 100 mg fasted oral sildenafil (mean Cmax 514 ng/mL, Tmax 0.95 h),

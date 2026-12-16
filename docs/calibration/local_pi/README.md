@@ -41,3 +41,9 @@ The second command recomputes the historical matched rows from the archived JSON
 | [PBPK 179](../modeled_validation.md) | 0 | 0 | 100 | Low entry path error and medium helper omission. High replay retried after interruption. |
 
 The [low-only follow-up](../v3_low_supplement.json) averaged 33.16 over 23 reassigned cases, with ten completed replays. It remains a separate cohort. The three historical modeling scores average 0 / 33.33 / 95. Helper handling and scope scoring changed later. These results mix operational failures and scientific errors. They cannot establish a stable medium versus high difference.
+
+## Pi delivery checks
+
+The [integration receipt](integration.json) covers a real Pi CLI using a scripted local server on Linux. The server directed Pi to read the prompt and execute each archived low-effort script. This tests tool execution, stopping after one task, offline progress, resuming the remaining two and grading. Only the three-case workflow was replayed through Pi. The other selections were exported without authoring. These checks provide no model-quality observations.
+
+The [balanced 30](balanced30.json) selection excludes the three cases above and restricts the catalog to dev. Sort by SHA-256 of the UTF-8 string `42:<task_id>` in ascending order. In each reporting band take the first record per domain, requiring modeled substudies in hard D2, D3 and D7. Fill the two remaining places per band from the other records in hash order. The matrix validator checked the resulting band quotas, domain and model coverage. This engineering selection has no registered package comparison.
