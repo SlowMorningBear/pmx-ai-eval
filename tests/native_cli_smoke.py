@@ -3,13 +3,15 @@ import argparse
 import gzip
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 
-from harness.pi_suite import ROOT, _read, _write
+from harness import manual_suite
+from harness.pi_suite import PROMPT, ROOT, _read, _write
 
 ARCHIVE = ROOT / "docs/calibration/local_pi/attempts/low"
 NAMES = ["d1_tiera_007", "d5_tierb_119"]
@@ -70,28 +72,45 @@ class Provider(BaseHTTPRequestHandler):
         self.wfile.write(b"data: [DONE]\n\n")
 
 
-def check(client, out, server):
-    server.client = client
-    selection = out.parent / "selection.json"
-    _write(selection, {"task_ids": NAMES, "rubric_version": 3})
-    url = f"http://127.0.0.1:{server.server_port}/v1"
-    module = "harness.local_pi" if client == "pi" else "harness.opencode_suite"
-    model = MODEL if client == "pi" else "pmx-local/" + MODEL
+def opencode(out, selection, url):
+    manual_suite.prepare(ROOT, out, selection, "opencode", "fixture")
+    provider = {"npm": "@ai-sdk/openai-compatible", "options": {"baseURL": url, "apiKey": "fixture"},
+                "models": {MODEL: {"name": MODEL}}}
+    policy = {"provider": {"fixture": provider}, "enabled_providers": ["fixture"], "share": "disabled"}
+    env = dict(os.environ, HOME=str(out.parent), OPENCODE_CONFIG_CONTENT=json.dumps(policy),
+               OPENCODE_DISABLE_MODELS_FETCH="1", OPENCODE_DISABLE_AUTOUPDATE="1")
+    for name in NAMES:
+        subprocess.run(["opencode", "run", "--pure", "--title", "PMx task", "--auto", "--format", "json",
+                        "--dir", str(out / name), "--model", "fixture/" + MODEL, PROMPT], cwd=out / name, env=dict(env, PWD=str(out / name)),
+                       stdout=subprocess.DEVNULL, stdin=subprocess.DEVNULL, check=True, timeout=120)
+    manual_suite.grade(ROOT, out)
+    return out
 
+
+def pi(out, selection, url):
     def launch(action, *args):
-        subprocess.run([sys.executable, "-m", module, action, "--out", str(out), *args], check=True, timeout=240)
+        subprocess.run([sys.executable, "-m", "harness.local_pi", action, "--out", str(out), *args], check=True, timeout=240)
 
     launch("run", "--selection", str(selection), "--max-new-tasks", "1", "--execute-script",
-           "--base-url", url, "--model", model, "--revision", "scripted fixture", "--timeout", "90")
-    first = out / "run" / f"{client}_logs" / NAMES[0] / "attempt.json"
+           "--base-url", url, "--model", MODEL, "--revision", "scripted fixture", "--timeout", "90")
+    first = out / "run" / "pi_logs" / NAMES[0] / "attempt.json"
     original = first.read_bytes()
     assert _read(first)["status"] == "finished" and not (out / "by_band.json").exists()
     launch("status")
     launch("resume", "--execute-script")
     assert original == first.read_bytes()
     assert _read(out / "by_band.json")["all"]["completed_replays"] == 2
+    return out / "run"
+
+
+def check(client, out, server):
+    server.client = client
+    selection = out.parent / "selection.json"
+    _write(selection, {"task_ids": NAMES, "rubric_version": 3})
+    url = f"http://127.0.0.1:{server.server_port}/v1"
+    work = (pi if client == "pi" else opencode)(out, selection, url)
     for name in NAMES:
-        case = out / "run" / name
+        case = work / name
         assert not (case / "grader").exists()
         assert _read(case / "diagnostics.json")["final_score"] == 100
     print(f"{client} fixture passed. Two archived scripts replayed. No model inference.")

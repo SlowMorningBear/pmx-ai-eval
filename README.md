@@ -8,6 +8,14 @@ The benchmark includes 200 synthetic tasks across eight domains, from noncompart
 
 [Bank delivery and validation plan](docs/BANK_MASTER_PLAN.md) · [Browse tasks](catalog.json) · [Agent integration](docs/AGENT_INTEGRATION_GUIDE.md) · [Calibration and verification](docs/calibration/README.md) · [Leaderboard](LEADERBOARD.md)
 
+## Give your agent one instruction
+
+> Download https://github.com/SlowMorningBear/pmx-ai-eval if needed. Read RUN_BENCHMARK.md and run the three delivery cases with my configured agent and model in my isolated environment. I authorize local tool use and grading. Keep the original submissions and tell me the output directory, replay counts and scores.
+
+[Open the single-file guide](RUN_BENCHMARK.md) · [Windows with llama.cpp, Pi and Qwen](RUN_BENCHMARK.md#windows-with-llamacpp-pi-and-qwen) · [MacBook with OpenCode and DeepSeek](RUN_BENCHMARK.md#macos-with-opencode-and-deepseek)
+
+Specify the exact model and approved provider. Replace three with balanced30, random10, stratified80 or full. A hosted provider may receive case data and incur charges. The bank also works with other agents through the same public task export and grading commands.
+
 ## Status of the task bank
 
 This research preview ships all 200 case bundles, including the inputs, study instructions, evaluator references and scoring contracts. Each task has a published content fingerprint. Run `python -m harness.bank_inventory` from the checkout to verify the files. [Task inventory](docs/calibration/bank_inventory.csv)
@@ -61,7 +69,7 @@ The grader runs the submitted Python or R analysis in a fresh copy of the task i
 
 ## Run a batch
 
-**Local Qwen + Pi on macOS or Linux** · Give your coordinating agent [RUN_LOCAL_QWEN.md](RUN_LOCAL_QWEN.md) for setup, automatic grading and resume instructions. After setup, run this from the checkout in an isolated environment where Pi and the grader can execute generated code.
+**Local Qwen + Pi** · Use [PowerShell on Windows](RUN_BENCHMARK.md#windows-with-llamacpp-pi-and-qwen) or [the macOS and Linux setup](RUN_LOCAL_QWEN.md). After setup, run this from the checkout in an isolated environment where Pi and the grader can execute generated code.
 
 ```bash
 .venv/bin/python -m harness.local_pi run --sample balanced30 --out "$HOME/pmx-runs/qwen-30" --execute-script
@@ -84,7 +92,7 @@ export PMX_PI_MODEL='your-exact-local-model-id'
 export PMX_PI_REVISION='model tag, quantization, and backend version'
 ```
 
-See the [Pi setup](RUN_BENCHMARK.md#pi-setup-on-macos-or-linux) if Pi or
+See the [Pi setup](RUN_LOCAL_QWEN.md#pi-setup-on-macos-or-linux) if Pi or
 your local model provider still needs configuring.
 
 ### 10 random tasks
@@ -135,7 +143,7 @@ with `harness.pi_suite` to check progress. To resume, repeat the launch
 command with the same model settings, output directory, and selection file.
 Add `--max-new-tasks 10` to pause after 10 additional attempts within that
 run. The `--execute-script` flag authorizes replay of the generated
-analysis scripts. See [replay and isolation](RUN_BENCHMARK.md#smoke-pause-resume-and-grade)
+analysis scripts. See [replay and isolation](RUN_LOCAL_QWEN.md#smoke-pause-resume-and-grade)
 for how to review submissions before running them.
 
 When comparing two agents, reuse the same selection and benchmark commit

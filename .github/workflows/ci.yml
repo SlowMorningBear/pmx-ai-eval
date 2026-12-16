@@ -73,3 +73,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_local_pi.py
       - run: npm install -g --ignore-scripts "@earendil-works/pi-coding-agent@1.8.0"
       - run: python tests/native_cli_smoke.py pi
+      - if: runner.os == 'macOS'
+        run: |
+          npm install -g --no-audit --no-fund opencode-ai@1.19.6
+          python tests/native_cli_smoke.py opencode
