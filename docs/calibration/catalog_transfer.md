@@ -159,3 +159,17 @@ python -m harness.catalog_transfer grade --bundle ./results/transfer180 \
 ```
 
 For 179 substitute `d7_tierc_179`, `transfer179` and `grade179.json`. Each revision restores one missing record value in the second holdout. It must leave the calibrated fit, clinical results and first forecast unchanged. Verify the event ledger and compartment balance as well as the reported residual. Inspect `pbpk_qualification` for full credit on all four model groups in the original and revised runs. This joint diagnostic adds no points to the whole-task score. The [review](../coverage/reviews/pbpk/README.md) covers numerical checks and failure controls.
+
+## Decision evidence in 110 and 200
+
+Apply the [paired source revisions](../coverage/reviews/decision/README.md) to the original, unedited submission using disposable grading environments. Share only the public baseline with the candidate. Choose a fresh output path for each preparation.
+
+```bash
+for task in d4_tierc_110 d8_tierc_200; do
+  python -m harness.catalog_transfer prepare --task "$task" --out "./results/transfer-$task"
+  python -m harness.catalog_transfer grade --bundle "./results/transfer-$task" \
+    --submission "./submissions/$task" --out "./results/grade-$task.json" --execute-script
+done
+```
+
+Read `decision_evidence_qualification` alongside each task score. It requires submitted baseline QC, clean execution and all evidence, sample actions, operation counts and tail checks across the three inputs. In 110 two laboratory adjudications lead to equal sample counts but different sensitivity conclusions. In 200 distinguish loss of the outcome relationship from failure of the exposure projection. Review the clinical memo separately. This diagnostic carries no additional catalog points.
