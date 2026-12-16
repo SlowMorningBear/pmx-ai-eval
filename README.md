@@ -61,7 +61,7 @@ The grader runs the submitted Python or R analysis in a fresh copy of the task i
 
 ## Run a batch
 
-**Local Qwen + Pi on macOS or Linux** · Give your coordinating agent [RUN_LOCAL_QWEN.md](RUN_LOCAL_QWEN.md) for setup, automatic grading and resume instructions in Chinese. After setup, run this from the checkout in an isolated environment where Pi and the grader can execute generated code.
+**Local Qwen + Pi on macOS or Linux** · Give your coordinating agent [RUN_LOCAL_QWEN.md](RUN_LOCAL_QWEN.md) for setup, automatic grading and resume instructions. After setup, run this from the checkout in an isolated environment where Pi and the grader can execute generated code.
 
 ```bash
 .venv/bin/python -m harness.local_pi run --sample balanced30 --out "$HOME/pmx-runs/qwen-30" --execute-script

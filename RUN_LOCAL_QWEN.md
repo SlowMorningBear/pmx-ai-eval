@@ -1,18 +1,18 @@
-# 用本地 Qwen 和 Pi 跑 PMx 题库
+# Run PMx tasks with local Qwen and Pi
 
-这个文件给负责启动测试的 agent 阅读。受测的 Pi 每题开一个新会话，只看该题的公开材料。协调 agent 负责准备环境、启动、保存进度和汇总结果，不参与解题。
+Give this file to the coordinating agent. It operates the runner and reports results. Each candidate session receives a fresh directory of public inputs and solves just one task. Never coach candidates, repair their submissions or send them the reference answers.
 
-## 直接复制给协调 agent 的指令
+## Copy this instruction to your coordinator
 
-> 阅读仓库根目录的 RUN_LOCAL_QWEN.md 并按它执行。在我已准备好的独立测试环境中，使用当前本地 Qwen 和 Pi，申请 low 推理强度。先跑 three 三题检查交付，再用全新目录跑 balanced30。允许 Pi 执行分析代码并自动重放评分。请在开始前和结束时打印绝对路径，保留原始失败和日志，报告每个难度、领域的分配数、提交数、重放数、平均分和关键判断错误。只用本机模型，不上传结果，不改答案，不替受测模型补交。
+> Read RUN_LOCAL_QWEN.md and follow it in my isolated test environment. Use my local Qwen model with Pi and request low thinking. Run three for delivery checks, then balanced30 in a new directory. I authorize the local analysis commands and automated replay of generated scripts. Print the absolute output path before and after each run. Keep failed attempts. Report assignments, submissions, completed replays, scores and critical decision errors by difficulty and domain. Use only my local model. Do not upload results.
 
-把 balanced30 换成 full 就会在检查通过后跑 200 题。已有一次成功检查时可以直接指定目标样本。若用户只指定一个样本，只跑指定样本。如果没有授权重放，去掉 `--execute-script` 并停在提交阶段。
+Replace balanced30 with full for all 200 tasks. If the user specifies just one selection, run only that selection. Omit `--execute-script` without replay authorization and stop after collecting submissions. Report in the user's language.
 
-## 1. 先确认环境
+## 1. Check the environment
 
-- 在独立测试账户或虚拟机中运行。Pi 会自动调用 bash、读写文件，评分也会执行生成的代码。工作目录、离线模式和禁用插件都不能隔离主机。不要放入私人数据、云密钥或其他项目。正式盲测还需在系统层面限制网络及对评分器、参考答案和其他会话的访问。
-- 从仓库根目录运行。需要 Python 3.10+、Node.js 22.19+，以及已加载目标模型并支持工具调用的本地服务。默认使用 Ollama 的 `http://127.0.0.1:11434/v1`。不自动下载权重或切换到云端。没有本地服务时，报告连接错误和所需端口。
-- 记录当前提交和 Pi 版本。已有可用的专用环境时跳过安装。在新环境中使用下面的命令。安装依赖需要联网，模型推理只发往本机。
+Use a disposable test account or VM. Pi automatically runs bash and writes files. Grading executes generated code again. Separate working directories, offline mode and disabled plugins do not isolate the host. Keep private data, credentials and other projects out of the environment. Formal blind runs also need enforced network and filesystem boundaries around other sessions, the evaluator and answers.
+
+Run from the repository root. Use Python 3.10+, Node.js 22.19+ and a local server with tool calling enabled and the intended weights installed. The default is Ollama at `http://127.0.0.1:11434/v1`. Do not download model weights or switch to cloud inference. Report connection failures and the required port. Check the commit and Pi version. Skip installation in an existing working environment. Dependency installation needs internet access.
 
 ```bash
 git rev-parse HEAD
@@ -25,17 +25,17 @@ fi
 pi --version
 ```
 
-先检查环境变量 PMX_PI_BASE_URL、PMX_PI_MODEL、PMX_PI_REVISION 是否来自旧实验。仅保留本次用户指定的值。用下列命令查看服务返回的模型 ID。
+Check for stale PMX_PI_BASE_URL, PMX_PI_MODEL and PMX_PI_REVISION variables from earlier experiments. Use only values intended for this run. List the server's model IDs with
 
 ```bash
 curl --noproxy '*' -fsS "${PMX_PI_BASE_URL:-http://127.0.0.1:11434/v1}/models"
 ```
 
-只有一个名称含 Qwen 的模型时可以自动选择。有多个时，用 `export PMX_PI_MODEL='精确的模型ID'`，不得猜测。模型系列、参数量、4 bit 量化和推理强度是不同属性。用户要求特定版本或量化时须核对实际权重，不能只凭名称认定。Ollama 会尝试读取模型摘要、量化格式和服务版本。其他服务如 LM Studio 可设置 `export PMX_PI_BASE_URL=http://127.0.0.1:1234/v1`，并用 `export PMX_PI_REVISION='实际权重版本、量化、服务版本'` 记录真实信息。没有服务端摘要时，手填信息无法验证同名权重是否改变。自定义服务须兼容 OpenAI Chat Completions，无需真实密钥。
+With a single Qwen ID the runner selects it automatically. If several match, set `export PMX_PI_MODEL='exact-model-id'` using the intended ID. Never guess. Model family, size, 4-bit quantization and reasoning effort are separate attributes. Verify any specific weight or quantization request against the actual deployment. The runner tries to record the Ollama digest, quantization and version. For a service such as LM Studio use `export PMX_PI_BASE_URL=http://127.0.0.1:1234/v1` and set `export PMX_PI_REVISION='actual weights revision, quantization and server version'`. A user-supplied label alone cannot detect a change of weights behind an unchanged ID. The endpoint must accept OpenAI-compatible Chat Completions without real credentials.
 
-## 2. 运行指定样本
+## 2. Run the requested sample
 
-新开一个终端时先恢复上面的 PATH 和必要的环境变量。每次新实验使用不同的 OUT，保留终端打印的路径。下面是三题检查的完整命令。
+Restore the PATH above and any necessary environment variables in a new terminal. Save each new run under a different OUT. Keep the absolute path printed at launch. The delivery check uses
 
 ```bash
 SAMPLE=three
@@ -44,39 +44,39 @@ echo "$OUT"
 .venv/bin/python -m harness.local_pi run --sample "$SAMPLE" --thinking low --timeout 900 --out "$OUT" --execute-script
 ```
 
-每题最多 900 秒，顺序运行以降低本机内存压力。若用户要求先检查再长跑，先确认三个会话的模型、工具和重放记录。出现基础设施故障、完全没有交付或没有成功重放时，保留原目录，先报告问题。普通低分和科学错误需要保留，不能因此重跑。检查通过后，对用户指定的样本重新执行上面的代码块，只修改第一行，例如 `SAMPLE=balanced30`。不要等用户逐题确认。
+The runner uses one session at a time to limit memory use. This example allows 900 seconds per task. For a delivery check followed by a longer run, inspect model, tool and replay receipts first. Stop and report infrastructure problems or zero completed replays before a long run. Preserve ordinary mistakes and low scores without retries. Once delivery works, repeat the entire block with the requested SAMPLE, for example `SAMPLE=balanced30`. Continue automatically without per-task confirmation.
 
-| SAMPLE | 题数 | 用途 |
+| SAMPLE | Tasks | Intended use |
 | --- | ---: | --- |
-| three | 3 | 007 NCA、119 DDI、052 PopPK，各一个难度，供检查流程 |
-| balanced30 | 30 | 开发集每档 10 题，每档八个领域，困难档含 PopPK、PBPK、QSP，与 three 无重叠 |
-| random10 | 10 | 全库按种子抽样，默认 42，试其他样本可加 `--seed 2027` |
-| stratified80 | 80 | 基础 8、标准 24、进阶 32、挑战 16，后两类合为困难档 |
-| full | 200 | 简单 40、中等 64、困难 96 |
+| three | 3 | NCA 007, DDI 119 and PopPK 052, one per band |
+| balanced30 | 30 | Ten development tasks per band, all eight domains in each band and hard PopPK, PBPK and QSP. Disjoint from three. |
+| random10 | 10 | Draw from the catalog with seed 42 by default. Use e.g. `--seed 2027` for another draw. |
+| stratified80 | 80 | 8 foundational, 24 standard, 32 advanced and 16 challenge. The last two form the hard band. |
+| full | 200 | 40 easy, 64 standard and 96 hard |
 
-也可将 `--sample "$SAMPLE"` 替换为 `--selection /绝对路径/selection.json`，指定 rubric 3 题单。随机、80 题和全库可能包含留出题，勿据此调优后再称为独立验证。正式对照要在任何作答前锁定各套配置和相同题单。可用 `--prepare-only` 代替 `--execute-script` 先导出，再从 OUT/run 取得清单用于预登记。balanced30 是探索样本，未完成正式三套配置的 90 次测试。
+Replace `--sample "$SAMPLE"` with `--selection /absolute/path/selection.json` for a custom rubric 3 selection. Random, 80-task and full selections can include held-out cases. Keep tuning runs separate from confirmation. For matched comparisons lock all configurations and the same roster before authoring. Use `--prepare-only` in place of `--execute-script` to export manifests under OUT/run without launching candidate sessions. The exploratory balanced30 selection has no registered three-package result.
 
-## 3. 查进度、中断和恢复
+## 3. Check progress and resume
 
-长跑可加 `--max-new-tasks 5` 分批。暂停时保留 OUT，模型和题单都锁定在该目录。不要再用 run 覆盖旧目录。若换了终端，用 `ls -dt "$HOME"/pmx-runs/*` 找回路径，并重新设置 OUT。
+Use `--max-new-tasks 5` to pause after five new attempts. Keep OUT and the original settings. To find a saved run in a fresh terminal use `ls -dt "$HOME"/pmx-runs/*`, then restore OUT to the correct path.
 
 ```bash
 .venv/bin/python -m harness.local_pi status --out "$OUT"
 .venv/bin/python -m harness.local_pi resume --out "$OUT" --execute-script
 ```
 
-status 可离线查看。resume 只启动尚未尝试的题。服务断线后，先恢复原模型再继续。已记录的超时、中断、错误或未交卷仍计入分配数。设置、模型或题库有变化时另开新实验。若预检失败，查看 `run/pi_logs/preflight-*/logs/`。若本地后端不支持推理设置，可另开一轮使用 `--thinking off`，单独报告。Pi 请求的 low 和后端实际执行的强度需分开记录，空白代表未知。
+Status works offline. Resume starts only unattempted tasks. After a disconnect restore the original model first. Recorded interruptions, timeouts, errors and missing submissions stay in the denominator. Use a new run for changed settings, model or benchmark. For preflight errors inspect `run/pi_logs/preflight-*/logs/`. If the server cannot support reasoning settings, start a separate run with `--thinking off`. Distinguish the requested level from what the backend reports. A blank field means unknown.
 
-全部尝试完成后，若之前跳过评分，审查脚本并取得执行授权后可离线运行
+If grading was skipped, inspect the scripts and obtain execution authorization. After all tasks have been attempted, grade offline with
 
 ```bash
 .venv/bin/python -m harness.local_pi grade --out "$OUT" --execute-script
 ```
 
-## 4. 汇报和交接
+## 4. Report and preserve evidence
 
-- 先报告 OUT 绝对路径、样本、模型、量化来源、Pi 版本、推理设置、每题时限和是否完成。未完成只报进度。
-- `$OUT/by_band.json` 按总体、难度、领域及交叉分组。mean_all 包含未交卷，mean_completed 只看成功重放。两者同时报告。题源等级 A/B/C 与计算难度分别统计。
-- `$OUT/run/results.csv` 有逐题分数、状态、重放、硬门槛、推理强度和 token 使用记录。领域编号见 [README](README.md#what-the-benchmark-tests)。`$OUT/run/eval_summary.json` 中优先检查 primary_signals.mismatches_at_least_95，防止高分掩盖关键决策错误。
-- `$OUT/run/题目ID/` 保留脚本、solution.json、script_metrics.json 和评分诊断。`$OUT/run/pi_logs/题目ID/` 保留工具日志和 attempt.json。不要把日志或配置自动上传。
-- 比较时保留 `selection.json` 和 `run/run_manifest.json`。分享前删除绝对路径等私人信息。三十题平均分不能外推到两百题，一个本地组合也不能填满三档能力表。
+- State the absolute OUT path, selection, model, source of quantization information, Pi version, requested thinking, time budget and completion status. Report progress only for partial runs.
+- Use `$OUT/by_band.json` for overall, band, domain and band-by-domain summaries. Give both mean_all including missing submissions and mean_completed over completed replays. Source tier A/B/C and task difficulty are distinct.
+- Inspect `$OUT/run/results.csv` for individual scores, attempts, gates, replay status, thinking and usage. See [domain names](README.md#what-the-benchmark-tests). Check primary_signals.mismatches_at_least_95 in `$OUT/run/eval_summary.json` for serious decisions masked by high totals.
+- Scripts, solution.json, script_metrics.json and diagnostics remain in `$OUT/run/TASK_ID/`. The corresponding logs and attempt.json are in `$OUT/run/pi_logs/TASK_ID/`. Do not upload logs or settings.
+- Preserve `selection.json` and `run/run_manifest.json` for comparisons. Remove private paths from any shared copies. Do not extrapolate a 30-task average to the entire bank or assign one package to several capability levels.
