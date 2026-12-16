@@ -41,3 +41,20 @@ An independent reviewer found that duplicate keys could skip the physical check 
 The design was extended after a diagnostic substitution of 16 for 16.25 elapsed hours on the second meal. Only one of 44 prediction rows fell outside the former numerical tolerances. A separate event table now checks exact clocks and amounts transferred, including meals between forecast grid times. The independent computation supplies ten events for 179 and twelve for 180 after source restoration. Maximum absolute event differences were below 0.000005 mg in liver amount and 0.000116 mg in meal transfers. All accepted actual timestamps agreed. The first holdout and fitted parameters remain invariant. The new tests preserve null dispositions for the original unsupported forecast.
 
 The physical check does not detect every possible wrong program. Compensating errors can conserve total mass. A missing or wrong event, an inconsistent amount or a failed holdout fit appears in the separate joint qualification even when the parent clinical workflow earns substantial credit. The 180 actual time correction is a synthetic scenario, distinct from the food crossover in 113.
+
+## Whole-task attempts and reproducibility
+
+Two separate low-effort sessions from the same model family each received one public export, with instructions to use only that directory. This was a shared host with directory restrictions by instruction. The scripts were collected before revealing the restored value. The final public wording clarified key completeness and the upper mass bound during the pilot. Data and required output schemas were unchanged. These are retrospective checks of the unedited submissions with the final grader, outside the matched package experiment.
+
+| Case | Baseline | Replayed source revision | Score on revision | Joint qualification |
+| --- | ---: | --- | ---: | --- |
+| 179 | 100 | Liver partition supplied | 100 | Pass |
+| 180 | 100 | Second meal time supplied | 100 | Pass |
+
+Each attempt passed all 11 evidence groups in both states. Reference scripts also passed both states. This leaves a ceiling concern even at low effort. The deliberate failures above demonstrate specific scoring sensitivity. They give no estimate of the frequency of those mistakes in independent agents.
+
+The [receipts](trial/results.json) include script hashes and group outcomes. After reviewing the archived programs, reproduce in a disposable environment with project dependencies from the repository root. Compare scores, qualifications and group outcomes. Fingerprints can change with a grader revision.
+
+```bash
+python -m docs.coverage.reviews.pbpk.trial.check > /tmp/pbpk-attempts.json
+```
