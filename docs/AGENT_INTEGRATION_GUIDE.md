@@ -113,6 +113,8 @@ docker run --rm -it -v "$(pwd):/repo" -w /repo pmx-ai-eval-sandbox bash
 
 Read the replay status and hard gates first, then the five components. Execution contributes 15 points, data QC 25, analysis population 20, calculation 25 and diagnostics 15. Use the case-specific evidence groups and row-level discrepancies to locate the error. Inspect the evaluator reference after sealing the submission. [Calibration and worked examples](calibration/v3_checkpoint.md)
 
+For baseline submissions, use the same analysis for the delivered and regenerated QC. Rubric 3 scores both against the study. The lower QC score counts once. Either side can trigger the existing contamination gate. A new `SUBMITTED_QC_ERROR` means the delivered QC lost additional credit or triggered a gate absent from the replay. Inspect `details.submitted_qc` for the delivered checks and both point totals when diagnostics differ. The original `operations_review` and `pk_tail_review` diagnostics under `details` still describe the replay. [Control results and limits](coverage/reviews/submitted_qc/README.md)
+
 The full-repository Docker mount above is for the evaluator or maintainers. For a candidate session, expose only the exported case directory.
 
 ## Archived four-component diagnostics
