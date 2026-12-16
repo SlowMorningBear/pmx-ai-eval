@@ -311,6 +311,8 @@ def grade(repo, out):
     columns = ["task_id", "domain", "tier", "design_difficulty", "split", "agent_status", *usage_fields,
                "reported_thinking_levels", "provider_thinking_levels",
                "submitted", "replay_status", "score", "hard_gates"]
+    signals = summary["primary_signals"]["tasks"]
+    columns.extend(next(iter(signals.values())))
     results = out / "results.csv"
     temporary = results.with_suffix(".tmp")
     with temporary.open("w", encoding="utf-8", newline="") as stream:
@@ -320,6 +322,7 @@ def grade(repo, out):
             report = _read(out / name / "diagnostics.json")
             attempt = attempts[name]
             writer.writerow({
+                **signals[name],
                 "task_id": name, **{field: catalog[name].get(field) for field in columns[1:5]},
                 "agent_status": attempt["status"], **{key: attempt.get(key) for key in usage_fields},
                 "reported_thinking_levels": "|".join(attempt.get("reported_thinking_levels", [])),

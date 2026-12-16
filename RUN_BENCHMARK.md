@@ -176,6 +176,8 @@ starts when all assigned attempts have been recorded.
 | `pi_logs/<task_id>/` | Attempt status, native Pi JSON events and stderr |
 | `<task_id>/` | Public inputs, candidate artifacts and per-task grading diagnostics |
 
+Check `primary_signals` in `eval_summary.json` for the number of assigned categorical choices, the fraction correct over all assigned choices, and the fraction correct among completed ungated replays. Inspect `mismatches_at_least_95` for high scores paired with a wrong decision. In `results.csv`, filter `choice_result` to MISMATCH. Check NO_REPLAY and GATED separately. A fixed declaration or numerical count is NOT_APPLICABLE to this particular check. An empty denominator produces null. Also inspect `decision_claims` and `decision_scope` for 110 and 200. [Definitions and limits](docs/coverage/reviews/label_audit/README.md)
+
 For baseline QC, submit the same counts, sample dispositions and tail review that the executable generates. The lower QC score across the two artifacts counts once. When a delivered error costs additional credit, inspect `SUBMITTED_QC_ERROR` and `details.submitted_qc` in the task diagnostics. Use a new run directory after any scorer change.
 
 The overall mean uses all assigned tasks, including zero scores for missing

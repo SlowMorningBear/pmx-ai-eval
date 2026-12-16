@@ -9,6 +9,7 @@ import re
 
 from harness.cli import init_task_workspace
 from harness.leaderboard import aggregate_leaderboard
+from harness.primary_signals import summarize
 from harness.regression import MANIFEST, suite_fingerprint, write_suite_manifest
 from harness.scorers.regulatory_grader import grade_workspace
 
@@ -59,6 +60,8 @@ def grade(repo, out, *, on_report=None):
             on_report(len(reports), len(names), report)
     summary = aggregate_leaderboard(reports)
     summary["rubric_version"] = rubric
+    if rubric == 3:
+        summary["primary_signals"] = summarize(repo, reports)
     completed = [report for report in reports if report["details"].get("replay_status") == "completed"]
     missing = {report["task_id"] for report in reports
                if "MISSING_SOLUTION_JSON" in report["hard_gates_triggered"]}
