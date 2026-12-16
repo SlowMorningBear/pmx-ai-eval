@@ -61,6 +61,14 @@ The grader runs the submitted Python or R analysis in a fresh copy of the task i
 
 ## Run a batch
 
+**Local Qwen + Pi on macOS or Linux** · Give your coordinating agent [RUN_LOCAL_QWEN.md](RUN_LOCAL_QWEN.md) for setup, automatic grading and resume instructions. After setup, run this from the checkout in an isolated environment where Pi and the grader can execute generated code.
+
+```bash
+.venv/bin/python -m harness.local_pi run --sample balanced30 --out "$HOME/pmx-runs/qwen-30" --execute-script
+```
+
+Choose `three` for a delivery check or `balanced30` for ten development studies per reporting band across all eight domains. Other options are `random10`, `stratified80` and `full`. The runner saves a separate Pi configuration per run. Review `by_band.json` and `run/results.csv` in the output directory. [The current three-case effort check](docs/calibration/local_pi/README.md) produced nine full scores. Actual local Qwen performance remains unmeasured.
+
 You can try 10 random tasks before committing to a long local run, choose
 a fixed distribution of 80 tasks, or run all 200. Give your coordinating
 agent [RUN_BENCHMARK.md](RUN_BENCHMARK.md) and tell it which selection to use.

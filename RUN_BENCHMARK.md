@@ -1,5 +1,7 @@
 # Run the PMx benchmark
 
+For local Qwen with Pi, follow [RUN_LOCAL_QWEN.md](RUN_LOCAL_QWEN.md) for isolated provider setup, fixed selections and automatic scoring. The general instructions below cover other integrations.
+
 Use this file as the starting instruction for the coordinating agent. The
 user can choose a sample or all 200 catalog tasks under rubric 3. Each task gets a fresh
 session with its own public files. The coordinator launches sessions and
