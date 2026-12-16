@@ -40,6 +40,8 @@ The development plan identifies twelve clinical pharmacology and PMx jobs and th
 
 **Scoring update.** Rubric 3 now checks QC in the delivered solution and in the clean baseline rerun. The lower QC score counts once. See the [200 matched controls](docs/coverage/reviews/submitted_qc/README.md). The shared grader changes the benchmark fingerprint. Start a fresh run for comparisons. Keep earlier scores with their original checkout. Current gaps include more varied repeat-dose designs, additional SC absorption and assay designs, and pediatric bridging. The full 3 by 3 comparison of agent configurations across difficulty bands is pending. [Run and audit the comparison](docs/calibration/phase2/README.md). All 200 shipped references passed clean replay. [What the 200 tasks actually score](docs/coverage/gaps.md) · [Master plan and phase checklist](docs/BANK_MASTER_PLAN.md) · [Case work order for developers and reviewers](docs/BANK_WORK_ORDER.md) · [Per-task reference results](docs/calibration/v3_final_reference_replays.csv) · [Historical design and white paper](docs/history/README.md)
 
+**Check the decision as well as the score.** [A primary signal audit](docs/coverage/reviews/label_audit/README.md) found 61 of 64 deliberately wrong choices still received at least 95 points. For rubric 3 manual and Pi batches, inspect `primary_signals.mismatches_at_least_95` in `eval_summary.json`. Pi also writes `choice_result` to `results.csv`. Only 64 of 200 tasks have multiple choices at this specific primary field. Other analyses remain separately scored.
+
 ## Run one task
 
 Requires Python 3.10 or later. Install from the checkout and export the case to a fresh workspace.
