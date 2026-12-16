@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 class TestPmxAiEvalFull200Audit(unittest.TestCase):
     def test_01_english_only_repo_policy(self) -> None:
         """Audit 1: Zero CJK/Chinese characters anywhere in the entire repository."""
-        cjk_re = re.compile(r"[\u4e00-\u9fff]")
+        cjk_re = re.compile(f"[{chr(0x4e00)}-{chr(0x9fff)}]")
         checked = 0
         for path in REPO_ROOT.rglob("*"):
             if path.is_file() and path.suffix in {".py", ".md", ".yaml", ".yml", ".json", ".R", ".toml", ".Dockerfile"}:

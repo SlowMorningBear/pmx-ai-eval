@@ -18,6 +18,8 @@ jobs:
           python-version: "3.11"
       - name: Install package
         run: pip install -e .
+      - name: Screen tracked text and compressed submissions
+        run: python -m harness.english_audit
       - name: Verify the published task inventory
         run: python -m harness.bank_inventory
       - name: Reconcile coverage with scored evidence

@@ -4,7 +4,7 @@ The bank master plan describes the task families, intended uses and development 
 
 ## Repository policies
 
-- Write current benchmark assets, code, comments, issues and pull requests in English. The archived v2.0 white paper retains its original Chinese text. [Design archive](docs/history/README.md)
+- Write current benchmark assets, code, comments, issues and pull requests in English. The v2.0 white paper is archived in English. Run `python -m harness.english_audit` to screen tracked files. [Design archive](docs/history/README.md)
 - Use deterministic synthetic study data. Cite the source and license for any public reference material. Exclude patient records and confidential sponsor files.
 - Gzip CSV datasets with 10,000 or more rows and keep individual files below 50 MB.
 

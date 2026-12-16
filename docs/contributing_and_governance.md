@@ -2,7 +2,7 @@
 
 ## Language and source material
 
-Write current code, comments, synthetic generators, specifications, protocols, prompts, review notes, issues and pull requests in English. The publisher's archived v2.0 white paper retains its original Chinese text. The bank master plan describes the current design and its limitations. [Design archive](history/README.md) · [Bank master plan](BANK_MASTER_PLAN.md)
+Write current code, comments, synthetic generators, specifications, protocols, prompts, review notes, issues and pull requests in English. The archive includes an English edition of the v2.0 white paper. The bank master plan describes the current design and its limitations. [Design archive](history/README.md) · [Bank master plan](BANK_MASTER_PLAN.md)
 
 ## Submitting an agent evaluation
 
