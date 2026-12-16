@@ -26,6 +26,7 @@ from harness.scorers.regulatory_grader import (
     grade_transferred_workspace, grade_workspace,
 )
 from harness.transfer_baseline import transfer_baseline
+from harness.decision_transfer import RENAL, TRIAL, RENAL_CHANGES, numerical_qualification, revise_renal, submitted_qc
 from synthetic_factory.expanded_workflow import evaluate_expanded_task
 from synthetic_factory.source_release import SOURCE_CASES, source_sections
 from synthetic_factory.reference_exposure import standardize_records
@@ -40,6 +41,7 @@ from synthetic_factory.repeat_release import split_pair_credit
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_CHANGES = {"withdraw_retraction": None, "advance_retraction": None}
 CHANGES = {
+    RENAL: RENAL_CHANGES,
     "d1_tierc_020": SOURCE_CHANGES,
     "d6_tierc_151": {"withdraw_panel": None, "high_level_failure": None, "ada_interference": None},
     "d2_tierc_054": {"validation_dose": None, "validation_assay": None},
@@ -389,6 +391,10 @@ def _meal_revision(task, target, variant):
 def _prepare_variant(task, target, variant, change):
     target.mkdir(parents=True)
     copy_public_inputs(task, target)
+    if task.name == RENAL:
+        truth = _read_json_object(task / "grader/ground_truth.json")
+        revised, edit = revise_renal(task, target, variant, truth)
+        return _verify_variant(task, target, variant, edit, truth, revised)
     if variant == "late_meal":
         return _meal_revision(task, target, variant)
     if task.name in PED_CHANGES:
@@ -541,8 +547,12 @@ def _diagnostic_qualification(result):
                            ("diag_support", "diag_fit", "diag_choice", "diag_residual", "diag_vpc"))
 
 
-def _qualify_transfer(result):
+def _qualify_transfer(result, repo=ROOT):
     task_id = result["task_id"]
+    if task_id in (RENAL, TRIAL):
+        truth = _read_json_object(repo / "tasks" / task_id / "grader/ground_truth.json")
+        result["decision_evidence_qualification"] = numerical_qualification(
+            result, CHANGES[task_id], truth["evidence_rubric"], truth["expected_operations_review"])
     if task_id in {"d7_tierc_179", "d7_tierc_180"}:
         result["pbpk_qualification"] = _joint_evidence(result, task_id, (
             "model_scope", "model_fit", "model_prediction", "model_events"))
@@ -602,11 +612,14 @@ def grade(repo, bundle, submission):
             baseline["details"]["error"] = declared_issue
         result["baseline"] = baseline
         if baseline["hard_gates_triggered"] or baseline["details"].get("replay_status") != "completed":
-            _qualify_transfer(result)
+            _qualify_transfer(result, repo)
             return {**result, "status": "BASELINE_FAILED"}
+        if task_id in (RENAL, TRIAL):
+            truth = _read_json_object(repo / "tasks" / task_id / "grader/ground_truth.json")
+            result["submitted_qc_issues"] = submitted_qc(truth, payload)
         for name in variants:
             result["variants"][name] = grade_transferred_workspace(bundle / "evaluator" / name, workspace)
-    _qualify_transfer(result)
+    _qualify_transfer(result, repo)
     complete = all(report["details"].get("replay_status") == "completed" for report in result["variants"].values())
     return {**result, "status": "COMPLETED" if complete else "REVISED_REPLAY_FAILED"}
 
