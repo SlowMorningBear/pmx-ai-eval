@@ -1,5 +1,7 @@
 # Can a correct PK analysis lead to a defensible memo?
 
+The current [catalog extension](../decision_v2/README.md) scores structured decisions. The v1 pilot strips the later additions from evaluation_contract.json before verifying the historical source hashes.
+
 This optional exercise uses the public data from 110 and 200 at `7b1617e`. It carries no catalog credit. The bank still has zero officially scored semantic memo cases. The [pilot protocol](PROTOCOL.md) defines the ledger and reader rules.
 
 ## Run one study
