@@ -2,19 +2,70 @@
 
 import csv
 import json
+import os
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
-from harness.pi_suite import ROOT, _config, _event_summary, grade, run
+from harness.pi_suite import (ROOT, _attempt, _config, _event_summary, _group_active,
+                              _lock, _npm_entry, grade, run)
 
 
 class PiSuiteTests(unittest.TestCase):
+    def test_exclusive_lock_releases_on_exit(self):
+        with TemporaryDirectory() as directory:
+            out = Path(directory) / "out"
+            with _lock(out):
+                with self.assertRaisesRegex(ValueError, "Another run"):
+                    with _lock(out):
+                        self.fail("overlapping locks")
+            with _lock(out):
+                self.assertFalse(out.exists())
+
+    def test_timeout_stops_agent_and_clears_resume_guard(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            script = root / "slow.py"
+            script.write_text("import os, time; print(os.getpid(), flush=True); time.sleep(30)",
+                              encoding="utf-8")
+            config = dict(executable=sys.executable, launcher_args=[str(script)], timeout_seconds=1,
+                          agent_dir=str(root), model="local", provider="fixture", thinking="low")
+            result = _attempt(config, root, root / "logs", "test")
+            self.assertEqual(result["status"], "timed_out")
+            pid = int((root / "logs/events.jsonl").read_bytes())
+            self.assertFalse(_group_active(pid))
+
+    def test_npm_global_and_local_launchers(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory) / "Pi & test %PATH%"
+            modules = root / "node_modules"
+            package = modules / "@earendil-works/pi-coding-agent"
+            package.mkdir(parents=True)
+            (package / "package.json").write_text('{"bin":{"pi":"./cli.js"}}', encoding="utf-8")
+            entry = package / "cli.js"
+            entry.write_text('console.log(JSON.stringify(process.argv.slice(2)))', encoding="utf-8")
+            for prefix in (root, modules / ".bin"):
+                prefix.mkdir(exist_ok=True)
+                shim = prefix / "pi.cmd"
+                shim.write_text("@exit /b 1", encoding="utf-8")
+                self.assertEqual(_npm_entry(shim), entry)
+                if os.name == "nt":
+                    args = SimpleNamespace(pi=str(shim), agent_dir=str(root), model="a&b %PATH%",
+                                           provider="fixture", revision="test", thinking="low",
+                                           timeout=5, smoke=True)
+                    config = _config(args)
+                    self.assertEqual(json.loads(config["pi_version"]), ["--version"])
+                    _attempt(config, root, root / "logs", "test & more")
+                    argv = json.loads((root / "logs/events.jsonl").read_bytes())
+                    self.assertEqual(argv[argv.index("--model") + 1], args.model)
+                    self.assertEqual(argv[-1], "test & more")
+
     def test_resumes_a_smoke_selection_and_grades_with_the_native_rubric(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            fixture = root / "pi-fixture"
+            fixture = root / "pi fixture.py"
             gold = ROOT / "tasks/d1_tiera_006/grader/gold_solution"
             fixture.write_text(f"""#!/usr/bin/env python3
 import json, shutil, sys
@@ -27,7 +78,7 @@ assert '--no-mcp' in sys.argv and not Path('grader').exists()
 if Path.cwd().name == 'd1_tiera_006':
     shutil.copy({str(gold / "solution.json")!r}, '.')
     shutil.copy({str(gold / "run_analysis.py")!r}, '.')
-    payload = json.loads(Path('solution.json').read_text())
+    payload = json.loads(Path('solution.json').read_text(encoding='utf-8'))
     Path('script_metrics.json').write_text(json.dumps(payload['metrics']))
 message = dict(role='assistant', provider='fixture', model='local', stopReason='stop',
                thinkingLevel='low', usage=dict(input=12, output=4, totalTokens=16))
@@ -35,7 +86,6 @@ if Path.cwd().name == 'd5_tierc_131':
     message.update(stopReason='error', errorMessage='Task context limit reached')
 print(json.dumps(dict(type='message_end', message=message)))
 """, encoding="utf-8")
-            fixture.chmod(0o700)
             options = SimpleNamespace(pi=str(fixture), agent_dir=str(root),
                                       provider="fixture", model="local", revision="case fixture",
                                       thinking="low", timeout=5, smoke=True)
@@ -63,7 +113,7 @@ print(json.dumps(dict(type='message_end', message=message)))
             self.assertEqual(summary["by_design_difficulty"]["foundational"]["mean_score"], 100)
             self.assertEqual(summary["pi_authoring"]["reported_total_tokens"], 48)
             self.assertEqual(summary["submission_outcomes"]["mean_score_on_completed_replays"], 100)
-            with (out / "results.csv").open() as stream:
+            with (out / "results.csv").open(encoding="utf-8", newline="") as stream:
                 rows = list(csv.DictReader(stream))
             self.assertEqual(len(rows), 3)
             self.assertEqual(summary["primary_signals"]["choices"]["assigned"], 2)
