@@ -65,7 +65,7 @@
   "assumptions_and_deviations": [
     "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
   ],
-  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
+  "regulatory_conclusion": "No historical dose qualifies. At 100 mg 410/632 reached target. The exact 95% lower limit 61.01% falls below 90%. At fixed n, 174 more successes would be needed. At 150 mg there are no eligible direct observations. A conditional 150 mg projection gives mean AUC 27373.54 ng*h/mL. The hypothetical selection simulation is supported. Lack of direct support could reflect limited data and cannot establish ineffectiveness.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 206001,
@@ -8242,6 +8242,49 @@
         "quantity": "select_NONE",
         "value": 0.875,
         "mcse": 0.0023385943323228505
+      }
+    ],
+    "decision_claims": [
+      {
+        "source": "scenario_dose_support.100",
+        "population": "100mg",
+        "n": 632,
+        "total": 750,
+        "hits": 410,
+        "estimate": 64.87341772151899,
+        "unit": "%",
+        "lower": 61.00986607014441,
+        "upper": 68.59726460426239,
+        "uncertainty": "EXACT_95",
+        "minimum_hits": 584,
+        "additional_hits": 174
+      },
+      {
+        "source": "scenario_dose_support.150",
+        "population": "150mg",
+        "n": 0,
+        "total": 0,
+        "hits": 0,
+        "estimate": null,
+        "unit": "%",
+        "lower": null,
+        "upper": null,
+        "uncertainty": "NO_ELIGIBLE",
+        "minimum_hits": null,
+        "additional_hits": null
+      }
+    ],
+    "decision_scope": [
+      {
+        "source": "trial_exposure.150",
+        "population": "150mg",
+        "unit": "ng*h/mL",
+        "projection": "CONDITIONAL_MEAN_ONLY",
+        "donors": 606,
+        "mean_auc": 27373.541899241412,
+        "inference": "NO_EFFICACY_VERDICT",
+        "direct_supported": false,
+        "selection_supported": true
       }
     ]
   },

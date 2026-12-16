@@ -847,6 +847,130 @@
             ],
             "additionalProperties": false
           }
+        },
+        "decision_claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "population": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "uncertainty": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "total": {
+                "type": "integer"
+              },
+              "hits": {
+                "type": "integer"
+              },
+              "estimate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "minimum_hits": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "additional_hits": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "source",
+              "population",
+              "unit",
+              "uncertainty",
+              "n",
+              "total",
+              "hits",
+              "estimate",
+              "lower",
+              "upper",
+              "minimum_hits",
+              "additional_hits"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "decision_scope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "population": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "projection": {
+                "type": "string"
+              },
+              "inference": {
+                "type": "string"
+              },
+              "donors": {
+                "type": "integer"
+              },
+              "mean_auc": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "direct_supported": {
+                "type": "boolean"
+              },
+              "selection_supported": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "source",
+              "population",
+              "unit",
+              "projection",
+              "inference",
+              "donors",
+              "mean_auc",
+              "direct_supported",
+              "selection_supported"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -861,7 +985,9 @@
         "trial_exposure",
         "trial_selection",
         "trial_rates",
-        "trial_sensitivity"
+        "trial_sensitivity",
+        "decision_claims",
+        "decision_scope"
       ],
       "additionalProperties": false
     }

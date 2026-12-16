@@ -131,6 +131,17 @@ def check(task, revised):
     return result
 
 
+def original_contract(payload):
+    """Recreate the byte-locked v1 contract without the later catalog review."""
+    doc = json.loads(payload)
+    if doc.get("decision_review") != "claims_v2":
+        return payload
+    del doc["decision_review"]
+    for name in ("decision_claims", "decision_scope"):
+        del doc["sections"][name]
+    return (json.dumps(doc, indent=2) + "\n").encode()
+
+
 def stage(task, state):
     """Export only public study inputs. Revised packets are built in fresh folders."""
     from synthetic_factory.trial_controls import revise_trial
@@ -139,6 +150,8 @@ def stage(task, state):
     task.mkdir(parents=True)
     for folder in ("docs", "data"):
         shutil.copytree(source / folder, task / folder)
+    contract = task / "docs/evaluation_contract.json"
+    contract.write_bytes(original_contract(contract.read_bytes()))
     if not state.endswith("R"):
         return
     if label == "110":

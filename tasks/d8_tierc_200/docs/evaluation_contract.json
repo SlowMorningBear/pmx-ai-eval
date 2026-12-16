@@ -467,7 +467,121 @@
       },
       "exact": true,
       "trial_comparison": true
+    },
+    "decision_claims": {
+      "keys": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "population": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "hits": {
+          "type": "integer"
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "minimum_hits": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "additional_hits": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "dimension": "diagnostics",
+      "weight": 2,
+      "exact": false,
+      "absolute_tolerance": {
+        "estimate": 5e-06,
+        "lower": 5e-06,
+        "upper": 5e-06
+      },
+      "depends_on": "window_analysis_set",
+      "instructions": "One historical row per candidate. Use source scenario_dose_support.100 or scenario_dose_support.150 with population 100mg or 150mg. Report n eligible of total assigned, hits, estimate in %, unit %, lower and upper two-sided exact 95% cohort limits in percent and uncertainty EXACT_95. At fixed n, find minimum_hits, the smallest number of successes for which the unrounded lower limit meets the scenario threshold. additional_hits is the nonnegative shortfall from that count. Use null for both counts if impossible. With no eligible cohort use zero hits, null estimates, bounds and threshold counts, and uncertainty NO_ELIGIBLE."
+    },
+    "decision_scope": {
+      "keys": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "population": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "projection": {
+          "type": "string"
+        },
+        "inference": {
+          "type": "string"
+        },
+        "donors": {
+          "type": "integer"
+        },
+        "mean_auc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "direct_supported": {
+          "type": "boolean"
+        },
+        "selection_supported": {
+          "type": "boolean"
+        }
+      },
+      "dimension": "diagnostics",
+      "weight": 4,
+      "exact": true,
+      "absolute_tolerance": {
+        "mean_auc": 0.005
+      },
+      "depends_on": "trial_support",
+      "instructions": "One row for source trial_exposure.150, population 150mg. Give mean_auc conditional on dosing, unit ng*h/mL, donors used and projection CONDITIONAL_MEAN_ONLY. If bridge validation fails use WITHHOLD, zero donors and null mean_auc. Set direct_supported if any historical dose qualifies. Give selection_supported from prospective trial qualification separately. For inference choose NO_EFFICACY_VERDICT, EFFECTIVE or INEFFECTIVE."
     }
   },
-  "trial_substudy": "trial_v1"
+  "trial_substudy": "trial_v1",
+  "decision_review": "claims_v2"
 }

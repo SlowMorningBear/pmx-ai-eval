@@ -1,5 +1,7 @@
 # Decision evidence under paired source changes
 
+These historical submissions predate the scored decision ledgers. Use checkout b200f40 to reproduce this page. See [the current decision review](../decision_v2/README.md) for the new contract.
+
 This [protocol](protocol.md) adds executable checks to the clinical decision studies in 110 and 200. It does not grade prose. The separate [memo pilot](../memos/README.md) still needs independent clinical review. No baseline data, official point allocations or reference answers changed.
 
 ## What should change?

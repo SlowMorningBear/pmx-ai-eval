@@ -18,6 +18,7 @@ from synthetic_factory.nca_sensitivity import nca_sensitivity_contract, nca_sens
 from synthetic_factory.pk_domain_evidence import pk_evidence, pk_evidence_contract
 from synthetic_factory.reference_exposure import gmean
 from synthetic_factory.trial_delivery import prospective_evidence
+from synthetic_factory.decision_claims import decision_evidence
 from synthetic_factory.meal import meal_evidence
 from synthetic_factory.pediatric import pediatric_evidence
 from synthetic_factory.source_review import source_evidence
@@ -159,6 +160,8 @@ def build_expanded_evidence(workspace, joined, profiles, primary, assignment, di
         evidence.update(landmark_evidence(workspace))
     if contract.get("trial_substudy") == "trial_v1":
         evidence.update(prospective_evidence(workspace, joined, primary, assignment, plan))
+    if contract.get("decision_review") == "claims_v2":
+        evidence.update(decision_evidence(evidence, plan))
     if "modeled_substudy" in contract:
         model_plan = json.loads((workspace / "docs/model_plan.json").read_text(encoding="utf-8"))
         tables = {name: pd.read_csv(workspace / "data/model" / name, float_precision="round_trip")

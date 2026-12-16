@@ -37,7 +37,7 @@
   "assumptions_and_deviations": [
     "Used the prespecified synthetic analysis plan, reported administration records, and the documented sample adjudications. Unresolved records were retained."
   ],
-  "regulatory_conclusion": "Results describe the prespecified synthetic exercise and its observed analysis population.",
+  "regulatory_conclusion": "Period 1 severe renal impairment versus normal renal function showed an observed 24-hour AUC per mg ratio of 1.4506 (8/10 severe evaluable). The factor-two missingness range 1.1782 to 1.7858 stays above equality. Equality becomes possible at a factor of 3.4550. Selective missingness could alter the comparison. No clinical target was specified, so these observations cannot justify a dose adjustment.",
   "execution_metadata": {
     "script_path": "run_analysis.py",
     "seed": 204471,
@@ -368,6 +368,58 @@
         "ratio_upper": 1.7858370875068559,
         "direction_stability": "ABOVE_REFERENCE_THROUGHOUT",
         "clinical_decision_scope": "NO_CLINICAL_TARGET_PRESPECIFIED"
+      }
+    ],
+    "decision_claims": [
+      {
+        "source": "renal_missingness_bounds.MILD",
+        "population": "MILD",
+        "n": 10,
+        "total": 10,
+        "reference_n": 9,
+        "reference_total": 10,
+        "estimate": 1.0475812125217483,
+        "lower": 0.9774278325969228,
+        "upper": 1.1227697434324024,
+        "unit": "ratio",
+        "uncertainty": "MISSINGNESS_RANGE",
+        "equality_factor": 1.5917578898638083
+      },
+      {
+        "source": "renal_missingness_bounds.MODERATE",
+        "population": "MODERATE",
+        "n": 10,
+        "total": 10,
+        "reference_n": 9,
+        "reference_total": 10,
+        "estimate": 1.375002744478939,
+        "lower": 1.2829229240525049,
+        "upper": 1.4736914524470985,
+        "unit": "ratio",
+        "uncertainty": "MISSINGNESS_RANGE",
+        "equality_factor": 24.156591214865635
+      },
+      {
+        "source": "renal_missingness_bounds.SEVERE",
+        "population": "SEVERE",
+        "n": 8,
+        "total": 10,
+        "reference_n": 9,
+        "reference_total": 10,
+        "estimate": 1.450550453829284,
+        "lower": 1.1782130821584609,
+        "upper": 1.7858370875068559,
+        "unit": "ratio",
+        "uncertainty": "MISSINGNESS_RANGE",
+        "equality_factor": 3.4549582011840765
+      }
+    ],
+    "decision_scope": [
+      {
+        "source": "renal_missingness_bounds.SEVERE",
+        "direction": "ABOVE_REFERENCE_THROUGHOUT",
+        "inference": "OBSERVED_ONLY",
+        "dose_advice": "NO_CLINICAL_TARGET"
       }
     ]
   },

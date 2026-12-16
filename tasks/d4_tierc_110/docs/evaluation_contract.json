@@ -199,6 +199,89 @@
         "ratio_lower": 0.002,
         "ratio_upper": 0.002
       }
+    },
+    "decision_claims": {
+      "keys": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "population": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "reference_n": {
+          "type": "integer"
+        },
+        "reference_total": {
+          "type": "integer"
+        },
+        "estimate": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "equality_factor": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "dimension": "diagnostics",
+      "weight": 2,
+      "exact": false,
+      "absolute_tolerance": {
+        "estimate": 5e-06,
+        "lower": 5e-06,
+        "upper": 5e-06,
+        "equality_factor": 5e-06
+      },
+      "depends_on": "window_analysis_set",
+      "instructions": "One row per impaired stratum. population MILD, MODERATE or SEVERE. Use source renal_missingness_bounds.GROUP replacing GROUP with that code. Give evaluable and dosed counts as n and total, with corresponding NORMAL reference_n and reference_total. Report the observed geometric mean ratio of period-one 24 h AUC per actual mg versus normal as estimate, unit ratio, and factor-two lower and upper with uncertainty MISSINGNESS_RANGE. Also compute equality_factor, the smallest common f >= 1 for which the completed ratio can equal 1 when each missing value ranges independently from its own stratum's observed GM/f to GM*f. Include missing normals, use unrounded values and return null if equality is impossible."
+    },
+    "decision_scope": {
+      "keys": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "inference": {
+          "type": "string"
+        },
+        "dose_advice": {
+          "type": "string"
+        }
+      },
+      "dimension": "diagnostics",
+      "weight": 4,
+      "exact": true,
+      "absolute_tolerance": {},
+      "depends_on": "window_analysis_set",
+      "instructions": "One row using source renal_missingness_bounds.SEVERE. Use the severe direction_stability code for direction at factor two. For inference choose OBSERVED_ONLY or CAUSAL_EFFECT. For dose_advice choose NO_CLINICAL_TARGET or TARGET_SUPPORTS_ADJUSTMENT."
     }
-  }
+  },
+  "decision_review": "claims_v2"
 }
