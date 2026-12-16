@@ -503,6 +503,37 @@
         }
       },
       {
+        "id": "decision_claims",
+        "dimension": "diagnostics",
+        "weight": 2,
+        "evidence": "decision_claims",
+        "keys": [
+          "source"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {
+          "estimate": 5e-06,
+          "lower": 5e-06,
+          "upper": 5e-06,
+          "equality_factor": 5e-06
+        },
+        "exact": false,
+        "depends_on": "window_analysis_set"
+      },
+      {
+        "id": "decision_scope",
+        "dimension": "diagnostics",
+        "weight": 4,
+        "evidence": "decision_scope",
+        "keys": [
+          "source"
+        ],
+        "reference_rows": true,
+        "absolute_tolerance": {},
+        "exact": true,
+        "depends_on": "window_analysis_set"
+      },
+      {
         "id": "prespecified_metrics",
         "dimension": "calculation",
         "weight": 2,

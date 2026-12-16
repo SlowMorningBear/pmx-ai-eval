@@ -14,6 +14,12 @@ Write `benchmark_evidence` in solution.json. Derive its tables using the definit
 
 Also complete the separate prospective trial exercise using docs/trial_plan.md and data/trial/. Add its seven tables to benchmark_evidence. Keep all original metrics and operational counts scoped to the original study.
 
+### Decision review
+
+Add decision_claims and decision_scope using docs/evaluation_contract.json. Use unrounded inputs. Numeric absolute tolerances are 0.000005, except 0.005 for mean_auc. Codes, counts and nulls must match exactly. Within diagnostics the ledger carries weight 2 with row credit and scope carries weight 4 as a unit.
+
+Write a concise clinical memo in regulatory_conclusion (20 characters minimum, up to 120 whitespace-separated words). Include the population, source-linked quantitative finding and uncertainty, a decision, a plausible alternative explanation and a limitation. Explain the historical criterion and fixed-n shortfall, direct 150 mg evidence, conditional projection, prospective selection and limits on efficacy. Validation data can change. Regenerate both tables and the memo on replay. Independent blinded readers separately check for unsupported claims, missing limitations and contradictions. Prose review adds no automatic points.
+
 ## Analysis replay
 
 Set `execution_metadata.script_path` to the workspace-relative entry point, for example `run_analysis.py`.

@@ -17,6 +17,7 @@ from harness.replay_references import replay_reference
 from harness.scorers.regulatory_grader import copy_public_inputs
 from synthetic_factory.build_release import _compose_standalone
 from synthetic_factory.expanded_workflow import expanded_sections
+from synthetic_factory.decision_release import DECISION_TASKS, decision_sections, decision_prompt
 from synthetic_factory.meal_release import install_meal, meal_sections
 from synthetic_factory.pediatric_release import PED_CASES, install_pediatric, pediatric_sections
 from synthetic_factory.source_release import SOURCE_CASES, install_source_review, source_sections
@@ -217,6 +218,9 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
         public_contract["trial_substudy"] = "trial_v1"
     if modeled:
         public_contract["modeled_substudy"] = _add_model(target, row, sections)
+    if task_id in DECISION_TASKS:
+        sections.update(decision_sections(task_id))
+        public_contract["decision_review"] = "claims_v2"
     _save_json(target / "docs/evaluation_contract.json", public_contract)
     schema = _read_json(task / "solution_schema.json")
     schema["properties"]["execution_metadata"]["properties"]["supporting_code"] = SUPPORTING_CODE
@@ -281,6 +285,8 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
                    "docs/source_plan.json and data/source/history.csv. Add all five source_ tables. "
                    "Use period-one SEQUENCE for D1. Keep the original answers on the original adjudications. "
                    "Your unchanged analysis may be rerun with reordered or withdrawn source events.\n")
+    if task_id in DECISION_TASKS:
+        prompt += decision_prompt(task_id)
     prompt += REPLAY_INSTRUCTIONS
     (target / "prompt.md").write_text(prompt, encoding="utf-8")
     truth["evidence_rubric"] = _rubric(sections, truth["expected_metrics"], truth.get("evidence_rubric"))
@@ -327,6 +333,9 @@ def _build_one(job):
             program = _compose_standalone(COMMON_MODULES + ["diagnostic"], "evaluate_expanded_task")
         if task_id in TRIAL_TASKS:
             program = _compose_standalone(COMMON_MODULES + TRIAL_MODULES, "evaluate_expanded_task")
+        if task_id in DECISION_TASKS:
+            modules = TRIAL_MODULES if task_id in TRIAL_TASKS else []
+            program = _compose_standalone(COMMON_MODULES + modules + ["decision_claims"], "evaluate_expanded_task")
     (target / "grader/gold_solution/run_analysis.py").write_text(program, encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="pmx-rubric-release-") as name:
         workspace = Path(name)
@@ -340,6 +349,10 @@ def _build_one(job):
         for field in ("metrics", "operations_review", "data_exclusion_log", "pk_tail_review"):
             if not _unchanged(original.get(field), result.get(field)):
                 raise ValueError(f"{task_id} legacy {field} differs after migration.")
+        if task_id in DECISION_TASKS:
+            for key, rows in original["benchmark_evidence"].items():
+                if not _unchanged(rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Historical decision evidence changed for {key}")
         if result["benchmark_evidence"].keys() != sections.keys():
             raise ValueError(f"{task_id} evidence fields differ from the public plan.")
         if task_id in {"d3_tierc_082", "d3_tierc_085"}:

@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from .audit import HERE, stage, CASES, TASKS
+from .audit import HERE, stage, CASES, TASKS, original_contract
 from .packets import packet
 
 STATES = ("110", "110R", "200", "200R")
@@ -17,7 +17,10 @@ def source_digest(task):
         for path in sorted((task / part).rglob("*")):
             if path.is_file() and not path.name.startswith("."):
                 digest.update(path.relative_to(task).as_posix().encode()+b"\0")
-                digest.update(sha256(path.read_bytes()).digest())
+                payload = path.read_bytes()
+                if path == task / "docs/evaluation_contract.json":
+                    payload = original_contract(payload)
+                digest.update(sha256(payload).digest())
     return digest.hexdigest()
 
 

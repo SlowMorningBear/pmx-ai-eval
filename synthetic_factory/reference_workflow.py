@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from synthetic_factory.decision_claims import decision_memo
 from synthetic_factory.clinical_crossover import CrossoverProfile, analyze_crossover
 from synthetic_factory.diagnostic_challenge import evaluate_diagnostic_challenge
 from synthetic_factory.reference_exposure import assemble_analysis, finite_ratio, gmean, standardize_records
@@ -203,6 +204,8 @@ def evaluate_release_task(workspace, write_outputs=False, *, evidence_builder=No
     }
     if evidence_builder is not None:
         solution["benchmark_evidence"] = evidence_builder(workspace, joined, profiles, primary, assignment, diagnostics, plan)
+        if "decision_scope" in solution["benchmark_evidence"]:
+            solution["regulatory_conclusion"] = decision_memo(solution["benchmark_evidence"])
         if "diagnostic" in diagnostics:
             diagnostics["diagnostic"].pop("_pk_evidence", None)
     if plan["tier"] in {"B", "C"}:

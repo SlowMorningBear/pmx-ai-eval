@@ -492,6 +492,95 @@
             ],
             "additionalProperties": false
           }
+        },
+        "decision_claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "population": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "uncertainty": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "total": {
+                "type": "integer"
+              },
+              "reference_n": {
+                "type": "integer"
+              },
+              "reference_total": {
+                "type": "integer"
+              },
+              "estimate": {
+                "type": "number"
+              },
+              "lower": {
+                "type": "number"
+              },
+              "upper": {
+                "type": "number"
+              },
+              "equality_factor": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "source",
+              "population",
+              "unit",
+              "uncertainty",
+              "n",
+              "total",
+              "reference_n",
+              "reference_total",
+              "estimate",
+              "lower",
+              "upper",
+              "equality_factor"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "decision_scope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string"
+              },
+              "inference": {
+                "type": "string"
+              },
+              "dose_advice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "direction",
+              "inference",
+              "dose_advice"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -499,7 +588,9 @@
         "special_population_exposure",
         "window_exposure_diagnostic",
         "dose_match_sensitivity",
-        "renal_missingness_bounds"
+        "renal_missingness_bounds",
+        "decision_claims",
+        "decision_scope"
       ],
       "additionalProperties": false
     }
