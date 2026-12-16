@@ -1,0 +1,183 @@
+{
+  "baseline": {
+    "groups": {
+      "SEVERE": {
+        "dosed": 10,
+        "missing": 2,
+        "auc_per_mg": {
+          "PMX-D4-TIERC-110-0004": 255.9961596725409,
+          "PMX-D4-TIERC-110-0006": 80.34122419714483,
+          "PMX-D4-TIERC-110-0009": 152.91984385157699,
+          "PMX-D4-TIERC-110-0025": 94.04406963669798,
+          "PMX-D4-TIERC-110-0029": 131.23140249238594,
+          "PMX-D4-TIERC-110-0030": 55.02273461444051,
+          "PMX-D4-TIERC-110-0036": 96.27659382946254,
+          "PMX-D4-TIERC-110-0037": 135.07273350650007
+        },
+        "gm": 113.61990918650615
+      },
+      "NORMAL": {
+        "dosed": 10,
+        "missing": 1,
+        "auc_per_mg": {
+          "PMX-D4-TIERC-110-0002": 68.7897486706714,
+          "PMX-D4-TIERC-110-0003": 77.2205426416126,
+          "PMX-D4-TIERC-110-0010": 111.26591910628095,
+          "PMX-D4-TIERC-110-0013": 63.25773248696562,
+          "PMX-D4-TIERC-110-0015": 97.66408756016048,
+          "PMX-D4-TIERC-110-0020": 71.9609460019963,
+          "PMX-D4-TIERC-110-0031": 58.194108370787575,
+          "PMX-D4-TIERC-110-0039": 86.90857827193707,
+          "PMX-D4-TIERC-110-0040": 83.51963933784205
+        },
+        "gm": 78.32882261114244
+      }
+    },
+    "ratio": 1.450550453829284,
+    "lower": 1.1782130821584609,
+    "upper": 1.7858370875068559,
+    "covers_equality": false,
+    "direction": "ABOVE_REFERENCE_THROUGHOUT"
+  },
+  "withdrawals": {
+    "PMX-D4-TIERC-110-0004": {
+      "period": 1,
+      "nominal_h": [
+        36.0,
+        48.0,
+        72.0,
+        96.0
+      ],
+      "late_blq_nominal_h": [],
+      "severe_missing": 3,
+      "severe_gm": 101.1713245873897,
+      "ratio": 1.2916232009466955,
+      "lower": 0.9788673416820477,
+      "upper": 1.7043070313869721,
+      "covers_equality": true,
+      "direction": "EQUALITY_WITHIN_BOUNDS"
+    },
+    "PMX-D4-TIERC-110-0006": {
+      "period": 1,
+      "nominal_h": [
+        24.0,
+        36.0,
+        48.0,
+        72.0,
+        96.0
+      ],
+      "late_blq_nominal_h": [],
+      "severe_missing": 3,
+      "severe_gm": 119.3869129354724,
+      "ratio": 1.5241760179156498,
+      "lower": 1.1551094203163,
+      "upper": 2.0111623130500287,
+      "covers_equality": false,
+      "direction": "ABOVE_REFERENCE_THROUGHOUT"
+    },
+    "PMX-D4-TIERC-110-0009": {
+      "period": 1,
+      "nominal_h": [
+        36.0,
+        48.0,
+        72.0,
+        96.0
+      ],
+      "late_blq_nominal_h": [],
+      "severe_missing": 3,
+      "severe_gm": 108.89915813702956,
+      "ratio": 1.3902820763392711,
+      "lower": 1.0536367876149537,
+      "upper": 1.834488197935433,
+      "covers_equality": false,
+      "direction": "ABOVE_REFERENCE_THROUGHOUT"
+    },
+    "PMX-D4-TIERC-110-0025": {
+      "period": 1,
+      "nominal_h": [
+        36.0,
+        48.0,
+        72.0,
+        96.0
+      ],
+      "late_blq_nominal_h": [],
+      "severe_missing": 3,
+      "severe_gm": 116.73102480816478,
+      "ratio": 1.4902691106142012,
+      "lower": 1.1294127897583308,
+      "upper": 1.9664218806359237,
+      "covers_equality": false,
+      "direction": "ABOVE_REFERENCE_THROUGHOUT"
+    },
+    "PMX-D4-TIERC-110-0029": {
+      "period": 1,
+      "nominal_h": [
+        36.0,
+        48.0,
+        72.0,
+        96.0
+      ],
+      "late_blq_nominal_h": [],
+      "severe_missing": 3,
+      "severe_gm": 111.30481746609699,
+      "ratio": 1.4209943894939083,
+      "lower": 1.0769123685371231,
+      "upper": 1.8750133381011111,
+      "covers_equality": false,
+      "direction": "ABOVE_REFERENCE_THROUGHOUT"
+    },
+    "PMX-D4-TIERC-110-0030": {
+      "period": 1,
+      "nominal_h": [
+        36.0,
+        48.0,
+        72.0,
+        96.0
+      ],
+      "late_blq_nominal_h": [],
+      "severe_missing": 3,
+      "severe_gm": 126.02070490007746,
+      "ratio": 1.6088676007004188,
+      "lower": 1.2192936378517305,
+      "upper": 2.1229135265104087,
+      "covers_equality": false,
+      "direction": "ABOVE_REFERENCE_THROUGHOUT"
+    },
+    "PMX-D4-TIERC-110-0036": {
+      "period": 1,
+      "nominal_h": [
+        24.0,
+        36.0,
+        48.0,
+        72.0
+      ],
+      "late_blq_nominal_h": [
+        96.0
+      ],
+      "severe_missing": 3,
+      "severe_gm": 116.34043509461618,
+      "ratio": 1.4852825718085862,
+      "lower": 1.125633700019722,
+      "upper": 1.9598421032345388,
+      "covers_equality": false,
+      "direction": "ABOVE_REFERENCE_THROUGHOUT"
+    },
+    "PMX-D4-TIERC-110-0037": {
+      "period": 1,
+      "nominal_h": [
+        36.0,
+        48.0,
+        72.0,
+        96.0
+      ],
+      "late_blq_nominal_h": [],
+      "severe_missing": 3,
+      "severe_gm": 110.84700757071637,
+      "ratio": 1.4151496712903247,
+      "lower": 1.0724829004332448,
+      "upper": 1.8673011861952442,
+      "covers_equality": false,
+      "direction": "ABOVE_REFERENCE_THROUGHOUT"
+    }
+  }
+}
