@@ -1,0 +1,61 @@
+{
+  "purpose": "Integration fixture only. No Qwen weights or scored agent trials.",
+  "host": "Linux",
+  "python": "3.12.14",
+  "pi": "1.8.0",
+  "provider": "Scripted loopback SSE. Tool calls read prompt.md then stage and execute the archived low-effort script.",
+  "model_inference": false,
+  "prepare_only_exports_seed_42": {
+    "three": {
+      "count": 3,
+      "bands": {
+        "hard": 1,
+        "easy": 1,
+        "standard": 1
+      },
+      "benchmark_sha256": "dcea73d6f8ad3a16694a6ae7b46bf0b864ba001817cdd7f3fb789f48ae7856f4"
+    },
+    "random10": {
+      "count": 10,
+      "bands": {
+        "hard": 4,
+        "easy": 1,
+        "standard": 5
+      },
+      "benchmark_sha256": "c2ac3630e055c8e4da3e6f66883c7dc65b4f99139321a0d501be8a8fe72a935f"
+    },
+    "balanced30": {
+      "count": 30,
+      "bands": {
+        "hard": 10,
+        "easy": 10,
+        "standard": 10
+      },
+      "benchmark_sha256": "9516d7322f8ebfcece5ed2650fdeb311ac5b035561dcc056bc5714761f618862"
+    },
+    "stratified80": {
+      "count": 80,
+      "bands": {
+        "hard": 48,
+        "easy": 8,
+        "standard": 24
+      },
+      "benchmark_sha256": "1feb08071f42f531e188ebc83e89557e92c318afb23fcb97ec773eb98c58afe5"
+    },
+    "full": {
+      "count": 200,
+      "bands": {
+        "hard": 96,
+        "easy": 40,
+        "standard": 64
+      },
+      "benchmark_sha256": "2eea1f705825a214a28f2ebb68e66cb36845cb0106810d33e70ec232ba1e46cc"
+    }
+  },
+  "three_case_continuation": {
+    "pending_after_first": 2,
+    "remaining_after_resume": 0,
+    "completed_replays": 3,
+    "same_script_bytes": true
+  }
+}

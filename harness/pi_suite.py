@@ -38,7 +38,8 @@ BASE_FLAGS = (
     "--tools", "read,bash,edit,write",
 )
 TOKEN_KEYS = {"input": "input_tokens", "output": "output_tokens", "totalTokens": "total_tokens"}
-UNAVAILABLE = ("econnrefused", "connection refused", "fetch failed", "network unreachable")
+UNAVAILABLE = ("econnrefused", "connection refused", "fetch failed", "network unreachable",
+               "connection error", "connection reset", "econnreset", "socket hang up")
 
 
 def _read(path):
@@ -88,7 +89,7 @@ def _stop_process(process):
 def _event_summary(path):
     models, thinking, backend_thinking = set(), set(), set()
     turns = successful = with_usage = 0
-    unavailable = False
+    unavailable = terminal_connection_error = False
     totals = dict.fromkeys(TOKEN_KEYS, 0)
     with path.open(encoding="utf-8", errors="replace") as stream:
         for line in stream:
@@ -102,9 +103,11 @@ def _event_summary(path):
             if not isinstance(message, dict) or message.get("role") != "assistant":
                 continue
             turns += 1
+            terminal_connection_error = False
             if message.get("stopReason") == "error":
                 error = str(message.get("errorMessage", "")).lower()
-                unavailable |= any(marker in error for marker in UNAVAILABLE)
+                terminal_connection_error = any(marker in error for marker in UNAVAILABLE)
+                unavailable |= terminal_connection_error
             if message.get("stopReason") in ("stop", "toolUse", "length"):
                 successful += 1
                 if message.get("provider") and message.get("model"):
@@ -123,6 +126,7 @@ def _event_summary(path):
     return {"observed_models": sorted(models), "reported_thinking_levels": sorted(thinking),
             "provider_thinking_levels": sorted(backend_thinking),
             "assistant_turns": turns, "successful_model_turns": successful,
+            "terminal_connection_error": terminal_connection_error,
             "turns_with_token_usage": with_usage, "connection_failure_seen": unavailable,
             **{label: totals[key] if with_usage else None for key, label in TOKEN_KEYS.items()}}
 
@@ -141,12 +145,13 @@ def _attempt(config, workspace, logs, prompt):
             process = subprocess.Popen([*_command(config), prompt], cwd=workspace, stdin=subprocess.DEVNULL,
                                        stdout=events, stderr=errors, start_new_session=True, env=environment)
             try:
+                _write(logs / "attempt.json", {"status": "running", "process_group": process.pid})
                 returncode = process.wait(timeout=config["timeout_seconds"])
             except subprocess.TimeoutExpired:
                 status = "timed_out"
                 _stop_process(process)
                 returncode = process.returncode
-            except KeyboardInterrupt:
+            except (KeyboardInterrupt, OSError):
                 status = "interrupted"
                 _stop_process(process)
                 returncode = process.returncode
@@ -160,7 +165,9 @@ def _attempt(config, workspace, logs, prompt):
         if observation.get("observed_models") and observation["observed_models"] != expected:
             status = "model_mismatch"
         elif status == "exited":
-            if not observation["successful_model_turns"]:
+            if observation["terminal_connection_error"]:
+                status = "provider_unavailable"
+            elif not observation["successful_model_turns"]:
                 status = "provider_unavailable" if observation["connection_failure_seen"] else "no_model_response"
             elif returncode != 0:
                 status = "agent_error"
@@ -260,10 +267,17 @@ def run(repo, out, config, max_new=None, *, selection=None):
         if receipt["status"] == "model_mismatch":
             raise ValueError(f"Pi resolved an unintended model on {task}. Use a new output directory.")
         if receipt["status"] == "running":
+            if group := receipt.get("process_group"):
+                try:
+                    os.killpg(group, 0)
+                except ProcessLookupError:
+                    pass
+                else:
+                    raise ValueError(f"Pi process group {group} is still active on {task}. Wait before resuming.")
             receipt["status"] = "interrupted"
             _write(logs / task / "attempt.json", receipt)
     pending = [task for task in names if not (logs / task / "attempt.json").is_file()]
-    if not pending:
+    if not pending or max_new == 0:
         return _progress(out, names)
 
     if not (logs / "preflight_ok.json").is_file():
