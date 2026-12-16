@@ -1,0 +1,535 @@
+{
+  "task_id": "d4_tierc_110",
+  "metrics": {
+    "dose_decision": "NO_CLINICAL_TARGET_PRESPECIFIED",
+    "mild_to_normal_auc_window_per_mg_ratio": 1.0475812125217474,
+    "moderate_to_normal_auc_window_per_mg_ratio": 1.3750027444789379,
+    "severe_to_normal_auc_window_per_mg_ratio": 1.450550453829284
+  },
+  "data_exclusion_log": [
+    {
+      "usubjid": "PMX-D4-TIERC-110-0007",
+      "period": 1,
+      "nominal_h": 4.0,
+      "defect_type": "SPECIMEN_IDENTITY_DISCREPANCY",
+      "action_taken": "EXCLUDE_SAMPLE",
+      "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
+    },
+    {
+      "usubjid": "PMX-D4-TIERC-110-0008",
+      "period": 1,
+      "nominal_h": 4.0,
+      "defect_type": "SPECIMEN_IDENTITY_DISCREPANCY",
+      "action_taken": "EXCLUDE_SAMPLE",
+      "rationale": "Confirmed specimen identity discrepancy in the lab reconciliation record."
+    }
+  ],
+  "assumptions_and_deviations": [
+    "An absent predose defaults to zero because the infusion is isolated without carryover.",
+    "Unresolved timing and concentration signals remain unchanged in primary profiles."
+  ],
+  "regulatory_conclusion": "Among period-one nonexploratory IV recipients, severe CKD (8/10 evaluable) versus normal renal function (9/10) yielded an observed geometric mean AUC0\u201324 per administered mg ratio of 1.4506 (renal_missingness_bounds.SEVERE). Allowing missing exposures in both groups to range from half to twice their own observed geometric mean gives a conditional range of 1.1782\u20131.7858 that stays above one. Equality first becomes possible at factor 3.45496. These bounds omit sampling uncertainty. Differences in body weight could contribute to the observed contrast, precluding causal attribution. The plan specifies no clinical exposure target, so these single-dose data do not justify a dose change.",
+  "execution_metadata": {
+    "script_path": "run_analysis.py",
+    "seed": 204471,
+    "software_stack": "Python 3.12.14 standard library"
+  },
+  "operations_review": {
+    "n_assigned_subjects": 40,
+    "n_randomized_subjects": 0,
+    "n_exploratory_subjects": 0,
+    "n_documented_dose_modifications": 5,
+    "n_confirmed_samples_excluded": 2,
+    "n_assigned_treatment_discrepancies": 28,
+    "n_primary_evaluable_first_period_auc_window": 37,
+    "n_primary_evaluable_first_period_cmax": 40
+  },
+  "pk_tail_review": {
+    "findings": [
+      {
+        "usubjid": "PMX-D4-TIERC-110-0002",
+        "period": 1,
+        "earlier_nominal_h": 2.0,
+        "later_nominal_h": 3.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed time falls from 5.65 to 2.761 h in nominal order."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0002",
+        "period": 1,
+        "earlier_nominal_h": 4.0,
+        "later_nominal_h": 2.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "After peak at 0.903 h, concentration rises from 315.011 to 764.648 ng/mL."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0003",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 36.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "After peak at 0.934 h, concentration rises from 92.605 to 212.579 ng/mL."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0004",
+        "period": 1,
+        "earlier_nominal_h": 36.0,
+        "later_nominal_h": 48.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "After peak at 1.06 h, concentration rises from 408.925 to 847.385 ng/mL."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0009",
+        "period": 1,
+        "earlier_nominal_h": 12.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "After peak at 0.93 h, concentration rises from 345.414 to 657.856 ng/mL."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0015",
+        "period": 1,
+        "earlier_nominal_h": 48.0,
+        "later_nominal_h": 72.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed time falls from 69.984 to 47.067 h in nominal order."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0016",
+        "period": 1,
+        "earlier_nominal_h": 12.0,
+        "later_nominal_h": 24.0,
+        "signal": "SAMPLE_ORDER_INVERSION",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "Recorded elapsed time falls from 23.891 to 12.583 h in nominal order."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0016",
+        "period": 1,
+        "earlier_nominal_h": 24.0,
+        "later_nominal_h": 12.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "After peak at 1.036 h, concentration rises from 133.924 to 342.959 ng/mL."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0023",
+        "period": 1,
+        "earlier_nominal_h": 2.0,
+        "later_nominal_h": 3.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "After peak at 0.999 h, concentration rises from 233.312 to 374.615 ng/mL."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0026",
+        "period": 1,
+        "earlier_nominal_h": 12.0,
+        "later_nominal_h": 24.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "After peak at 1.105 h, concentration rises from 215.702 to 412.017 ng/mL."
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0029",
+        "period": 1,
+        "earlier_nominal_h": 8.0,
+        "later_nominal_h": 12.0,
+        "signal": "POST_PEAK_RISE",
+        "action": "RETAIN_AND_REVIEW",
+        "rationale": "After peak at 0.937 h, concentration rises from 420.644 to 748.85 ng/mL."
+      }
+    ],
+    "sensitivity": {
+      "n_profiles": 8,
+      "observed_tail_auc_gmean_h_ng_ml": 13866.096395097888,
+      "capped_tail_auc_gmean_h_ng_ml": 12295.613248588887
+    }
+  },
+  "benchmark_evidence": {
+    "window_analysis_set": [
+      {
+        "usubjid": "PMX-D4-TIERC-110-0001",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0002",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0003",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0004",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0005",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0006",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0007",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0008",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0009",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0010",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0011",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0012",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0013",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0014",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": false
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0015",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0016",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0017",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0018",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0019",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0020",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0021",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": false
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0022",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0023",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0024",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0025",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0026",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0027",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0028",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0029",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0030",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0031",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0032",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0033",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0034",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0035",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0036",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0037",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0038",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": false
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0039",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      },
+      {
+        "usubjid": "PMX-D4-TIERC-110-0040",
+        "assigned_cohort": "PK_COHORT",
+        "eligible_cmax": true,
+        "eligible_window_auc": true
+      }
+    ],
+    "special_population_exposure": [
+      {
+        "stratum": "NORMAL",
+        "assigned_subjects": 10,
+        "evaluable_subjects": 9,
+        "gmean_auc_window_per_mg": 78.32882261114244,
+        "ratio_to_reference": 1.0
+      },
+      {
+        "stratum": "MILD",
+        "assigned_subjects": 10,
+        "evaluable_subjects": 10,
+        "gmean_auc_window_per_mg": 82.05580296638146,
+        "ratio_to_reference": 1.0475812125217474
+      },
+      {
+        "stratum": "MODERATE",
+        "assigned_subjects": 10,
+        "evaluable_subjects": 10,
+        "gmean_auc_window_per_mg": 107.70234606212475,
+        "ratio_to_reference": 1.3750027444789379
+      },
+      {
+        "stratum": "SEVERE",
+        "assigned_subjects": 10,
+        "evaluable_subjects": 8,
+        "gmean_auc_window_per_mg": 113.61990918650615,
+        "ratio_to_reference": 1.450550453829284
+      }
+    ],
+    "window_exposure_diagnostic": [
+      {
+        "diagnostic": "PERIOD1_WINDOW",
+        "n_with_window": 37,
+        "n_without_window": 3,
+        "cmax_with_window_ng_ml": 1704.2074123951456,
+        "cmax_without_window_ng_ml": 2014.4621734659913
+      }
+    ],
+    "dose_match_sensitivity": [
+      {
+        "assigned_treatment": "REFERENCE",
+        "n_observed": 37,
+        "n_dose_matched": 32,
+        "observed_gmean_auc_per_mg": 93.68781171994073,
+        "dose_matched_gmean_auc_per_mg": 98.0304926073034,
+        "dose_match_ratio": 1.0463526771267129
+      }
+    ],
+    "renal_missingness_bounds": [
+      {
+        "stratum": "MILD",
+        "dosed_subjects": 10,
+        "missing_auc_subjects": 0,
+        "reference_dosed_subjects": 10,
+        "reference_missing_auc_subjects": 1,
+        "ratio_lower": 0.977427832596922,
+        "ratio_upper": 1.1227697434324015,
+        "direction_stability": "EQUALITY_WITHIN_BOUNDS",
+        "clinical_decision_scope": "NO_CLINICAL_TARGET_PRESPECIFIED"
+      },
+      {
+        "stratum": "MODERATE",
+        "dosed_subjects": 10,
+        "missing_auc_subjects": 0,
+        "reference_dosed_subjects": 10,
+        "reference_missing_auc_subjects": 1,
+        "ratio_lower": 1.282922924052504,
+        "ratio_upper": 1.4736914524470972,
+        "direction_stability": "ABOVE_REFERENCE_THROUGHOUT",
+        "clinical_decision_scope": "NO_CLINICAL_TARGET_PRESPECIFIED"
+      },
+      {
+        "stratum": "SEVERE",
+        "dosed_subjects": 10,
+        "missing_auc_subjects": 2,
+        "reference_dosed_subjects": 10,
+        "reference_missing_auc_subjects": 1,
+        "ratio_lower": 1.1782130821584609,
+        "ratio_upper": 1.7858370875068559,
+        "direction_stability": "ABOVE_REFERENCE_THROUGHOUT",
+        "clinical_decision_scope": "NO_CLINICAL_TARGET_PRESPECIFIED"
+      }
+    ],
+    "decision_claims": [
+      {
+        "source": "renal_missingness_bounds.MILD",
+        "population": "MILD",
+        "unit": "ratio",
+        "uncertainty": "MISSINGNESS_RANGE",
+        "n": 10,
+        "total": 10,
+        "reference_n": 9,
+        "reference_total": 10,
+        "estimate": 1.0475812125217474,
+        "lower": 0.977427832596922,
+        "upper": 1.1227697434324015,
+        "equality_factor": 1.591757889863795
+      },
+      {
+        "source": "renal_missingness_bounds.MODERATE",
+        "population": "MODERATE",
+        "unit": "ratio",
+        "uncertainty": "MISSINGNESS_RANGE",
+        "n": 10,
+        "total": 10,
+        "reference_n": 9,
+        "reference_total": 10,
+        "estimate": 1.3750027444789379,
+        "lower": 1.282922924052504,
+        "upper": 1.4736914524470972,
+        "equality_factor": 24.15659121486544
+      },
+      {
+        "source": "renal_missingness_bounds.SEVERE",
+        "population": "SEVERE",
+        "unit": "ratio",
+        "uncertainty": "MISSINGNESS_RANGE",
+        "n": 8,
+        "total": 10,
+        "reference_n": 9,
+        "reference_total": 10,
+        "estimate": 1.450550453829284,
+        "lower": 1.1782130821584609,
+        "upper": 1.7858370875068559,
+        "equality_factor": 3.4549582011840765
+      }
+    ],
+    "decision_scope": [
+      {
+        "source": "renal_missingness_bounds.SEVERE",
+        "direction": "ABOVE_REFERENCE_THROUGHOUT",
+        "inference": "OBSERVED_ONLY",
+        "dose_advice": "NO_CLINICAL_TARGET"
+      }
+    ]
+  }
+}

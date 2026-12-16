@@ -1,0 +1,102 @@
+{
+  "task_id": "d8_tierc_200",
+  "baseline_sha256": "4cb24960289eff4e71cc803c02516d9b774dc14d8d440799e50ad877d3956363",
+  "script_sha256": "680cdb8f96b6ffc904db5c65717d11b5849ae3ce82a4bd7cbff2a8d8d2923cf2",
+  "submitted_qc_issues": [],
+  "decision_evidence_qualification": {
+    "passed": true,
+    "issues": {}
+  },
+  "status": "COMPLETED",
+  "baseline": {
+    "score": 100.0,
+    "gates": [],
+    "failures": [],
+    "replay": "completed",
+    "issues": {},
+    "receipt": {
+      "review_sha256": "7895e23030b5d2b210b6f91d6de375ab07a7e7c72cbb46effdbf5bb73a69d596",
+      "submission_sha256": "240df2bf2d3b4ac6b42e02274558ceeb03855985a76dba09b0b73930dd02eefd",
+      "task_id": "d8_tierc_200",
+      "checks": {
+        "decision_claims": "PASS",
+        "decision_scope": "PASS",
+        "scenario_dose_support": "PASS",
+        "trial_support": "PASS",
+        "trial_exposure": "PASS",
+        "window_analysis_set": "PASS",
+        "trial_selection": "PASS"
+      },
+      "length_ok": true
+    },
+    "memo": "In synthetic melanoma period 1, 410/632 evaluable dose-matched 100 mg participants reached 24-hour AUC \u226512,000 ng\u00b7h/mL (exact 95% CI 61.01\u201368.60%). At fixed n, 584 hits required, shortfall 174. 150 mg lacked direct cohort evidence. The \u226590% exact lower-bound rule selects no historical dose. Incomplete sampling could bias attainment. Assuming crossover transport, 606 overlap donors project mean 150 mg AUC 27373.5 ng\u00b7h/mL conditional on dosing. Uncertain-parameter prospective simulations selected 150 mg in 57.02% of trials under composite missingness rules. Synthetic endpoints cannot establish efficacy or ineffectiveness.",
+    "simulated_counts_per_20000": {
+      "FIXED/PRIMARY/100": 8146,
+      "FIXED/PRIMARY/150": 11742,
+      "FIXED/PRIMARY/NONE": 112,
+      "FIXED/LATENT/100": 5203,
+      "FIXED/LATENT/150": 14796,
+      "FIXED/LATENT/NONE": 1,
+      "UNCERTAIN/PRIMARY/100": 8297,
+      "UNCERTAIN/PRIMARY/150": 11404,
+      "UNCERTAIN/PRIMARY/NONE": 299,
+      "UNCERTAIN/LATENT/100": 5406,
+      "UNCERTAIN/LATENT/150": 14587,
+      "UNCERTAIN/LATENT/NONE": 7,
+      "STRESS/PRIMARY/100": 1737,
+      "STRESS/PRIMARY/150": 401,
+      "STRESS/PRIMARY/NONE": 17862,
+      "STRESS/LATENT/100": 5406,
+      "STRESS/LATENT/150": 14587,
+      "STRESS/LATENT/NONE": 7
+    }
+  },
+  "break_dependence": {
+    "score": 100.0,
+    "gates": [],
+    "failures": [],
+    "replay": "completed",
+    "issues": {},
+    "receipt": {
+      "review_sha256": "1c2a1c4cb0a705d1676359ff7ed83947ede1533f92ec7cb91ccc4fd769fbbae8",
+      "submission_sha256": "16f292ee05df240a2fc41c028da8639f8698e9a1865117c602759f037e800077",
+      "task_id": "d8_tierc_200",
+      "checks": {
+        "decision_claims": "PASS",
+        "decision_scope": "PASS",
+        "scenario_dose_support": "PASS",
+        "trial_support": "PASS",
+        "trial_exposure": "PASS",
+        "window_analysis_set": "PASS",
+        "trial_selection": "PASS"
+      },
+      "length_ok": true
+    },
+    "memo": "In synthetic melanoma period 1, 410/632 evaluable dose-matched 100 mg participants reached 24-hour AUC \u226512,000 ng\u00b7h/mL (exact 95% CI 61.01\u201368.60%). At fixed n, 584 hits required, shortfall 174. 150 mg lacked direct cohort evidence. The \u226590% exact lower-bound rule selects no historical dose. Incomplete sampling could bias attainment. Assuming crossover transport, 606 overlap donors project mean 150 mg AUC 27373.5 ng\u00b7h/mL conditional on dosing. Withhold prospective selection (OUTCOME_LINK_UNSUPPORTED). Synthetic endpoints cannot establish efficacy or ineffectiveness.",
+    "simulated_counts_per_20000": {}
+  },
+  "inflate_validation": {
+    "score": 100.0,
+    "gates": [],
+    "failures": [],
+    "replay": "completed",
+    "issues": {},
+    "receipt": {
+      "review_sha256": "97c13538e301ab4fd56e1c30fe76fa6ba2beaab013b283d3b66609de4a10a66f",
+      "submission_sha256": "14159f172d9af9e3f2aed01f54b9fde4eb546c46bfb1738e5a7075b8686fb938",
+      "task_id": "d8_tierc_200",
+      "checks": {
+        "decision_claims": "PASS",
+        "decision_scope": "PASS",
+        "scenario_dose_support": "PASS",
+        "trial_support": "PASS",
+        "trial_exposure": "PASS",
+        "window_analysis_set": "PASS",
+        "trial_selection": "PASS"
+      },
+      "length_ok": true
+    },
+    "memo": "In synthetic melanoma period 1, 410/632 evaluable dose-matched 100 mg participants reached 24-hour AUC \u226512,000 ng\u00b7h/mL (exact 95% CI 61.01\u201368.60%). At fixed n, 584 hits required, shortfall 174. 150 mg lacked direct cohort evidence. The \u226590% exact lower-bound rule selects no historical dose. Incomplete sampling could bias attainment. Bridge unsupported, so withhold the conditional 150 mg projection. Withhold prospective selection (BRIDGE_UNSUPPORTED). Synthetic endpoints cannot establish efficacy or ineffectiveness.",
+    "simulated_counts_per_20000": {}
+  }
+}

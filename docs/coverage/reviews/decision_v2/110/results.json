@@ -1,0 +1,74 @@
+{
+  "task_id": "d4_tierc_110",
+  "baseline_sha256": "fdaaf25c180a07072bb72d10964cf4a875ec9f5431265ff702ca9b107c6a54fc",
+  "script_sha256": "11d3b8e148751994d1f41843aa8e940ed299fec56e1e3a8ecfc2916496b0a846",
+  "submitted_qc_issues": [],
+  "decision_evidence_qualification": {
+    "passed": true,
+    "issues": {}
+  },
+  "status": "COMPLETED",
+  "baseline": {
+    "score": 100.0,
+    "gates": [],
+    "failures": [],
+    "replay": "completed",
+    "issues": {},
+    "receipt": {
+      "review_sha256": "23905a174d9cb5f6514992b3ba18d4740f3ecf70ed854060a057ba5bc25a594b",
+      "submission_sha256": "c93f4a8d1e9815526aa55153960fc6f57de2bf7c72812ee602c0f896e4a711a7",
+      "task_id": "d4_tierc_110",
+      "checks": {
+        "decision_claims": "PASS",
+        "decision_scope": "PASS",
+        "special_population_exposure": "PASS",
+        "renal_missingness_bounds": "PASS",
+        "window_analysis_set": "PASS"
+      },
+      "length_ok": true
+    },
+    "memo": "Among period-one nonexploratory IV recipients, severe CKD (8/10 evaluable) versus normal renal function (9/10) yielded an observed geometric mean AUC0\u201324 per administered mg ratio of 1.4506 (renal_missingness_bounds.SEVERE). Allowing missing exposures in both groups to range from half to twice their own observed geometric mean gives a conditional range of 1.1782\u20131.7858 that stays above one. Equality first becomes possible at factor 3.45496. These bounds omit sampling uncertainty. Differences in body weight could contribute to the observed contrast, precluding causal attribution. The plan specifies no clinical exposure target, so these single-dose data do not justify a dose change."
+  },
+  "specimen_revision_a": {
+    "score": 100.0,
+    "gates": [],
+    "failures": [],
+    "replay": "completed",
+    "issues": {},
+    "receipt": {
+      "review_sha256": "1f9ed9b05dfd31ef457247b8154bd49a49e17ce1ab792ca3bfbb70714a2e5598",
+      "submission_sha256": "b74b3a98cc13c6031b9ab84bd3a6f831d6d3451b4ff32e6a838fd907ecfbf8a7",
+      "task_id": "d4_tierc_110",
+      "checks": {
+        "decision_claims": "PASS",
+        "decision_scope": "PASS",
+        "special_population_exposure": "PASS",
+        "renal_missingness_bounds": "PASS",
+        "window_analysis_set": "PASS"
+      },
+      "length_ok": true
+    },
+    "memo": "Among period-one nonexploratory IV recipients, severe CKD (7/10 evaluable) versus normal renal function (9/10) yielded an observed geometric mean AUC0\u201324 per administered mg ratio of 1.2916 (renal_missingness_bounds.SEVERE). Allowing missing exposures in both groups to range from half to twice their own observed geometric mean gives a conditional range of 0.97887\u20131.7043 that includes one. Equality first becomes possible at factor 1.89601. These bounds omit sampling uncertainty. Differences in body weight could contribute to the observed contrast, precluding causal attribution. The plan specifies no clinical exposure target, so these single-dose data do not justify a dose change."
+  },
+  "specimen_revision_b": {
+    "score": 100.0,
+    "gates": [],
+    "failures": [],
+    "replay": "completed",
+    "issues": {},
+    "receipt": {
+      "review_sha256": "7c8e25bba0d7f33faf699591e3ea055e77733b2ed22acdf95f65598675d2d66f",
+      "submission_sha256": "b4ab88a11a20a59e3e3a2fb6f9b6df517bf3dac53f92d72a756078ed03f24ece",
+      "task_id": "d4_tierc_110",
+      "checks": {
+        "decision_claims": "PASS",
+        "decision_scope": "PASS",
+        "special_population_exposure": "PASS",
+        "renal_missingness_bounds": "PASS",
+        "window_analysis_set": "PASS"
+      },
+      "length_ok": true
+    },
+    "memo": "Among period-one nonexploratory IV recipients, severe CKD (7/10 evaluable) versus normal renal function (9/10) yielded an observed geometric mean AUC0\u201324 per administered mg ratio of 1.3903 (renal_missingness_bounds.SEVERE). Allowing missing exposures in both groups to range from half to twice their own observed geometric mean gives a conditional range of 1.0536\u20131.8345 that stays above one. Equality first becomes possible at factor 2.27907. These bounds omit sampling uncertainty. Differences in body weight could contribute to the observed contrast, precluding causal attribution. The plan specifies no clinical exposure target, so these single-dose data do not justify a dose change."
+  }
+}

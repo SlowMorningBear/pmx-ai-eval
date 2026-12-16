@@ -3521,11 +3521,15 @@ def decision_memo(evidence):
         r = claims["SEVERE"]
         conclusion = ("includes equality" if r["lower"] <= 1 <= r["upper"]
                       else "stays above equality" if r["lower"] > 1 else "stays below equality")
+        tipping = ("No finite multiplier can reach equality." if r["equality_factor"] is None else
+                   f"Equality becomes possible at a factor of {r['equality_factor']:.4f}.")
+        alternative = ("Selective missingness could alter the comparison." if
+                       r["n"]<r["total"] or r["reference_n"]<r["reference_total"] else
+                       "Other baseline differences could alter the comparison.")
         return (f"Period 1 severe renal impairment versus normal renal function showed an observed 24-hour AUC per mg "
                 f"ratio of {r['estimate']:.4f} ({r['n']}/{r['total']} severe evaluable). "
                 f"The factor-two missingness range {r['lower']:.4f} to {r['upper']:.4f} {conclusion}. "
-                f"Equality becomes possible at a factor of {r['equality_factor']:.4f}. "
-                "Selective missingness could alter the comparison. No clinical target was specified, "
+                f"{tipping} {alternative} No clinical target was specified, "
                 "so these observations cannot justify a dose adjustment.")
     r = claims["100mg"]
     exposure = (f"A conditional 150 mg projection gives mean AUC {scope['mean_auc']:.2f} ng*h/mL."
@@ -3533,12 +3537,25 @@ def decision_memo(evidence):
                 "Failed bridge validation precludes the 150 mg projection.")
     selection = ("The hypothetical selection simulation is supported." if scope["selection_supported"]
                  else "Withhold simulated trial selection.")
-    return (f"No historical dose qualifies. At 100 mg {r['hits']}/{r['n']} reached target. "
-            f"The exact 95% lower limit {r['lower']:.2f}% falls below 90%. "
-            f"At fixed n, {r['additional_hits']} more successes would be needed. "
-            "At 150 mg there are no eligible direct observations. "
-            f"{exposure} {selection} Lack of direct support could reflect limited data "
-            "and cannot establish ineffectiveness.")
+    history = ("A historical dose qualifies." if scope["direct_supported"] else "No historical dose qualifies.")
+    if r["n"]:
+        description = ("falls below" if r["lower"]<90 else "meets or exceeds")
+        observed = (f"At 100 mg {r['hits']}/{r['n']} reached target. "
+                    f"The exact 95% lower limit {r['lower']:.2f}% {description} 90%.")
+        if r["additional_hits"] is None:
+            shortfall = "Even all successes at fixed n cannot qualify."
+        elif r["additional_hits"] == 0:
+            shortfall = "No additional successes are needed at fixed n."
+        else:
+            shortfall = f"At fixed n, {r['additional_hits']} more successes would be needed."
+    else:
+        observed = "No eligible 100 mg participants were observed."
+        shortfall = "The fixed-n shortfall is undefined."
+    other = claims["150mg"]
+    direct = (f"At 150 mg {other['hits']}/{other['n']} reached target." if other["n"]
+              else "At 150 mg there are no eligible direct observations.")
+    return (f"{history} {observed} {shortfall} {direct} {exposure} {selection} "
+            "Lack of direct support could reflect limited data and cannot establish ineffectiveness.")
 
 if __name__ == "__main__":
     evaluate_expanded_task(Path(__file__).resolve().parent, True)

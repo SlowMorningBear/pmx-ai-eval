@@ -24,6 +24,7 @@ LANDMARK_TABLES = {"landmark_history", "landmark_response", "landmark_safety",
                    "landmark_response_model", "landmark_safety_model", "landmark_arms"}
 TRIAL_TABLES = {"trial_donors", "trial_support", "trial_validation", "trial_exposure",
                 "trial_selection", "trial_rates", "trial_sensitivity"}
+DECISION_TABLES = {"decision_claims", "decision_scope"}
 PBPK_EVENT_GROUP = {"model_events"}
 FORECAST_GROUPS = {"model_profile", "model_envelope", "model_release"}
 MODEL_GROUPS = {"model_scope", "model_fit", "model_prediction"}
@@ -131,7 +132,9 @@ def case_rows(task, report, jobs):
           name + " pediatric tables")
     meal = name == "d5_tiera_113"
     check(tables & MEAL_TABLES == (MEAL_TABLES if meal else set()), name + " meal tables")
-    extras = PBPK_EVENT_GROUP | MEAL_TABLES | ped_tables | SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | FORECAST_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    decision_review = name in {"d4_tierc_110", "d8_tierc_200"}
+    check(tables & DECISION_TABLES == (DECISION_TABLES if decision_review else set()), name + " ledger")
+    extras = DECISION_TABLES | PBPK_EVENT_GROUP | MEAL_TABLES | ped_tables | SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | FORECAST_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
     core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
@@ -189,6 +192,18 @@ def case_rows(task, report, jobs):
                  "confirmed exclusions=" + str(len(truth["expected_sample_actions"])))
     yield record(job, "primary", product, domain + "/" + design, sources, "subject/period",
                  core, metric_keys, f"{decision}={metrics[decision]}")
+    if decision_review:
+        check(read_json(contract).get("decision_review")=="claims_v2",name+" decision version")
+        oral = name.endswith("200")
+        files = sources + ("|data/trial/crossover.csv|data/trial/crossover_source.json|data/trial/outcomes.csv.gz" if oral else "")
+        scope, = gold["benchmark_evidence"]["decision_scope"]
+        item = record("12.claims", "cross-cutting", "decision ledger and supported interpretation",
+                      "fixed_cohort_shortfall" if oral else "renal_tipping_factor",
+                      files, "source calculation ID", DECISION_TABLES, DECISION_TABLES,
+                      scope["projection"] if oral else scope["direction"])
+        item.update(evidence_commit="61e67f4b7080d29c013df97b0f5fcc0b38e0bfa8",
+                    review_record="docs/coverage/reviews/decision_v2/README.md")
+        yield item
     if meal:
         cfg = read_json(base/"docs/meal.json")
         check(cfg["version"] == read_json(contract).get("meal_substudy") == "meal_113_v1", name + " meal version")
