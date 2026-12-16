@@ -14,7 +14,9 @@
     "Predict all requested times for every holdout scenario. Apply dose and meal jumps before reporting the state at the matching time. AUCs integrate from time zero using plasma and hepatic tissue concentrations respectively. At each time report cumulative actual dose, residual = sum of all mass states minus cumulative dose. Report the largest absolute training residual over distinct eligible calibration times. No enzyme mass enters the drug ledger.",
     "Return one model_scope row per scenario. With complete sources use FIT_COMPLETE or PREDICTION_SUPPORTED. With inadequate calibration use FIT_UNSUPPORTED and withhold model fit (except its available assay count) plus all predictions. If a holdout source is inadequate use PREDICTION_UNSUPPORTED and leave that scenario's numeric predictions null on the full grid. Keep the calibration results. Check physiology keys in the listed order, then event types in listed order, then assay endpoints in listed order, and report the first problem as physiology.<parameter>, events.<event_type>, or observations.<endpoint>. When only calibration blocks a holdout, report calibration_fit. Otherwise return null source_issue.",
     "Use CALIBRATION as the single model_fit analysis_id. The default evidence_limit is FIXED_SOURCE_PHYSIOLOGY. A suppression scenario uses RECYCLING_SUPPRESSION_COUNTERFACTUAL. For the first-meal product case and the Tier C physiology ensemble follow their separate instructions for scope codes. These are synthetic, reduced organ models with no individual variability or external validation and support only the stated exercise.",
-    "Evaluate the complete 3 by 3 factorial in uncertainty.factors. For each pair multiply the accepted liver flow and liver partition of both calibration and holdout by the specified multipliers. Refit using the changed calibration physiology and predict using the changed holdout physiology. Use the nominal fit and trajectory for all point results. For the plasma limits report 5% and 95% quantiles of the equal-weight mixture of log-normal assay distributions centered on each positive predicted plasma concentration (on the log scale) using the supplied independent log-assay SD. If all means are zero both limits are zero. The interval is conditional on the supplied ensemble and assay model. Report min and max hepatic tissue concentration across the nine physiological trajectories. For each factor report the range of the marginal mean plasma AUC across its three levels (average equally over the other factor at each level). Use PREDICTION_CONDITIONAL for supported holdouts and CONDITIONAL_PHYSIOLOGY_ENSEMBLE as their evidence_limit including if their source is incomplete."
+    "Evaluate the complete 3 by 3 factorial in uncertainty.factors. For each pair multiply the accepted liver flow and liver partition of both calibration and holdout by the specified multipliers. Refit using the changed calibration physiology and predict using the changed holdout physiology. Use the nominal fit and trajectory for all point results. For the plasma limits report 5% and 95% quantiles of the equal-weight mixture of log-normal assay distributions centered on each positive predicted plasma concentration (on the log scale) using the supplied independent log-assay SD. If all means are zero both limits are zero. The interval is conditional on the supplied ensemble and assay model. Report min and max hepatic tissue concentration across the nine physiological trajectories. For each factor report the range of the marginal mean plasma AUC across its three levels (average equally over the other factor at each level). Use PREDICTION_CONDITIONAL for supported holdouts and CONDITIONAL_PHYSIOLOGY_ENSEMBLE as their evidence_limit including if their source is incomplete.",
+    "Report one model_events row for every ACCEPTED event on both holdout scenarios. Copy the source_id and actual_time_h exactly, retaining null when unknown. For supported scenarios use nominal physiology and its refitted parameters. At each event report changes in gut, bile and cumulative fecal amounts in mg (after minus before the instantaneous event). Use null for bile_delta_mg in induction only. Also report the post-event liver amount and plasma concentration. For unsupported scenarios retain the event identifiers and observed clocks, setting all five simulated fields to null. Full event table agreement is required for credit.",
+    "For each supported row report cumulative administered dose exactly. Sum the gut, blood, liver, muscle, metabolized and fecal amounts, plus bile for recycling. Subtract the cumulative dose after applying all events at this time. Use at least six decimal places for amounts. The absolute recomputed and reported residuals and their absolute difference must each be at most 0.0002 mg. Amounts must lie between -0.0002 mg and cumulative dose plus 0.0002 mg. A mass violation, false dose or populated estimate for an unsupported scenario loses model_prediction credit. Missing, duplicate or extra prediction keys also lose all prediction credit. An updated source may resolve one incomplete scenario. Recompute without using nominal times to fill missing clocks."
   ],
   "physiology_units": {
     "blood_volume_l": "L",
@@ -362,6 +364,72 @@
         "hepatic_upper_mg_l": 0.002,
         "flow_auc_effect_mg_h_l": 0.002,
         "partition_auc_effect_mg_h_l": 0.002
+      },
+      "pbpk_balance_mg": 0.0002
+    },
+    "model_events": {
+      "keys": [
+        "scenario_id",
+        "source_id"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "actual_time_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gut_delta_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bile_delta_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fecal_delta_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "liver_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "plasma_mg_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "exact": true,
+      "absolute_tolerance": {
+        "gut_delta_mg": 0.0002,
+        "bile_delta_mg": 0.0002,
+        "fecal_delta_mg": 0.0002,
+        "liver_mg": 0.0002,
+        "plasma_mg_l": 0.0002
+      },
+      "relative_tolerance": {
+        "gut_delta_mg": 0.0001,
+        "bile_delta_mg": 0.0001,
+        "fecal_delta_mg": 0.0001,
+        "liver_mg": 0.0001,
+        "plasma_mg_l": 0.0001
       }
     }
   },

@@ -463,9 +463,78 @@
         "flow_auc_effect_mg_h_l": 0.002,
         "partition_auc_effect_mg_h_l": 0.002
       },
+      "pbpk_balance_mg": 0.0002,
       "dimension": "diagnostics",
       "weight": 3,
       "instructions": "Produce model_prediction for the separately scoped model substudy, as specified in model_plan.json."
+    },
+    "model_events": {
+      "keys": [
+        "scenario_id",
+        "source_id"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "actual_time_h": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gut_delta_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bile_delta_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fecal_delta_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "liver_mg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "plasma_mg_l": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "exact": true,
+      "absolute_tolerance": {
+        "gut_delta_mg": 0.0002,
+        "bile_delta_mg": 0.0002,
+        "fecal_delta_mg": 0.0002,
+        "liver_mg": 0.0002,
+        "plasma_mg_l": 0.0002
+      },
+      "relative_tolerance": {
+        "gut_delta_mg": 0.0001,
+        "bile_delta_mg": 0.0001,
+        "fecal_delta_mg": 0.0001,
+        "liver_mg": 0.0001,
+        "plasma_mg_l": 0.0001
+      },
+      "dimension": "calculation",
+      "weight": 4,
+      "instructions": "Produce model_events for the separately scoped model substudy, as specified in model_plan.json."
     }
   },
   "modeled_substudy": "pbpk_enterohepatic_recirculation"

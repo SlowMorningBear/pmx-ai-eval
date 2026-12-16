@@ -14,6 +14,8 @@ Write `benchmark_evidence` in solution.json. Derive its tables using the definit
 
 Complete the separately scoped model substudy in docs/model_plan.json with data/model/. Use the declared calibration and prediction partitions. Keep supported inference and identify which parameters or predictions the supplied evidence cannot support.
 
+Audit both PBPK holdouts in model_events using the recorded event times. Check mass conservation from reported amounts. Your program may be replayed after a missing source value is received. See docs/model_plan.json.
+
 ## Analysis replay
 
 Set `execution_metadata.script_path` to the workspace-relative entry point, for example `run_analysis.py`.

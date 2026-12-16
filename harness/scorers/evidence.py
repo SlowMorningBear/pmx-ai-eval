@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from math import isclose
+from math import fsum, isclose, ulp
 
 from harness.scorers.trial import check_stochastic_table
 
@@ -31,6 +31,27 @@ def _matches(actual, expected, relative, absolute):
     return type(actual) is type(expected) and actual == expected
 
 
+def _pbpk_mass_ok(actual, reference, tolerance):
+    """Compare submitted amounts with the verified cumulative dose at this event time."""
+    dose = reference["dose_to_date_mg"]
+    if dose is None:
+        return all(actual.get(k) is None for k in reference if k not in ("scenario_id", "time_h"))
+    states = ["gut_mg", "blood_mg", "liver_mg", "muscle_mg", "metabolized_mg", "fecal_mg"]
+    if "bile_mg" in reference:
+        states.append("bile_mg")
+    if any(type(actual.get(k)) not in (int, float)
+           for k in [*states, "mass_residual_mg", "dose_to_date_mg"]):
+        return False
+    if actual["dose_to_date_mg"] != dose or any(not -tolerance <= actual[k] <= dose+tolerance for k in states):
+        return False
+    # Include the negative dose in the compensated sum. Allow only floating-point
+    # roundoff on the two computed quantities at the inclusive boundary.
+    gap = fsum([*(actual[k] for k in states), -dose])
+    reported = actual["mass_residual_mg"]
+    limit = tolerance + 4 * ulp(float(dose))
+    return abs(reported) <= tolerance and abs(gap) <= limit and abs(gap - reported) <= limit
+
+
 def _score_rows(group, submitted):
     key_fields = group["keys"]
     targets = {_key(row, key_fields): row for row in group["rows"]}
@@ -45,13 +66,15 @@ def _score_rows(group, submitted):
         key = _key(row, key_fields)
         if key is not None and counts[key] == 1:
             unique[key] = row
+    balance_failures = 0
     matches = 0
     examples = []
     fields = Counter()
     relative = group.get("relative_tolerance", {})
     absolute = group.get("absolute_tolerance", {})
     partial_nulls = set(group.get("allow_partial_for_null_fields", ()))
-    strict_disagreement = unique.keys() != targets.keys() or len(unique) != len(submitted)
+    invalid_keys = unique.keys() != targets.keys() or len(unique) != len(submitted)
+    strict_disagreement = invalid_keys
     for key in sorted(targets, key=str):
         actual = unique.get(key)
         if actual is None:
@@ -61,6 +84,9 @@ def _score_rows(group, submitted):
         reference = targets[key]
         failures = [field for field, value in reference.items()
                     if field not in actual or not _matches(actual[field], value, relative.get(field, 0.), absolute.get(field, 0.))]
+        if "pbpk_balance_mg" in group and not _pbpk_mass_ok(actual, reference, group["pbpk_balance_mg"]):
+            balance_failures += 1
+            failures.append("pbpk_mass_balance")
         fields.update(failures)
         if failures:
             strict_disagreement |= any(field not in partial_nulls or reference[field] is not None
@@ -71,6 +97,10 @@ def _score_rows(group, submitted):
             matches += 1
     total = len(targets) + len(submitted)
     fraction = 2 * matches / total if total else 1.
+    if "pbpk_balance_mg" in group and invalid_keys:
+        fields["pbpk_prediction_keys"] += 1
+    if balance_failures or ("pbpk_balance_mg" in group and invalid_keys):
+        fraction = 0.
     return (0. if group.get("exact") and strict_disagreement else fraction), {
         "status": "PASS" if fraction == 1. else "PARTIAL" if fraction else "FAIL",
         "expected_rows": len(targets),

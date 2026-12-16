@@ -99,6 +99,8 @@ def _add_model(target, row, sections):
         frame.to_csv(destination / name, index=False, float_format="%.17g")
     _save_json(target / "docs/model_plan.json", plan)
     dimensions = dict(MODEL_DIMENSIONS)
+    if "model_events" in plan["model_sections"]:
+        dimensions["model_events"] = ("calculation", 4)
     if "forecast_audit" in plan:
         dimensions.update(model_profile=("calculation", 4), model_envelope=("diagnostics", 4),
                           model_release=("diagnostics", 5))
@@ -131,7 +133,7 @@ def _rubric(sections, metrics, previous=None):
         group = {"id": name, "dimension": section["dimension"], "weight": section.get("weight", prior.get("weight", 1)),
                  "evidence": name, "keys": section["keys"], "reference_rows": True}
         for qualifier in ("relative_tolerance", "absolute_tolerance", "exact", "allow_partial_for_null_fields",
-                          "required_metrics", "depends_on", "trial_comparison"):
+                          "required_metrics", "depends_on", "trial_comparison", "pbpk_balance_mg"):
             if qualifier in section:
                 group[qualifier] = section[qualifier]
             elif qualifier in prior:
@@ -236,6 +238,10 @@ def _stage_standard(task, target, plan, row, modeled, program, truth):
             "Use the declared calibration and prediction partitions. Keep supported inference and identify "
             "which parameters or predictions the supplied evidence cannot support.\n"
         )
+    if task_id in {"d7_tierc_179", "d7_tierc_180"}:
+        prompt += ("\nAudit both PBPK holdouts in model_events using the recorded event times. "
+                   "Check mass conservation from reported amounts. Your program may be replayed after "
+                   "a missing source value is received. See docs/model_plan.json.\n")
     if task_id in {"d3_tierc_082", "d3_tierc_085"}:
         prompt += ("\nFor the additional QSP schedules report model_profile, model_envelope and model_release. "
                    "Justify each pointwise release through its joint fit bounds. Refit after sample losses.\n")
@@ -341,6 +347,10 @@ def _build_one(job):
                 if key not in {"model_profile", "model_envelope", "model_release"} and not _unchanged(
                         rows, result["benchmark_evidence"][key]):
                     raise ValueError(f"Changed historical QSP evidence {key}")
+        if task_id in {"d7_tierc_179", "d7_tierc_180"}:
+            for key, rows in original["benchmark_evidence"].items():
+                if key != "model_events" and not _unchanged(rows, result["benchmark_evidence"][key]):
+                    raise ValueError(f"Changed existing PBPK evidence {key}")
         if task_id == "d5_tiera_113":
             for key, rows in original["benchmark_evidence"].items():
                 if key not in meal_sections() and not _unchanged(rows, result["benchmark_evidence"][key]):

@@ -11,6 +11,7 @@ MODELED_CHANGES = {
     "d2_tierc_056": {"poppk_holdout_quantified_rescale": 1.30},
     "d3_tierc_082": {"qsp_calibration_sample_loss": "downstream_ratio", "qsp_late_loss": 10},
     "d3_tierc_085": {"qsp_late_loss": 13},
+    "d7_tierc_180": {"pbpk_meal_time_received": 16.25},
     "d7_tierc_179": {"pbpk_partition_result_received": 1.90},
 }
 
@@ -45,6 +46,14 @@ def revise_model_sources(task, variant, change):
                     & assays.endpoint.eq(change) & assays.status.eq("QUANTIFIED") & times.gt(0))
         mask = eligible & times.gt(times[eligible].min())
         assays.loc[mask, ["status", "reported_value", "assay_limit"]] = ["NOT_COLLECTED", "", ""]
+    elif variant == "pbpk_meal_time_received":
+        path, assays = _table(task, "pbpk_events.csv")
+        mask = (assays.scenario_id.eq("HOLDOUT_02") & assays.source_id.eq("HOLDOUT_02-MEAL02")
+                & assays.event_type.eq("MEAL") & assays.event_index.eq("2")
+                & assays.record_status.eq("ACCEPTED") & assays.actual_time_h.eq(""))
+        if mask.sum() != 1:
+            raise ValueError("Expected one missing actual meal clock")
+        assays.loc[mask, "actual_time_h"] = repr(change)
     elif variant == "pbpk_partition_result_received":
         path, assays = _table(task, "pbpk_physiology.csv")
         mask = (assays.scenario_id.eq("HOLDOUT_02") & assays.parameter.eq("liver_partition")
@@ -65,6 +74,8 @@ def verify_model_revision(original, revised, variant, edited):
     model_keys = {"model_scope", "model_fit", "model_prediction"}
     if variant.startswith("qsp_"):
         model_keys.update({"model_profile", "model_envelope", "model_release"})
+    if variant.startswith("pbpk_"):
+        model_keys.add("model_events")
     nonmodel_keys = before.keys() - model_keys
     if any(original[field] != revised[field] for field in ("metrics", "operations_review", "data_exclusion_log")) or any(
         before[key] != after[key] for key in nonmodel_keys
@@ -126,7 +137,7 @@ def verify_model_revision(original, revised, variant, edited):
                 if b != expected:
                     raise ValueError("An unavailable profile must suppress all forecast results.")
         return {"prediction_rows_withheld": len(after["model_prediction"])}
-    if variant == "pbpk_partition_result_received":
+    if variant in {"pbpk_partition_result_received", "pbpk_meal_time_received"}:
         scenario = "HOLDOUT_02"
         if before["model_fit"] != after["model_fit"]:
             raise ValueError("A new PBPK holdout source must preserve calibration.")
@@ -149,5 +160,24 @@ def verify_model_revision(original, revised, variant, edited):
                 raise ValueError("The already supported PBPK predictions must be preserved.")
         if not emitted:
             raise ValueError("The PBPK revision must emit a newly supported scenario.")
-        return {"prediction_rows_enabled": emitted}
+        clocks = 0
+        for old, new in zip(before["model_events"], after["model_events"], strict=True):
+            if old["scenario_id"] != scenario:
+                if new != old:
+                    raise ValueError("Unrelated event changed")
+                continue
+            if (new["source_id"],new["scenario_id"]) != (old["source_id"],scenario):
+                raise ValueError("Revised event identity changed")
+            if new["actual_time_h"] != old["actual_time_h"]:
+                if (variant != "pbpk_meal_time_received" or old["source_id"] != "HOLDOUT_02-MEAL02"
+                        or old["actual_time_h"] is not None or new["actual_time_h"] != 16.25):
+                    raise ValueError("Unexpected event clock change")
+                clocks += 1
+            for field in ("gut_delta_mg","fecal_delta_mg","liver_mg","plasma_mg_l","bile_delta_mg"):
+                absent = field=="bile_delta_mg" and variant=="pbpk_partition_result_received"
+                if old[field] is not None or (new[field] is None) != absent:
+                    raise ValueError("Unexpected event support")
+        if clocks != int(variant == "pbpk_meal_time_received"):
+            raise ValueError("Incorrect number of restored clocks")
+        return {"prediction_rows_enabled": emitted, "clocks_restored": clocks}
     raise ValueError(f"Unknown modeled transfer {variant}.")

@@ -236,6 +236,32 @@ def _pbpk_plan(task_id, tier, family, scenarios, times):
     if product_only:
         plan["alternate_calibration_meal_fractions"] = [0.45, 0.86]
     if tier == "C":
+        amounts = ("gut_delta_mg", "bile_delta_mg", "fecal_delta_mg", "liver_mg", "plasma_mg_l")
+        plan["model_sections"]["model_events"] = {
+            "keys": ["scenario_id", "source_id"],
+            "properties": {"scenario_id":{"type":"string"}, "source_id":{"type":"string"},
+                           **dict.fromkeys(("actual_time_h", *amounts), {"type":["number","null"]})},
+            "exact": True, "absolute_tolerance": dict.fromkeys(amounts, .0002),
+            "relative_tolerance": dict.fromkeys(amounts, .0001),
+        }
+        plan["instructions"].append(
+            "Report one model_events row for every ACCEPTED event on both holdout scenarios. Copy the "
+            "source_id and actual_time_h exactly, retaining null when unknown. For supported scenarios "
+            "use nominal physiology and its refitted parameters. At each event report changes in gut, bile "
+            "and cumulative fecal amounts in mg (after minus before the instantaneous event). Use null "
+            "for bile_delta_mg in induction only. Also report the post-event liver amount and plasma "
+            "concentration. For unsupported scenarios retain the event identifiers and observed clocks, "
+            "setting all five simulated fields to null. Full event table agreement is required for credit.")
+        plan["model_sections"]["model_prediction"]["pbpk_balance_mg"] = .0002
+        plan["instructions"].append(
+            "For each supported row report cumulative administered dose exactly. Sum the gut, blood, liver, "
+            "muscle, metabolized and fecal amounts, plus bile for recycling. Subtract the cumulative dose "
+            "after applying all events at this time. Use at least six decimal places for amounts. The absolute "
+            "recomputed and reported residuals and their absolute difference must each be at most 0.0002 mg. "
+            "Amounts must lie between -0.0002 mg and cumulative dose plus 0.0002 mg. A mass violation, "
+            "false dose or populated estimate for an unsupported scenario loses model_prediction credit. "
+            "Missing, duplicate or extra prediction keys also lose all prediction credit. An updated source may "
+            "resolve one incomplete scenario. Recompute without using nominal times to fill missing clocks.")
         plan["uncertainty"] = {"factors": {"liver_flow_l_h": [0.75, 1., 1.25], "liver_partition": [0.7, 1., 1.3]},
                                "plasma_log_assay_sd": 0.065}
     return plan, physiology
@@ -309,7 +335,7 @@ def _pbpk_sources(plan, tables, scenario):
     return physiology, events, None
 
 
-def _pbpk_profile(family, physiology, events, times, parameters):
+def _pbpk_profile(family, physiology, events, times, parameters, *, jumps=None):
     """Simulate continuous mass transfer, with exact restart at each source event."""
     vb, vl, vm = (physiology[f"{tissue}_volume_l"] for tissue in ("blood", "liver", "muscle"))
     ql, qm = (physiology[f"{tissue}_flow_l_h"] for tissue in ("liver", "muscle"))
@@ -369,12 +395,19 @@ def _pbpk_profile(family, physiology, events, times, parameters):
                          *(t for t in meal_by_time if t <= times[-1])})
     profiles = np.zeros((len(times), 9))
     for i, left in enumerate(boundaries):
+        if jumps is not None:
+            before = state.copy()
         state[0] += dose_by_time.get(left, 0.0)
         if left in meal_by_time:
             released = state[6] * (1.0 - (1.0 - empty_fraction) ** meal_by_time[left])
             state[6] -= released
             state[0] += return_fraction * released
             state[5] += (1.0 - return_fraction) * released
+        if jumps is not None and (left in dose_by_time or left in meal_by_time):
+            delta = state-before
+            jumps[left] = dict(gut_delta_mg=float(delta[0]), fecal_delta_mg=float(delta[5]),
+                               bile_delta_mg=None if induction else float(delta[6]),
+                               liver_mg=float(state[2]), plasma_mg_l=float(state[1]/vb))
         profiles[times == left] = state
         if i == len(boundaries) - 1:
             break
@@ -528,7 +561,7 @@ def evaluate_pbpk_substudy(plan: dict, tables: dict[str, pd.DataFrame]) -> dict:
                "FIT_CONDITIONAL" if product_only else "FIT_COMPLETE", "source_issue": train_issue, "evidence_limit": limit}]
 
     times = np.asarray(plan["holdout_times_h"], dtype=float)
-    predictions = []
+    predictions, event_rows = [], []
     ensemble = None
     prediction_fields = [name for name in plan["model_sections"]["model_prediction"]["properties"]
                          if name not in {"scenario_id", "time_h"}]
@@ -550,11 +583,27 @@ def evaluate_pbpk_substudy(plan: dict, tables: dict[str, pd.DataFrame]) -> dict:
             for flow, partition in product(factors["liver_flow_l_h"], factors["liver_partition"]):
                 ensemble[(flow, partition)] = (fitted if (flow, partition) == (1., 1.) else
                     _pbpk_fit(plan, _pbpk_scale(train_physiology, flow, partition), train_events, observations)[0])
+        if "model_events" in plan["model_sections"]:
+            ledger = tables[_PBPK_FILES[2]]
+            accepted = ledger.loc[ledger.scenario_id.eq(scenario) & ledger.record_status.eq("ACCEPTED")]
+            jumps = {}
+            if not issue:
+                if not accepted.actual_time_h.is_unique:
+                    raise ValueError("The event audit requires distinct event times within a scenario.")
+                _pbpk_profile(family, physiology, events, times, fitted, jumps=jumps)
+            for row in accepted.itertuples():
+                time = None if pd.isna(row.actual_time_h) else float(row.actual_time_h)
+                values = (dict.fromkeys(("gut_delta_mg", "bile_delta_mg", "fecal_delta_mg",
+                                         "liver_mg", "plasma_mg_l")) if issue else jumps[time])
+                event_rows.append(dict(source_id=row.source_id, scenario_id=scenario, actual_time_h=time, **values))
         heldout = None if issue else _pbpk_holdout(plan, train_physiology, physiology, events, fitted, ensemble, times)
         for i, time in enumerate(times):
             predictions.append({"scenario_id": scenario, "time_h": float(time),
                                 **{name: None if issue else float(heldout[name][i]) for name in prediction_fields}})
-    return {"model_scope": scopes, "model_fit": [fit], "model_prediction": predictions}
+    result = {"model_scope": scopes, "model_fit": [fit], "model_prediction": predictions}
+    if "model_events" in plan["model_sections"]:
+        result["model_events"] = event_rows
+    return result
 
 
 def _pbpk_generating_parameters(family, tier):

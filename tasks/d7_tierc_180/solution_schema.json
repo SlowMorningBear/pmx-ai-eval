@@ -805,6 +805,67 @@
             ],
             "additionalProperties": false
           }
+        },
+        "model_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenario_id": {
+                "type": "string"
+              },
+              "source_id": {
+                "type": "string"
+              },
+              "actual_time_h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "gut_delta_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "bile_delta_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "fecal_delta_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "liver_mg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "plasma_mg_l": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "scenario_id",
+              "source_id",
+              "actual_time_h",
+              "gut_delta_mg",
+              "bile_delta_mg",
+              "fecal_delta_mg",
+              "liver_mg",
+              "plasma_mg_l"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -816,7 +877,8 @@
         "dose_match_sensitivity",
         "model_scope",
         "model_fit",
-        "model_prediction"
+        "model_prediction",
+        "model_events"
       ],
       "additionalProperties": false
     }

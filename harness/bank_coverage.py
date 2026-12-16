@@ -24,6 +24,7 @@ LANDMARK_TABLES = {"landmark_history", "landmark_response", "landmark_safety",
                    "landmark_response_model", "landmark_safety_model", "landmark_arms"}
 TRIAL_TABLES = {"trial_donors", "trial_support", "trial_validation", "trial_exposure",
                 "trial_selection", "trial_rates", "trial_sensitivity"}
+PBPK_EVENT_GROUP = {"model_events"}
 FORECAST_GROUPS = {"model_profile", "model_envelope", "model_release"}
 MODEL_GROUPS = {"model_scope", "model_fit", "model_prediction"}
 # Work products use the master plan's job numbers. A screen gets its own scope.
@@ -100,6 +101,8 @@ def case_rows(task, report, jobs):
     family = task["modeled_substudy"]
     modeled = family != "none"
     check((tables & MODEL_GROUPS) == (MODEL_GROUPS if modeled else set()), name + " model")
+    pbpk_audit = name in {"d7_tierc_179", "d7_tierc_180"}
+    check(tables & PBPK_EVENT_GROUP == (PBPK_EVENT_GROUP if pbpk_audit else set()), name + " event evidence")
     audit = name in {"d3_tierc_082", "d3_tierc_085"}
     check((tables & FORECAST_GROUPS) == (FORECAST_GROUPS if audit else set()), name + " QSP audit")
     # These conservative grouping keys identify reusable analysis designs, not
@@ -128,7 +131,7 @@ def case_rows(task, report, jobs):
           name + " pediatric tables")
     meal = name == "d5_tiera_113"
     check(tables & MEAL_TABLES == (MEAL_TABLES if meal else set()), name + " meal tables")
-    extras = MEAL_TABLES | ped_tables | SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | FORECAST_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
+    extras = PBPK_EVENT_GROUP | MEAL_TABLES | ped_tables | SOURCE_TABLES | ROUTE_TABLES | RP_TABLES | DIAGNOSTIC_TABLES | MODEL_GROUPS | FORECAST_GROUPS | REPEAT_TABLES | TRIAL_TABLES | LANDMARK_TABLES
     core = [g["id"] for g in groups if g.get("evidence") not in extras]
     sources = plan["primary_data"] + "|data/assignment.csv|data/administration.csv|data/sample_adjudication.csv"
     common = dict(task_id=name, contract_version=task["bundle_sha256"], domain=domain,
@@ -164,6 +167,9 @@ def case_rows(task, report, jobs):
     if pediatric:
         common["evidence_commit"] = "0962df1482d582dc5f12caf4750f96f425767823"
 
+    if pbpk_audit:
+        common["evidence_commit"] = "e22eef5bf66315248bcfbf990932d5458449828b"
+        common["review_record"] = "docs/coverage/reviews/pbpk/README.md"
     if audit:
         common["evidence_commit"] = "f41dc8f8d2dc5d6267b6cc66f51f1b9e548119ee"
         common["review_record"] = "docs/coverage/reviews/qsp/README.md"
@@ -323,6 +329,12 @@ def case_rows(task, report, jobs):
         scope = gold["benchmark_evidence"]["model_scope"]
         signals = sorted({row.get("code") or row.get("status") or row["profile_assessment"] for row in scope})
         groups = MODEL_GROUPS
+        if pbpk_audit:
+            groups = groups | PBPK_EVENT_GROUP
+            keys += " and scenario_id/source_id"
+            balance, = [g for g in truth["evidence_rubric"]["groups"] if g["id"]=="model_prediction"]
+            check(balance.get("pbpk_balance_mg")==.0002, name + " amount closure")
+            signals.append("accepted holdout events="+str(len(gold["benchmark_evidence"]["model_events"])))
         if audit:
             groups = groups | FORECAST_GROUPS
             keys += " and profile grid"
