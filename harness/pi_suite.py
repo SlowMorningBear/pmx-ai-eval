@@ -1,4 +1,4 @@
-"""Run the public benchmark in fresh, resumable Pi CLI sessions on macOS or Linux."""
+"""Run the public benchmark in fresh, resumable Pi CLI sessions on Windows, macOS or Linux."""
 
 from __future__ import annotations
 
@@ -54,24 +54,101 @@ def _write(path, payload):
 
 @contextmanager
 def _lock(out):
-    import fcntl
-
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.with_name(f".{out.name}.lock").open("a") as lock:
+    with out.with_name(f".{out.name}.lock").open("a+b") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as error:
+            if os.name == "nt":
+                import msvcrt
+
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except (BlockingIOError, PermissionError) as error:
             raise ValueError(f"Another run or grader is active for {out}.") from error
         yield
 
 
+def _npm_entry(shim):
+    # npm uses prefix/pi.cmd globally and node_modules/.bin/pi.cmd locally.
+    modules = shim.parent.parent if shim.parent.name == ".bin" else shim.parent / "node_modules"
+    for scope in ("@earendil-works", "@mariozechner"):
+        package = modules / scope / "pi-coding-agent"
+        metadata = package / "package.json"
+        if metadata.is_file():
+            entry = package / _read(metadata)["bin"]["pi"]
+            if entry.is_file():
+                return entry
+    raise ValueError(f"Cannot locate the npm Pi entry point for {shim}. Use an npm install or pi.exe.")
+
+
+def _launcher(command):
+    command = os.path.expanduser(command)
+    path = Path(command)
+    if path.suffix.lower() == ".py" and path.is_file():
+        return [sys.executable, str(path.absolute())]
+    executable = shutil.which(command)
+    if not executable:
+        raise ValueError(f"Pi executable {command!r} is unavailable.")
+    path = Path(executable).absolute()
+    if os.name == "nt":
+        # Some Python versions find npm's extensionless Unix shim first.
+        if not path.suffix and path.with_suffix(".cmd").is_file():
+            path = path.with_suffix(".cmd")
+        if path.suffix.lower() in (".cmd", ".bat"):
+            # Avoid cmd.exe expansion of prompts, model names and paths.
+            node = path.parent / "node.exe"
+            if not node.is_file():
+                found = shutil.which("node.exe")
+                if not found:
+                    raise ValueError("Node.js is required for the npm Pi launcher.")
+                node = Path(found).absolute()
+            return [str(node), str(_npm_entry(path))]
+    return [str(path)]
+
+
 def _command(config):
-    return [config["executable"], *BASE_FLAGS,
+    return [config["executable"], *config.get("launcher_args", []), *BASE_FLAGS,
             "--agent-dir", config["agent_dir"], "--provider", config["provider"],
             "--model", config["model"], "--thinking", config["thinking"]]
 
 
+def _group_active(group):
+    if os.name == "nt":
+        # Windows os.kill(pid, 0) would terminate the process. Probe only.
+        import _winapi
+
+        try:
+            handle = _winapi.OpenProcess(_winapi.SYNCHRONIZE, False, group)
+        except OSError as error:
+            if error.winerror == 87:  # ERROR_INVALID_PARAMETER, no such PID
+                return False
+            raise
+        try:
+            return _winapi.WaitForSingleObject(handle, 0) == _winapi.WAIT_TIMEOUT
+        finally:
+            _winapi.CloseHandle(handle)
+    try:
+        os.killpg(group, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
 def _stop_process(process):
+    if os.name == "nt":
+        if process.poll() is None:
+            try:
+                taskkill = Path(os.environ["SystemRoot"]) / "System32/taskkill.exe"
+                subprocess.run([taskkill, "/PID", str(process.pid), "/T", "/F"],
+                               capture_output=True, timeout=10, check=True)
+            except (OSError, subprocess.SubprocessError):
+                process.kill()
+        process.wait()
+        return
+
     try:
         os.killpg(process.pid, signal.SIGTERM)
     except ProcessLookupError:
@@ -142,8 +219,10 @@ def _attempt(config, workspace, logs, prompt):
         with (logs / "events.jsonl").open("wb") as events, (logs / "stderr.log").open("wb") as errors:
             environment = os.environ.copy()
             environment["PATH"] = str(Path(sys.executable).parent) + os.pathsep + environment.get("PATH", "")
+            session = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
+                       if os.name == "nt" else {"start_new_session": True})
             process = subprocess.Popen([*_command(config), prompt], cwd=workspace, stdin=subprocess.DEVNULL,
-                                       stdout=events, stderr=errors, start_new_session=True, env=environment)
+                                       stdout=events, stderr=errors, env=environment, **session)
             try:
                 _write(logs / "attempt.json", {"status": "running", "process_group": process.pid})
                 returncode = process.wait(timeout=config["timeout_seconds"])
@@ -201,15 +280,14 @@ def _progress(out, task_ids):
 
 
 def _config(args):
-    executable = shutil.which(args.pi)
-    if not executable:
-        raise ValueError(f"Pi executable {args.pi!r} is unavailable.")
-    version = subprocess.run([executable, "--version"], capture_output=True, text=True,
-                             timeout=15, check=True).stdout.strip()
+    executable, *launcher_args = _launcher(args.pi)
+    version = subprocess.run([executable, *launcher_args, "--version"], capture_output=True,
+                             encoding="utf-8", timeout=15, check=True).stdout.strip()
     directory = Path(args.agent_dir).expanduser().resolve()
     hashes = {name: sha256((directory / name).read_bytes()).hexdigest()
               for name in ("models.json", "settings.json") if (directory / name).is_file()}
-    return {"executable": str(Path(executable).absolute()), "pi_version": version,
+    return {"executable": executable, "pi_version": version,
+            **({"launcher_args": launcher_args} if launcher_args else {}),
             "python_executable": sys.executable, "python_version": platform.python_version(),
             "provider": args.provider, "model": args.model, "agent_dir": str(directory),
             "settings_sha256": hashes, "thinking": args.thinking, "timeout_seconds": args.timeout,
@@ -238,7 +316,7 @@ def _initialize(repo, out, config, selection_bytes):
         manifest["pi"] = config
         if shutil.which("git"):
             commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True,
-                                    text=True, timeout=15, check=False)
+                                    encoding="utf-8", errors="replace", timeout=15, check=False)
             if commit.returncode == 0:
                 manifest["git_commit"] = commit.stdout.strip()
         _write(prepared / MANIFEST, manifest)
@@ -267,13 +345,9 @@ def run(repo, out, config, max_new=None, *, selection=None):
         if receipt["status"] == "model_mismatch":
             raise ValueError(f"Pi resolved an unintended model on {task}. Use a new output directory.")
         if receipt["status"] == "running":
-            if group := receipt.get("process_group"):
-                try:
-                    os.killpg(group, 0)
-                except ProcessLookupError:
-                    pass
-                else:
-                    raise ValueError(f"Pi process group {group} is still active on {task}. Wait before resuming.")
+            group = receipt.get("process_group")
+            if group and _group_active(group):
+                raise ValueError(f"Pi process group {group} is still active on {task}. Wait before resuming.")
             receipt["status"] = "interrupted"
             _write(logs / task / "attempt.json", receipt)
     pending = [task for task in names if not (logs / task / "attempt.json").is_file()]

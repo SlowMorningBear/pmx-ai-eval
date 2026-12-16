@@ -27,7 +27,7 @@ class LocalPiTests(unittest.TestCase):
         env = patch.dict(os.environ)
         env.start()
         self.addCleanup(env.stop)
-        self.fake = self.root / "pi"
+        self.fake = self.root / "pi fixture.py"
         self.fake.write_text("""#!/usr/bin/env python3
 import json,sys
 from pathlib import Path
@@ -42,8 +42,7 @@ if Path("prompt.md").exists() and Path(__file__).with_name("disconnect").exists(
     event("error")
 else:
     event("stop")
-""")
-        self.fake.chmod(0o755)
+""", encoding="utf-8")
         self.args = SimpleNamespace(command="run", sample="three", seed=42, selection=None,
                                     pi=str(self.fake), base_url="http://127.0.0.1:11434/v1",
                                     model=None, revision="test tag", thinking="low", timeout=10,
@@ -130,7 +129,7 @@ else:
         self.args.command = "status"
         self.assertEqual(lp.run(self.args)["pending"], 2)
         receipt, = (self.args.out / "run/pi_logs").glob("d*/attempt.json")
-        lp.pi._write(receipt, dict(status="running", process_group=os.getpgrp()))
+        lp.pi._write(receipt, dict(status="running", process_group=os.getpid() if os.name == "nt" else os.getpgrp()))
         self.args.command = "resume"
         with self.assertRaisesRegex(ValueError, "still active"):
             lp.run(self.args)

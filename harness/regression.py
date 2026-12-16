@@ -35,7 +35,7 @@ def suite_fingerprint(repo_root, task_ids):
         for folder in ("data", "docs", "starter_model"):
             sources.extend(path for path in (task / folder).rglob("*") if path.is_file())
     digest = hashlib.sha256()
-    for path in sorted(sources):
+    for path in sorted(sources, key=lambda p: p.relative_to(repo_root).parts):
         digest.update(path.relative_to(repo_root).as_posix().encode() + b"\0")
         with path.open("rb") as stream:
             content = hashlib.sha256()
