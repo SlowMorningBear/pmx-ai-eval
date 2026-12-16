@@ -176,6 +176,8 @@ starts when all assigned attempts have been recorded.
 | `pi_logs/<task_id>/` | Attempt status, native Pi JSON events and stderr |
 | `<task_id>/` | Public inputs, candidate artifacts and per-task grading diagnostics |
 
+For baseline QC, submit the same counts, sample dispositions and tail review that the executable generates. The lower QC score across the two artifacts counts once. When a delivered error costs additional credit, inspect `SUBMITTED_QC_ERROR` and `details.submitted_qc` in the task diagnostics. Use a new run directory after any scorer change.
+
 The overall mean uses all assigned tasks, including zero scores for missing
 or unscorable results. The completed-replay mean uses only the cases that
 replayed. Inspect both alongside counts. Pi token usage comes from final

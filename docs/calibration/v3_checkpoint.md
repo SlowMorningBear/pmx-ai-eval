@@ -38,6 +38,8 @@ the groups it completes. Each omitted group receives zero credit. The schema
 describes the complete output and the grader validates the shape of each
 submitted table. Reference scores and agent scores should be reported separately.
 
+The [baseline QC revision](../coverage/reviews/submitted_qc/README.md) applies the existing QC checks to the delivered and regenerated records. It uses the lower of the two scores. Keep earlier pilot results tied to their archived grader.
+
 ```bash
 pmx-eval init-workspace d7_tierc_176 --out ./workspaces/v3-d7
 # Run your agent in ./workspaces/v3-d7 using the supplied prompt.md.

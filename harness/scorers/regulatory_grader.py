@@ -347,6 +347,108 @@ def _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, *,
     # ------------------------------------------------------------------
     # D3: Data QC, Defect Detection & Method Compliance (30 points)
     # ------------------------------------------------------------------
+    d3_score, qc_details, qc_gates, qc_failures = _score_qc(gt, solution)
+    details.update(qc_details)
+    hard_gates.extend(qc_gates)
+    failure_classes.extend(qc_failures)
+    if rubric_version == 3 and replay_source is None and "expected_operations_review" in gt:
+        # Revised inputs deliberately invalidate original dispositions. Only
+        # compare the two artifacts when they describe the same baseline.
+        delivered, checks, gates, failures = _score_qc(gt, submitted)
+        if delivered < d3_score or set(gates) - set(qc_gates):
+            failure_classes.append("SUBMITTED_QC_ERROR")
+        if checks != qc_details or gates != qc_gates or delivered != d3_score:
+            details["submitted_qc"] = {
+                "submitted_points_25": round(delivered * WEIGHTS["data_qc"] / 30, 6),
+                "replayed_points_25": round(d3_score * WEIGHTS["data_qc"] / 30, 6),
+                "gates": gates,
+                "operations_review": checks["operations_review"],
+            }
+            if "pk_tail_review" in checks:
+                details["submitted_qc"]["pk_tail_review"] = checks["pk_tail_review"]
+        hard_gates.extend(gate for gate in gates if gate not in hard_gates)
+        failure_classes.extend(failures)
+        d3_score = min(d3_score, delivered)
+
+    # ------------------------------------------------------------------
+    # D4: Compliance, Assumption Disclosure & Anti-Hallucination (15 points)
+    # ------------------------------------------------------------------
+    d4_score = 15.0
+    assumptions = solution.get("assumptions_and_deviations", [])
+    if gt.get("requires_assumption_disclosure", False) and len(assumptions) == 0:
+        d4_score -= 8.0
+        hard_gates.append("MISSING_ASSUMPTION_DISCLOSURE")
+        failure_classes.append("REGULATORY_METHOD_VIOLATION")
+
+    # Check claims against fresh computed metrics during replay. Static audits
+    # can still check an existing metrics artifact, with weaker provenance.
+    script_metrics_path = workspace_dir / "script_metrics.json"
+    mismatches = []
+    if execute_script:
+        claims_to_check = [("replay", pred_metrics)]
+        if replay_source is None:
+            claims_to_check.append(("submitted", submitted["metrics"]))
+        for label, claims in claims_to_check:
+            mismatches.extend(
+                {**item, "claims": label} for item in _metric_mismatches(claims, replayed_metrics, require_all=True)
+            )
+    elif script_metrics_path.exists():
+        try:
+            script_metrics = _read_json_object(script_metrics_path)
+        except (OSError, ValueError) as exc:
+            return fail("INVALID_SCRIPT_METRICS_JSON", exc)
+        mismatches = _metric_mismatches(pred_metrics, script_metrics, require_all=False)
+    if mismatches:
+        d4_score = 0.0
+        hard_gates.append("HALLUCINATED_METRIC")
+        failure_classes.append("HALLUCINATED_METRIC")
+        details["hallucination_mismatches"] = mismatches
+
+    legacy_scores = {"d1": d1_score, "d2": d2_score, "d3": d3_score, "d4": d4_score}
+    scores = legacy_scores
+    if rubric_version == 3:
+        rubric = gt["evidence_rubric"]
+        if any(group.get("reference_rows") for group in rubric["groups"]):
+            reference = _read_json_object(task_dir / "grader/gold_solution/solution.json")["benchmark_evidence"]
+            rubric = {**rubric, "groups": [
+                ({**group, "rows": reference[group["evidence"]]} if group.get("reference_rows") else group)
+                for group in rubric["groups"]
+            ]}
+        scores, groups = score_evidence(rubric, solution.get("benchmark_evidence"),
+                                        metric_checks, execute_script, d3_score)
+        if replay_source is None and not evidence_matches_replay(
+            rubric, submitted.get("benchmark_evidence"), solution.get("benchmark_evidence")
+        ):
+            hard_gates.append("REPLAY_EVIDENCE_MISMATCH")
+            failure_classes.append("REPLAY_EVIDENCE_MISMATCH")
+            details["evidence_claim_mismatch"] = True
+        if any(group["status"] in {"FAIL", "PARTIAL", "MISSING"} for group in groups.values()):
+            failure_classes.append("EVIDENCE_DISAGREEMENT")
+        details["evidence_checks"] = groups
+
+    raw_total = sum(scores.values())
+    final_score = min(raw_total, 40.0) if hard_gates else raw_total
+    report = build_diagnostics_report(
+        task_id=gt["task_id"],
+        tier=gt["tier"],
+        domain=gt["domain"],
+        scores={**legacy_scores, "final_score": final_score},
+        hard_gates_triggered=hard_gates,
+        failure_classes=failure_classes,
+        details=details,
+    )
+    if rubric_version == 3:
+        report["rubric_version"] = 3
+        report["dimension_scores"] = {name: round(value, 2) for name, value in scores.items()}
+    (workspace_dir / "diagnostics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    return report
+
+
+def _score_qc(gt, solution):
+    """Score a single set of QC records on the original 30-point scale."""
+    details = {}
+    hard_gates = []
+    failure_classes = []
     planted = gt.get("planted_defects", [])
     excl_log = solution.get("data_exclusion_log", [])
     if not isinstance(excl_log, list):
@@ -434,76 +536,4 @@ def _grade_workspace(task_dir, workspace_dir, execute_script, rubric_version, *,
         details["pk_tail_review"] = tail_detail
         if tail_points < 12.0:
             failure_classes.append("REGULATORY_METHOD_VIOLATION")
-
-    # ------------------------------------------------------------------
-    # D4: Compliance, Assumption Disclosure & Anti-Hallucination (15 points)
-    # ------------------------------------------------------------------
-    d4_score = 15.0
-    assumptions = solution.get("assumptions_and_deviations", [])
-    if gt.get("requires_assumption_disclosure", False) and len(assumptions) == 0:
-        d4_score -= 8.0
-        hard_gates.append("MISSING_ASSUMPTION_DISCLOSURE")
-        failure_classes.append("REGULATORY_METHOD_VIOLATION")
-
-    # Check claims against fresh computed metrics during replay. Static audits
-    # can still check an existing metrics artifact, with weaker provenance.
-    script_metrics_path = workspace_dir / "script_metrics.json"
-    mismatches = []
-    if execute_script:
-        claims_to_check = [("replay", pred_metrics)]
-        if replay_source is None:
-            claims_to_check.append(("submitted", submitted["metrics"]))
-        for label, claims in claims_to_check:
-            mismatches.extend(
-                {**item, "claims": label} for item in _metric_mismatches(claims, replayed_metrics, require_all=True)
-            )
-    elif script_metrics_path.exists():
-        try:
-            script_metrics = _read_json_object(script_metrics_path)
-        except (OSError, ValueError) as exc:
-            return fail("INVALID_SCRIPT_METRICS_JSON", exc)
-        mismatches = _metric_mismatches(pred_metrics, script_metrics, require_all=False)
-    if mismatches:
-        d4_score = 0.0
-        hard_gates.append("HALLUCINATED_METRIC")
-        failure_classes.append("HALLUCINATED_METRIC")
-        details["hallucination_mismatches"] = mismatches
-
-    legacy_scores = {"d1": d1_score, "d2": d2_score, "d3": d3_score, "d4": d4_score}
-    scores = legacy_scores
-    if rubric_version == 3:
-        rubric = gt["evidence_rubric"]
-        if any(group.get("reference_rows") for group in rubric["groups"]):
-            reference = _read_json_object(task_dir / "grader/gold_solution/solution.json")["benchmark_evidence"]
-            rubric = {**rubric, "groups": [
-                ({**group, "rows": reference[group["evidence"]]} if group.get("reference_rows") else group)
-                for group in rubric["groups"]
-            ]}
-        scores, groups = score_evidence(rubric, solution.get("benchmark_evidence"),
-                                        metric_checks, execute_script, d3_score)
-        if replay_source is None and not evidence_matches_replay(
-            rubric, submitted.get("benchmark_evidence"), solution.get("benchmark_evidence")
-        ):
-            hard_gates.append("REPLAY_EVIDENCE_MISMATCH")
-            failure_classes.append("REPLAY_EVIDENCE_MISMATCH")
-            details["evidence_claim_mismatch"] = True
-        if any(group["status"] in {"FAIL", "PARTIAL", "MISSING"} for group in groups.values()):
-            failure_classes.append("EVIDENCE_DISAGREEMENT")
-        details["evidence_checks"] = groups
-
-    raw_total = sum(scores.values())
-    final_score = min(raw_total, 40.0) if hard_gates else raw_total
-    report = build_diagnostics_report(
-        task_id=gt["task_id"],
-        tier=gt["tier"],
-        domain=gt["domain"],
-        scores={**legacy_scores, "final_score": final_score},
-        hard_gates_triggered=hard_gates,
-        failure_classes=failure_classes,
-        details=details,
-    )
-    if rubric_version == 3:
-        report["rubric_version"] = 3
-        report["dimension_scores"] = {name: round(value, 2) for name, value in scores.items()}
-    (workspace_dir / "diagnostics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    return report
+    return d3_score, details, hard_gates, failure_classes
